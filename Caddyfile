@@ -13,6 +13,14 @@
         reverse_proxy backend:4000
     }
 
+    handle /health {
+        reverse_proxy backend:4000
+    }
+
+    handle /health/* {
+        reverse_proxy backend:4000
+    }
+
     handle {
         try_files {path} /index.html
     }

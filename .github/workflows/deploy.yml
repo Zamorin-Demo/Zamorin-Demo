@@ -5,9 +5,16 @@ on:
     tags:
       - 'v*-demo'
       - 'v*.*.*-demo'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing v*-demo tag to deploy'
+        required: true
+        type: string
 
 env:
   AWS_REGION: ap-south-1
+  DEMO_URL: https://13-202-144-116.sslip.io
 
 jobs:
   deploy:
@@ -19,10 +26,25 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+
+      - name: Resolve and validate tag
+        id: tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          TAG="${INPUT_TAG:-$REF_NAME}"
+          if [[ ! "$TAG" =~ ^v[0-9A-Za-z._-]+-demo$ ]]; then
+            echo "::error::Refusing to deploy tag '$TAG' (expected v*-demo)"
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Deploying tag: $TAG"
 
       - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
@@ -30,25 +52,68 @@ jobs:
 
       - name: Deploy via SSM
         env:
-          IMAGE_TAG: ${{ github.ref_name }}
           INSTANCE_ID: ${{ secrets.EC2_INSTANCE_ID }}
+          TAG: ${{ steps.tag.outputs.tag }}
         run: |
+          set -euo pipefail
+
+          # Single remote script line: fetch tag, hard-reset to it, run the
+          # on-instance deploy script from the repo (health-gated, fails loudly).
+          REMOTE_CMD="cd /home/ubuntu/zamorin-demo \
+            && git fetch --tags --force --prune origin \
+            && git reset --hard refs/tags/${TAG} \
+            && bash scripts/ssm_deploy.sh ${TAG}"
+
+          jq -n --arg cmd "$REMOTE_CMD" '{commands: [$cmd]}' > /tmp/ssm-params.json
+
           COMMAND_ID=$(aws ssm send-command \
             --instance-ids "$INSTANCE_ID" \
             --document-name "AWS-RunShellScript" \
-            --parameters "commands=[
-              \"cd /home/ubuntu/zamorin-demo && git pull\",
-              \"docker compose up -d --build backend\",
-              \"sleep 30 && curl -sf http://localhost:4000/health/ready && echo HEALTH_OK || echo HEALTH_FAILED\"
-            ]" \
-            --region "$AWS_REGION" \
+            --comment "deploy ${TAG} from ${GITHUB_REPOSITORY}" \
+            --timeout-seconds 1800 \
+            --parameters file:///tmp/ssm-params.json \
             --query "Command.CommandId" --output text)
 
-          echo "Deploy command: $COMMAND_ID"
-          aws ssm wait command-executed --command-id "$COMMAND_ID" --instance-id "$INSTANCE_ID" --region "$AWS_REGION" || true
-          aws ssm get-command-invocation --command-id "$COMMAND_ID" --instance-id "$INSTANCE_ID" --region "$AWS_REGION" --query "StandardOutputContent" --output text
+          echo "SSM command: $COMMAND_ID"
 
-      - name: Post deploy URL
+          STATUS=Pending
+          for _ in $(seq 1 120); do
+            STATUS=$(aws ssm get-command-invocation \
+              --command-id "$COMMAND_ID" \
+              --instance-id "$INSTANCE_ID" \
+              --query "Status" --output text 2>/dev/null || echo Pending)
+            case "$STATUS" in
+              Success|Failed|Cancelled|TimedOut) break ;;
+            esac
+            sleep 10
+          done
+
+          echo "=== stdout ==="
+          aws ssm get-command-invocation --command-id "$COMMAND_ID" \
+            --instance-id "$INSTANCE_ID" --query "StandardOutputContent" --output text || true
+          echo "=== stderr ==="
+          aws ssm get-command-invocation --command-id "$COMMAND_ID" \
+            --instance-id "$INSTANCE_ID" --query "StandardErrorContent" --output text || true
+
+          if [ "$STATUS" != "Success" ]; then
+            echo "::error::Deploy failed with status: $STATUS"
+            exit 1
+          fi
+
+          echo "On-instance deploy reported success."
+
+      - name: Smoke test public endpoint
         run: |
-          echo "=== Deploy complete ==="
-          echo "Demo URL: https://<elastic-ip-with-dashes>.sslip.io"
+          set -euo pipefail
+          for attempt in $(seq 1 12); do
+            if curl -sf --max-time 20 "$DEMO_URL/health/ready" -o /tmp/ready.json; then
+              echo "Health OK:"; cat /tmp/ready.json; echo
+              curl -sf --max-time 20 -o /dev/null -w "frontend HTTP %{http_code}\n" "$DEMO_URL/"
+              echo "=== Deploy complete: $DEMO_URL ==="
+              exit 0
+            fi
+            echo "attempt $attempt: $DEMO_URL not ready yet"
+            sleep 10
+          done
+          echo "::error::$DEMO_URL/health/ready did not become healthy"
+          exit 1

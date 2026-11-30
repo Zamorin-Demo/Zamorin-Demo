@@ -66,6 +66,12 @@ services:
       - "127.0.0.1:4000:4000"
     env_file:
       - .env
+    environment:
+      # The Excel workbooks ship inside the image, so the demo stack seeds
+      # them by default. Set these to "false" in .env to opt out.
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      SEED_EXCEL_DATASET: ${SEED_EXCEL_DATASET:-true}
+      INITIAL_DEMO_PASSWORD: ${INITIAL_DEMO_PASSWORD:-Zamorin@2026Master!}
     depends_on:
       mongodb:
         condition: service_healthy

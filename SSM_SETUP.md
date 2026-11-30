@@ -15,7 +15,7 @@
 | Elastic IP | `13.202.144.116` |
 | Demo URL | `https://13-202-144-116.sslip.io` |
 | ECR Repo | `290719180191.dkr.ecr.ap-south-1.amazonaws.com/zamorin-demo` |
-| CI User | `zamorin-demo-ci` (AccessKeyId: AKIAUHMBWUWPUTYB6DOB) |
+| CI User | `zamorin-demo-ci` (inline policy `zamorin-demo-ci-policy`; keys rotated 2026-11-30) |
 
 ## Prerequisites for redeploy on this instance
 
@@ -55,9 +55,14 @@ git push origin v0.2.0-demo
 
 | Secret | Value |
 |---|---|
-| `AWS_ACCESS_KEY_ID` | AKIAUHMBWUWPUTYB6DOB (from `zamorin-demo-ci` user) |
-| `AWS_SECRET_ACCESS_KEY` | (SecretAccessKey from user creation) |
+| `AWS_ACCESS_KEY_ID` | Access key of `zamorin-demo-ci` (rotate with `aws iam create-access-key`, store here, then delete the old key) |
+| `AWS_SECRET_ACCESS_KEY` | Matching secret access key (shown only once at creation) |
 | `EC2_INSTANCE_ID` | i-0809330bf1e8a2aad |
+
+The CI user's inline policy grants `ssm:SendCommand` on the `AWS-RunShellScript`
+document **and** on the instance ARN, plus `ssm:GetCommandInvocation` /
+`ssm:ListCommandInvocations`. `ssm:SendCommand` needs both resources, or the
+deploy fails with `AccessDenied`.
 
 ## Teardown
 

@@ -355,7 +355,10 @@ async function loadFloorTables(root) {
 
 async function loadCaptainMenu(root) {
   try {
-    const res = await apiGet(`/channels/public/web-menu/${captainCafeId}`);
+    const orgId = state.auth?.user?.organisationId || "ZAMORIN";
+    const res = await apiGet(
+      `/channels/public/web-menu/${captainCafeId}?organisationId=${orgId}`
+    );
     cachedCaptainMenu = res.data?.items || res.data || [];
   } catch (e) {
     cachedCaptainMenu = [];

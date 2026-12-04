@@ -1194,6 +1194,9 @@ export async function wirePOS(root) {
         }
       });
     }
+
+    // Load menu catalogue from database (replaces empty hardcoded array)
+    await loadMenuCatalogue();
   } catch (e) {
     console.warn("POS background data load notice:", e.message);
   }
@@ -1215,6 +1218,39 @@ export async function wirePOS(root) {
   });
 
   wirePOSEventListeners(root);
+}
+
+/**
+ * Load the POS menu catalogue from the database via /api/v1/menu/items.
+ * Replaces the previously empty hardcoded _menuCatalogue array so the
+ * POS product grid displays real, live menu items.
+ */
+async function loadMenuCatalogue() {
+  try {
+    const res = await apiGet("/api/v1/menu/items?limit=200");
+    const items = res?.data?.items || res?.data || [];
+    if (!Array.isArray(items)) return;
+
+    _menuCatalogue = items.map((it) => {
+      const pricePaisa = Number(it.currentPricePaisa ?? it.price * 100 ?? 0);
+      return {
+        id: it.menuItemId || it.id || it.itemCode || "",
+        name: it.name || "",
+        category: it.category || "",
+        code: it.itemCode || it.plu || it.id || "",
+        price: Math.round(pricePaisa / 100),
+        foodType: it.foodType || "Veg",
+        hasModifiers: Boolean(it.hasModifiers || it.modifierGroups?.length),
+      };
+    });
+
+    if (_menuCatalogue.length > 0) {
+      console.log(`[POS] Loaded ${_menuCatalogue.length} menu items from database`);
+    }
+  } catch (e) {
+    console.warn("[POS] Failed to load menu catalogue:", e.message);
+    // _menuCatalogue stays empty; POS renders "No Menu Products Configured"
+  }
 }
 
 function wirePOSEventListeners(root) {

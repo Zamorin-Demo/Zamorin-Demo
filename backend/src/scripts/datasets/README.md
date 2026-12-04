@@ -61,9 +61,10 @@ Override the workbook directory with `SEED_EXCEL_DIR` if the sources move.
 # Draft data + client correction loop
 
 The seven workbooks cover one operating day. They do **not** contain vendors,
-customers, assets, expenses, leave, maintenance history or front-service data,
-so those screens would be empty. Instead of asking the client to export them, we
-generate a realistic draft and ask them to correct it.
+customers, assets, expenses, leave, maintenance history, front-service data or
+the food-safety / quality registers, so those screens would be empty. Instead of
+asking the client to export them, we generate a realistic draft and ask them to
+correct it.
 
 ## What is generated
 
@@ -77,6 +78,13 @@ generate a realistic draft and ask them to correct it.
 | Maintenance | 18 | Completed service history per outlet plus one open job per outlet. |
 | Tables | 18 | 10 tables at Calicut, 8 at Kochi, one blocked per outlet. |
 | Reservations | 18 | Today's host-desk bookings across both outlets, mixed statuses and channels. |
+| Temperature rules | 8 | Statutory FSSAI Schedule 4 rules (cooking, reheating, hot/cold holding, cooling, receiving) plus a frozen-storage rule. Seeded once; configuration, not client data. |
+| Temperature logs | 56 | 4 monitoring points × 7 days × 2 outlets, with three deliberate excursions and their corrective actions. |
+| Quality checklists | 10 | Five checklist runs per outlet (opening, closing, espresso deep clean, chiller check, pest control), one deliberately failing with an action. |
+| Hygiene templates | 2 | Versioned Schedule 4 Part V opening/closing templates. Configuration, not client data. |
+| Hygiene inspections | 8 | Four inspections per outlet, including one `FAILED_WITH_ACTION` with an open corrective action. |
+| Cleaning tasks | 14 | Seven sanitation tasks per outlet, mixed `COMPLETED` / `IN_PROGRESS` / `MISSED` / `VERIFICATION_REQUIRED` / `DUE`. |
+| Wastage | 12 | Spoilage, spillage, packaging damage and prep loss against the Excel inventory items. |
 
 Generation is deterministic (`mulberry32`), so re-running produces the same
 values and a corrected workbook can be diffed against the original.
@@ -97,7 +105,15 @@ Each seeded model declares these fields; existing records default to
 `CLIENT` / `CONFIRMED`, so real data is never mistaken for a draft.
 
 Covered models: `Vendor`, `Customer`, `Asset`, `Expense`, `LeaveRequest`,
-`MaintenanceJob`, `DiningTable`, `Reservation`.
+`MaintenanceJob`, `DiningTable`, `Reservation`, `TemperatureLog`,
+`QualityChecklist`, `CleaningTask`, `HygieneInspection`, `WastageRecord`, plus
+the configuration models `FoodSafetyTemperatureRule` and
+`HygieneChecklistTemplate`.
+
+The temperature rules reuse the canonical `TRULE-FSSAI-*` ids from
+`TemperatureRuleService.seedDefaultFssaiRules()`, so the draft seed and the
+on-demand statutory seeding converge instead of colliding on the
+one-active-rule-per-process/category unique index.
 
 ## Enable
 
@@ -115,11 +131,14 @@ npm run seed:draft -- --export=./review/Zamorin_Draft_Correction_Pack.xlsx
 The workbook has one tab per domain plus a cover sheet:
 
 - `READ ME` — what the pack is, how to review, unit/date rules, what we assumed.
-- `Vendors`, `Customers`, `Assets`, `Expenses`, `Leave`, `Maintenance`,
-  `Tables`, `Reservations` — one row per record with an `OK?` dropdown
-  (`OK` / `WRONG`) and a `note` column.
+- One tab per correctable domain — `Vendors`, `Customers`, `Assets`, `Expenses`,
+  `Leave`, `Maintenance`, `Tables`, `Reservations`, `Temperature Logs`,
+  `Quality Checklists`, `Hygiene Inspections`, `Cleaning Tasks`, `Wastage` — with
+  one row per record, an `OK?` dropdown (`OK` / `WRONG`) and a `note` column.
+- `Temperature Rules` and `Hygiene Templates` are **not** in the pack: they are
+  statutory configuration, and a café should not rewrite them by spreadsheet.
 
-Dates are `YYYY-MM-DD`, money is INR with two decimals, and reservation times are
+Dates are `YYYY-MM-DD`, money is INR with two decimals, and date-times are
 `YYYY-MM-DD HH:mm` in IST.
 
 The client picks `OK` for correct rows, edits only the wrong cells, deletes rows

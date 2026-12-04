@@ -4,10 +4,12 @@
  * Draft dataset seeder + client correction loop.
  *
  * Generates provisional operational data (vendors, customers, assets, expenses,
- * leave, maintenance, tables, reservations), writes it to MongoDB flagged as
- * GENERATED/DRAFT, and emits a Correction Pack workbook the client can edit. A
- * returned workbook is applied with `--apply=<file>`, which flips the touched
- * rows to CLIENT_CORRECTED/CONFIRMED.
+ * leave, maintenance, tables, reservations, temperature logs, quality
+ * checklists, hygiene inspections, cleaning tasks, wastage) together with the
+ * statutory temperature rules and hygiene templates those screens need, writes
+ * it to MongoDB flagged as GENERATED/DRAFT, and emits a Correction Pack
+ * workbook the client can edit. A returned workbook is applied with
+ * `--apply=<file>`, which flips the touched rows to CLIENT_CORRECTED/CONFIRMED.
  *
  * Usage (from backend/):
  *   node src/scripts/seedDraftDataset.js --export=./review/Zamorin_Draft_Correction_Pack.xlsx
@@ -26,6 +28,13 @@ const { LeaveRequest } = require('../models/LeaveRequest');
 const { MaintenanceJob } = require('../models/MaintenanceJob');
 const { Reservation } = require('../models/Reservation');
 const { DiningTable } = require('../models/DiningTable');
+const { TemperatureLog } = require('../models/TemperatureLog');
+const { QualityChecklist } = require('../models/QualityChecklist');
+const { CleaningTask } = require('../models/CleaningTask');
+const { HygieneInspection } = require('../models/HygieneInspection');
+const { HygieneChecklistTemplate } = require('../models/HygieneChecklistTemplate');
+const { FoodSafetyTemperatureRule } = require('../models/FoodSafetyTemperatureRule');
+const { WastageRecord } = require('../models/WastageRecord');
 const { buildDraftDataset } = require('./datasets/draftDataGenerator');
 const { buildWorkbook } = require('./datasets/xlsxWriter');
 const { readWorkbook } = require('./datasets/xlsxReader');
@@ -243,6 +252,135 @@ const DOMAIN_SPECS = [
       { key: 'specialRequests', label: 'special_requests' },
     ],
   },
+  {
+    // Statutory rule configuration — seeded so the temperature screens can
+    // evaluate readings, but not part of the client correction workbook.
+    key: 'temperatureRules',
+    sheet: 'Temperature Rules',
+    model: FoodSafetyTemperatureRule,
+    idField: 'ruleId',
+    idLabel: 'rule_id',
+    title: 'Temperature rules',
+    pack: false,
+    fields: [
+      { key: 'name', label: 'rule_name' },
+      { key: 'foodCategory', label: 'food_category' },
+      { key: 'processType', label: 'process_type' },
+      { key: 'status', label: 'status' },
+      { key: 'version', label: 'version', type: 'number' },
+    ],
+  },
+  {
+    // Versioned checklist definition — configuration, not correctable data.
+    key: 'hygieneTemplates',
+    sheet: 'Hygiene Templates',
+    model: HygieneChecklistTemplate,
+    idField: 'templateId',
+    idLabel: 'template_id',
+    title: 'Hygiene templates',
+    pack: false,
+    fields: [
+      { key: 'title', label: 'title' },
+      { key: 'frequency', label: 'frequency' },
+      { key: 'status', label: 'status' },
+      { key: 'version', label: 'version', type: 'number' },
+    ],
+  },
+  {
+    key: 'temperatureLogs',
+    sheet: 'Temperature Logs',
+    model: TemperatureLog,
+    idField: 'logId',
+    idLabel: 'log_id',
+    title: 'Temperature logs',
+    fields: [
+      { key: 'cafeId', label: 'cafe_id' },
+      { key: 'monitoringPointName', label: 'monitoring_point' },
+      { key: 'monitoringPoint', label: 'point_type' },
+      { key: 'readingCelsius', label: 'reading_c', type: 'number' },
+      { key: 'minimumAllowedCelsius', label: 'min_c', type: 'number' },
+      { key: 'maximumAllowedCelsius', label: 'max_c', type: 'number' },
+      { key: 'status', label: 'status' },
+      { key: 'recordedAt', label: 'recorded_at', type: 'datetime', toSheet: istDateTime, fromSheet: parseIstDateTime },
+      { key: 'recordedByUserId', label: 'recorded_by' },
+      { key: 'correctiveAction', label: 'corrective_action' },
+    ],
+    afterChanges(doc) {
+      const out = (doc.minimumAllowedCelsius != null && doc.readingCelsius < doc.minimumAllowedCelsius) ||
+        (doc.maximumAllowedCelsius != null && doc.readingCelsius > doc.maximumAllowedCelsius);
+      if (!doc.isExcursion) {
+        doc.status = out ? 'OUT_OF_RANGE' : 'WITHIN_RANGE';
+      }
+      doc.ruleEvaluationStatus = out ? 'FAIL' : 'PASS';
+    },
+  },
+  {
+    key: 'qualityChecklists',
+    sheet: 'Quality Checklists',
+    model: QualityChecklist,
+    idField: 'checklistId',
+    idLabel: 'checklist_id',
+    title: 'Quality checklists',
+    fields: [
+      { key: 'cafeId', label: 'cafe_id' },
+      { key: 'title', label: 'title' },
+      { key: 'frequency', label: 'frequency' },
+      { key: 'overallResult', label: 'result' },
+      { key: 'inspectionDate', label: 'inspection_date', type: 'date-string' },
+      { key: 'inspectedByUserId', label: 'inspected_by' },
+      { key: 'actionRequired', label: 'action_required' },
+    ],
+  },
+  {
+    key: 'hygieneInspections',
+    sheet: 'Hygiene Inspections',
+    model: HygieneInspection,
+    idField: 'inspectionId',
+    idLabel: 'inspection_id',
+    title: 'Hygiene inspections',
+    fields: [
+      { key: 'cafeId', label: 'cafe_id' },
+      { key: 'templateId', label: 'template_id' },
+      { key: 'overallResult', label: 'result' },
+      { key: 'status', label: 'status' },
+      { key: 'inspectedAt', label: 'inspected_at', type: 'datetime', toSheet: istDateTime, fromSheet: parseIstDateTime },
+      { key: 'inspectedByUserId', label: 'inspected_by' },
+    ],
+  },
+  {
+    key: 'cleaningTasks',
+    sheet: 'Cleaning Tasks',
+    model: CleaningTask,
+    idField: 'taskId',
+    idLabel: 'task_id',
+    title: 'Cleaning tasks',
+    fields: [
+      { key: 'cafeId', label: 'cafe_id' },
+      { key: 'areaOrEquipment', label: 'area_or_equipment' },
+      { key: 'frequency', label: 'frequency' },
+      { key: 'status', label: 'status' },
+      { key: 'assignedUserId', label: 'assigned_to' },
+      { key: 'dueDateTime', label: 'due_at', type: 'datetime', toSheet: istDateTime, fromSheet: parseIstDateTime },
+      { key: 'completedDateTime', label: 'completed_at', type: 'datetime', toSheet: istDateTime, fromSheet: parseIstDateTime },
+    ],
+  },
+  {
+    key: 'wastageRecords',
+    sheet: 'Wastage',
+    model: WastageRecord,
+    idField: 'wastageId',
+    idLabel: 'wastage_id',
+    title: 'Wastage records',
+    fields: [
+      { key: 'cafeId', label: 'cafe_id' },
+      { key: 'itemId', label: 'item_code' },
+      { key: 'quantityBase', label: 'quantity', type: 'number' },
+      { key: 'reasonCode', label: 'reason' },
+      { key: 'estimatedValuePaisa', label: 'value_inr', type: 'number', toSheet: paiseToRupees, fromSheet: rupeesToPaise },
+      { key: 'notes', label: 'notes' },
+      { key: 'recorderUserId', label: 'recorded_by' },
+    ],
+  },
 ];
 
 // ── helpers ──────────────────────────────────────────────────────────────────
@@ -315,7 +453,7 @@ function readMeSheet({ businessDate, counts }) {
     ['What we need', 'Mark each row OK, or correct the cells that are wrong. Delete rows that should not exist.'],
     ['', ''],
     ['HOW TO REVIEW', ''],
-    ['1', 'Open the Vendors / Customers / Assets tabs.'],
+    ['1', 'Open any data tab (Suppliers, Customers, Assets, Expenses, Leave, Maintenance, Tables, Reservations, Temperature Logs, Quality Checklists, Hygiene Inspections, Cleaning Tasks, Wastage).'],
     ['2', 'In the last column, pick "OK" if the row is right, or "WRONG" if anything in it is wrong.'],
     ['3', 'If WRONG, edit the cell that is wrong (name, rate, date, category...). Leave correct cells untouched.'],
     ['4', 'Delete any row that should not exist at all.'],
@@ -323,9 +461,9 @@ function readMeSheet({ businessDate, counts }) {
     ['', ''],
     ['RULES', ''],
     ['Amounts', 'INR with 2 decimals (e.g. 1450.00). Do not add currency symbols.'],
-    ['Dates', 'YYYY-MM-DD (e.g. 2026-12-04).'],
+    ['Dates', 'YYYY-MM-DD (e.g. 2026-12-04). Times are YYYY-MM-DD HH:mm in IST.'],
     ['IDs', 'Do not change the *_id columns — they are how we match your corrections.'],
-    ['Tabs', 'Only edit the three data tabs. Leave this READ ME tab alone.'],
+    ['Tabs', 'Edit only the data tabs. Leave this READ ME tab alone.'],
     ['', ''],
     ['WHAT WE ASSUMED', ''],
     ['Vendors', `${counts.vendors} suppliers were invented from typical Kerala café supply categories (coffee, dairy, packaging, spice, cleaning, equipment, bakery, POS).`],
@@ -335,6 +473,11 @@ function readMeSheet({ businessDate, counts }) {
     ['Leave', `${counts.leaveRequests} leave requests across the team. Dates, types and reasons are invented.`],
     ['Maintenance', `${counts.maintenanceJobs} maintenance jobs — mostly completed service history, plus one open job per outlet.`],
     ['Tables / Reservations', `${counts.diningTables} dining tables and ${counts.reservations} reservations for today. Guest names and phone numbers are invented and masked.`],
+    ['Temperature Logs', `${counts.temperatureLogs} chiller, freezer, cold-display and hot-holding readings over the last week, including a few excursions with corrective actions.`],
+    ['Quality Checklists', `${counts.qualityChecklists} opening, closing, deep-clean and pest-control checklists.`],
+    ['Hygiene Inspections', `${counts.hygieneInspections} statutory Schedule 4 hygiene inspections against our checklist templates.`],
+    ['Cleaning Tasks', `${counts.cleaningTasks} cleaning and sanitation tasks across both outlets.`],
+    ['Wastage', `${counts.wastageRecords} spoilage and preparation-loss write-offs. Values are an estimate, not a stocktake.`],
     ['Not included', 'Payroll, GST filings, bank balances and statutory IDs are intentionally left empty — we will not invent those.'],
     ['', ''],
     ['RETURN BY', 'Please return within 5 working days so the demo reflects your corrections.'],
@@ -368,7 +511,7 @@ function buildCorrectionPack({ dataset, outputPath }) {
   const workbook = buildWorkbook({
     sheets: [
       readMeSheet(dataset),
-      ...DOMAIN_SPECS.map((spec) => domainSheet(spec, dataset[spec.key])),
+      ...DOMAIN_SPECS.filter((spec) => spec.pack !== false).map((spec) => domainSheet(spec, dataset[spec.key])),
     ],
   });
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });

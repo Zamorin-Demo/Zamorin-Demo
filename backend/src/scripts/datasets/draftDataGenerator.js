@@ -1149,6 +1149,602 @@ function buildReservations({ reservationDate, organisationId }) {
   return rows;
 }
 
+// ── Food safety: temperature rules + logs ───────────────────────────────────
+
+// These mirror `TemperatureRuleService.seedDefaultFssaiRules()` rule-for-rule so
+// the draft seed and the on-demand statutory seeding converge instead of
+// fighting over the "one active rule per process/category" unique index.
+// `ruleId` is embedded with the org code because the model enforces global
+// uniqueness on it.
+const FSSAI_RULE_DEFS = [
+  {
+    slug: 'COOK-VEG',
+    name: 'FSSAI Vegetarian Cooking Time/Temp Combination',
+    foodCategory: 'VEGETARIAN',
+    processType: 'COOKING',
+    criteria: [
+      { minimumTemperatureC: 60, minimumDurationSeconds: 600, description: '60°C core temperature held for 10 minutes' },
+      { minimumTemperatureC: 65, minimumDurationSeconds: 120, description: '65°C core temperature held for 2 minutes' },
+    ],
+    sourceReference: 'FSSAI Schedule 4 (Section 5.3 Cooking & Heat Treatment)',
+  },
+  {
+    slug: 'COOK-NONVEG',
+    name: 'FSSAI Non-Vegetarian Cooking Time/Temp Combination',
+    foodCategory: 'NON_VEGETARIAN',
+    processType: 'COOKING',
+    criteria: [
+      { minimumTemperatureC: 65, minimumDurationSeconds: 600, description: '65°C core temperature held for 10 minutes' },
+      { minimumTemperatureC: 70, minimumDurationSeconds: 120, description: '70°C core temperature held for 2 minutes' },
+      { minimumTemperatureC: 75, minimumDurationSeconds: 15, description: '75°C core temperature held for 15 seconds' },
+    ],
+    sourceReference: 'FSSAI Schedule 4 (Section 5.3 Cooking & Heat Treatment)',
+  },
+  {
+    slug: 'REHEAT',
+    name: 'FSSAI Rapid Reheating Standard',
+    foodCategory: 'ALL',
+    processType: 'REHEATING',
+    criteria: [
+      { minimumTemperatureC: 74, minimumDurationSeconds: 0, description: 'Reheat rapidly to minimum 74°C core temperature' },
+    ],
+    sourceReference: 'FSSAI Schedule 4 (Section 5.5 Reheating)',
+  },
+  {
+    slug: 'HOTHOLD',
+    name: 'FSSAI Hot Holding Standard',
+    foodCategory: 'ALL',
+    processType: 'HOT_HOLDING',
+    criteria: [
+      { minimumTemperatureC: 63, minimumDurationSeconds: 0, description: 'Hold hot at minimum 63°C continuously until service' },
+    ],
+    sourceReference: 'FSSAI Schedule 4 (Section 5.6 Holding & Display)',
+  },
+  {
+    slug: 'COLDHOLD',
+    name: 'FSSAI Cold Holding Standard',
+    foodCategory: 'ALL',
+    processType: 'COLD_HOLDING',
+    criteria: [
+      { minimumTemperatureC: -2, maximumTemperatureC: 5, minimumDurationSeconds: 0, description: 'Hold cold between 0°C and 5°C' },
+    ],
+    sourceReference: 'FSSAI Schedule 4 (Section 5.6 Holding & Display)',
+  },
+  {
+    slug: 'COOLING',
+    name: 'FSSAI Two-Stage Rapid Cooling Standard',
+    foodCategory: 'ALL',
+    processType: 'COOLING',
+    criteria: [
+      { minimumTemperatureC: 0, maximumTemperatureC: 21, minimumDurationSeconds: 7200, description: 'Cool from 60°C to 21°C within 2 hours, then to 5°C within further 4 hours' },
+    ],
+    sourceReference: 'FSSAI Schedule 4 (Section 5.4 Cooling)',
+  },
+  {
+    slug: 'RECEIVING-CHILLED',
+    name: 'FSSAI Chilled Food Receiving Standard',
+    foodCategory: 'ALL',
+    processType: 'RECEIVING',
+    criteria: [
+      { minimumTemperatureC: -2, maximumTemperatureC: 5, minimumDurationSeconds: 0, description: 'Chilled delivery vehicle and core temperature <= 5°C' },
+    ],
+    sourceReference: 'FSSAI Schedule 4 (Section 4.1 Receipt of Raw Materials)',
+  },
+  {
+    // Not part of the statutory default set, but every freezer log needs a rule
+    // to evaluate against — otherwise the screen shows "rule not configured".
+    slug: 'FREEZE',
+    name: 'Frozen Storage Standard',
+    foodCategory: 'ALL',
+    processType: 'STORAGE',
+    criteria: [
+      { minimumTemperatureC: -22, maximumTemperatureC: -18, minimumDurationSeconds: 0, description: 'Keep frozen storage between -22°C and -18°C' },
+    ],
+    sourceReference: 'FSSAI Schedule 4 (Section 5.2 Storage)',
+  },
+];
+
+function fssaiRuleId(organisationId, slug) {
+  return `TRULE-FSSAI-${slug}-${organisationId}`;
+}
+
+function buildTemperatureRules({ businessDate, organisationId, masterUserId }) {
+  return FSSAI_RULE_DEFS.map((rule) => ({
+    ruleId: fssaiRuleId(organisationId, rule.slug),
+    organisationId,
+    cafeId: null,
+    name: rule.name,
+    foodCategory: rule.foodCategory,
+    processType: rule.processType,
+    criteria: rule.criteria,
+    effectiveFrom: new Date('2026-01-01T00:00:00.000Z'),
+    status: 'ACTIVE',
+    active: true,
+    sourceReference: rule.sourceReference,
+    version: 1,
+    createdByUserId: masterUserId,
+    dataProvenance: 'GENERATED',
+    reviewStatus: 'DRAFT',
+    draftSeed: `DRAFT-${businessDate}`,
+  }));
+}
+
+const TEMPERATURE_POINTS = [
+  {
+    monitoringPoint: 'REFRIGERATOR',
+    monitoringPointName: 'Main chiller — under-counter',
+    equipmentName: 'Elanpro EGC 305',
+    ruleSlug: 'COLDHOLD',
+    processType: 'COLD_HOLDING',
+    foodCategory: 'ALL',
+    min: -2,
+    max: 5,
+    base: 2.4,
+  },
+  {
+    monitoringPoint: 'FREEZER',
+    monitoringPointName: 'Kitchen reach-in freezer',
+    equipmentName: 'True T-49F',
+    ruleSlug: 'FREEZE',
+    processType: 'STORAGE',
+    foodCategory: 'ALL',
+    min: -22,
+    max: -18,
+    base: -19.6,
+  },
+  {
+    monitoringPoint: 'COLD_DISPLAY',
+    monitoringPointName: 'Cold display — cakes and desserts',
+    equipmentName: 'Elanpro Display',
+    ruleSlug: 'COLDHOLD',
+    processType: 'COLD_HOLDING',
+    foodCategory: 'ALL',
+    min: -2,
+    max: 5,
+    base: 3.1,
+  },
+  {
+    monitoringPoint: 'HOT_HOLDING',
+    monitoringPointName: 'Hot holding — lunch counter',
+    equipmentName: 'Hendi Hotline',
+    ruleSlug: 'HOTHOLD',
+    processType: 'HOT_HOLDING',
+    foodCategory: 'ALL',
+    min: 63,
+    max: 90,
+    base: 68.5,
+  },
+];
+
+// Deliberate excursions so the food-safety dashboard has something to act on.
+// match: [cafeIndex, dayOffset, monitoringPointIndex]
+const TEMPERATURE_EXCURSIONS = {
+  '0:-4:1': {
+    reading: -15.2,
+    status: 'CORRECTED',
+    correctiveAction: 'Door left ajar overnight. Stock moved to the second freezer and the door gasket re-seated.',
+    resolvedReading: -19.8,
+  },
+  '0:-1:2': {
+    reading: 6.8,
+    status: 'CORRECTED',
+    correctiveAction: 'Display thermostat reset and condenser cleaned. Cakes moved to the main chiller while recovering.',
+    resolvedReading: 3.4,
+  },
+  '1:-2:0': {
+    reading: 5.1,
+    status: 'OUT_OF_RANGE',
+    correctiveAction: '',
+    resolvedReading: null,
+  },
+};
+
+function buildTemperatureLogs({ businessDate, organisationId, masterUserId }) {
+  const rows = [];
+  let sequence = 1001;
+
+  EXPENSE_CAFES.forEach((cafe, cafeIndex) => {
+    const recorder = cafe.cafeId === 'ZC-0001' ? 'AD-0001' : 'AD-0002';
+
+    for (let dayOffset = -6; dayOffset <= 0; dayOffset += 1) {
+      const day = addDays(businessDate, dayOffset);
+
+      TEMPERATURE_POINTS.forEach((point, pointIndex) => {
+        const excursion = TEMPERATURE_EXCURSIONS[`${cafeIndex}:${dayOffset}:${pointIndex}`];
+        const wobble = ((sequence % 7) - 3) * 0.15;
+        const reading = excursion
+          ? excursion.reading
+          : Number((point.base + wobble).toFixed(1));
+        const ruleId = fssaiRuleId(organisationId, point.ruleSlug);
+
+        rows.push({
+          logId: `TLOG-${day.replace(/-/g, '')}-${sequence}`,
+          organisationId,
+          cafeId: cafe.cafeId,
+          monitoringPoint: point.monitoringPoint,
+          monitoringPointName: point.monitoringPointName,
+          equipmentName: point.equipmentName,
+          readingCelsius: reading,
+          minimumAllowedCelsius: point.min,
+          maximumAllowedCelsius: point.max,
+          status: excursion ? excursion.status : 'WITHIN_RANGE',
+          recordedAt: new Date(`${day}T03:00:00.000Z`),
+          recordedByUserId: recorder || masterUserId,
+          processType: point.processType,
+          foodCategory: point.foodCategory,
+          ruleId,
+          temperatureRuleId: ruleId,
+          ruleVersion: 1,
+          ruleEvaluationStatus: excursion ? 'FAIL' : 'PASS',
+          originalExcursionReading: excursion ? excursion.reading : null,
+          isExcursion: Boolean(excursion),
+          correctiveAction: excursion ? excursion.correctiveAction : '',
+          actionTakenByUserId: excursion && excursion.status === 'CORRECTED' ? recorder || masterUserId : null,
+          actionTakenAt: excursion && excursion.status === 'CORRECTED' ? new Date(`${day}T04:15:00.000Z`) : null,
+          resolvedReadingCelsius: excursion ? excursion.resolvedReading : null,
+          remarks: 'Draft record generated for the demo — correct or delete.',
+          dataProvenance: 'GENERATED',
+          reviewStatus: 'DRAFT',
+          draftSeed: `DRAFT-${businessDate}`,
+        });
+
+        sequence += 1;
+      });
+    }
+  });
+
+  return rows;
+}
+
+// ── Quality checklists ──────────────────────────────────────────────────────
+
+const QUALITY_CHECKLIST_TEMPLATES = [
+  {
+    title: 'Daily Opening Hygiene — Kitchen',
+    frequency: 'DAILY',
+    offset: -6,
+    items: [
+      ['Handwash stations stocked with soap and sanitiser', true],
+      ['Food-contact surfaces sanitised before prep', true],
+      ['Chiller and freezer temperatures recorded', true],
+      ['Waste bins emptied and lined', true],
+      ['Staff fit for duty — no illness reported', true],
+      ['Pest control stations checked and intact', true],
+    ],
+  },
+  {
+    title: 'Daily Closing Hygiene — Front of House',
+    frequency: 'DAILY',
+    offset: -5,
+    items: [
+      ['Tables and chairs sanitised', true],
+      ['Floor swept and mopped', true],
+      ['Espresso bar wiped down and backflushed', true],
+      ['Cold display emptied and cleaned', true],
+      ['Washrooms cleaned and restocked', true],
+      ['Waste segregated and removed', true],
+    ],
+  },
+  {
+    title: 'Weekly Deep Clean — Espresso Bar',
+    frequency: 'WEEKLY',
+    offset: -4,
+    items: [
+      ['Group heads backflushed with detergent', true],
+      ['Steam wands descaled and cleaned', true],
+      ['Grinder hoppers emptied and washed', true],
+      ['Drip trays and drain lines flushed', true],
+      ['Under-counter shelving cleaned', false, 'Shelf brackets worn — replacement requested'],
+      ['Bar mats soaked and sanitised', true],
+    ],
+    overallResult: 'FAILED_WITH_ACTION',
+    actionRequired: 'Replace worn shelf brackets under the espresso bar before the weekend service.',
+  },
+  {
+    title: 'Weekly Chiller & Freezer Check',
+    frequency: 'WEEKLY',
+    offset: -3,
+    items: [
+      ['Door gaskets intact and sealing', true],
+      ['Condenser coils free of dust', true],
+      ['Temperature logs complete for the week', true],
+      ['No expired stock in storage', true],
+      ['Raw and cooked items stored separately', true],
+      ['FIFO labels applied correctly', true],
+    ],
+  },
+  {
+    title: 'Monthly Pest Control Verification',
+    frequency: 'MONTHLY',
+    offset: -1,
+    items: [
+      ['Bait stations numbered and mapped', true],
+      ['No rodent activity in dry store', true],
+      ['Fly control units operational', true],
+      ['Service report filed by vendor', true],
+      ['Entry points sealed', true],
+      ['Corrective actions from last visit closed', true],
+    ],
+  },
+];
+
+function buildQualityChecklists({ businessDate, organisationId, masterUserId }) {
+  const rows = [];
+  let sequence = 1001;
+
+  EXPENSE_CAFES.forEach((cafe) => {
+    const inspector = cafe.cafeId === 'ZC-0001' ? 'AD-0001' : 'AD-0002';
+
+    QUALITY_CHECKLIST_TEMPLATES.forEach((tpl) => {
+      const day = addDays(businessDate, tpl.offset);
+      rows.push({
+        checklistId: `QC-${sequence}`,
+        organisationId,
+        cafeId: cafe.cafeId,
+        title: `${tpl.title} — ${cafe.name}`,
+        frequency: tpl.frequency,
+        items: tpl.items.map(([itemName, isPassed, notes]) => ({
+          itemName,
+          isPassed,
+          notes: notes || '',
+        })),
+        overallResult: tpl.overallResult || 'PASSED',
+        inspectionDate: day,
+        inspectedByUserId: inspector || masterUserId,
+        actionRequired: tpl.actionRequired || '',
+        nextDueDate: addDays(day, tpl.frequency === 'DAILY' ? 1 : tpl.frequency === 'WEEKLY' ? 7 : 30),
+        scheduledTime: '08:00',
+        managerSignOffUserId: masterUserId,
+        signOffAt: new Date(`${day}T09:30:00.000Z`),
+        signOffNotes: tpl.overallResult === 'FAILED_WITH_ACTION' ? 'Action assigned to café admin.' : '',
+        dataProvenance: 'GENERATED',
+        reviewStatus: 'DRAFT',
+        draftSeed: `DRAFT-${businessDate}`,
+      });
+      sequence += 1;
+    });
+  });
+
+  return rows;
+}
+
+// ── Hygiene templates + inspections ─────────────────────────────────────────
+
+const HYGIENE_TEMPLATE_DEFS = [
+  {
+    templateId: 'HT-OPEN-01',
+    title: 'Opening Hygiene Verification (Schedule 4, Part V)',
+    frequency: 'DAILY_OPENING',
+    domain: 'OPENING_HYGIENE',
+    questions: [
+      ['OPEN-01', 'Handwash stations have soap, sanitiser and disposable towels', 'HANDWASHING_SANITATION', 'CRITICAL'],
+      ['OPEN-02', 'Food-contact surfaces sanitised before preparation', 'FOOD_CONTACT_SURFACES', 'MAJOR'],
+      ['OPEN-03', 'Chiller and freezer temperatures recorded and within range', 'REFRIGERATION_FREEZER_CHECKS', 'CRITICAL'],
+      ['OPEN-04', 'Dry store free of pests and within temperature limits', 'DRY_COLD_STORAGE', 'MAJOR'],
+      ['OPEN-05', 'Staff in clean uniform, hair restrained, no illness reported', 'PERSONAL_HYGIENE', 'MAJOR'],
+      ['OPEN-06', 'Waste bins empty, lined and segregated', 'WASTE_HANDLING', 'STANDARD'],
+    ],
+  },
+  {
+    templateId: 'HT-CLOSE-01',
+    title: 'Closing Hygiene Verification (Schedule 4, Part V)',
+    frequency: 'DAILY_CLOSING',
+    domain: 'CLOSING_HYGIENE',
+    questions: [
+      ['CLOSE-01', 'Espresso machine backflushed and steam wands cleaned', 'CLEANING_SCHEDULE', 'MAJOR'],
+      ['CLOSE-02', 'Food-contact surfaces and chopping boards sanitised', 'FOOD_CONTACT_SURFACES', 'MAJOR'],
+      ['CLOSE-03', 'Cold display emptied, cleaned and switched off', 'REFRIGERATION_FREEZER_CHECKS', 'STANDARD'],
+      ['CLOSE-04', 'Floors swept, mopped and drains sanitised', 'CLEANING_SCHEDULE', 'STANDARD'],
+      ['CLOSE-05', 'Waste removed and bins cleaned', 'WASTE_HANDLING', 'STANDARD'],
+      ['CLOSE-06', 'Pest control stations checked and logged', 'PEST_CONTROL_EVIDENCE', 'STANDARD'],
+    ],
+  },
+];
+
+function buildHygieneTemplates({ businessDate, organisationId, masterUserId }) {
+  return HYGIENE_TEMPLATE_DEFS.map((tpl) => ({
+    templateId: tpl.templateId,
+    version: 1,
+    organisationId,
+    title: tpl.title,
+    frequency: tpl.frequency,
+    classification: 'STATUTORY_SCHEDULE_4',
+    schedule4Part: 'PART_V',
+    kindOfBusiness: 'FOOD_SERVICE_RESTAURANT_CAFE',
+    applicableCafes: [],
+    applicableRoles: ['CAFE_ADMIN', 'STAFF', 'MASTER', 'OWNER'],
+    responsibleRole: 'CAFE_ADMIN',
+    approverRole: 'OWNER',
+    questions: tpl.questions.map(([questionId, title, domain, criticality]) => ({
+      questionId,
+      title,
+      guidance: '',
+      domain,
+      responseType: 'PASS_FAIL_NA',
+      mandatoryEvidence: false,
+      exceptionThreshold: { failingResponses: ['FAIL'] },
+      criticality,
+    })),
+    effectiveDate: new Date(`${addMonths(businessDate, -6)}T00:00:00.000Z`),
+    status: 'ACTIVE',
+    createdByUserId: masterUserId,
+    dataProvenance: 'GENERATED',
+    reviewStatus: 'DRAFT',
+    draftSeed: `DRAFT-${businessDate}`,
+  }));
+}
+
+const HYGIENE_INSPECTION_PLAN = [
+  { offset: -8, templateIndex: 0, result: 'PASSED', exceptions: [] },
+  { offset: -6, templateIndex: 1, result: 'PASSED', exceptions: [] },
+  { offset: -4, templateIndex: 0, result: 'FAILED_WITH_ACTION', exceptions: ['OPEN-04'] },
+  { offset: -1, templateIndex: 1, result: 'PASSED', exceptions: [] },
+];
+
+function buildHygieneInspections({ businessDate, organisationId, masterUserId }) {
+  const rows = [];
+  let sequence = 1001;
+
+  EXPENSE_CAFES.forEach((cafe) => {
+    const inspector = cafe.cafeId === 'ZC-0001' ? 'AD-0001' : 'AD-0002';
+
+    HYGIENE_INSPECTION_PLAN.forEach((plan) => {
+      const day = addDays(businessDate, plan.offset);
+      const tpl = HYGIENE_TEMPLATE_DEFS[plan.templateIndex];
+      const hasException = plan.exceptions.length > 0;
+
+      rows.push({
+        inspectionId: `HI-${sequence}`,
+        templateId: tpl.templateId,
+        templateVersion: 1,
+        organisationId,
+        cafeId: cafe.cafeId,
+        inspectedAt: new Date(`${day}T03:30:00.000Z`),
+        inspectedByUserId: inspector || masterUserId,
+        responses: tpl.questions.map(([questionId]) => {
+          const failed = plan.exceptions.includes(questionId);
+          return {
+            questionId,
+            response: failed ? 'FAIL' : 'PASS',
+            isException: failed,
+            notes: failed ? 'Dry-store door seal damaged; pest monitoring station displaced.' : '',
+          };
+        }),
+        overallResult: plan.result,
+        correctiveActions: hasException
+          ? [
+              {
+                actionId: `CA-${sequence}`,
+                finding: 'Dry-store door seal damaged and pest station displaced.',
+                severity: 'MAJOR',
+                assignedToUserId: inspector || masterUserId,
+                dueDate: new Date(`${addDays(day, 2)}T12:00:00.000Z`),
+                actionPlan: 'Replace door seal and re-fix pest monitoring station; re-inspect after repair.',
+                status: 'OPEN',
+              },
+            ]
+          : [],
+        verifiedByUserId: plan.result === 'PASSED' ? masterUserId : null,
+        verifiedAt: plan.result === 'PASSED' ? new Date(`${day}T05:00:00.000Z`) : null,
+        status: hasException ? 'ACTION_REQUIRED' : 'COMPLETED',
+        auditHistory: [
+          {
+            action: 'SUBMITTED',
+            performedBy: inspector || masterUserId,
+            performedAt: new Date(`${day}T03:30:00.000Z`),
+            notes: 'Scheduled hygiene verification.',
+          },
+        ],
+        dataProvenance: 'GENERATED',
+        reviewStatus: 'DRAFT',
+        draftSeed: `DRAFT-${businessDate}`,
+      });
+      sequence += 1;
+    });
+  });
+
+  return rows;
+}
+
+// ── Cleaning tasks ──────────────────────────────────────────────────────────
+
+const CLEANING_TASK_TEMPLATES = [
+  { area: 'Espresso machine group heads', procedure: 'Backflush with detergent, rinse, refit and purge.', frequency: 'PER_SHIFT', offset: 0, status: 'COMPLETED' },
+  { area: 'Main bar floor', procedure: 'Sweep, mop with food-safe sanitiser, dry before service.', frequency: 'DAILY', offset: 0, status: 'COMPLETED' },
+  { area: 'Under-counter chiller', procedure: 'Wipe shelving and door gasket with sanitiser.', frequency: 'DAILY', offset: 0, status: 'IN_PROGRESS' },
+  { area: 'Grease trap', procedure: 'Drain, scrape and dispose of grease per waste policy.', frequency: 'WEEKLY', offset: -1, status: 'COMPLETED' },
+  { area: 'Floor drains', procedure: 'Flush with disinfectant and verify no standing water.', frequency: 'WEEKLY', offset: -2, status: 'MISSED' },
+  { area: 'Kitchen exhaust hood', procedure: 'Degrease filters and wipe hood canopy.', frequency: 'MONTHLY', offset: -3, status: 'VERIFICATION_REQUIRED' },
+  { area: 'Pest monitoring stations', procedure: 'Check bait stations, log activity and replace glue boards.', frequency: 'MONTHLY', offset: 1, status: 'DUE' },
+];
+
+function buildCleaningTasks({ businessDate, organisationId, masterUserId }) {
+  const rows = [];
+  let sequence = 1001;
+
+  EXPENSE_CAFES.forEach((cafe) => {
+    const operator = cafe.cafeId === 'ZC-0001' ? 'AD-0001' : 'AD-0002';
+
+    CLEANING_TASK_TEMPLATES.forEach((tpl, index) => {
+      const day = addDays(businessDate, tpl.offset);
+      const dueDateTime = new Date(`${day}T08:00:00.000Z`);
+      const completed = ['COMPLETED', 'VERIFICATION_REQUIRED'].includes(tpl.status);
+
+      rows.push({
+        taskId: `CLN-${sequence}`,
+        organisationId,
+        cafeId: cafe.cafeId,
+        areaOrEquipment: `${tpl.area} — ${cafe.name}`,
+        procedure: tpl.procedure,
+        frequency: tpl.frequency,
+        assignedRole: 'OPERATOR',
+        assignedUserId: operator || masterUserId,
+        dueDateTime,
+        completedDateTime: completed ? new Date(dueDateTime.getTime() + (60 + index * 15) * 60 * 1000) : null,
+        completedByUserId: completed ? operator || masterUserId : null,
+        verifiedByUserId: tpl.status === 'COMPLETED' && index % 2 === 0 ? masterUserId : null,
+        verificationDate: tpl.status === 'COMPLETED' && index % 2 === 0
+          ? new Date(dueDateTime.getTime() + 4 * 60 * 60 * 1000)
+          : null,
+        status: tpl.status,
+        remarks: tpl.status === 'MISSED' ? 'Missed during the festival rush — rescheduled to the next shift.' : '',
+        dataProvenance: 'GENERATED',
+        reviewStatus: 'DRAFT',
+        draftSeed: `DRAFT-${businessDate}`,
+      });
+      sequence += 1;
+    });
+  });
+
+  return rows;
+}
+
+// ── Wastage records ─────────────────────────────────────────────────────────
+
+const WASTAGE_TEMPLATES = [
+  { itemId: 'RAW-MLK-001', lotId: 'LOT-MLK-261012', reasonCode: 'EXPIRED', offset: -9, qty: 4.5, cost: 54, note: 'Milk past use-by at closing check.' },
+  { itemId: 'RAW-COF-001', lotId: 'LOT-COF-260901', reasonCode: 'SPILLED', offset: -7, qty: 0.35, cost: 650, note: 'Roasted beans spilled while loading the hopper.' },
+  { itemId: 'PKG-CUP-001', lotId: null, reasonCode: 'DAMAGED_PACKAGING', offset: -6, qty: 45, cost: 3.2, note: 'Cup sleeves crushed in the dry store.' },
+  { itemId: 'SYR-VAN-001', lotId: null, reasonCode: 'EXPIRED', offset: -4, qty: 1, cost: 320, note: 'Opened bottle past its 30-day shelf life.' },
+  { itemId: 'RAW-MLK-001', lotId: 'LOT-MLK-261012', reasonCode: 'PREPARATION_LOSS', offset: -2, qty: 1.2, cost: 54, note: 'Steamed milk left over after barista training.' },
+  { itemId: 'PKG-CUP-001', lotId: null, reasonCode: 'QUALITY_REJECT', offset: -1, qty: 30, cost: 3.2, note: 'Print misalignment on a cup batch — rejected at intake.' },
+];
+
+function buildWastageRecords({ businessDate, organisationId, masterUserId }) {
+  const rows = [];
+  let sequence = 1001;
+
+  EXPENSE_CAFES.forEach((cafe, cafeIndex) => {
+    const operator = cafe.cafeId === 'ZC-0001' ? 'AD-0001' : 'AD-0002';
+
+    WASTAGE_TEMPLATES.forEach((tpl) => {
+      const qty = Number((tpl.qty * (cafeIndex === 0 ? 1 : 0.8)).toFixed(2));
+
+      rows.push({
+        organisationId,
+        wastageId: `WST-2026-${sequence}`,
+        cafeId: cafe.cafeId,
+        itemId: tpl.itemId,
+        lotId: tpl.lotId,
+        quantityBase: qty,
+        reasonCode: tpl.reasonCode,
+        estimatedValuePaisa: Math.round(qty * tpl.cost * 100),
+        notes: `${tpl.note} Draft record generated for the demo — correct or delete.`,
+        recorderUserId: operator || masterUserId,
+        approvedByUserId: masterUserId,
+        evidenceFileId: null,
+        dataProvenance: 'GENERATED',
+        reviewStatus: 'DRAFT',
+        draftSeed: `DRAFT-${businessDate}`,
+        createdAt: new Date(`${addDays(businessDate, tpl.offset)}T10:00:00.000Z`),
+      });
+      sequence += 1;
+    });
+  });
+
+  return rows;
+}
+
 /**
  * @param {{businessDate:string, organisationId:string, masterUserId:string}} input
  */
@@ -1168,6 +1764,13 @@ function buildDraftDataset(input) {
   const maintenanceJobs = buildMaintenanceJobs({ businessDate, organisationId, masterUserId });
   const diningTables = buildDiningTables({ businessDate, organisationId, masterUserId });
   const reservations = buildReservations({ reservationDate, organisationId });
+  const temperatureRules = buildTemperatureRules({ businessDate, organisationId, masterUserId });
+  const temperatureLogs = buildTemperatureLogs({ businessDate, organisationId, masterUserId });
+  const qualityChecklists = buildQualityChecklists({ businessDate, organisationId, masterUserId });
+  const hygieneTemplates = buildHygieneTemplates({ businessDate, organisationId, masterUserId });
+  const hygieneInspections = buildHygieneInspections({ businessDate, organisationId, masterUserId });
+  const cleaningTasks = buildCleaningTasks({ businessDate, organisationId, masterUserId });
+  const wastageRecords = buildWastageRecords({ businessDate, organisationId, masterUserId });
 
   return {
     businessDate,
@@ -1180,6 +1783,13 @@ function buildDraftDataset(input) {
     maintenanceJobs,
     diningTables,
     reservations,
+    temperatureRules,
+    temperatureLogs,
+    qualityChecklists,
+    hygieneTemplates,
+    hygieneInspections,
+    cleaningTasks,
+    wastageRecords,
     counts: {
       vendors: vendors.length,
       customers: customers.length,
@@ -1189,6 +1799,13 @@ function buildDraftDataset(input) {
       maintenanceJobs: maintenanceJobs.length,
       diningTables: diningTables.length,
       reservations: reservations.length,
+      temperatureRules: temperatureRules.length,
+      temperatureLogs: temperatureLogs.length,
+      qualityChecklists: qualityChecklists.length,
+      hygieneTemplates: hygieneTemplates.length,
+      hygieneInspections: hygieneInspections.length,
+      cleaningTasks: cleaningTasks.length,
+      wastageRecords: wastageRecords.length,
     },
   };
 }

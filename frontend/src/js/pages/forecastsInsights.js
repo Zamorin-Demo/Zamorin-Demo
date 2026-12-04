@@ -66,24 +66,24 @@ export function renderForecastsInsights() {
                   Outlet: <strong>${assignedCafes[0] || 'ASSIGNED CAFÉ'}</strong>
                 </div>`
               : `<select id="fcst-cafe-filter" class="form-select" style="background:var(--surface-card,#1e293b);color:var(--text-primary,#fff);border:1px solid var(--border-color,#334155);padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;">
-                  <option value="ALL" ${selectedCafe === 'ALL' ? 'selected' : ''}>Enterprise (All Outlets)</option>
+                  <option value="ALL" ${selectedCafe === 'ALL' ? 'selected' : ''} style="color:var(--text-primary,#fff);background:var(--surface-card,#1e293b);">Enterprise (All Outlets)</option>
                   ${assignedCafes
-                    .map((c) => `<option value="${c}" ${selectedCafe === c ? 'selected' : ''}>${c}</option>`)
+                    .map((c) => `<option value="${c}" ${selectedCafe === c ? 'selected' : ''} style="color:var(--text-primary,#fff);background:var(--surface-card,#1e293b);">${c}</option>`)
                     .join('')}
                 </select>`
           }
 
           <!-- Horizon Selector -->
           <select id="fcst-horizon-select" class="form-select" style="background:var(--surface-card,#1e293b);color:var(--text-primary,#fff);border:1px solid var(--border-color,#334155);padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;">
-            <option value="7" ${selectedHorizon === 7 ? 'selected' : ''}>Horizon: 7 Days</option>
-            <option value="14" ${selectedHorizon === 14 ? 'selected' : ''}>Horizon: 14 Days</option>
-            <option value="30" ${selectedHorizon === 30 ? 'selected' : ''}>Horizon: 30 Days</option>
+            <option value="7" ${selectedHorizon === 7 ? 'selected' : ''} style="color:var(--text-primary,#fff);background:var(--surface-card,#1e293b);">Horizon: 7 Days</option>
+            <option value="14" ${selectedHorizon === 14 ? 'selected' : ''} style="color:var(--text-primary,#fff);background:var(--surface-card,#1e293b);">Horizon: 14 Days</option>
+            <option value="30" ${selectedHorizon === 30 ? 'selected' : ''} style="color:var(--text-primary,#fff);background:var(--surface-card,#1e293b);">Horizon: 30 Days</option>
           </select>
 
           <!-- Method Selector -->
           <select id="fcst-method-select" class="form-select" style="background:var(--surface-card,#1e293b);color:var(--text-primary,#fff);border:1px solid var(--border-color,#334155);padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;">
-            <option value="DAY_OF_WEEK_SEASONAL" ${selectedMethod === 'DAY_OF_WEEK_SEASONAL' ? 'selected' : ''}>Day-of-Week Seasonal</option>
-            <option value="MOVING_AVERAGE" ${selectedMethod === 'MOVING_AVERAGE' ? 'selected' : ''}>7-Day Moving Average</option>
+            <option value="DAY_OF_WEEK_SEASONAL" ${selectedMethod === 'DAY_OF_WEEK_SEASONAL' ? 'selected' : ''} style="color:var(--text-primary,#fff);background:var(--surface-card,#1e293b);">Day-of-Week Seasonal</option>
+            <option value="MOVING_AVERAGE" ${selectedMethod === 'MOVING_AVERAGE' ? 'selected' : ''} style="color:var(--text-primary,#fff);background:var(--surface-card,#1e293b);">7-Day Moving Average</option>
           </select>
 
           <!-- Action Buttons -->

@@ -30,6 +30,7 @@ const {
   removeFavourite,
   validateExportFormatEndpoint,
   getExportManifest,
+  downloadCustomReport,
   getSubscriptionCapability,
   createSubscription,
   denyRegistryMutation,

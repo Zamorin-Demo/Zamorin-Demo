@@ -83,6 +83,11 @@ const {
   createCustomPaymentType,
   updateCustomPaymentType,
   deleteCustomPaymentType,
+  // Cross-Outlet Fallback Supplier (F145)
+  listFallbackSuppliers,
+  createFallbackSupplier,
+  updateFallbackSupplier,
+  deleteFallbackSupplier,
 } = require('../controllers/procurementController');
 
 const UPLOAD_STAGING_DIR = path.join(os.tmpdir(), 'zamorin_procurement_staging');

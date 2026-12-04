@@ -359,7 +359,36 @@ async function loadCaptainMenu(root) {
     const res = await apiGet(
       `/channels/public/web-menu/${captainCafeId}?organisationId=${orgId}`
     );
-    cachedCaptainMenu = res.data?.items || res.data || [];
+    const payload = res.data?.items || res.data || [];
+    // Web-menu endpoint returns items grouped by category:
+    // { categories: { BAKERY: [...], COFFEE: [...] } }
+    // Flatten into a single array with itemId + category on each item.
+    if (payload.categories && typeof payload.categories === "object") {
+      const flattened = [];
+      for (const [catName, items] of Object.entries(payload.categories)) {
+        if (Array.isArray(items)) {
+          items.forEach((it) => {
+            flattened.push({
+              itemId: it.menuItemId || it.itemId,
+              name: it.name,
+              category: catName,
+              pricePaisa: it.pricePaisa ?? 0,
+              taxRatePercent: it.taxRatePercent,
+              isVegetarian: it.isVegetarian,
+              isSoldOut: it.isSoldOut,
+              soldOutReason: it.soldOutReason,
+              variants: it.variants,
+              modifiers: it.modifiers,
+            });
+          });
+        }
+      }
+      cachedCaptainMenu = flattened;
+    } else if (Array.isArray(payload)) {
+      cachedCaptainMenu = payload;
+    } else {
+      cachedCaptainMenu = [];
+    }
   } catch (e) {
     cachedCaptainMenu = [];
     showToast("The menu could not be loaded. Tap Refresh to retry.", "error");

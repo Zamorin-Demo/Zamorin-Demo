@@ -382,6 +382,8 @@ const ASSET_TEMPLATES = [
   { name: 'Milk Frothing Pitcher Set', category: 'MEASUREMENT_CALIBRATION', manufacturer: 'Barista Hustle', model: 'MH-500', area: 'Main Bar', cost: 4800, criticality: 'LOW', lifespanMonths: 36 },
 ];
 
+const MAINTENANCE_DUE_OFFSETS = [-14, -5, -2, 1, 5, 9, 21, 40];
+
 function buildAssets({ businessDate, organisationId, masterUserId }) {
   const rng = mulberry32(DRAFT_SEED + 37);
   const rows = [];
@@ -418,6 +420,20 @@ function buildAssets({ businessDate, organisationId, masterUserId }) {
         warrantyProvider: tpl.manufacturer,
         warrantyStartDate: addMonths(businessDate, -monthsOwned),
         warrantyExpiryDate: addMonths(businessDate, -monthsOwned + 24),
+        serviceFrequency: 'Quarterly',
+        maintenanceStrategy: 'PREVENTIVE_TIME_BASED',
+        amcStartDate: addMonths(businessDate, -6),
+        amcEndDate: addMonths(businessDate, 6),
+        // Spread maintenance due dates so the backlog shows overdue / due soon /
+        // upcoming rows instead of a single flat state.
+        lastServiceDate: addDays(
+          addDays(businessDate, MAINTENANCE_DUE_OFFSETS[serial % MAINTENANCE_DUE_OFFSETS.length]),
+          -91
+        ),
+        nextMaintenanceDue: addDays(
+          businessDate,
+          MAINTENANCE_DUE_OFFSETS[serial % MAINTENANCE_DUE_OFFSETS.length]
+        ),
         notes: 'Draft record generated for the demo — correct or delete.',
         createdByUserId: masterUserId,
         dataProvenance: 'GENERATED',
@@ -430,6 +446,709 @@ function buildAssets({ businessDate, organisationId, masterUserId }) {
   return rows;
 }
 
+// ── Expenses ────────────────────────────────────────────────────────────────
+
+const EXPENSE_TEMPLATES = [
+  {
+    category: 'RENT',
+    purpose: 'Outlet lease',
+    description: 'Monthly rent — {outlet}',
+    inr: 85000,
+    offset: 34,
+    method: 'BANK_TRANSFER',
+    source: 'COMPANY_BANK_UPI',
+    vendor: 'Mavoor Road Properties LLP',
+    invoicePrefix: 'RENT',
+    status: 'PAID',
+    receipt: 'ATTACHED',
+  },
+  {
+    category: 'ELECTRICITY',
+    purpose: 'Utility — power',
+    description: 'KSEB commercial electricity bill — {outlet}',
+    inr: 18400,
+    offset: 31,
+    method: 'BANK_TRANSFER',
+    source: 'COMPANY_BANK_UPI',
+    vendor: 'Kerala State Electricity Board',
+    invoicePrefix: 'KSEB',
+    status: 'PAID',
+    receipt: 'ATTACHED',
+  },
+  {
+    category: 'WATER',
+    purpose: 'Utility — water',
+    description: 'Kerala Water Authority bill — {outlet}',
+    inr: 2600,
+    offset: 28,
+    method: 'UPI',
+    source: 'COMPANY_BANK_UPI',
+    vendor: 'Kerala Water Authority',
+    invoicePrefix: 'KWA',
+    status: 'APPROVED',
+    receipt: 'ATTACHED',
+  },
+  {
+    category: 'INTERNET',
+    purpose: 'Connectivity',
+    description: 'Fibre broadband + POS backup link — {outlet}',
+    inr: 1499,
+    offset: 26,
+    method: 'UPI',
+    source: 'COMPANY_BANK_UPI',
+    vendor: 'Jio Business',
+    invoicePrefix: 'JIO',
+    status: 'PAID',
+    receipt: 'ATTACHED',
+  },
+  {
+    category: 'LPG',
+    purpose: 'Kitchen fuel',
+    description: 'Commercial LPG cylinders (2 × 19 kg) — {outlet}',
+    inr: 3800,
+    offset: 12,
+    method: 'CASH',
+    source: 'CASH',
+    vendor: 'Kozhikode Gas Agencies',
+    invoicePrefix: 'GAS',
+    status: 'PAID',
+    receipt: 'ATTACHED',
+  },
+  {
+    category: 'CLEANING_SUPPLIES',
+    purpose: 'Hygiene consumables',
+    description: 'Floor cleaner, sanitiser, gloves and bin liners — {outlet}',
+    inr: 4250,
+    offset: 9,
+    method: 'UPI',
+    source: 'COMPANY_BANK_UPI',
+    vendor: 'Sakthi Hygiene Supplies',
+    invoicePrefix: 'SH',
+    status: 'APPROVED',
+    receipt: 'ATTACHED',
+  },
+  {
+    category: 'REPAIRS_MAINTENANCE',
+    purpose: 'Emergency repair — no PO raised',
+    description: 'Espresso machine descaling and steam valve replacement — {outlet}',
+    inr: 6500,
+    offset: 6,
+    method: 'UPI',
+    source: 'COMPANY_BANK_UPI',
+    vendor: 'Brewtech Equipment Services',
+    invoicePrefix: 'BT',
+    status: 'SUBMITTED',
+    receipt: 'ATTACHED',
+    expenseType: 'EMERGENCY_NON_PO',
+  },
+  {
+    category: 'MARKETING',
+    purpose: 'Local promotion',
+    description: 'Instagram campaign — weekend brunch — {outlet}',
+    inr: 12000,
+    offset: 21,
+    method: 'CARD',
+    source: 'CORPORATE_CARD',
+    vendor: 'Meta Platforms Ireland Ltd',
+    invoicePrefix: 'META',
+    status: 'APPROVED',
+    receipt: 'ATTACHED',
+  },
+  {
+    category: 'LICENCES_FEES',
+    purpose: 'Statutory renewal',
+    description: 'FSSAI annual licence renewal — {outlet}',
+    inr: 5000,
+    offset: 18,
+    method: 'BANK_TRANSFER',
+    source: 'COMPANY_BANK_UPI',
+    vendor: 'FSSAI',
+    invoicePrefix: 'FSSAI',
+    status: 'SUBMITTED',
+    receipt: 'ATTACHED',
+  },
+  {
+    category: 'TRANSPORT',
+    purpose: 'Milk run fuel',
+    description: 'Fuel for morning dairy collection — {outlet}',
+    inr: 2200,
+    offset: 3,
+    method: 'CASH',
+    source: 'PETTY_CASH',
+    vendor: 'Indian Oil Corporation',
+    invoicePrefix: 'IOC',
+    status: 'PAID',
+    receipt: 'MISSING',
+  },
+  {
+    category: 'PACKAGING',
+    purpose: 'Takeaway consumables',
+    description: 'Paper cups, lids and carry bags top-up — {outlet}',
+    inr: 8900,
+    offset: 15,
+    method: 'UPI',
+    source: 'COMPANY_BANK_UPI',
+    vendor: 'Calicut Packaging House',
+    invoicePrefix: 'CPH',
+    status: 'PAID',
+    receipt: 'ATTACHED',
+  },
+  {
+    category: 'PEST_CONTROL',
+    purpose: 'Hygiene compliance',
+    description: 'Monthly pest control treatment — {outlet}',
+    inr: 3200,
+    offset: 24,
+    method: 'UPI',
+    source: 'COMPANY_BANK_UPI',
+    vendor: 'PestShield Kerala',
+    invoicePrefix: 'PS',
+    status: 'SUBMITTED',
+    receipt: 'ATTACHED',
+  },
+  {
+    category: 'LAUNDRY',
+    purpose: 'Linen and uniforms',
+    description: 'Apron and kitchen linen laundry — {outlet}',
+    inr: 1800,
+    offset: 7,
+    method: 'CASH',
+    source: 'PETTY_CASH',
+    vendor: 'FreshFold Laundry',
+    invoicePrefix: 'FF',
+    status: 'PAID',
+    receipt: 'ATTACHED',
+  },
+  {
+    category: 'STAFF_WELFARE',
+    purpose: 'Team refreshments',
+    description: 'Staff meals and shift refreshments — {outlet}',
+    inr: 2600,
+    offset: 1,
+    method: 'CASH',
+    source: 'PETTY_CASH',
+    vendor: 'In-house',
+    invoicePrefix: 'SW',
+    status: 'PAID',
+    receipt: 'NOT_REQUIRED',
+  },
+];
+
+const EXPENSE_CAFES = [
+  { cafeId: 'ZC-0001', name: 'Calicut Flagship', factor: 1 },
+  { cafeId: 'ZC-0002', name: 'Kochi Downtown', factor: 0.82 },
+];
+
+function buildExpenses({ businessDate, organisationId, masterUserId }) {
+  const rows = [];
+  let sequence = 1001;
+
+  for (const cafe of EXPENSE_CAFES) {
+    for (const tpl of EXPENSE_TEMPLATES) {
+      const day = addDays(businessDate, -tpl.offset);
+      const amountPaisa = roundTo(tpl.inr * cafe.factor * 100, 100);
+      const totalPaisa = amountPaisa;
+      const paid = tpl.status === 'PAID';
+      const approved = tpl.status === 'APPROVED';
+
+      const row = {
+        expenseId: `EX-${day.replace(/-/g, '')}-${sequence}`,
+        organisationId,
+        cafeId: cafe.cafeId,
+        businessDate: day,
+        expenseType: tpl.expenseType || 'COMPANY_PAID',
+        ownerUserId: masterUserId,
+        preparerUserId: masterUserId,
+        category: tpl.category,
+        purpose: tpl.purpose,
+        description: tpl.description.replace('{outlet}', cafe.name),
+        amount: amountPaisa / 100,
+        amountPaisa,
+        taxPaisa: 0,
+        totalPaisa,
+        currency: 'INR',
+        paymentMethod: tpl.method,
+        paymentSource: tpl.source,
+        vendorName: tpl.vendor,
+        invoiceNumber: `${tpl.invoicePrefix}/${day.slice(0, 7).replace('-', '')}/${String(sequence).slice(-4)}`,
+        receiptStatus: tpl.receipt,
+        missingReceipt: {
+          isDeclared: tpl.receipt === 'MISSING',
+          reason: tpl.receipt === 'MISSING' ? 'Fuel receipt misplaced at the pump' : '',
+          explanation:
+            tpl.receipt === 'MISSING'
+              ? 'Cashier has requested a duplicate receipt from the fuel station.'
+              : '',
+        },
+        policySnapshot: {
+          policyVersion: 'V1.0',
+          rulesEvaluated: ['RECEIPT_REQUIRED', 'CATEGORY_BUDGET'],
+          exceptions: tpl.expenseType === 'EMERGENCY_NON_PO' ? ['NON_PO_EMERGENCY'] : [],
+          status: tpl.expenseType === 'EMERGENCY_NON_PO' ? 'EXCEPTION' : 'COMPLIANT',
+        },
+        status: tpl.status,
+        notes: 'Draft record generated for the demo — correct or delete.',
+        createdBy: masterUserId,
+        updatedBy: masterUserId,
+        dataProvenance: 'GENERATED',
+        reviewStatus: 'DRAFT',
+        draftSeed: `DRAFT-${businessDate}`,
+      };
+
+      if (paid) {
+        row.submittedAt = new Date(`${day}T06:30:00.000Z`);
+        row.submittedBy = masterUserId;
+        row.decisionAt = new Date(`${day}T07:00:00.000Z`);
+        row.decisionBy = masterUserId;
+        row.paidAt = new Date(`${day}T09:15:00.000Z`);
+        row.paidBy = masterUserId;
+        row.paymentReference = `UTR${day.replace(/-/g, '')}${String(sequence).slice(-4)}`;
+        row.financeHandoff = {
+          status: 'PAID',
+          sentAt: new Date(`${day}T07:05:00.000Z`),
+          paymentStatus: 'PAID',
+          postingStatus: 'POSTED',
+        };
+      } else if (approved) {
+        row.submittedAt = new Date(`${day}T06:30:00.000Z`);
+        row.submittedBy = masterUserId;
+        row.decisionAt = new Date(`${day}T08:00:00.000Z`);
+        row.decisionBy = masterUserId;
+        row.financeHandoff = {
+          status: 'AWAITING_FINANCE',
+          sentAt: new Date(`${day}T08:05:00.000Z`),
+          paymentStatus: 'UNPAID',
+          postingStatus: 'PENDING',
+        };
+      } else {
+        row.submittedAt = new Date(`${day}T06:30:00.000Z`);
+        row.submittedBy = masterUserId;
+        row.financeHandoff = { status: 'NOT_SENT', paymentStatus: 'UNPAID', postingStatus: 'PENDING' };
+      }
+
+      rows.push(row);
+      sequence += 1;
+    }
+  }
+
+  return rows;
+}
+
+// ── Leave requests ──────────────────────────────────────────────────────────
+
+const LEAVE_TEMPLATES = [
+  {
+    user: 'MASTER',
+    cafeId: 'ZC-0001',
+    type: 'EARNED',
+    startOffset: -38,
+    days: 3,
+    status: 'APPROVED',
+    reason: 'Family function in Trivandrum.',
+  },
+  {
+    user: 'MASTER',
+    cafeId: 'ZC-0001',
+    type: 'CASUAL',
+    startOffset: 12,
+    days: 1,
+    status: 'PENDING',
+    reason: 'Personal errand — bank documentation.',
+  },
+  {
+    user: 'ST-0001',
+    cafeId: 'ZC-0001',
+    type: 'CASUAL',
+    startOffset: 6,
+    days: 2,
+    status: 'PENDING',
+    reason: 'Sister’s wedding reception.',
+  },
+  {
+    user: 'AD-0001',
+    cafeId: 'ZC-0001',
+    type: 'SICK',
+    startOffset: -11,
+    days: 2,
+    status: 'APPROVED',
+    reason: 'Viral fever — doctor advised two days rest.',
+  },
+  {
+    user: 'AD-0003',
+    cafeId: 'ZC-0001',
+    type: 'CASUAL',
+    startOffset: 4,
+    days: 0.5,
+    status: 'PENDING',
+    reason: 'Half day — property registration appointment.',
+    durationUnit: 'FIRST_HALF',
+  },
+  {
+    user: 'AD-0002',
+    cafeId: 'ZC-0002',
+    type: 'EARNED',
+    startOffset: -20,
+    days: 2,
+    status: 'WITHDRAWN',
+    reason: 'Travel plans changed.',
+  },
+  {
+    user: 'EMP-ZC-0102',
+    cafeId: 'ZC-0001',
+    type: 'CASUAL',
+    startOffset: -26,
+    days: 1,
+    status: 'APPROVED',
+    reason: 'House shifting — Mavoor Road.',
+  },
+  {
+    user: 'EMP-ZC-0104',
+    cafeId: 'ZC-0001',
+    type: 'CASUAL',
+    startOffset: -5,
+    days: 1,
+    status: 'REJECTED',
+    reason: 'Weekend off during the Onam rush.',
+    decisionReason: 'Rejected — peak weekend, no cover available. Please pick a weekday.',
+  },
+  {
+    user: 'EMP-ZC-0114',
+    cafeId: 'ZC-0001',
+    type: 'COMP_OFF',
+    startOffset: 2,
+    days: 1,
+    status: 'APPROVED',
+    reason: 'Comp-off for the 12.5 hour double shift during the festival weekend.',
+  },
+  {
+    user: 'EMP-ZC-0201',
+    cafeId: 'ZC-0002',
+    type: 'SICK',
+    startOffset: -2,
+    days: 1,
+    status: 'APPROVED',
+    reason: 'Food poisoning — medical certificate attached.',
+  },
+  {
+    user: 'EMP-ZC-0208',
+    cafeId: 'ZC-0002',
+    type: 'UNPAID',
+    startOffset: 9,
+    days: 3,
+    status: 'PENDING',
+    reason: 'Travel to native place — no paid balance left.',
+  },
+];
+
+function buildLeaveRequests({ businessDate, organisationId, masterUserId }) {
+  const rows = [];
+  let sequence = 101;
+
+  for (const tpl of LEAVE_TEMPLATES) {
+    const startDate = addDays(businessDate, tpl.startOffset);
+    const endDate = addDays(startDate, Math.max(0, Math.ceil(tpl.days) - 1));
+    const userId = tpl.user === 'MASTER' ? masterUserId : tpl.user;
+    const decided = ['APPROVED', 'REJECTED'].includes(tpl.status);
+
+    const row = {
+      leaveId: `LR-${startDate.replace(/-/g, '')}-${sequence}`,
+      organisationId,
+      cafeId: tpl.cafeId,
+      userId,
+      leaveType: tpl.type,
+      startDate,
+      endDate,
+      durationUnit: tpl.durationUnit || 'FULL_DAY',
+      requestedDays: tpl.days,
+      dayBreakdown: Array.from({ length: Math.max(1, Math.ceil(tpl.days)) }, (_, i) => ({
+        date: addDays(startDate, i),
+        dayType: 'SCHEDULED',
+        charge: i === Math.ceil(tpl.days) - 1 && tpl.days % 1 !== 0 ? 0.5 : 1,
+      })),
+      reason: tpl.reason,
+      attachmentUrl: tpl.type === 'SICK' ? '/documents/medical-certificate.png' : null,
+      attachmentName: tpl.type === 'SICK' ? 'medical-certificate.png' : null,
+      status: tpl.status,
+      recommendedByUserId: tpl.status === 'PENDING' ? null : 'AD-0001',
+      recommendedAt: tpl.status === 'PENDING' ? null : new Date(`${addDays(startDate, -2)}T10:15:00.000Z`),
+      decisionByUserId: decided ? masterUserId : null,
+      decisionAt: decided ? new Date(`${addDays(startDate, -1)}T11:00:00.000Z`) : null,
+      decisionReason: tpl.decisionReason || '',
+      dataProvenance: 'GENERATED',
+      reviewStatus: 'DRAFT',
+      draftSeed: `DRAFT-${businessDate}`,
+    };
+
+    rows.push(row);
+    sequence += 1;
+  }
+
+  return rows;
+}
+
+// ── Maintenance jobs ────────────────────────────────────────────────────────
+
+const MAINTENANCE_TEMPLATES = [
+  {
+    assetIndex: 0,
+    type: 'PREVENTIVE_MAINTENANCE',
+    offset: -22,
+    cost: 8500,
+    issue: 'Scheduled quarterly service — group head gasket, backflush and descale.',
+    work: 'Gasket replaced, group head backflushed, boiler descaled, pressure verified at 9 bar.',
+    technician: 'Brewtech Equipment Services',
+  },
+  {
+    assetIndex: 1,
+    type: 'CALIBRATION',
+    offset: -16,
+    cost: 4200,
+    issue: 'Espresso grind drifting coarse over the last week.',
+    work: 'Burrs inspected and cleaned; grind recalibrated and dose verified against recipe.',
+    technician: 'Brewtech Equipment Services',
+  },
+  {
+    assetIndex: 3,
+    type: 'PREVENTIVE_MAINTENANCE',
+    offset: -35,
+    cost: 2800,
+    issue: 'Freezer running warm during afternoon peak.',
+    work: 'Condenser coil cleaned, door gasket checked, temperature probe recalibrated.',
+    technician: 'CoolCare Refrigeration',
+  },
+  {
+    assetIndex: 5,
+    type: 'PREVENTIVE_MAINTENANCE',
+    offset: -45,
+    cost: 6500,
+    issue: 'RO water TDS reading above threshold.',
+    work: 'Sediment and carbon block cartridges replaced; TDS back to 42 ppm.',
+    technician: 'AquaPure Water Solutions',
+  },
+  {
+    assetIndex: 6,
+    type: 'PREVENTIVE_MAINTENANCE',
+    offset: -12,
+    cost: 3600,
+    issue: 'AC cooling weak in the seating area.',
+    work: 'Filters cleaned, gas pressure checked, drain line flushed.',
+    technician: 'ChillTech HVAC',
+  },
+  {
+    assetIndex: 7,
+    type: 'CORRECTIVE_REPAIR',
+    offset: -8,
+    cost: 2400,
+    issue: 'Billing printer skipping lines on KOT printouts.',
+    work: 'Thermal print head replaced and test print verified.',
+    technician: 'Zenith POS Systems',
+  },
+  {
+    assetIndex: 11,
+    type: 'CALIBRATION',
+    offset: -20,
+    cost: 3200,
+    issue: 'Convection oven running 12°C under set temperature.',
+    work: 'Deep cleaned, thermostat recalibrated, baking test passed.',
+    technician: 'Brewtech Equipment Services',
+  },
+  {
+    assetIndex: 12,
+    type: 'INSPECTION',
+    offset: -60,
+    cost: 1800,
+    issue: 'Annual fire safety inspection due.',
+    work: 'Extinguisher refilled, pressure tested and tagged valid for 12 months.',
+    technician: 'SafePro Fire Services',
+  },
+];
+
+const OPEN_MAINTENANCE_TEMPLATE = {
+  assetIndex: 1,
+  type: 'CORRECTIVE_REPAIR',
+  offset: 1,
+  cost: 0,
+  issue: 'Grinder motor making intermittent noise at high load — technician visit requested.',
+};
+
+function buildMaintenanceJobs({ businessDate, organisationId, masterUserId }) {
+  const rows = [];
+  let sequence = 1001;
+
+  EXPENSE_CAFES.forEach((cafe, cafeIndex) => {
+    const templates = [
+      ...MAINTENANCE_TEMPLATES.map((tpl) => ({ ...tpl, status: 'COMPLETED' })),
+      { ...OPEN_MAINTENANCE_TEMPLATE, status: 'LOGGED' },
+    ];
+
+    templates.forEach((tpl, index) => {
+      const assetSerial = 101 + cafeIndex * ASSET_TEMPLATES.length + tpl.assetIndex;
+      const day = addDays(businessDate, tpl.offset);
+      const done = tpl.status === 'COMPLETED';
+
+      rows.push({
+        jobId: `MNT-${sequence}`,
+        organisationId,
+        cafeId: cafe.cafeId,
+        assetId: `AST-${assetSerial}`,
+        maintenanceType: tpl.type,
+        scheduledDate: day,
+        issueDescription: tpl.issue,
+        workSummary: done ? tpl.work : '',
+        status: tpl.status,
+        result: done ? 'PASS' : 'REQUIRES_FOLLOWUP',
+        costPaisa: Math.round(tpl.cost * 100),
+        technicianName: tpl.technician || '',
+        performedBy: tpl.technician || '',
+        resolutionNotes: done ? tpl.work : '',
+        loggedByUserId: masterUserId,
+        completedAt: done ? new Date(`${day}T12:30:00.000Z`) : null,
+        dataProvenance: 'GENERATED',
+        reviewStatus: 'DRAFT',
+        draftSeed: `DRAFT-${businessDate}`,
+      });
+      sequence += 1;
+    });
+  });
+
+  return rows;
+}
+
+// ── Front service: dining tables + reservations ─────────────────────────────
+
+const TABLE_LAYOUTS = {
+  'ZC-0001': [
+    { number: 'T01', section: 'Main Dining', seats: 2 },
+    { number: 'T02', section: 'Main Dining', seats: 2 },
+    { number: 'T03', section: 'Main Dining', seats: 4 },
+    { number: 'T04', section: 'Main Dining', seats: 4 },
+    { number: 'T05', section: 'Window', seats: 4 },
+    { number: 'T06', section: 'Window', seats: 6 },
+    { number: 'T07', section: 'Mezzanine', seats: 6 },
+    { number: 'T08', section: 'Mezzanine', seats: 8 },
+    { number: 'T09', section: 'Outdoor', seats: 4 },
+    { number: 'T10', section: 'Outdoor', seats: 4 },
+  ],
+  'ZC-0002': [
+    { number: 'K01', section: 'Main Dining', seats: 2 },
+    { number: 'K02', section: 'Main Dining', seats: 2 },
+    { number: 'K03', section: 'Main Dining', seats: 4 },
+    { number: 'K04', section: 'Window', seats: 4 },
+    { number: 'K05', section: 'Window', seats: 6 },
+    { number: 'K06', section: 'Mezzanine', seats: 6 },
+    { number: 'K07', section: 'Mezzanine', seats: 8 },
+    { number: 'K08', section: 'Outdoor', seats: 6 },
+  ],
+};
+
+function buildDiningTables({ businessDate, organisationId, masterUserId }) {
+  const rows = [];
+
+  for (const cafe of EXPENSE_CAFES) {
+    const layout = TABLE_LAYOUTS[cafe.cafeId];
+    layout.forEach((table, index) => {
+      // One blocked table per outlet so the floor plan shows a maintenance hold.
+      const status = index === layout.length - 1 ? 'BLOCKED' : 'AVAILABLE';
+      rows.push({
+        tableId: `TBL-${cafe.cafeId.replace('-', '')}-${String(index + 1).padStart(2, '0')}`,
+        organisationId,
+        cafeId: cafe.cafeId,
+        tableNumber: table.number,
+        section: table.section,
+        seatingCapacity: table.seats,
+        status,
+        isServiceBlocked: status === 'BLOCKED',
+        sortOrder: index + 1,
+        createdByUserId: masterUserId,
+        dataProvenance: 'GENERATED',
+        reviewStatus: 'DRAFT',
+        draftSeed: `DRAFT-${businessDate}`,
+      });
+    });
+  }
+
+  return rows;
+}
+
+const RESERVATION_TEMPLATES = [
+  { cafeIdx: 0, time: '11:30', party: 4, status: 'COMPLETED', channel: 'PHONE', table: 'T03' },
+  { cafeIdx: 0, time: '12:15', party: 2, status: 'COMPLETED', channel: 'DIRECT_WEB', table: 'T01' },
+  { cafeIdx: 0, time: '13:00', party: 6, status: 'COMPLETED', channel: 'PHONE', table: 'T06' },
+  { cafeIdx: 0, time: '13:45', party: 4, status: 'SEATED', channel: 'WALK_IN', table: 'T04' },
+  { cafeIdx: 0, time: '14:30', party: 2, status: 'SEATED', channel: 'AGGREGATOR', table: 'T02' },
+  { cafeIdx: 0, time: '16:00', party: 4, status: 'CONFIRMED', channel: 'PHONE', table: 'T05', note: 'Window seat requested.' },
+  { cafeIdx: 0, time: '17:30', party: 8, status: 'CONFIRMED', channel: 'DIRECT_WEB', table: 'T08', note: 'Birthday celebration — cake to be served at 18:15.', deposit: true },
+  { cafeIdx: 0, time: '18:30', party: 4, status: 'CONFIRMED', channel: 'PHONE', table: 'T09' },
+  { cafeIdx: 0, time: '19:15', party: 2, status: 'NO_SHOW', channel: 'PHONE', table: 'T10' },
+  { cafeIdx: 0, time: '20:00', party: 6, status: 'CONFIRMED', channel: 'DIRECT_WEB', table: 'T07' },
+  { cafeIdx: 1, time: '11:45', party: 2, status: 'COMPLETED', channel: 'PHONE', table: 'K01' },
+  { cafeIdx: 1, time: '12:30', party: 4, status: 'COMPLETED', channel: 'DIRECT_WEB', table: 'K03' },
+  { cafeIdx: 1, time: '13:15', party: 6, status: 'SEATED', channel: 'PHONE', table: 'K05' },
+  { cafeIdx: 1, time: '15:00', party: 4, status: 'CONFIRMED', channel: 'AGGREGATOR', table: 'K04' },
+  { cafeIdx: 1, time: '17:00', party: 2, status: 'CONFIRMED', channel: 'PHONE', table: 'K02' },
+  { cafeIdx: 1, time: '18:15', party: 8, status: 'CONFIRMED', channel: 'DIRECT_WEB', table: 'K07', note: 'Corporate team dinner — single invoice requested.', deposit: true },
+  { cafeIdx: 1, time: '19:00', party: 6, status: 'CANCELLED', channel: 'PHONE', table: 'K06', note: 'Guest cancelled — travel delayed.' },
+  { cafeIdx: 1, time: '20:30', party: 4, status: 'CONFIRMED', channel: 'WALK_IN', table: 'K08' },
+];
+
+/**
+ * Reservations are read by the host desk with a UTC day window, so the seed
+ * anchors them to the server's UTC date (which matches the IST business date
+ * except in the 00:00–05:30 IST window).
+ */
+function buildReservations({ reservationDate, organisationId }) {
+  const rows = [];
+
+  RESERVATION_TEMPLATES.forEach((tpl, index) => {
+    const cafe = EXPENSE_CAFES[tpl.cafeIdx];
+    const first = FIRST_NAMES[(index * 3 + 5) % FIRST_NAMES.length];
+    const last = LAST_NAMES[(index * 5 + 2) % LAST_NAMES.length];
+    const stamp = reservationDate.replace(/-/g, '');
+    const bookingTime = new Date(`${reservationDate}T${tpl.time}:00+05:30`);
+
+    rows.push({
+      reservationId: `RES-${stamp}-${String(101 + index)}`,
+      bookingReference: `BR-${stamp}-${String(101 + index)}`,
+      organisationId,
+      cafeId: cafe.cafeId,
+      guestName: `${first} ${last}`,
+      guestPhone: maskedPhone(index + 320),
+      guestEmail: index % 4 === 0 ? `${first.toLowerCase()}.${last.toLowerCase()}@example.com` : '',
+      partySize: tpl.party,
+      bookingTime,
+      durationMinutes: 90,
+      sectionPreference: 'ANY',
+      specialRequests: tpl.note || '',
+      sourceChannel: tpl.channel,
+      status: tpl.status,
+      assignedTableNumber: tpl.table,
+      checkedInAt: ['SEATED', 'COMPLETED'].includes(tpl.status)
+        ? new Date(bookingTime.getTime() - 5 * 60 * 1000)
+        : null,
+      seatedAt: ['SEATED', 'COMPLETED'].includes(tpl.status) ? bookingTime : null,
+      completedAt: tpl.status === 'COMPLETED' ? new Date(bookingTime.getTime() + 90 * 60 * 1000) : null,
+      cancelledAt: tpl.status === 'CANCELLED' ? new Date(bookingTime.getTime() - 120 * 60 * 1000) : null,
+      cancellationReason: tpl.status === 'CANCELLED' ? tpl.note || 'Guest cancelled.' : null,
+      depositAmountPaisa: tpl.deposit ? 50000 * tpl.party : 0,
+      depositStatus: tpl.deposit ? 'PAID' : 'NONE',
+      advanceDepositId: tpl.deposit ? `DEP-${stamp}-${String(101 + index)}` : null,
+      history: [
+        {
+          action: 'CREATED',
+          actorUserId: 'AD-0001',
+          timestamp: new Date(bookingTime.getTime() - 24 * 60 * 60 * 1000),
+          notes: `Booked via ${tpl.channel}.`,
+        },
+      ],
+      dataProvenance: 'GENERATED',
+      reviewStatus: 'DRAFT',
+      draftSeed: `DRAFT-${reservationDate}`,
+    });
+  });
+
+  return rows;
+}
+
 /**
  * @param {{businessDate:string, organisationId:string, masterUserId:string}} input
  */
@@ -437,9 +1156,18 @@ function buildDraftDataset(input) {
   const { businessDate, organisationId, masterUserId } = input;
   if (!businessDate) throw new Error('businessDate is required.');
 
+  // The host desk filters reservations on the server's UTC day, which diverges
+  // from the IST business date only between 00:00 and 05:30 IST.
+  const reservationDate = new Date().toISOString().slice(0, 10);
+
   const vendors = buildVendors({ businessDate, organisationId, masterUserId });
   const customers = buildCustomers({ businessDate, organisationId, masterUserId });
   const assets = buildAssets({ businessDate, organisationId, masterUserId });
+  const expenses = buildExpenses({ businessDate, organisationId, masterUserId });
+  const leaveRequests = buildLeaveRequests({ businessDate, organisationId, masterUserId });
+  const maintenanceJobs = buildMaintenanceJobs({ businessDate, organisationId, masterUserId });
+  const diningTables = buildDiningTables({ businessDate, organisationId, masterUserId });
+  const reservations = buildReservations({ reservationDate, organisationId });
 
   return {
     businessDate,
@@ -447,10 +1175,20 @@ function buildDraftDataset(input) {
     vendors,
     customers,
     assets,
+    expenses,
+    leaveRequests,
+    maintenanceJobs,
+    diningTables,
+    reservations,
     counts: {
       vendors: vendors.length,
       customers: customers.length,
       assets: assets.length,
+      expenses: expenses.length,
+      leaveRequests: leaveRequests.length,
+      maintenanceJobs: maintenanceJobs.length,
+      diningTables: diningTables.length,
+      reservations: reservations.length,
     },
   };
 }

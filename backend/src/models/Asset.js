@@ -418,7 +418,7 @@ const assetSchema = new mongoose.Schema(
       trim: true,
       uppercase: true,
     },
- 
+
     // ── Demo provenance ──────────────────────────────────────────────────────
     // Rows written by the draft generator are flagged so the client can correct
     // them and so a re-seed never overwrites a client-verified record.

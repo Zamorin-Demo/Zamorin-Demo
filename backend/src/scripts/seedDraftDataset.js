@@ -3,10 +3,11 @@
 /**
  * Draft dataset seeder + client correction loop.
  *
- * Generates provisional master data (vendors, customers, assets), writes it to
- * MongoDB flagged as GENERATED/DRAFT, and emits a Correction Pack workbook the
- * client can edit. A returned workbook is applied with `--apply=<file>`, which
- * flips the touched rows to CLIENT_CORRECTED/CONFIRMED.
+ * Generates provisional operational data (vendors, customers, assets, expenses,
+ * leave, maintenance, tables, reservations), writes it to MongoDB flagged as
+ * GENERATED/DRAFT, and emits a Correction Pack workbook the client can edit. A
+ * returned workbook is applied with `--apply=<file>`, which flips the touched
+ * rows to CLIENT_CORRECTED/CONFIRMED.
  *
  * Usage (from backend/):
  *   node src/scripts/seedDraftDataset.js --export=./review/Zamorin_Draft_Correction_Pack.xlsx
@@ -20,11 +21,40 @@ const path = require('path');
 const { Vendor } = require('../models/Vendor');
 const { Customer } = require('../models/Customer');
 const { Asset } = require('../models/Asset');
+const { Expense } = require('../models/Expense');
+const { LeaveRequest } = require('../models/LeaveRequest');
+const { MaintenanceJob } = require('../models/MaintenanceJob');
+const { Reservation } = require('../models/Reservation');
+const { DiningTable } = require('../models/DiningTable');
 const { buildDraftDataset } = require('./datasets/draftDataGenerator');
 const { buildWorkbook } = require('./datasets/xlsxWriter');
 const { readWorkbook } = require('./datasets/xlsxReader');
 
 const DEFAULT_ORGANISATION_ID = 'ZAMORIN';
+
+// ── unit helpers ─────────────────────────────────────────────────────────────
+
+function paiseToRupees(paisa) {
+  return Number(((Number(paisa) || 0) / 100).toFixed(2));
+}
+
+function rupeesToPaise(value) {
+  return Math.round(Number(value || 0) * 100);
+}
+
+/** Render a Date as an IST `YYYY-MM-DD HH:mm` string for the workbook. */
+function istDateTime(value) {
+  if (!value) return '';
+  const shifted = new Date(new Date(value).getTime() + 5.5 * 60 * 60 * 1000).toISOString();
+  return `${shifted.slice(0, 10)} ${shifted.slice(11, 16)}`;
+}
+
+/** Parse `YYYY-MM-DD HH:mm` (IST) back into a Date. */
+function parseIstDateTime(value) {
+  const match = String(value).trim().match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})(?::(\d{2}))?$/);
+  if (!match) return null;
+  return new Date(`${match[1]}T${match[2]}:${match[3] || '00'}+05:30`);
+}
 
 // ── Domain specifications ────────────────────────────────────────────────────
 //
@@ -108,8 +138,109 @@ const DOMAIN_SPECS = [
         fromSheet: (v) => Math.round(Number(v || 0) * 100),
       },
       { key: 'warrantyExpiryDate', label: 'warranty_expiry', type: 'date-string' },
+      { key: 'nextMaintenanceDue', label: 'next_maintenance_due', type: 'date-string' },
       { key: 'condition', label: 'condition' },
       { key: 'operationalStatus', label: 'operational_status' },
+    ],
+  },
+  {
+    key: 'expenses',
+    sheet: 'Expenses',
+    model: Expense,
+    idField: 'expenseId',
+    idLabel: 'expense_id',
+    title: 'Expenses',
+    fields: [
+      { key: 'cafeId', label: 'cafe_id' },
+      { key: 'businessDate', label: 'business_date' },
+      { key: 'category', label: 'category' },
+      { key: 'description', label: 'description' },
+      { key: 'amountPaisa', label: 'amount_inr', type: 'number', toSheet: paiseToRupees, fromSheet: rupeesToPaise },
+      { key: 'paymentMethod', label: 'payment_method' },
+      { key: 'vendorName', label: 'vendor_name' },
+      { key: 'invoiceNumber', label: 'invoice_number' },
+      { key: 'status', label: 'status' },
+      { key: 'receiptStatus', label: 'receipt_status' },
+    ],
+    afterChanges(doc) {
+      // `amount` and `totalPaisa` are derived; keep them in step with the edit.
+      doc.amount = Number((doc.amountPaisa / 100).toFixed(2));
+      doc.totalPaisa = doc.amountPaisa + (doc.taxPaisa || 0);
+    },
+  },
+  {
+    key: 'leaveRequests',
+    sheet: 'Leave',
+    model: LeaveRequest,
+    idField: 'leaveId',
+    idLabel: 'leave_id',
+    title: 'Leave requests',
+    fields: [
+      { key: 'cafeId', label: 'cafe_id' },
+      { key: 'userId', label: 'employee_code' },
+      { key: 'leaveType', label: 'leave_type' },
+      { key: 'startDate', label: 'start_date' },
+      { key: 'endDate', label: 'end_date' },
+      { key: 'requestedDays', label: 'days', type: 'number' },
+      { key: 'reason', label: 'reason' },
+      { key: 'status', label: 'status' },
+      { key: 'decisionReason', label: 'decision_reason' },
+    ],
+  },
+  {
+    key: 'maintenanceJobs',
+    sheet: 'Maintenance',
+    model: MaintenanceJob,
+    idField: 'jobId',
+    idLabel: 'job_id',
+    title: 'Maintenance jobs',
+    fields: [
+      { key: 'cafeId', label: 'cafe_id' },
+      { key: 'assetId', label: 'asset_id' },
+      { key: 'maintenanceType', label: 'maintenance_type' },
+      { key: 'scheduledDate', label: 'scheduled_date', type: 'date-string' },
+      { key: 'issueDescription', label: 'issue' },
+      { key: 'workSummary', label: 'work_done' },
+      { key: 'status', label: 'status' },
+      { key: 'result', label: 'result' },
+      { key: 'costPaisa', label: 'cost_inr', type: 'number', toSheet: paiseToRupees, fromSheet: rupeesToPaise },
+      { key: 'technicianName', label: 'technician' },
+      { key: 'completedAt', label: 'completed_on', type: 'date' },
+    ],
+  },
+  {
+    key: 'diningTables',
+    sheet: 'Tables',
+    model: DiningTable,
+    idField: 'tableId',
+    idLabel: 'table_id',
+    title: 'Dining tables',
+    fields: [
+      { key: 'cafeId', label: 'cafe_id' },
+      { key: 'tableNumber', label: 'table_number' },
+      { key: 'section', label: 'section' },
+      { key: 'seatingCapacity', label: 'seats', type: 'number' },
+      { key: 'status', label: 'status' },
+    ],
+  },
+  {
+    key: 'reservations',
+    sheet: 'Reservations',
+    model: Reservation,
+    idField: 'reservationId',
+    idLabel: 'reservation_id',
+    title: 'Reservations',
+    fields: [
+      { key: 'bookingReference', label: 'booking_reference' },
+      { key: 'cafeId', label: 'cafe_id' },
+      { key: 'guestName', label: 'guest_name' },
+      { key: 'guestPhone', label: 'guest_phone' },
+      { key: 'partySize', label: 'party_size', type: 'number' },
+      { key: 'bookingTime', label: 'booking_time', type: 'datetime', toSheet: istDateTime, fromSheet: parseIstDateTime },
+      { key: 'assignedTableNumber', label: 'table_number' },
+      { key: 'sourceChannel', label: 'source_channel' },
+      { key: 'status', label: 'status' },
+      { key: 'specialRequests', label: 'special_requests' },
     ],
   },
 ];
@@ -199,7 +330,11 @@ function readMeSheet({ businessDate, counts }) {
     ['WHAT WE ASSUMED', ''],
     ['Vendors', `${counts.vendors} suppliers were invented from typical Kerala café supply categories (coffee, dairy, packaging, spice, cleaning, equipment, bakery, POS).`],
     ['Customers', `${counts.customers} customers were invented with masked phone numbers. Tiers and spend are plausible, not real.`],
-    ['Assets', `${counts.assets} assets were invented per outlet using common café equipment. Costs and warranty dates are estimates.`],
+    ['Assets', `${counts.assets} assets were invented per outlet using common café equipment. Costs, warranty and next-service dates are estimates.`],
+    ['Expenses', `${counts.expenses} expenses were invented from typical café running costs (rent, power, water, gas, cleaning, repairs, marketing, licences). Amounts and invoice numbers are plausible, not real.`],
+    ['Leave', `${counts.leaveRequests} leave requests across the team. Dates, types and reasons are invented.`],
+    ['Maintenance', `${counts.maintenanceJobs} maintenance jobs — mostly completed service history, plus one open job per outlet.`],
+    ['Tables / Reservations', `${counts.diningTables} dining tables and ${counts.reservations} reservations for today. Guest names and phone numbers are invented and masked.`],
     ['Not included', 'Payroll, GST filings, bank balances and statutory IDs are intentionally left empty — we will not invent those.'],
     ['', ''],
     ['RETURN BY', 'Please return within 5 working days so the demo reflects your corrections.'],
@@ -233,9 +368,7 @@ function buildCorrectionPack({ dataset, outputPath }) {
   const workbook = buildWorkbook({
     sheets: [
       readMeSheet(dataset),
-      domainSheet(DOMAIN_SPECS[0], dataset.vendors),
-      domainSheet(DOMAIN_SPECS[1], dataset.customers),
-      domainSheet(DOMAIN_SPECS[2], dataset.assets),
+      ...DOMAIN_SPECS.map((spec) => domainSheet(spec, dataset[spec.key])),
     ],
   });
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
@@ -264,6 +397,7 @@ async function upsertDomain({ spec, rows, organisationId, logger }) {
     for (const field of Object.keys(row)) {
       existing[field] = row[field];
     }
+    if (spec.afterChanges) spec.afterChanges(existing);
     await existing.save();
     summary.updated += 1;
   }
@@ -385,6 +519,7 @@ async function applyCorrections({ filePath, organisationId = DEFAULT_ORGANISATIO
 
       if (changedCount > 0) {
         Object.assign(doc, changes);
+        if (spec.afterChanges) spec.afterChanges(doc);
         doc.dataProvenance = 'CLIENT_CORRECTED';
         doc.reviewStatus = 'CONFIRMED';
         doc.reviewedAt = now;

@@ -61,8 +61,9 @@ Override the workbook directory with `SEED_EXCEL_DIR` if the sources move.
 # Draft data + client correction loop
 
 The seven workbooks cover one operating day. They do **not** contain vendors,
-customers or assets, so those screens would be empty. Instead of asking the
-client to export them, we generate a realistic draft and ask them to correct it.
+customers, assets, expenses, leave, maintenance history or front-service data,
+so those screens would be empty. Instead of asking the client to export them, we
+generate a realistic draft and ask them to correct it.
 
 ## What is generated
 
@@ -70,10 +71,19 @@ client to export them, we generate a realistic draft and ask them to correct it.
 | --- | --- | --- |
 | Vendors | 8 | Typical Kerala café supply categories (coffee, dairy, packaging, spice, cleaning, equipment, bakery, POS). |
 | Customers | 120 | Masked phone numbers, tiered by spend, last visit within 75 days. |
-| Assets | 32 | 16 equipment types per outlet (`ZC-0001`, `ZC-0002`). |
+| Assets | 32 | 16 equipment types per outlet (`ZC-0001`, `ZC-0002`), each with warranty and next-service dates spread so the backlog shows overdue / due soon / upcoming rows. |
+| Expenses | 28 | 14 recurring running-cost lines per outlet (rent, power, water, internet, LPG, cleaning, repairs, marketing, licences, transport, packaging, pest control, laundry, staff welfare) across `PAID` / `APPROVED` / `SUBMITTED`. |
+| Leave | 11 | Requests across the team, mixed `APPROVED` / `PENDING` / `REJECTED` / `WITHDRAWN`; the master persona sees its own two. |
+| Maintenance | 18 | Completed service history per outlet plus one open job per outlet. |
+| Tables | 18 | 10 tables at Calicut, 8 at Kochi, one blocked per outlet. |
+| Reservations | 18 | Today's host-desk bookings across both outlets, mixed statuses and channels. |
 
 Generation is deterministic (`mulberry32`), so re-running produces the same
 values and a corrected workbook can be diffed against the original.
+
+Reservations are anchored to the **server's UTC date**, because the host-desk
+endpoint (`getHostDeskSummary`) filters on the UTC day. That matches the IST
+business date except between 00:00 and 05:30 IST.
 
 Every generated row is stamped with:
 
@@ -83,8 +93,11 @@ reviewStatus: 'DRAFT'
 draftSeed: 'DRAFT-<businessDate>'
 ```
 
-`Vendor`, `Customer` and `Asset` all declare these fields; existing records
-default to `CLIENT` / `CONFIRMED`, so real data is never mistaken for a draft.
+Each seeded model declares these fields; existing records default to
+`CLIENT` / `CONFIRMED`, so real data is never mistaken for a draft.
+
+Covered models: `Vendor`, `Customer`, `Asset`, `Expense`, `LeaveRequest`,
+`MaintenanceJob`, `DiningTable`, `Reservation`.
 
 ## Enable
 
@@ -99,11 +112,15 @@ cd backend
 npm run seed:draft -- --export=./review/Zamorin_Draft_Correction_Pack.xlsx
 ```
 
-The workbook has four tabs:
+The workbook has one tab per domain plus a cover sheet:
 
 - `READ ME` — what the pack is, how to review, unit/date rules, what we assumed.
-- `Vendors`, `Customers`, `Assets` — one row per record with an `OK?` dropdown
+- `Vendors`, `Customers`, `Assets`, `Expenses`, `Leave`, `Maintenance`,
+  `Tables`, `Reservations` — one row per record with an `OK?` dropdown
   (`OK` / `WRONG`) and a `note` column.
+
+Dates are `YYYY-MM-DD`, money is INR with two decimals, and reservation times are
+`YYYY-MM-DD HH:mm` in IST.
 
 The client picks `OK` for correct rows, edits only the wrong cells, deletes rows
 that should not exist, and returns the file.

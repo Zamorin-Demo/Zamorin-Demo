@@ -133,128 +133,194 @@ export function wireCafeOperationsDevices(root, subroute) {
   });
 }
 
+/**
+ * Fetch active custom label fields for the current organisation (F180).
+ * Returns an empty array on any error (graceful degradation).
+ */
+async function fetchCustomLabelFields() {
+  try {
+    const res = await apiGet("/hardware/label-fields");
+    return Array.isArray(res.data?.fields) ? res.data.fields : [];
+  } catch {
+    return [];
+  }
+}
+
 function openPrepLabelStudioModal() {
-  openModal({
-    title: "Thermal Prep Sticky Label Studio (F178–F184)",
-    maxWidth: "680px",
-    body: `
-      <div style="display:flex; flex-direction:column; gap:14px; font-size:12.5px; color:var(--ink);">
-        <div style="background:var(--surface-sunken); padding:10px 12px; border-radius:6px; border:1px solid var(--line); font-size:11.5px; color:var(--muted);">
-          ℹ️ Generates high-density thermal sticky labels (ESC/POS & ZPL) for in-house bakery prep, cold brew bottles, vacuum packs, and FSSAI allergen compliance.
+  // Fetch custom label fields first so they can be rendered in the studio
+  fetchCustomLabelFields().then((customFields) => {
+    openModal({
+      title: "Thermal Prep Sticky Label Studio (F178–F184)",
+      maxWidth: "680px",
+      body: `
+        <div style="display:flex; flex-direction:column; gap:14px; font-size:12.5px; color:var(--ink);">
+          <div style="background:var(--surface-sunken); padding:10px 12px; border-radius:6px; border:1px solid var(--line); font-size:11.5px; color:var(--muted);">
+            ℹ️ Generates high-density thermal sticky labels (ESC/POS & ZPL) for in-house bakery prep, cold brew bottles, vacuum packs, and FSSAI allergen compliance.
+            ${customFields.length > 0 ? ` · ${customFields.length} custom field(s) configured` : ''}
+          </div>
+
+          <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:12px;">
+            <div>
+              <label style="font-weight:700; display:block; margin-bottom:3px;">Item / Preparation Name *</label>
+              <input type="text" id="label-item-name" class="input" value="Cold Brew Concentrate (Single Origin)" style="width:100%; box-sizing:border-box; font-size:12.5px; font-weight:700;" />
+            </div>
+            <div>
+              <label style="font-weight:700; display:block; margin-bottom:3px;">Batch Number *</label>
+              <input type="text" id="label-batch-num" class="input" value="BATCH-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-01" style="width:100%; box-sizing:border-box; font-size:12.5px; font-family:var(--font-mono);" />
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+            <div>
+              <label style="font-weight:700; display:block; margin-bottom:3px;">Shelf Life (Hours)</label>
+              <input type="number" id="label-shelf-life" class="input" value="72" min="1" max="720" style="width:100%; box-sizing:border-box; font-size:12px; font-weight:700;" />
+            </div>
+            <div>
+              <label style="font-weight:700; display:block; margin-bottom:3px;">Storage Condition</label>
+              <select id="label-storage-cond" class="select" style="width:100%; font-size:12px;">
+                <option value="REFRIGERATED (2°C - 4°C)" selected>Refrigerated (2°C - 4°C)</option>
+                <option value="FROZEN (-18°C)">Frozen (-18°C)</option>
+                <option value="AMBIENT DRY (< 25°C)">Ambient Dry (< 25°C)</option>
+                <option value="COOL & DRY (15°C - 20°C)">Cool & Dry (15°C - 20°C)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-weight:700; display:block; margin-bottom:3px;">Net Weight / Vol</label>
+              <input type="text" id="label-net-wt" class="input" value="500 ml" style="width:100%; box-sizing:border-box; font-size:12px;" />
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label style="font-weight:700; display:block; margin-bottom:3px;">Retail MRP (₹)</label>
+              <input type="number" id="label-mrp" class="input" value="380" min="0" style="width:100%; box-sizing:border-box; font-size:12px; font-weight:700;" />
+            </div>
+            <div>
+              <label style="font-weight:700; display:block; margin-bottom:3px;">Prepared By Station / Person</label>
+              <input type="text" id="label-prep-by" class="input" value="Artisanal Roastery Lab" style="width:100%; box-sizing:border-box; font-size:12px;" />
+            </div>
+          </div>
+
+          ${customFields.length > 0 ? `
+          <div>
+            <label style="font-weight:700; display:block; margin-bottom:6px; color:var(--ink);">Custom Label Fields</label>
+            <div id="label-custom-fields-container" style="display:grid; gap:8px; background:var(--surface-sunken); padding:10px 12px; border-radius:6px; border:1px solid var(--line);">
+              ${customFields.map((f) => {
+                const inputHtml = f.fieldType === 'SELECT'
+                  ? `<select id="label-cf-${f.key}" class="input select" style="width:100%; font-size:12px;">
+                      ${f.allowedValues.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('')}
+                    </select>`
+                  : f.fieldType === 'DATE'
+                  ? `<input type="date" id="label-cf-${f.key}" class="input" style="width:100%; font-size:12px;" />`
+                  : f.fieldType === 'NUMBER'
+                  ? `<input type="number" id="label-cf-${f.key}" class="input" style="width:100%; font-size:12px;" />`
+                  : `<input type="text" id="label-cf-${f.key}" class="input" style="width:100%; font-size:12px;" />`;
+                return `
+                  <div style="display:flex; flex-direction:column; gap:3px;">
+                    <label style="font-weight:600; font-size:12px; color:var(--ink);">${escapeHtml(f.label)}</label>
+                    ${inputHtml}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+          ` : ''}
+
+          <div>
+            <label style="font-weight:700; display:block; margin-bottom:4px;">Declared Allergens</label>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; background:var(--surface-sunken); padding:8px 12px; border-radius:6px; border:1px solid var(--line);">
+              ${["Gluten", "Dairy", "Tree Nuts", "Soy", "Egg", "None / Nil"].map((a, i) => `
+                <label style="display:flex; align-items:center; gap:4px; font-size:12px; cursor:pointer;">
+                  <input type="checkbox" class="label-allergen-cb" value="${a}" ${i === 5 ? "checked" : ""} />
+                  <span>${a}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+
+          <button class="btn btn-secondary" id="btn-generate-prep-label" type="button" style="padding:8px 14px; font-weight:700; font-size:12px; align-self:flex-start;">
+            👁️ Preview Label (ESC/POS & ZPL)
+          </button>
+
+          <div id="prep-label-preview-container" style="display:none; flex-direction:column; gap:10px; border-top:1px dashed var(--line); padding-top:12px;">
+          </div>
         </div>
+      `,
+      saveLabel: "🖨️ Print Label via Thermal Station",
+      cancelLabel: "Close",
+      onSave: async (modalEl) => {
+        const itemName = modalEl.querySelector("#label-item-name")?.value?.trim();
+        const batchNumber = modalEl.querySelector("#label-batch-num")?.value?.trim();
+        const shelfLifeHours = Number(modalEl.querySelector("#label-shelf-life")?.value) || 48;
+        const storageCondition = modalEl.querySelector("#label-storage-cond")?.value || "REFRIGERATED (2°C - 4°C)";
+        const netWeight = modalEl.querySelector("#label-net-wt")?.value?.trim() || "";
+        const mrp = Number(modalEl.querySelector("#label-mrp")?.value) || 0;
+        const preparedBy = modalEl.querySelector("#label-prep-by")?.value?.trim() || "Kitchen Team";
+        const allergens = Array.from(modalEl.querySelectorAll(".label-allergen-cb:checked")).map(cb => cb.value).filter(v => v !== "None / Nil");
 
-        <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:12px;">
-          <div>
-            <label style="font-weight:700; display:block; margin-bottom:3px;">Item / Preparation Name *</label>
-            <input type="text" id="label-item-name" class="input" value="Cold Brew Concentrate (Single Origin)" style="width:100%; box-sizing:border-box; font-size:12.5px; font-weight:700;" />
-          </div>
-          <div>
-            <label style="font-weight:700; display:block; margin-bottom:3px;">Batch Number *</label>
-            <input type="text" id="label-batch-num" class="input" value="BATCH-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-01" style="width:100%; box-sizing:border-box; font-size:12.5px; font-family:var(--font-mono);" />
-          </div>
-        </div>
+        // Collect custom field values
+        const customFields = {};
+        const cfContainer = modalEl.querySelector("#label-custom-fields-container");
+        if (cfContainer) {
+          cfContainer.querySelectorAll("input, select").forEach((el) => {
+            const key = el.id.replace("label-cf-", "");
+            const val = el.tagName === "SELECT" ? el.value : el.value?.trim();
+            if (val !== null && val !== undefined && val !== "") customFields[key] = val;
+          });
+        }
 
-        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
-          <div>
-            <label style="font-weight:700; display:block; margin-bottom:3px;">Shelf Life (Hours)</label>
-            <input type="number" id="label-shelf-life" class="input" value="72" min="1" max="720" style="width:100%; box-sizing:border-box; font-size:12px; font-weight:700;" />
-          </div>
-          <div>
-            <label style="font-weight:700; display:block; margin-bottom:3px;">Storage Condition</label>
-            <select id="label-storage-cond" class="select" style="width:100%; font-size:12px;">
-              <option value="REFRIGERATED (2°C - 4°C)" selected>Refrigerated (2°C - 4°C)</option>
-              <option value="FROZEN (-18°C)">Frozen (-18°C)</option>
-              <option value="AMBIENT DRY (< 25°C)">Ambient Dry (< 25°C)</option>
-              <option value="COOL & DRY (15°C - 20°C)">Cool & Dry (15°C - 20°C)</option>
-            </select>
-          </div>
-          <div>
-            <label style="font-weight:700; display:block; margin-bottom:3px;">Net Weight / Vol</label>
-            <input type="text" id="label-net-wt" class="input" value="500 ml" style="width:100%; box-sizing:border-box; font-size:12px;" />
-          </div>
-        </div>
+        try {
+          const res = await apiPost("/hardware/prep-label", {
+            itemName,
+            batchNumber,
+            shelfLifeHours,
+            storageCondition,
+            netWeight,
+            mrpPaisa: mrp * 100,
+            preparedBy,
+            allergens,
+            customFields,
+          });
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-          <div>
-            <label style="font-weight:700; display:block; margin-bottom:3px;">Retail MRP (₹)</label>
-            <input type="number" id="label-mrp" class="input" value="380" min="0" style="width:100%; box-sizing:border-box; font-size:12px; font-weight:700;" />
-          </div>
-          <div>
-            <label style="font-weight:700; display:block; margin-bottom:3px;">Prepared By Station / Person</label>
-            <input type="text" id="label-prep-by" class="input" value="Artisanal Roastery Lab" style="width:100%; box-sizing:border-box; font-size:12px;" />
-          </div>
-        </div>
-
-        <div>
-          <label style="font-weight:700; display:block; margin-bottom:4px;">Declared Allergens</label>
-          <div style="display:flex; gap:12px; flex-wrap:wrap; background:var(--surface-sunken); padding:8px 12px; border-radius:6px; border:1px solid var(--line);">
-            ${["Gluten", "Dairy", "Tree Nuts", "Soy", "Egg", "None / Nil"].map((a, i) => `
-              <label style="display:flex; align-items:center; gap:4px; font-size:12px; cursor:pointer;">
-                <input type="checkbox" class="label-allergen-cb" value="${a}" ${i === 5 ? "checked" : ""} />
-                <span>${a}</span>
-              </label>
-            `).join("")}
-          </div>
-        </div>
-
-        <button class="btn btn-secondary" id="btn-generate-prep-label" type="button" style="padding:8px 14px; font-weight:700; font-size:12px; align-self:flex-start;">
-          👁️ Preview Label (ESC/POS & ZPL)
-        </button>
-
-        <div id="prep-label-preview-container" style="display:none; flex-direction:column; gap:10px; border-top:1px dashed var(--line); padding-top:12px;">
-        </div>
-      </div>
-    `,
-    saveLabel: "🖨️ Print Label via Thermal Station",
-    cancelLabel: "Close",
-    onSave: async (modalEl) => {
-      const itemName = modalEl.querySelector("#label-item-name")?.value?.trim();
-      const batchNumber = modalEl.querySelector("#label-batch-num")?.value?.trim();
-      const shelfLifeHours = Number(modalEl.querySelector("#label-shelf-life")?.value) || 48;
-      const storageCondition = modalEl.querySelector("#label-storage-cond")?.value || "REFRIGERATED (2°C - 4°C)";
-      const netWeight = modalEl.querySelector("#label-net-wt")?.value?.trim() || "";
-      const mrp = Number(modalEl.querySelector("#label-mrp")?.value) || 0;
-      const preparedBy = modalEl.querySelector("#label-prep-by")?.value?.trim() || "Kitchen Team";
-      const allergens = Array.from(modalEl.querySelectorAll(".label-allergen-cb:checked")).map(cb => cb.value).filter(v => v !== "None / Nil");
-
-      try {
-        const res = await apiPost("/hardware/prep-label", {
-          itemName,
-          batchNumber,
-          shelfLifeHours,
-          storageCondition,
-          netWeight,
-          mrpPaisa: mrp * 100,
-          preparedBy,
-          allergens,
-        });
-
-        showToast(`Sticky label queued for printer (${res.data?.batch || batchNumber}). ESC/POS buffer emitted.`, "mint");
-        window.print();
-        return true;
-      } catch (err) {
-        showToast(err.message || "Failed to generate prep label", "coral");
-        return false;
-      }
-    },
+          showToast(`Sticky label queued for printer (${res.data?.batch || batchNumber}). ESC/POS buffer emitted.`, "mint");
+          window.print();
+          return true;
+        } catch (err) {
+          showToast(err.message || "Failed to generate prep label", "coral");
+          return false;
+        }
+      },
+    });
   });
 
-  setTimeout(() => {
-    document.getElementById("btn-generate-prep-label")?.addEventListener("click", async () => {
-      const container = document.getElementById("prep-label-preview-container");
-      if (!container) return;
+    // Preview button handler
+    setTimeout(() => {
+      document.getElementById("btn-generate-prep-label")?.addEventListener("click", async () => {
+        const container = document.getElementById("prep-label-preview-container");
+        if (!container) return;
 
-      const itemName = document.getElementById("label-item-name")?.value?.trim() || "Item";
-      const batchNumber = document.getElementById("label-batch-num")?.value?.trim() || "BATCH-01";
-      const shelfLifeHours = Number(document.getElementById("label-shelf-life")?.value) || 48;
-      const storageCondition = document.getElementById("label-storage-cond")?.value || "REFRIGERATED";
-      const netWeight = document.getElementById("label-net-wt")?.value?.trim() || "";
-      const mrp = Number(document.getElementById("label-mrp")?.value) || 0;
-      const preparedBy = document.getElementById("label-prep-by")?.value?.trim() || "Prep Team";
-      const allergens = Array.from(document.querySelectorAll(".label-allergen-cb:checked")).map(cb => cb.value).filter(v => v !== "None / Nil");
+        const itemName = document.getElementById("label-item-name")?.value?.trim() || "Item";
+        const batchNumber = document.getElementById("label-batch-num")?.value?.trim() || "BATCH-01";
+        const shelfLifeHours = Number(document.getElementById("label-shelf-life")?.value) || 48;
+        const storageCondition = document.getElementById("label-storage-cond")?.value || "REFRIGERATED";
+        const netWeight = document.getElementById("label-net-wt")?.value?.trim() || "";
+        const mrp = Number(document.getElementById("label-mrp")?.value) || 0;
+        const preparedBy = document.getElementById("label-prep-by")?.value?.trim() || "Prep Team";
+        const allergens = Array.from(document.querySelectorAll(".label-allergen-cb:checked")).map(cb => cb.value).filter(v => v !== "None / Nil");
 
-      try {
-        const res = await apiPost("/hardware/prep-label", {
+        // Collect custom field values for preview
+        const customFields = {};
+        const cfContainer = document.getElementById("label-custom-fields-container");
+        if (cfContainer) {
+          cfContainer.querySelectorAll("input, select").forEach((el) => {
+            const key = el.id.replace("label-cf-", "");
+            const val = el.tagName === "SELECT" ? el.value : el.value?.trim();
+            if (val !== null && val !== undefined && val !== "") customFields[key] = val;
+          });
+        }
+
+        try {
+          const res = await apiPost("/hardware/prep-label", {
           itemName,
           batchNumber,
           shelfLifeHours,
@@ -263,6 +329,7 @@ function openPrepLabelStudioModal() {
           mrpPaisa: mrp * 100,
           preparedBy,
           allergens,
+          customFields,
         });
 
         const data = res?.data || {};

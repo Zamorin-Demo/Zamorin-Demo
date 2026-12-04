@@ -4,7 +4,6 @@ export const NOT_CONNECTED = {
   reports: [
     { id: "F221", name: "Ask questions about your data in plain English", note: "No question-answering service exists yet." },
     { id: "F222", name: "Chain-level AI questions", note: "No AI assistant is connected." },
-    { id: "F100-saved", name: "File download for saved report views", note: "Saved views can be checked, but a downloadable file is not connected." },
   ],
   menu: [
     { id: "F005", name: "Item picture upload", note: "Items hold an image link only; there is no upload route yet." },
@@ -21,16 +20,10 @@ export const NOT_CONNECTED = {
     { id: "F175", name: "Add-on-only wastage", note: "Wastage is recorded against an item or a dish only." },
   ],
   procurement: [
-    { id: "F144", name: "Custom supplier-payment types", note: "Standard payment modes only (Cash, Bank transfer, Cheque, UPI)." },
-    { id: "F145", name: "Cross-outlet fallback supplier", note: "Reassign suppliers manually; fallback works inside approved substitutes." },
     { id: "F161", name: "External market-price comparison", note: "Contract rates are active; live market prices are not available." },
   ],
-  vendors: [
-    { id: "F144", name: "Custom supplier-payment types", note: "Standard payment modes only (Cash, Bank transfer, Cheque, UPI)." },
-    { id: "F145", name: "Cross-outlet fallback supplier", note: "Reassign suppliers manually; fallback works inside approved substitutes." },
-  ],
+  vendors: [],
   "cafe-ops-devices": [
-    { id: "F180", name: "Custom label fields (8 user fields)", note: "Standard format (FSSAI, batch, item, date) is active." },
     { id: "F182", name: "Bulk label printing from a spreadsheet", note: "Single prep-label printing only." },
   ],
 };

@@ -23,6 +23,8 @@ let selectedCategory = "ALL";
 let selectedStatus = "ALL";
 let selectedType = "ALL";
 let liveLedgerVendorId = null;
+let customPaymentTypes = [];
+let fallbackSuppliers = [];
 
 // ── Live data loaders ───────────────────────────────────────────────────────
 // Every value rendered on this page is either read from these backend
@@ -73,6 +75,36 @@ async function loadVendorsAndOrders() {
     activeLoads.delete("directory");
   }
   return changed;
+}
+
+// ── Custom Payment Types (F144) loader ──────────────────────────────────────
+
+async function loadCustomPaymentTypes() {
+  try {
+    const res = await apiGet("/api/v1/procurement/payment-types");
+    if (res?.success && Array.isArray(res.data?.types)) {
+      customPaymentTypes = res.data.types;
+      return true;
+    }
+  } catch {
+    // Silent — rendered as empty state.
+  }
+  return false;
+}
+
+// ── Fallback Suppliers (F145) loader ────────────────────────────────────────
+
+async function loadFallbackSuppliers() {
+  try {
+    const res = await apiGet("/api/v1/procurement/fallback-suppliers");
+    if (res?.success && Array.isArray(res.data?.fallbacks)) {
+      fallbackSuppliers = res.data.fallbacks;
+      return true;
+    }
+  } catch {
+    // Silent — rendered as empty state.
+  }
+  return false;
 }
 
 // APInvoice document → AP queue row. Only real server fields are used; when a
@@ -203,6 +235,8 @@ async function ensureActiveTabData() {
   const loaders = [];
   if (!isLoaded(liveVendors) || !isLoaded(liveOrders)) loaders.push(loadVendorsAndOrders);
   if (currentActiveTab === "AP_QUEUE" && !isLoaded(liveApInvoices)) loaders.push(loadApQueue);
+  if (currentActiveTab === "BANK_GOVERNANCE" && customPaymentTypes.length === 0) loaders.push(loadCustomPaymentTypes);
+  if (currentActiveTab === "CONTINUITY_RISK" && fallbackSuppliers.length === 0) loaders.push(loadFallbackSuppliers);
   if (currentActiveTab === "VENDOR_LEDGER") {
     const vendorId = selectedLedgerVendorId || liveVendors?.[0]?.vendorId || null;
     if (vendorId && (liveLedgerVendorId !== vendorId || !isLoaded(liveLedgerData))) {
@@ -900,6 +934,106 @@ function renderBankGovernanceTab(vendors, isMaster) {
       }
     </div>
   `;
+
+  // ── Custom Payment Types (F144) ──────────────────────────────────────────
+  const isMasterOrOwner = isMaster || (state.role || '').toUpperCase() === 'OWNER';
+  const cpTypesHtml = customPaymentTypes.map((t) => `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; background:var(--surface); border:1px solid var(--line); border-radius:8px; font-size:12.5px;">
+      <div>
+        <div style="font-weight:700; color:var(--ink);">${escapeHtml(t.label)}</div>
+        <div style="font-size:11px; color:var(--muted); font-family:var(--font-mono);">${escapeHtml(t.key)}</div>
+        ${t.description ? `<div style="font-size:11px; color:var(--muted); margin-top:2px;">${escapeHtml(t.description)}</div>` : ''}
+      </div>
+      ${isMasterOrOwner ? `
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-xs btn-secondary cp-edit-btn" data-id="${escapeHtml(t._id || t.key)}" type="button">Edit</button>
+        <button class="btn btn-xs btn-danger cp-delete-btn" data-id="${escapeHtml(t._id || t.key)}" type="button">Archive</button>
+      </div>
+      ` : ''}
+    </div>
+  `).join('');
+
+  return `
+    <div class="glass-card" style="padding:22px; border:1px solid var(--line); border-radius:var(--radius-lg, 12px);">
+      <div style="margin-bottom:18px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h2 style="font-size:17.5px; font-weight:800; margin:0; color:var(--ink); letter-spacing:-0.01em;">Supplier Bank Detail Fraud Protection (Maker-Checker Queue)</h2>
+          <span class="badge ${pendingBankChanges.length ? 'badge-warning' : 'badge-neutral'}" style="font-family:var(--font-mono, monospace); font-weight:700; font-size:11.5px;">${pendingBankChanges.length} PENDING VERIFICATION</span>
+        </div>
+        <p style="font-size:12.5px; color:var(--muted); margin:3px 0 0;">
+          All modifications to supplier banking credentials require dual-authorization. Existing active bank accounts remain in effect until verified by an independent MASTER checker.
+        </p>
+      </div>
+
+      ${
+        pendingBankChanges.length === 0
+          ? `<div style="text-align:center; padding:40px; color:var(--muted); background:var(--surface); border:1px dashed var(--line); border-radius:10px;">
+              <div style="font-size:28px; margin-bottom:6px; color:var(--success);">🔒</div>
+              <div style="font-weight:700; font-size:14px; color:var(--ink);">No Pending Bank Change Requests</div>
+              <div style="font-size:12px; margin-top:2px;">All supplier bank credentials are authenticated and active.</div>
+            </div>`
+          : `<div style="display:flex; flex-direction:column; gap:14px;">
+              ${pendingBankChanges.map((v) => {
+                const pending = v.pendingBankChange;
+                return `
+                  <div style="border:1px solid rgba(245,158,11,0.4); border-left:4px solid #f59e0b; border-radius:10px; padding:16px 18px; background:var(--surface);">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                      <div>
+                        <div style="font-weight:800; font-size:14.5px; color:var(--ink);">${v.name} <span style="font-family:var(--font-mono, monospace); font-size:12px; color:var(--muted);">(${v.vendorId})</span></div>
+                        <div style="font-size:12px; color:var(--muted); margin-top:2px;">Requested By: <strong style="color:var(--ink);">${pending.requestedByUserId}</strong> &bull; ${new Date(pending.requestedAt).toLocaleString()}</div>
+                      </div>
+                      ${
+                        isMaster
+                          ? `
+                          <div style="display:flex; gap:8px;">
+                            <button class="btn btn-sm btn-secondary vnd-reject-bank-btn" data-id="${v.vendorId}" type="button" style="color:#dc2626;">✕ Reject</button>
+                            <button class="btn btn-sm btn-primary vnd-approve-bank-btn" data-id="${v.vendorId}" type="button">✓ Approve &amp; Activate</button>
+                          </div>
+                          `
+                          : `<span class="badge badge-warning">Awaiting MASTER Checker</span>`
+                      }
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; background:var(--surface-hover, rgba(0,0,0,0.02)); padding:12px 14px; border:1px solid var(--line); border-radius:8px; font-size:12px;">
+                      <div>
+                        <div style="font-weight:700; color:var(--muted); margin-bottom:4px; text-transform:uppercase; font-size:10.5px; letter-spacing:0.04em;">CURRENT ACTIVE BANK DETAILS</div>
+                        <div>Bank: <strong style="color:var(--ink);">${v.bankDetails?.bankName || "N/A"}</strong></div>
+                        <div style="font-family:var(--font-mono, monospace);">Account: ${v.bankDetails?.accountNumberMasked || "N/A"}</div>
+                        <div style="font-family:var(--font-mono, monospace);">IFSC: ${v.bankDetails?.ifscCode || "N/A"}</div>
+                      </div>
+                      <div>
+                        <div style="font-weight:700; color:#b45309; margin-bottom:4px; text-transform:uppercase; font-size:10.5px; letter-spacing:0.04em;">PROPOSED NEW BANK DETAILS</div>
+                        <div>Bank: <strong style="color:var(--ink);">${pending.bankName}</strong></div>
+                        <div style="font-family:var(--font-mono, monospace);">Account: ${pending.accountNumberMasked}</div>
+                        <div style="font-family:var(--font-mono, monospace);">IFSC: ${pending.ifscCode}</div>
+                        <div style="margin-top:4px; font-style:italic; color:var(--muted);">Justification: ${pending.justification || "None provided"}</div>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>`
+      }
+
+      <!-- Custom Payment Types (F144) -->
+      <div style="margin-top:24px; padding-top:16px; border-top:1px solid var(--line);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <h2 style="font-size:15px; font-weight:800; margin:0; color:var(--ink); letter-spacing:-0.01em;">Custom Supplier Payment Types (F144)</h2>
+            <span class="badge badge-neutral" style="font-family:var(--font-mono, monospace); font-weight:700; font-size:11.5px;">${customPaymentTypes.length}</span>
+          </div>
+          ${isMasterOrOwner ? `<button class="btn btn-sm btn-primary cp-add-btn" type="button">+ Add Payment Type</button>` : ''}
+        </div>
+        <p style="font-size:12.5px; color:var(--muted); margin:0 0 12px;">
+          Define organisation-specific supplier payment types beyond the standard set (Cash, Bank Transfer, Cheque, UPI).
+          These appear as payment options across procurement and AP workflows.
+        </p>
+        <div style="border:1px solid var(--line); border-radius:8px; background:var(--surface);">
+          ${customPaymentTypes.length > 0 ? `<div style="padding:12px 14px;">${cpTypesHtml}</div>` : `<div style="padding:32px; text-align:center; color:var(--muted);">No custom payment types defined yet. ${isMasterOrOwner ? 'Click + Add Payment Type to create one.' : 'Contact MASTER to configure.'}</div>`}
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 // ── Tab 5: Supplier Performance & Sourcing Analytics ────────────────────────
@@ -1000,6 +1134,38 @@ function renderContinuityRiskTab(vendors) {
             <div>Exclusive: <strong>La Marzocco Technical Services</strong></div>
             <div style="color:var(--muted);margin-top:4px;">OEM sole-source maintenance contract in place.</div>
           </div>
+        </div>
+      </div>
+
+      <!-- Cross-Outlet Fallback Supplier Configuration (F145) -->
+      <div style="margin-top:24px; padding-top:16px; border-top:1px solid var(--line);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <h2 style="font-size:15px; font-weight:800; margin:0; color:var(--ink); letter-spacing:-0.01em;">Cross-Outlet Fallback Suppliers (F145)</h2>
+            <span class="badge badge-neutral" style="font-family:var(--font-mono, monospace); font-weight:700; font-size:11.5px;">${fallbackSuppliers.length}</span>
+          </div>
+          <button class="btn btn-sm btn-primary fs-add-btn" data-cafe-id="ZC-0001" type="button">+ Add Fallback</button>
+        </div>
+        <p style="font-size:12.5px; color:var(--muted); margin:0 0 12px;">
+          Configure which vendor to fall back to per café when the primary is unavailable. Per the procurement freeze, this only configures fallback selection inside approved substitutes — it never creates POs or bypasses MASTER approval.
+        </p>
+        <div style="border:1px solid var(--line); border-radius:8px; background:var(--surface);">
+          ${fallbackSuppliers.length > 0 ? fallbackSuppliers.map((fb) => {
+            const primaryV = (liveVendors || []).find((v) => v.vendorId === fb.primaryVendorId);
+            const fallbackV = (liveVendors || []).find((v) => v.vendorId === fb.fallbackVendorId);
+            return `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; background:var(--surface-hover); border-bottom:1px solid var(--line); font-size:12.5px;">
+                <div>
+                  <div style="font-weight:700; color:var(--ink);">${escapeHtml(primaryV?.name || fb.primaryVendorId)}</div>
+                  <div style="font-size:11px; color:var(--muted);">Café: ${escapeHtml(fb.cafeId)} &bull; Fallback: ${escapeHtml(fallbackV?.name || fb.fallbackVendorId)}</div>
+                  ${fb.fallbackReason ? `<div style="font-size:11px; color:var(--muted); margin-top:2px;">${escapeHtml(fb.fallbackReason)}</div>` : ''}
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn btn-xs btn-danger fs-delete-btn" data-id="${fb.primaryVendorId}-${fb.cafeId}" type="button">Archive</button>
+                </div>
+              </div>
+            `;
+          }).join('') : `<div style="padding:32px; text-align:center; color:var(--muted);">No fallback suppliers configured yet.</div>`}
         </div>
       </div>
     </div>
@@ -2274,6 +2440,258 @@ export function wireVendors(container, subroute) {
             }
           } catch (err) {
             showToast(err.message || `Failed to approve bank change for ${vendorId}.`, "error");
+          }
+        },
+      });
+    });
+  });
+
+  // ── Custom Payment Types (F144) Handlers ─────────────────────────────────
+
+  // Add Custom Payment Type
+  document.querySelectorAll(".cp-add-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openModal({
+        title: "Add Custom Payment Type",
+        body: `
+          <form id="cp-add-form" style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <label class="form-label">Key (UPPER_SNAKE_CASE)</label>
+              <input type="text" id="cp-key" class="form-control" placeholder="e.g. CORP_ACCOUNT" required />
+            </div>
+            <div>
+              <label class="form-label">Label</label>
+              <input type="text" id="cp-label" class="form-control" placeholder="e.g. Corporate Account" required />
+            </div>
+            <div>
+              <label class="form-label">Description</label>
+              <textarea id="cp-desc" class="form-control" rows="2" placeholder="e.g. Payments via corporate escrow account"></textarea>
+            </div>
+            <div style="text-align:right;margin-top:10px;">
+              <button type="submit" class="btn btn-primary">Create</button>
+            </div>
+          </form>
+        `,
+        saveLabel: "Create",
+        onSave: async (modalEl) => {
+          const form = modalEl.querySelector("#cp-add-form");
+          if (!form) return false;
+          const payload = {
+            key: form.querySelector("#cp-key")?.value?.trim().toUpperCase(),
+            label: form.querySelector("#cp-label")?.value?.trim(),
+            description: form.querySelector("#cp-desc")?.value?.trim(),
+          };
+          if (!payload.key || !payload.label) {
+            showToast("Key and label are required.", "error");
+            return false;
+          }
+          try {
+            const res = await apiPost("/api/v1/procurement/payment-types", payload);
+            if (res?.success) {
+              showToast(`Custom payment type "${payload.label}" created.`, "success");
+              customPaymentTypes = null; // force reload
+              await ensureActiveTabData();
+              return true;
+            } else {
+              showToast(res?.message || "Failed to create payment type.", "error");
+              return false;
+            }
+          } catch (err) {
+            showToast(err.message || "Failed to create payment type.", "error");
+            return false;
+          }
+        },
+      });
+    });
+  });
+
+  // Edit Custom Payment Type
+  document.querySelectorAll(".cp-edit-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const typeId = btn.dataset.id;
+      const type = customPaymentTypes.find((t) => String(t._id || t.key) === typeId);
+      if (!type) return;
+
+      openModal({
+        title: "Edit Custom Payment Type",
+        body: `
+          <form id="cp-edit-form" style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <label class="form-label">Label</label>
+              <input type="text" id="cp-edit-label" class="form-control" value="${type.label || ""}" required />
+            </div>
+            <div>
+              <label class="form-label">Description</label>
+              <textarea id="cp-edit-desc" class="form-control" rows="2">${type.description || ""}</textarea>
+            </div>
+            <div style="text-align:right;margin-top:10px;">
+              <button type="submit" class="btn btn-primary">Save</button>
+            </div>
+          </form>
+        `,
+        saveLabel: "Save",
+        onSave: async (modalEl) => {
+          const form = modalEl.querySelector("#cp-edit-form");
+          if (!form) return false;
+          const payload = {
+            label: form.querySelector("#cp-edit-label")?.value?.trim(),
+            description: form.querySelector("#cp-edit-desc")?.value?.trim(),
+          };
+          if (!payload.label) {
+            showToast("Label is required.", "error");
+            return false;
+          }
+          try {
+            const res = await apiPatch(`/api/v1/procurement/payment-types/${typeId}`, payload);
+            if (res?.success) {
+              showToast("Custom payment type updated.", "success");
+              customPaymentTypes = null; // force reload
+              await ensureActiveTabData();
+              return true;
+            } else {
+              showToast(res?.message || "Failed to update payment type.", "error");
+              return false;
+            }
+          } catch (err) {
+            showToast(err.message || "Failed to update payment type.", "error");
+            return false;
+          }
+        },
+      });
+    });
+  });
+
+  // Delete (Archive) Custom Payment Type
+  document.querySelectorAll(".cp-delete-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const typeId = btn.dataset.id;
+      openModal("Archive Custom Payment Type?", `
+        <p style="font-size:14px;line-height:1.6;color:var(--muted);margin:0 0 16px;">Archiving hides this payment type from procurement and AP workflows. It can be restored later.</p>
+      `, {
+        saveLabel: "Archive",
+        cancelLabel: "Cancel",
+        danger: true,
+        onSave: async () => {
+          try {
+            const res = await apiDelete(`/api/v1/procurement/payment-types/${typeId}`);
+            if (res?.success) {
+              showToast("Custom payment type archived.", "success");
+              customPaymentTypes = null; // force reload
+              await ensureActiveTabData();
+            } else {
+              showToast(res?.message || "Failed to archive payment type.", "error");
+            }
+          } catch (err) {
+            showToast(err.message || "Failed to archive payment type.", "error");
+          }
+        },
+      });
+    });
+  });
+
+  // ── Fallback Suppliers (F145) Handlers ───────────────────────────────────
+
+  // Add Fallback Supplier
+  document.querySelectorAll(".fs-add-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const cafeId = btn.dataset.cafeId;
+      const vendorOptions = (liveVendors || [])
+        .filter((v) => v.status === "ACTIVE")
+        .map((v) => `<option value="${v.vendorId}">${escapeHtml(v.name)} (${v.vendorId})</option>`)
+        .join("");
+
+      openModal({
+        title: "Add Cross-Outlet Fallback Supplier",
+        body: `
+          <form id="fs-add-form" style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <label class="form-label">Primary Vendor</label>
+              <select id="fs-primary-vendor" class="form-control" required>
+                ${vendorOptions}
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Café</label>
+              <input type="text" id="fs-cafe-id" class="form-control" value="${escapeHtml(cafeId || "")}" placeholder="e.g. ZC-0001" required />
+            </div>
+            <div>
+              <label class="form-label">Fallback Vendor</label>
+              <select id="fs-fallback-vendor" class="form-control" required>
+                ${vendorOptions}
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Reason</label>
+              <input type="text" id="fs-reason" class="form-control" placeholder="e.g. Primary supplier capacity constraints" />
+            </div>
+            <div style="text-align:right;margin-top:10px;">
+              <button type="submit" class="btn btn-primary">Create</button>
+            </div>
+          </form>
+        `,
+        saveLabel: "Create",
+        onSave: async (modalEl) => {
+          const form = modalEl.querySelector("#fs-add-form");
+          if (!form) return false;
+          const payload = {
+            primaryVendorId: form.querySelector("#fs-primary-vendor")?.value,
+            cafeId: form.querySelector("#fs-cafe-id")?.value?.trim().toUpperCase(),
+            fallbackVendorId: form.querySelector("#fs-fallback-vendor")?.value,
+            fallbackReason: form.querySelector("#fs-reason")?.value?.trim(),
+          };
+          if (!payload.primaryVendorId || !payload.cafeId || !payload.fallbackVendorId) {
+            showToast("All fields except reason are required.", "error");
+            return false;
+          }
+          if (payload.primaryVendorId === payload.fallbackVendorId) {
+            showToast("Primary and fallback vendors must be different.", "error");
+            return false;
+          }
+          try {
+            const res = await apiPost("/api/v1/procurement/fallback-suppliers", payload);
+            if (res?.success) {
+              showToast("Fallback supplier configured.", "success");
+              fallbackSuppliers = null; // force reload
+              await ensureActiveTabData();
+              return true;
+            } else {
+              showToast(res?.message || "Failed to configure fallback supplier.", "error");
+              return false;
+            }
+          } catch (err) {
+            showToast(err.message || "Failed to configure fallback supplier.", "error");
+            return false;
+          }
+        },
+      });
+    });
+  });
+
+  // Delete (Archive) Fallback Supplier
+  document.querySelectorAll(".fs-delete-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const fallbackId = btn.dataset.id;
+      openModal({
+        title: "Archive Fallback Supplier?",
+        body: `<p style="font-size:14px;line-height:1.6;color:var(--muted);margin:0 0 16px;">This will remove the cross-outlet fallback configuration for this café/vendor pair.</p>`,
+        saveLabel: "Archive",
+        cancelLabel: "Cancel",
+        danger: true,
+        onSave: async () => {
+          try {
+            const res = await apiDelete(`/api/v1/procurement/fallback-suppliers/${fallbackId}`);
+            if (res?.success) {
+              showToast("Fallback supplier archived.", "success");
+              fallbackSuppliers = null; // force reload
+              await ensureActiveTabData();
+              return true;
+            } else {
+              showToast(res?.message || "Failed to archive fallback supplier.", "error");
+              return false;
+            }
+          } catch (err) {
+            showToast(err.message || "Failed to archive fallback supplier.", "error");
+            return false;
           }
         },
       });

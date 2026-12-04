@@ -8681,9 +8681,19 @@ async function renderSavedViewsSubtab(root, container) {
         const id = e.currentTarget.getAttribute('data-id');
         const isPdf = e.currentTarget.classList.contains('btn-pdf-saved-view');
         const format = isPdf ? 'PDF' : 'XLSX';
+        const ext = isPdf ? 'pdf' : 'xlsx';
         try {
-          const resManifest = await apiGet(`/reporting-productivity/custom-reports/${id}/export-manifest`);
-          showToast(`Saved view checked for ${format}. A downloadable file is not connected for saved views yet.`, 'info');
+          const apiPath = `/reporting-productivity/custom-reports/${id}/download?format=${format}`;
+          const blob = await apiBlob(apiPath);
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `saved-view-${id}.${ext}`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
+          showToast(`Saved view downloaded as ${format}.`, 'success');
         } catch (err) {
           showToast(err.message || 'Export error', 'error');
         }

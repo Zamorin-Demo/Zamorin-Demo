@@ -27,6 +27,8 @@ const {
   Vendor,
 } = require('../models/Vendor');
 
+const { CustomPaymentType } = require('../models/CustomPaymentType');
+
 const {
   GlobalInventoryItem,
 } = require('../models/GlobalInventoryItem');
@@ -5971,4 +5973,350 @@ module.exports = {
   _setPoLocksDisabled,
   commitWithRetry,
   executeTransactionWithRetry,
+  listCustomPaymentTypes,
+  createCustomPaymentType,
+  updateCustomPaymentType,
+  deleteCustomPaymentType,
+  listFallbackSuppliers,
+  createFallbackSupplier,
+  updateFallbackSupplier,
+  deleteFallbackSupplier,
 };
+
+// ── Custom Payment Types (F144) ─────────────────────────────────────────────
+
+/**
+ * GET /procurement/payment-types — List custom payment types for organisation.
+ */
+async function listCustomPaymentTypes(req, res) {
+  try {
+    const { organisationId } = req.auth;
+    const types = await CustomPaymentType.find({
+      organisationId,
+      isActive: true,
+    }).sort({ sortOrder: 1, createdAt: 1 }).lean();
+    return res.json({ success: true, types, count: types.length });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: 'INTERNAL_ERROR', message: err.message });
+  }
+}
+
+/**
+ * POST /procurement/payment-types — Create a custom payment type.
+ */
+async function createCustomPaymentType(req, res) {
+  try {
+    const { organisationId, userId } = req.auth;
+    const { key, label, description = '' } = req.body || {};
+
+    if (!key || !label) {
+      return res.status(400).json({
+        success: false,
+        error: 'VALIDATION_FAILED',
+        message: 'key and label are required.',
+      });
+    }
+
+    const existing = await CustomPaymentType.findOne({ organisationId, key });
+    if (existing) {
+      return res.status(409).json({
+        success: false,
+        error: 'DUPLICATE_KEY',
+        message: `A custom payment type with key '${key}' already exists.`,
+      });
+    }
+
+    const type = await CustomPaymentType.create({
+      organisationId,
+      key,
+      label,
+      description,
+      createdBy: userId,
+      updatedBy: userId,
+    });
+
+    return res.status(201).json({ success: true, type });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: 'INTERNAL_ERROR', message: err.message });
+  }
+}
+
+/**
+ * PATCH /procurement/payment-types/:typeId — Update a custom payment type.
+ */
+async function updateCustomPaymentType(req, res) {
+  try {
+    const { organisationId, userId } = req.auth;
+    const { typeId } = req.params;
+    const updates = req.body || {};
+
+    const type = await CustomPaymentType.findOne({ _id: typeId, organisationId });
+    if (!type) {
+      return res.status(404).json({
+        success: false,
+        error: 'NOT_FOUND',
+        message: 'Custom payment type not found.',
+      });
+    }
+
+    if (updates.key) {
+      updates.key = String(updates.key).trim().toUpperCase().replace(/[^A-Z0-9_]/g, '_');
+      const duplicate = await CustomPaymentType.findOne({
+        organisationId,
+        key: updates.key,
+        _id: { $ne: typeId },
+      });
+      if (duplicate) {
+        return res.status(409).json({
+          success: false,
+          error: 'DUPLICATE_KEY',
+          message: `A custom payment type with key '${updates.key}' already exists.`,
+        });
+      }
+    }
+
+    updates.updatedBy = userId;
+    const updated = await CustomPaymentType.findOneAndUpdate(
+      { _id: typeId, organisationId },
+      { $set: updates },
+      { new: true, runValidators: true }
+    ).lean();
+
+    return res.json({ success: true, type: updated });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: 'INTERNAL_ERROR', message: err.message });
+  }
+}
+
+/**
+ * DELETE /procurement/payment-types/:typeId — Archive a custom payment type.
+ */
+async function deleteCustomPaymentType(req, res) {
+  try {
+    const { organisationId } = req.auth;
+    const { typeId } = req.params;
+
+    const type = await CustomPaymentType.findOne({ _id: typeId, organisationId });
+    if (!type) {
+      return res.status(404).json({
+        success: false,
+        error: 'NOT_FOUND',
+        message: 'Custom payment type not found.',
+      });
+    }
+
+    await CustomPaymentType.findOneAndUpdate(
+      { _id: typeId, organisationId },
+      { $set: { isActive: false } }
+    );
+
+    return res.json({ success: true, message: 'Custom payment type archived.' });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: 'INTERNAL_ERROR', message: err.message });
+  }
+}
+
+// ── Cross-Outlet Fallback Supplier (F145) ───────────────────────────────────
+
+/**
+ * GET /procurement/fallback-suppliers — List fallback supplier configs for organisation.
+ */
+async function listFallbackSuppliers(req, res) {
+  try {
+    const { organisationId } = req.auth;
+    const vendors = await Vendor.find({
+      organisationId,
+      'crossOutletFallback.isActive': true,
+    }).lean();
+
+    const fallbacks = [];
+    for (const v of vendors) {
+      for (const fb of (v.crossOutletFallback || [])) {
+        if (!fb.isActive) continue;
+        fallbacks.push({
+          fallbackId: fb._id || `${v.vendorId}-${fb.cafeId}`,
+          primaryVendorId: v.vendorId,
+          primaryVendorName: v.name,
+          cafeId: fb.cafeId,
+          fallbackVendorId: fb.fallbackVendorId,
+          fallbackReason: fb.fallbackReason || '',
+          isActive: fb.isActive,
+          createdBy: fb.createdBy,
+          createdAt: fb.createdAt,
+          updatedBy: fb.updatedBy,
+          updatedAt: fb.updatedAt,
+        });
+      }
+    }
+
+    return res.json({ success: true, fallbacks, count: fallbacks.length });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: 'INTERNAL_ERROR', message: err.message });
+  }
+}
+
+/**
+ * POST /procurement/fallback-suppliers — Create a fallback supplier config.
+ */
+async function createFallbackSupplier(req, res) {
+  try {
+    const { organisationId, userId } = req.auth;
+    const { primaryVendorId, cafeId, fallbackVendorId, fallbackReason = '' } = req.body || {};
+
+    if (!primaryVendorId || !cafeId || !fallbackVendorId) {
+      return res.status(400).json({
+        success: false,
+        error: 'VALIDATION_FAILED',
+        message: 'primaryVendorId, cafeId, and fallbackVendorId are required.',
+      });
+    }
+
+    const primaryVendor = await Vendor.findOne({ vendorId: primaryVendorId, organisationId });
+    if (!primaryVendor) {
+      return res.status(404).json({
+        success: false,
+        error: 'NOT_FOUND',
+        message: 'Primary vendor not found.',
+      });
+    }
+
+    const fallbackVendor = await Vendor.findOne({ vendorId: fallbackVendorId, organisationId });
+    if (!fallbackVendor) {
+      return res.status(404).json({
+        success: false,
+        error: 'NOT_FOUND',
+        message: 'Fallback vendor not found.',
+      });
+    }
+
+    if (String(primaryVendorId).toUpperCase() === String(fallbackVendorId).toUpperCase()) {
+      return res.status(400).json({
+        success: false,
+        error: 'VALIDATION_FAILED',
+        message: 'Primary and fallback vendor must be different.',
+      });
+    }
+
+    // Check for duplicate cafe+primary combination
+    const existing = primaryVendor.crossOutletFallback?.find(
+      (fb) => String(fb.cafeId).toUpperCase() === String(cafeId).toUpperCase() && fb.isActive
+    );
+    if (existing) {
+      return res.status(409).json({
+        success: false,
+        error: 'DUPLICATE_ENTRY',
+        message: `An active fallback already exists for cafe ${cafeId} under vendor ${primaryVendorId}.`,
+      });
+    }
+
+    primaryVendor.crossOutletFallback.push({
+      cafeId: String(cafeId).toUpperCase(),
+      fallbackVendorId: String(fallbackVendorId).toUpperCase(),
+      fallbackReason,
+      isActive: true,
+      createdBy: userId,
+      createdAt: new Date(),
+      updatedBy: userId,
+      updatedAt: new Date(),
+    });
+
+    await primaryVendor.save();
+
+    return res.status(201).json({
+      success: true,
+      fallback: primaryVendor.crossOutletFallback[primaryVendor.crossOutletFallback.length - 1],
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: 'INTERNAL_ERROR', message: err.message });
+  }
+}
+
+/**
+ * PATCH /procurement/fallback-suppliers/:fallbackId — Update a fallback supplier config.
+ * fallbackId format: VENDORID-CAFEID
+ */
+async function updateFallbackSupplier(req, res) {
+  try {
+    const { organisationId, userId } = req.auth;
+    const { fallbackId } = req.params;
+    const { fallbackVendorId, fallbackReason, isActive } = req.body || {};
+
+    const [primaryVendorId, cafeId] = String(fallbackId).split('-');
+
+    const vendor = await Vendor.findOne({ vendorId: primaryVendorId, organisationId });
+    if (!vendor) {
+      return res.status(404).json({
+        success: false,
+        error: 'NOT_FOUND',
+        message: 'Primary vendor not found.',
+      });
+    }
+
+    const fbIndex = vendor.crossOutletFallback?.findIndex(
+      (fb) => String(fb.cafeId).toUpperCase() === String(cafeId).toUpperCase()
+    );
+    if (fbIndex === -1 || !vendor.crossOutletFallback[fbIndex]) {
+      return res.status(404).json({
+        success: false,
+        error: 'NOT_FOUND',
+        message: 'Fallback supplier config not found.',
+      });
+    }
+
+    const fb = vendor.crossOutletFallback[fbIndex];
+
+    if (fallbackVendorId) {
+      const fallbackVendor = await Vendor.findOne({ vendorId: fallbackVendorId, organisationId });
+      if (!fallbackVendor) {
+        return res.status(404).json({
+          success: false,
+          error: 'NOT_FOUND',
+          message: 'Fallback vendor not found.',
+        });
+      }
+      fb.fallbackVendorId = String(fallbackVendorId).toUpperCase();
+    }
+
+    if (fallbackReason !== undefined) fb.fallbackReason = fallbackReason;
+    if (isActive !== undefined) fb.isActive = Boolean(isActive);
+    fb.updatedBy = userId;
+    fb.updatedAt = new Date();
+
+    await vendor.save();
+
+    return res.json({ success: true, fallback: fb });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: 'INTERNAL_ERROR', message: err.message });
+  }
+}
+
+/**
+ * DELETE /procurement/fallback-suppliers/:fallbackId — Archive a fallback supplier config.
+ */
+async function deleteFallbackSupplier(req, res) {
+  try {
+    const { organisationId } = req.auth;
+    const { fallbackId } = req.params;
+
+    const [primaryVendorId, cafeId] = String(fallbackId).split('-');
+
+    const vendor = await Vendor.findOne({ vendorId: primaryVendorId, organisationId });
+    if (!vendor) {
+      return res.status(404).json({
+        success: false,
+        error: 'NOT_FOUND',
+        message: 'Primary vendor not found.',
+      });
+    }
+
+    vendor.crossOutletFallback = (vendor.crossOutletFallback || []).filter(
+      (fb) => !(String(fb.cafeId).toUpperCase() === String(cafeId).toUpperCase() && fb.isActive)
+    );
+
+    await vendor.save();
+
+    return res.json({ success: true, message: 'Fallback supplier archived.' });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: 'INTERNAL_ERROR', message: err.message });
+  }
+}

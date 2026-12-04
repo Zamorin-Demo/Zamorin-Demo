@@ -736,6 +736,7 @@ async function publicSubmitDirectOrderHandler(req, res, next) {
       fulfilmentMode,
       customer,
       lineItems,
+      items, // alias accepted from captain app / POS frontend
       paymentMethod,
       paymentReference,
       idempotencyKey,
@@ -747,6 +748,7 @@ async function publicSubmitDirectOrderHandler(req, res, next) {
       fulfilmentMode,
       customer,
       lineItems,
+      items,
       paymentMethod,
       paymentReference,
       idempotencyKey,

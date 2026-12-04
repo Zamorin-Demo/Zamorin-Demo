@@ -144,6 +144,7 @@ class DirectOrderingService {
     fulfilmentMode = 'TAKEAWAY',
     customer = {},
     lineItems,
+    items, // alias accepted from captain app / POS frontend
     paymentMethod = 'CASH',
     paymentReference = '',
     idempotencyKey = null,
@@ -152,10 +153,16 @@ class DirectOrderingService {
     if (!cafeId) {
       throw new ApiError(400, 'CAFE_ID_REQUIRED', 'cafeId is required.');
     }
-    if (!Array.isArray(lineItems) || lineItems.length === 0) {
+
+    // Accept both 'lineItems' (canonical) and 'items' (captain app / POS frontend)
+    const normalizedLineItems = Array.isArray(lineItems) ? lineItems : (Array.isArray(items) ? items : []);
+
+    if (!normalizedLineItems.length) {
       throw new ApiError(400, 'LINE_ITEMS_REQUIRED', 'At least one line item is required.');
     }
-    if (!customer.name || !customer.phone) {
+
+    // Customer info is required for delivery/takeaway; optional for dine-in (captain app)
+    if (fulfilmentMode !== 'DINE_IN' && (!customer.name || !customer.phone)) {
       throw new ApiError(400, 'CUSTOMER_INFO_REQUIRED', 'Customer name and phone number are required.');
     }
 
@@ -192,7 +199,7 @@ class DirectOrderingService {
     const minOrderPaisa = channelConfig?.directWeb?.minimumOrderPaisa || 0;
 
     // Load authoritative menu items
-    const menuItemIds = lineItems.map((li) => String(li.menuItemId || '').trim().toUpperCase());
+    const menuItemIds = normalizedLineItems.map((li) => String(li.menuItemId || '').trim().toUpperCase());
     const dbMenuItems = await MenuItem.find({
       organisationId,
       menuItemId: { $in: menuItemIds },
@@ -214,8 +221,8 @@ class DirectOrderingService {
     let subtotalPaisa = 0;
     let taxPaisa = 0;
 
-    for (const clientItem of lineItems) {
-      const mId = String(clientItem.menuItemId || '').trim().toUpperCase();
+    for (const clientItem of normalizedLineItems) {
+      const mId = String(clientItem.menuItemId || clientItem.itemId || '').trim().toUpperCase();
       const menuItem = itemsMap.get(mId);
       if (!menuItem) {
         throw new ApiError(400, 'ITEM_NOT_FOUND', `Item ${mId} is unavailable.`);
@@ -316,8 +323,8 @@ class DirectOrderingService {
       channel: 'DIRECT_WEB',
       fulfilmentMode,
       customer: {
-        name: String(customer.name).trim(),
-        phone: String(customer.phone).replace(/[^0-9]/g, ''),
+        name: String(customer.name || 'Walk-in Customer').trim(),
+        phone: String(customer.phone || '').replace(/[^0-9]/g, ''),
         email: String(customer.email || '').trim(),
         deliveryAddress: String(customer.deliveryAddress || '').trim(),
       },

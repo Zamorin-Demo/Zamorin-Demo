@@ -180,6 +180,22 @@ export function renderWaiterCaptainApp(subroute) {
 }
 
 export async function wireWaiterCaptainApp(root, subroute) {
+  // Resolve a valid cafeId before loading tables and menu.
+  // When launched from "#captain" (no subroute), captainCafeId is empty,
+  // so both loadFloorTables and loadCaptainMenu would call APIs with an
+  // empty cafeId and return nothing. Fall back to the first available cafe.
+  if (!captainCafeId) {
+    try {
+      const cafesRes = await apiGet("/api/v1/cafes");
+      const cafes = cafesRes?.data?.cafes || cafesRes?.data || [];
+      if (cafes.length > 0) {
+        captainCafeId = cafes[0].cafeId || cafes[0].id || "";
+      }
+    } catch {
+      // Fall through — loaders will show their own error toasts.
+    }
+  }
+
   await loadFloorTables(root);
   await loadCaptainMenu(root);
 

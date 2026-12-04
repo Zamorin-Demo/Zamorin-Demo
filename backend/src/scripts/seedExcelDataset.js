@@ -168,6 +168,13 @@ function addDays(dateString, days) {
   return base.toISOString().slice(0, 10);
 }
 
+function mondayOf(dateString) {
+  const base = new Date(`${dateString}T00:00:00Z`);
+  const day = base.getUTCDay();
+  base.setUTCDate(base.getUTCDate() + (day === 0 ? -6 : 1 - day));
+  return base.toISOString().slice(0, 10);
+}
+
 function paise(amount) {
   return Math.round(Number(amount || 0) * 100);
 }
@@ -291,6 +298,10 @@ async function forceDeleteExcelData(organisationId) {
   await StoreDayAudit.deleteMany({
     organisationId,
     storeDayId: { $regex: `^SDA-${CAFE_MAP.CALICUT.replace(/-/g, '')}-` },
+  });
+  await ShiftRoster.deleteMany({
+    organisationId,
+    rosterId: { $regex: `^RST-${CAFE_MAP.CALICUT}-` },
   });
 }
 
@@ -1237,6 +1248,10 @@ async function seedAttendance(dataset, { organisationId, masterUserId, logger })
   if (created) logger.log(`[excel-seed] attendance records created: ${created}`);
 }
 
+function shiftIdFor(start, end) {
+  return `SHIFT-${String(start).replace(/:/g, '')}-${String(end).replace(/:/g, '')}`;
+}
+
 async function seedShifts(dataset, { organisationId, masterUserId, logger }) {
   const templates = new Map();
   for (const row of dataset.attendance) {
@@ -1245,7 +1260,7 @@ async function seedShifts(dataset, { organisationId, masterUserId, logger }) {
   }
 
   for (const [key, row] of templates.entries()) {
-    const shiftId = `SHIFT-${key.replace(':', '').replace('-', '')}`;
+    const shiftId = shiftIdFor(row.scheduledStart, row.scheduledEnd);
     const cafeId = EMPLOYEE_CAFE[row.employeeId] || CAFE_MAP.CALICUT;
     await createIfMissing(Shift, { organisationId, shiftId }, {
       shiftId,
@@ -1261,27 +1276,45 @@ async function seedShifts(dataset, { organisationId, masterUserId, logger }) {
     });
   }
 
-  const rosterId = `RST-${CAFE_MAP.CALICUT}-${dateKey(dataset.targetBusinessDate)}`;
-  await createIfMissing(ShiftRoster, { organisationId, rosterId }, {
-    rosterId,
-    organisationId,
-    cafeId: CAFE_MAP.CALICUT,
-    weekStartDate: dataset.targetBusinessDate,
-    status: 'PUBLISHED',
-    assignments: dataset.attendance.map((row) => ({
-      userId: toUserId(row.employeeId),
-      date: dataset.targetBusinessDate,
-      shiftTemplateId: `SHIFT-${row.scheduledStart.replace(':', '')}-${row.scheduledEnd.replace(':', '')}`,
-      shiftName: row.scheduledShift,
-      startTime: row.scheduledStart,
-      endTime: row.scheduledEnd,
-      breakMinutes: 30,
-      assignedRole: row.designation,
-    })),
-    publishedByUserId: masterUserId,
-    publishedAt: timeOnDate(dataset.targetBusinessDate, '06:30:00'),
-    createdByUserId: masterUserId,
-  });
+  // ShiftRoster is keyed to the Monday of the business week, but the
+  // assignments belong to one business date. Upsert the day's slice so a
+  // re-base onto another day in the same week replaces rather than appends.
+  const weekStartDate = mondayOf(dataset.targetBusinessDate);
+  const rosterId = `RST-${CAFE_MAP.CALICUT}-${dateKey(weekStartDate)}`;
+  const assignments = dataset.attendance.map((row) => ({
+    userId: toUserId(row.employeeId),
+    date: dataset.targetBusinessDate,
+    shiftTemplateId: shiftIdFor(row.scheduledStart, row.scheduledEnd),
+    shiftName: row.scheduledShift,
+    startTime: row.scheduledStart,
+    endTime: row.scheduledEnd,
+    breakMinutes: 30,
+    assignedRole: row.designation,
+  }));
+
+  const roster = await ShiftRoster.findOne({ organisationId, rosterId });
+  if (!roster) {
+    await ShiftRoster.create({
+      rosterId,
+      organisationId,
+      cafeId: CAFE_MAP.CALICUT,
+      weekStartDate,
+      status: 'PUBLISHED',
+      assignments,
+      publishedByUserId: masterUserId,
+      publishedAt: timeOnDate(dataset.targetBusinessDate, '06:30:00'),
+      createdByUserId: masterUserId,
+    });
+  } else {
+    roster.assignments = [
+      ...(roster.assignments || []).filter((entry) => entry.date !== dataset.targetBusinessDate),
+      ...assignments,
+    ];
+    roster.status = 'PUBLISHED';
+    roster.publishedByUserId = masterUserId;
+    roster.publishedAt = timeOnDate(dataset.targetBusinessDate, '06:30:00');
+    await roster.save();
+  }
   logger.log('[excel-seed] shift templates and roster seeded');
 }
 
@@ -1399,6 +1432,9 @@ async function seedExcelDataset(options = {}) {
 
   if (anchor && !refresh) {
     logger.log('[excel-seed] dataset already present for this business date — skipping');
+    // The roster is cheap and week-keyed, so keep it aligned even when the
+    // rest of the day's dataset is already present.
+    await seedShifts(dataset, { organisationId, masterUserId, logger });
     return { skipped: true, targetBusinessDate: dataset.targetBusinessDate };
   }
 

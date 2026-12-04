@@ -698,18 +698,103 @@ function calculateShiftHours(shiftStr) {
   return Math.round(((endMinutes - startMinutes) / 60) * 10) / 10;
 }
 
+// Backend-published rosters are keyed by the Monday of the ISO week.
+function rosterWeekStart(offset = 0) {
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  const day = d.getDay(); // 0 = Sunday
+  d.setDate(d.getDate() + (day === 0 ? -6 : 1 - day) + offset * 7);
+  return d;
+}
+
+function isoDateOnly(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function activeRosterCafeId() {
+  const role = state.role || state.user?.role || ROLES.MASTER;
+  if (role === ROLES.CAFE_ADMIN) {
+    return state.user?.assignedCafeIds?.[0] || state.currentCafeId || "";
+  }
+  return selectedRosterCafe || state.currentCafeId || cachedCafes[0]?.cafeId || cachedCafes[0]?.code || "";
+}
+
+let employeeNameMap = null;
+let rosterLoadState = { key: "", inFlight: false };
+
+async function loadEmployeeNameMap() {
+  if (employeeNameMap) return employeeNameMap;
+  try {
+    const res = await apiGet("/employees?limit=200");
+    const rows = res?.data?.employees || res?.employees || [];
+    employeeNameMap = {};
+    rows.forEach((e) => {
+      if (!e?.userId) return;
+      employeeNameMap[String(e.userId).toUpperCase()] = {
+        name: e.name || e.preferredName || e.userId,
+        role: e.designation || e.department || "",
+      };
+    });
+  } catch (err) {
+    employeeNameMap = {};
+  }
+  return employeeNameMap;
+}
+
+// Hydrate the weekly grid from GET /attendance/roster so the roster view is
+// driven by persisted assignments instead of an empty in-memory placeholder.
+async function syncRosterWeek(root) {
+  const cafeId = activeRosterCafeId();
+  if (!cafeId) return;
+  const weekStartDate = isoDateOnly(rosterWeekStart(selectedRosterWeekOffset));
+  const key = `${cafeId}|${weekStartDate}`;
+  if (rosterLoadState.key === key || rosterLoadState.inFlight) return;
+  rosterLoadState.inFlight = true;
+  rosterLoadState.key = key;
+  try {
+    const [rosterRes, names] = await Promise.all([
+      apiGet(`/attendance/roster?cafeId=${encodeURIComponent(cafeId)}&weekStartDate=${weekStartDate}`),
+      loadEmployeeNameMap(),
+    ]);
+    const roster = rosterRes?.data?.roster || {};
+    const assignments = Array.isArray(roster.assignments) ? roster.assignments : [];
+    const dayKeys = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+    const rows = new Map();
+    assignments.forEach((a) => {
+      if (!a?.userId || !a?.date) return;
+      const dayIndex = new Date(`${a.date}T00:00:00Z`).getUTCDay();
+      const row = rows.get(a.userId) || {
+        id: a.userId,
+        name: names?.[a.userId]?.name || a.userId,
+        role: a.assignedRole || names?.[a.userId]?.role || "",
+        mon: "OFF", tue: "OFF", wed: "OFF", thu: "OFF", fri: "OFF", sat: "OFF", sun: "OFF",
+      };
+      row[dayKeys[dayIndex]] = `${a.startTime} - ${a.endTime}`;
+      if (a.assignedRole) row.role = a.assignedRole;
+      rows.set(a.userId, row);
+    });
+    cafeRosterSchedules[cafeId] = Array.from(rows.values());
+    rosterPublishedMap[cafeId] = String(roster.status || "").toUpperCase() === "PUBLISHED";
+    rerender(root);
+  } catch (err) {
+    console.warn("Roster load notice:", err);
+  } finally {
+    rosterLoadState.inFlight = false;
+  }
+}
+
 function renderRosterSubpanel() {
-  const activeCafeId = isCafeAdmin
-    ? (state.user?.assignedCafeIds?.[0] || state.currentCafeId || "")
-    : (selectedRosterCafe || state.currentCafeId || cachedCafes[0]?.cafeId || cachedCafes[0]?.code || "");
+  const activeCafeId = activeRosterCafeId();
   const cafeName = CAFE_NAMES[activeCafeId] || state.currentCafeName || (activeCafeId ? `Outlet ${activeCafeId}` : "Assigned Outlet");
-  const isPublished = rosterPublishedMap[activeCafeId] ?? true;
+  const isPublished = rosterPublishedMap[activeCafeId] ?? false;
 
   const staff = cafeRosterSchedules[activeCafeId] || Object.values(cafeRosterSchedules)[0] || [];
 
-  // Calculate week dates
-  const baseDate = new Date(2026, 7, 17); // Aug 17, 2026 (Monday)
-  baseDate.setDate(baseDate.getDate() + (selectedRosterWeekOffset * 7));
+  // Calculate week dates from the live clock (Monday-anchored).
+  const baseDate = rosterWeekStart(selectedRosterWeekOffset);
   const endDate = new Date(baseDate);
   endDate.setDate(endDate.getDate() + 6);
 
@@ -1916,6 +2001,10 @@ function rerender(root) {
 }
 
 function wireAttendanceSubpanelActions(root) {
+  if (activeSubTab === "roster") {
+    syncRosterWeek(root);
+  }
+
   // Clickable KPI filters
   root.querySelectorAll(".kpi-card-clickable").forEach((card) => {
     card.addEventListener("click", (e) => {
@@ -2057,6 +2146,7 @@ function wireAttendanceSubpanelActions(root) {
   if (rosterCafeSel) {
     rosterCafeSel.addEventListener("change", (e) => {
       selectedRosterCafe = e.target.value;
+      rosterLoadState.key = "";
       showToast(`Switched roster view to ${CAFE_NAMES[selectedRosterCafe] || selectedRosterCafe}`, "info");
       rerender(root);
     });
@@ -2065,16 +2155,19 @@ function wireAttendanceSubpanelActions(root) {
   // Week Navigation
   root.querySelector("#roster-prev-week-btn")?.addEventListener("click", () => {
     selectedRosterWeekOffset--;
+    rosterLoadState.key = "";
     rerender(root);
   });
 
   root.querySelector("#roster-today-btn")?.addEventListener("click", () => {
     selectedRosterWeekOffset = 0;
+    rosterLoadState.key = "";
     rerender(root);
   });
 
   root.querySelector("#roster-next-week-btn")?.addEventListener("click", () => {
     selectedRosterWeekOffset++;
+    rosterLoadState.key = "";
     rerender(root);
   });
 

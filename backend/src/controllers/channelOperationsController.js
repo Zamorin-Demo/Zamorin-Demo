@@ -740,7 +740,7 @@ async function publicSubmitDirectOrderHandler(req, res, next) {
       paymentMethod,
       paymentReference,
       idempotencyKey,
-      organisationId = 'ORG-ZAMORIN',
+      organisationId = req.auth?.organisationId || 'ZAMORIN',
     } = req.body || {};
 
     const order = await DirectOrderingService.submitDirectWebOrder({

@@ -148,7 +148,7 @@ class DirectOrderingService {
     paymentMethod = 'CASH',
     paymentReference = '',
     idempotencyKey = null,
-    organisationId = 'ORG-ZAMORIN',
+    organisationId = 'ZAMORIN',
   }) {
     if (!cafeId) {
       throw new ApiError(400, 'CAFE_ID_REQUIRED', 'cafeId is required.');

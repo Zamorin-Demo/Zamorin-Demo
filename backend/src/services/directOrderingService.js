@@ -199,7 +199,7 @@ class DirectOrderingService {
     const minOrderPaisa = channelConfig?.directWeb?.minimumOrderPaisa || 0;
 
     // Load authoritative menu items
-    const menuItemIds = normalizedLineItems.map((li) => String(li.menuItemId || '').trim().toUpperCase());
+    const menuItemIds = normalizedLineItems.map((li) => String(li.menuItemId || li.itemId || '').trim().toUpperCase());
     const dbMenuItems = await MenuItem.find({
       organisationId,
       menuItemId: { $in: menuItemIds },

@@ -14,7 +14,8 @@
     "purge": "node src/scripts/purgeDummyData.js",
     "check": "node src/scripts/checkAllJavaScript.js",
     "check:server": "node --check src/server.js",
-    "check:deploy": "node src/scripts/verifyDeploymentConfig.js"
+    "check:deploy": "node src/scripts/verifyDeploymentConfig.js",
+    "seed:draft": "node src/scripts/seedDraftDataset.js"
   },
   "keywords": [],
   "author": "",

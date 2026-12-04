@@ -55,3 +55,87 @@ Override the workbook directory with `SEED_EXCEL_DIR` if the sources move.
   printed total).
 - Attendance, shift templates/roster, till reconciliation and cash transactions.
 - A finance store-day audit carrying the executive KPI totals for the day.
+
+---
+
+# Draft data + client correction loop
+
+The seven workbooks cover one operating day. They do **not** contain vendors,
+customers or assets, so those screens would be empty. Instead of asking the
+client to export them, we generate a realistic draft and ask them to correct it.
+
+## What is generated
+
+| Domain | Rows | Notes |
+| --- | --- | --- |
+| Vendors | 8 | Typical Kerala café supply categories (coffee, dairy, packaging, spice, cleaning, equipment, bakery, POS). |
+| Customers | 120 | Masked phone numbers, tiered by spend, last visit within 75 days. |
+| Assets | 32 | 16 equipment types per outlet (`ZC-0001`, `ZC-0002`). |
+
+Generation is deterministic (`mulberry32`), so re-running produces the same
+values and a corrected workbook can be diffed against the original.
+
+Every generated row is stamped with:
+
+```js
+dataProvenance: 'GENERATED'
+reviewStatus: 'DRAFT'
+draftSeed: 'DRAFT-<businessDate>'
+```
+
+`Vendor`, `Customer` and `Asset` all declare these fields; existing records
+default to `CLIENT` / `CONFIRMED`, so real data is never mistaken for a draft.
+
+## Enable
+
+`SEED_DRAFT_DATASET=true`, or automatically when `SEED_DEMO_DATA=true`
+(opt out with `SEED_DRAFT_DATASET=false`). The seed runs at the end of
+`runSeed()`.
+
+## Correction Pack
+
+```bash
+cd backend
+npm run seed:draft -- --export=./review/Zamorin_Draft_Correction_Pack.xlsx
+```
+
+The workbook has four tabs:
+
+- `READ ME` — what the pack is, how to review, unit/date rules, what we assumed.
+- `Vendors`, `Customers`, `Assets` — one row per record with an `OK?` dropdown
+  (`OK` / `WRONG`) and a `note` column.
+
+The client picks `OK` for correct rows, edits only the wrong cells, deletes rows
+that should not exist, and returns the file.
+
+## Apply a returned pack
+
+```bash
+npm run seed:draft -- --apply=./review/returned.xlsx
+```
+
+For each row it compares the workbook against the database and:
+
+| Input | Result |
+| --- | --- |
+| Cells changed | Row updated, `dataProvenance: 'CLIENT_CORRECTED'`, `reviewStatus: 'CONFIRMED'` |
+| `OK?` = `OK`, no changes | `reviewStatus: 'CONFIRMED'` (provenance unchanged) |
+| `OK?` = `WRONG`, no changes | Recorded as `FLAGGED_WITHOUT_VALUE` in the review log |
+| Row deleted | Left untouched (deletions are applied manually after review) |
+
+A `<file>.review.json` audit log is written next to the returned workbook.
+
+Dates are compared at day resolution so re-importing a pack never shifts the
+stored time-of-day. Amounts travel as INR in the sheet and are stored in paise.
+
+## Never overwritten
+
+`upsertDomain` skips any row whose `reviewStatus` is `CONFIRMED` or whose
+`dataProvenance` is `CLIENT_CORRECTED`, so a daily re-base cannot undo a client
+correction.
+
+## Deliberately not generated
+
+Payroll net pay, PF/ESI/TDS, bank balances, GST return figures, licence numbers
+and statutory IDs stay empty until the client supplies them. A wrong price is a
+demo bug; a wrong statutory filing looks like a compliance failure.

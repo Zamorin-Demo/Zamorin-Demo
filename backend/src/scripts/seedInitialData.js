@@ -1623,6 +1623,23 @@ async function runSeed() {
       });
       console.log('[INIT] Excel demo dataset:', JSON.stringify(result));
     }
+
+    // Provisional master data (vendors, customers, assets) so the remaining
+    // screens have realistic content to review. Every row is flagged
+    // GENERATED/DRAFT and can be corrected with the Correction Pack.
+    const seedDraftData =
+      process.env.SEED_DRAFT_DATASET === 'true' ||
+      (process.env.SEED_DEMO_DATA === 'true' && process.env.SEED_DRAFT_DATASET !== 'false');
+
+    if (seedDraftData) {
+      const { seedDraftDataset: importDraftDataset } = require('./seedDraftDataset');
+      const draft = await importDraftDataset({
+        organisationId,
+        masterUserId: master.userId,
+        exportPath: process.env.SEED_DRAFT_EXPORT_PATH || undefined,
+      });
+      console.log('[INIT] Draft demo dataset:', JSON.stringify(draft.counts));
+    }
   } finally {
     await disconnectDatabase();
   }

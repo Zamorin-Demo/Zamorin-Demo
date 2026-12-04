@@ -77,7 +77,9 @@ html, body {
   --color-accent-amber: var(--warn);
   --border-color: var(--line);
   --border-subtle: var(--line);
+  --bg-surface: var(--surface);
   --bg-surface-2: var(--surface-2);
+  --surface-card: var(--surface);
   --text-primary: var(--ink);
   --text-secondary: var(--mute);
   --text-muted: var(--faint);
@@ -114,7 +116,9 @@ html, body {
   --color-accent-amber: var(--warn);
   --border-color: var(--line);
   --border-subtle: var(--line);
+  --bg-surface: var(--surface);
   --bg-surface-2: var(--surface-2);
+  --surface-card: var(--surface);
   --text-primary: var(--ink);
   --text-secondary: var(--mute);
   --text-muted: var(--faint);
@@ -151,7 +155,9 @@ html, body {
   --color-accent-amber: var(--warn);
   --border-color: var(--line);
   --border-subtle: var(--line);
+  --bg-surface: var(--surface);
   --bg-surface-2: var(--surface-2);
+  --surface-card: var(--surface);
   --text-primary: var(--ink);
   --text-secondary: var(--mute);
   --text-muted: var(--faint);
@@ -188,7 +194,9 @@ html, body {
   --color-accent-amber: var(--warn);
   --border-color: var(--line);
   --border-subtle: var(--line);
+  --bg-surface: var(--surface);
   --bg-surface-2: var(--surface-2);
+  --surface-card: var(--surface);
   --text-primary: var(--ink);
   --text-secondary: var(--mute);
   --text-muted: var(--faint);
@@ -225,7 +233,9 @@ html, body {
   --color-accent-amber: var(--warn);
   --border-color: var(--line);
   --border-subtle: var(--line);
+  --bg-surface: var(--surface);
   --bg-surface-2: var(--surface-2);
+  --surface-card: var(--surface);
   --text-primary: var(--ink);
   --text-secondary: var(--mute);
   --text-muted: var(--faint);
@@ -262,7 +272,9 @@ html, body {
   --color-accent-amber: var(--warn);
   --border-color: var(--line);
   --border-subtle: var(--line);
+  --bg-surface: var(--surface);
   --bg-surface-2: var(--surface-2);
+  --surface-card: var(--surface);
   --text-primary: var(--ink);
   --text-secondary: var(--mute);
   --text-muted: var(--faint);

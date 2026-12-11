@@ -1,0 +1,52 @@
+{
+  "compilerOptions": {
+    // Incremental type-checking for plain JS files.
+    // checkJs is OFF by default — add "// @ts-check" to individual files
+    // you want to type-check, one at a time.
+    "checkJs": false,
+    "noEmit": true,
+    "allowJs": true,
+
+    // Target language
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+
+    // Module system (backend is CommonJS; frontend is ESM via browser)
+    "module": "CommonJS",
+
+    // Start lenient — tighten incrementally as files are cleaned up
+    "strict": false,
+
+    // Skip type checking of declaration files
+    "skipLibCheck": true,
+
+    // Don't fail on implicit any for now; enable per-file later
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+    "strictFunctionTypes": false,
+
+    // Helpful diagnostics
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+
+    // Type acquisition for Node (from @types/node already in backend devDeps)
+    "types": ["node"]
+  },
+
+  // Start with only the backend entry point. Add more files/directories
+  // to this list incrementally as you clean them up.
+  "include": [
+    "backend/src/server.js"
+  ],
+
+  "exclude": [
+    "node_modules",
+    "backend/node_modules",
+    "frontend/node_modules",
+    "uploads",
+    "backups",
+    ".git",
+    "dist"
+  ]
+}

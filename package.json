@@ -15,6 +15,8 @@
     "test:frontend": "node frontend/verifyRouterImports.mjs && node scripts/verify_all.js",
     "check": "npm --prefix backend run check && node frontend/verifyRouterImports.mjs",
     "seed": "npm --prefix backend run seed",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
     "verify": "node scripts/master_system_verification.mjs",
     "sbom": "node scripts/generate_sbom.mjs",
     "audit:deps": "node scripts/audit_dependencies.mjs",
@@ -42,7 +44,12 @@
   "author": "Zamorin Cafe Operations Engineering",
   "license": "UNLICENSED",
   "devDependencies": {
-    "puppeteer-core": "^25.9.0"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "puppeteer-core": "^25.9.0",
+    "typescript": "^7.0.2"
   },
   "engines": {
     "node": ">=22.12.0 <25.0.0",

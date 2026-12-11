@@ -12,7 +12,7 @@ import { ROLES } from "../../navigation.js";
 import { navigate } from "../../router.js";
 import { openAttendanceEvidenceViewer } from "./attendanceEvidenceViewer.js";
 import { generateQrSvg } from "../../utils/qrCodeGen.js";
-import { renderAttendanceQrScannerPage, wireAttendanceQrScannerPage, cleanupAttendanceQrScannerPage } from "../../pages/attendanceQrScannerPage.js";
+import { renderAttendanceQrScannerPage, wireAttendanceQrScannerPage, cleanupAttendanceQrScannerPage } from "../../pages/people/attendanceQrScannerPage.js";
 
 let activeSubTab = "overview"; // 'overview' | 'live' | 'roster' | 'calendar360' | 'exceptions' | 'policies' | 'closure' | 'analytics'
 let liveFilterStatus = "ALL"; // 'ALL' | 'NEEDS_ATTENTION' | 'PRESENT' | 'LATE' | 'MISSING_PUNCH' | 'ABSENT' | 'ON_LEAVE' | 'OVERTIME'

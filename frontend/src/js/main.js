@@ -54,7 +54,7 @@ import {
   showGlassAlert,
   abortActivePasskeyRequests,
 } from "./pages/login2.js?v=3.5.0";
-import { mountPublicCafeGateway } from "./pages/cafeGatewayPage.js";
+import { mountPublicCafeGateway } from "./pages/terminal/cafeGatewayPage.js";
 import "./responsiveAuditor.js";
 
 // =============================================================================

@@ -9,7 +9,7 @@ import { state, setState } from "./state.js";
 import { navigate } from "./router.js";
 import { forRole, unreadCount, markRead, markAllRead } from "./notifications.js";
 import { apiGet, apiPost, clearAllAuthTokens, clearApiCacheAndInFlight } from "./apiClient.js";
-import { setSettingsActiveSection } from "./pages/settingsShared.js";
+import { setSettingsActiveSection } from "./pages/admin/settingsShared.js";
 import { debounce } from "./utils/debounce.js";
 
 const ROLE_LABELS = {

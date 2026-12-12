@@ -3212,7 +3212,7 @@ function openReceiptModal(bill, isReprint = false) {
       </div>
     `,
     cancelLabel: "Close",
-    saveLabel: null,
+    saveLabel: "",
   });
 
   // Attach interactive button listeners & width toggle

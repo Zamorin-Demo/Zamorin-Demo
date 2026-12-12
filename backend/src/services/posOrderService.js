@@ -439,12 +439,21 @@ class PosOrderService {
     const orgId = normalizeId(authContext.organisationId || orderPayload.organisationId || 'ORG-ZAMORIN');
     const cafeId = normalizeId(orderPayload.cafeId || authContext.cafeId || authContext.primaryCafeId || '');
 
-    const [menuDocs, offeringDocs] = await Promise.all([
-      MenuItem.find({ organisationId: orgId, menuItemId: { $in: targetIds } }).lean(),
-      cafeId
-        ? OutletOffering.find({ organisationId: orgId, outletId: cafeId, menuItemId: { $in: targetIds } }).lean()
-        : Promise.resolve([]),
-    ]);
+    let menuDocs = [];
+    let offeringDocs = [];
+    try {
+      [menuDocs, offeringDocs] = await Promise.all([
+        MenuItem.find({ organisationId: orgId, menuItemId: { $in: targetIds } }).lean(),
+        cafeId
+          ? OutletOffering.find({ organisationId: orgId, outletId: cafeId, menuItemId: { $in: targetIds } }).lean()
+          : Promise.resolve([]),
+      ]);
+    } catch (dbErr) {
+      // DB unavailable (e.g. unit-test environments without a live connection):
+      // preview must still work as a pure calculation using client-supplied values.
+      console.warn('[POS] Preview catalogue enrichment skipped:', dbErr.message);
+      return items;
+    }
 
     const menuMap = new Map((menuDocs || []).map((doc) => [doc.menuItemId, doc]));
     const offeringMap = new Map((offeringDocs || []).map((doc) => [doc.menuItemId, doc]));

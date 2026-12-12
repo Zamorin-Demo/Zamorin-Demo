@@ -24,6 +24,7 @@ import { startPosPhase3 } from "./utils/posPhase3.js";
 import { installAlertShim } from "./utils/dialogs.js";
 import { NAVIGATION, ROLES, isRouteAllowed } from "./navigation.js";
 import { renderShell, navigate } from "./router.js";
+import { loadCafesForSelector } from "./components.js";
 import {
   apiGet,
   apiPost,
@@ -930,6 +931,7 @@ async function boot() {
         window.history.replaceState(null, "", `/#${state.route || "dashboard"}`);
       }
     }
+    await loadCafesForSelector();
     renderShell();
     registerServiceWorker().catch(() => {});
     return;
@@ -1019,6 +1021,7 @@ async function boot() {
           window.history.replaceState(null, "", `/#${urlHash || state.route || "dashboard"}`);
         }
       }
+      await loadCafesForSelector();
       renderShell();
       registerServiceWorker().catch(() => {});
       return;

@@ -12,6 +12,24 @@ import { apiGet, apiPost, clearAllAuthTokens, clearApiCacheAndInFlight } from ".
 import { setSettingsActiveSection } from "./pages/admin/settingsShared.js";
 import { debounce } from "./utils/debounce.js";
 
+/**
+ * Load the organisation's cafes from the backend and store them in app state
+ * so the global café selector dropdown can show individual outlets instead of
+ * only "All cafés (portfolio)".
+ */
+export async function loadCafesForSelector() {
+  try {
+    const res = await apiGet("/cafes");
+    const cafes = res?.data?.cafes || res?.cafes || (Array.isArray(res?.data) ? res.data : []) || [];
+    setState({ cafes });
+    return cafes;
+  } catch (e) {
+    console.warn("[POS] Failed to load cafes for selector:", e.message);
+    setState({ cafes: [] });
+    return [];
+  }
+}
+
 const ROLE_LABELS = {
   [ROLES.MASTER]: "Master User",
   [ROLES.OWNER]: "Cafe Owner",

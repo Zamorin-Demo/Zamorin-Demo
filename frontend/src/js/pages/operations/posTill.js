@@ -1276,7 +1276,10 @@ export async function wirePOS(root) {
     }
   });
 
-  wirePOSEventListeners(root);
+  // Re-render now that menu catalogue and tables are loaded so the POS grid
+  // displays real products instead of the empty "No Menu Products Configured" state.
+  // refreshPOSView also re-wires event listeners on the freshly rendered DOM.
+  refreshPOSView(root);
 }
 
 /**
@@ -1287,7 +1290,7 @@ export async function wirePOS(root) {
 async function loadMenuCatalogue() {
   try {
     const res = await apiGet("/api/v1/menu/items?limit=200");
-    const items = res?.data?.items || res?.data || [];
+    const items = res?.items || res?.data?.items || res?.data || [];
     if (!Array.isArray(items)) return;
 
     _menuCatalogue = items.map((it) => {

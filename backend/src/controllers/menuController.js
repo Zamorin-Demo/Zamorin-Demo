@@ -181,7 +181,7 @@ const getMenuItem = asyncHandler(async (request, response) => {
 
   return response.status(200).json({
     item: {
-      ...item,
+      ...item.toObject(),
       id: item.menuItemId,
       price: Number((item.currentPricePaisa / 100).toFixed(2)),
       foodType: item.dietaryTags?.includes('NON_VEG') ? 'Non-Veg' : 'Veg',

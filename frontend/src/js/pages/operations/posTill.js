@@ -1303,7 +1303,12 @@ export async function wirePOS(root) {
   // Re-render now that menu catalogue and tables are loaded so the POS grid
   // displays real products instead of the empty "No Menu Products Configured" state.
   // refreshPOSView also re-wires event listeners on the freshly rendered DOM.
-  refreshPOSView(root);
+  // Wrapped in try/catch so a render error never crashes the whole page mount.
+  try {
+    refreshPOSView(root);
+  } catch (e) {
+    console.warn("[POS] Initial render failed:", e.message);
+  }
 }
 
 /**

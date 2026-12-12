@@ -509,7 +509,7 @@ async function renderItemsTab(wrap) {
                   ${item.plu || item.menuItemId || item.id}
                 </td>
                 <td style="padding:8px 10px;">
-                  <strong style="color:var(--ink);">${item.name}</strong><br>
+                  <strong style="color:var(--ink);">${item.name || item.plu || item.menuItemId || item.id || "Untitled Item"}</strong><br>
                   <span style="font-size:11.5px; color:var(--muted);">${item.description || ''}</span>
                 </td>
                 <td style="padding:8px 10px;">
@@ -1065,7 +1065,7 @@ async function renderSimulatorTab(wrap) {
           <tbody>
             ${simItems.map((item) => `
               <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
-                <td style="padding:8px 10px;"><strong>${item.name}</strong></td>
+                <td style="padding:8px 10px;"><strong>${item.name || item.plu || item.menuItemId || item.id || "Untitled"}</strong></td>
                 <td style="padding:8px 10px;"><span class="badge badge-neutral">${item.category}</span></td>
                 <td style="padding:8px 10px; font-family:monospace; font-weight:700; color:var(--ink);">₹${item.effectivePriceRupees}</td>
                 <td style="padding:8px 10px; font-size:12px; color:var(--muted);">${item.sourceExplanation}</td>
@@ -1305,12 +1305,12 @@ async function openEditItemModal(menuItemId, wrap) {
 
   const modalHtml = `
     <div style="padding:6px;">
-      <h3 style="font-size:18px; font-weight:800; margin:0 0 16px; color:var(--ink);">Edit Menu Item — ${item.name}</h3>
+      <h3 style="font-size:18px; font-weight:800; margin:0 0 16px; color:var(--ink);">Edit Menu Item — ${item.name || item.plu || item.menuItemId || item.id || "Untitled Item"}</h3>
       ${(item.variants || []).length ? `<div style="margin-bottom:14px;"><div style="font-size:12px;font-weight:600;margin-bottom:6px;">Variants</div>${item.variants.map((v) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;"><span>${v.name} · ₹${((v.pricePaisa || 0) / 100).toFixed(2)}</span>${(state.auth?.user || state.user || {}).role === "MASTER" ? `<button type="button" class="btn btn-sm btn-ghost btn-rm-variant" data-vid="${v.variantId || v.name}" data-vname="${v.name}">Remove</button>` : ""}</div>`).join("")}</div>` : ""}
       <form id="form-edit-menu-item">
         <div style="margin-bottom:12px;">
           <label class="form-label" style="font-size:12px; font-weight:600;">Item Name</label>
-          <input type="text" name="name" class="form-input" value="${item.name}" required>
+          <input type="text" name="name" class="form-input" value="${item.name || item.plu || item.menuItemId || item.id || ""}" required>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
@@ -1414,7 +1414,7 @@ async function openItem360Modal(menuItemId) {
       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; border-bottom:1px solid var(--border-color); padding-bottom:10px;">
         <div>
           <div style="display:flex; align-items:center; gap:8px;">
-            <h2 style="font-size:18px; font-weight:800; color:var(--ink); margin:0;">${item.name}</h2>
+            <h2 style="font-size:18px; font-weight:800; color:var(--ink); margin:0;">${item.name || item.plu || item.menuItemId || item.id || "Untitled Item"}</h2>
             <span class="badge badge-accent" style="font-size:11px;">${item.plu || item.menuItemId || item.id}</span>
           </div>
           <p style="font-size:12.5px; color:var(--muted); margin:4px 0 0;">

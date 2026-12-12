@@ -250,7 +250,8 @@ function renderTerminalView() {
   }).format(new Date());
 
   const filteredItems = _menuCatalogue.filter((item) => {
-    const matchesCat = activeCategory === "ALL" || item.category === activeCategory;
+    const targetCode = CATEGORY_CODES[activeCategory];
+    const matchesCat = activeCategory === "ALL" || !targetCode || item.category === targetCode;
     const matchesSearch = !searchQuery ||
       item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.code.toLowerCase().includes(searchQuery.toLowerCase());
@@ -274,9 +275,27 @@ function renderTerminalView() {
   // A060: Mirror live cart to Customer Dual-Screen
   broadcastToCustomerDualScreen(cart, taxableAmount, gst, grandTotal);
 
-  const categories = ["ALL", "Hot Coffees", "Cold Brews", "Bakery & Viennoiserie", "Savouries & Mains", "Desserts"];
-  const totalItemCount = cart.reduce((a, c) => a + c.qty, 0);
+  // Category display labels mapped to API category codes.
+  // The API stores category codes (BAKERY, COFFEE, MAIN_COURSE, OTHER)
+  // while the POS displays human-readable labels. This map bridges them.
+  const CATEGORY_LABELS = {
+    "COFFEE": "☕ Hot Coffees",
+    "BAKERY": "🥐 Bakery & Viennoiserie",
+    "MAIN_COURSE": "🍝 Savouries & Mains",
+    "OTHER": "🍰 Desserts & Other",
+  };
+  const CATEGORY_CODES = {
+    "ALL": null,
+    "☕ Hot Coffees": "COFFEE",
+    "🥐 Bakery & Viennoiserie": "BAKERY",
+    "🍝 Savouries & Mains": "MAIN_COURSE",
+    "🍰 Desserts & Other": "OTHER",
+  };
 
+  // Build category pills from actual loaded menu data so we never show empty categories.
+  const presentCodes = [...new Set(_menuCatalogue.map((i) => i.category).filter(Boolean))];
+  const categories = ["ALL", ...presentCodes.map((c) => CATEGORY_LABELS[c] || c)];
+  const totalItemCount = cart.reduce((a, c) => a + c.qty, 0);
   return `
     <div class="page-enter pos-workspace" style="display:flex;flex-direction:column;gap:12px;min-height:calc(100vh - 90px);">
       <!-- Offline Notice Banner if disconnected -->

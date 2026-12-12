@@ -521,6 +521,40 @@ function buildCorrectionPack({ dataset, outputPath }) {
 
 // ── Seeding ──────────────────────────────────────────────────────────────────
 
+async function reconcileCustomerSequence({ organisationId, logger }) {
+  try {
+    const { SequenceCounter } = require('../models/SequenceCounter');
+    const { Customer } = require('../models/Customer');
+    const maxCust = await Customer.findOne(
+      { organisationId, customerId: { $regex: /^CUST-(\d+)$/ } },
+      { customerId: 1 }
+    )
+      .sort({ customerId: -1 })
+      .lean();
+    let maxSuffix = 0;
+    if (maxCust) {
+      const match = /^CUST-(\d+)$/.exec(String(maxCust.customerId || ''));
+      if (match) maxSuffix = Number(match[1]);
+    }
+    await SequenceCounter.updateOne(
+      { organisationId, sequenceKey: 'CUSTOMER_SEQ' },
+      {
+        $max: { currentValue: maxSuffix },
+        $setOnInsert: {
+          organisationId,
+          sequenceKey: 'CUSTOMER_SEQ',
+          prefix: 'CUST',
+          minimumDigits: 4,
+        },
+      },
+      { upsert: true }
+    );
+    logger.log(`[draft-seed] customer sequence reconciled: CUSTOMER_SEQ >= ${maxSuffix}`);
+  } catch (e) {
+    logger.log(`[draft-seed] customer sequence reconciliation skipped: ${e.message}`);
+  }
+}
+
 async function upsertDomain({ spec, rows, organisationId, logger }) {
   const Model = spec.model;
   const summary = { created: 0, updated: 0, preserved: 0 };
@@ -575,6 +609,9 @@ async function seedDraftDataset(options = {}) {
         logger,
       });
     }
+    // Advance CUSTOMER_SEQ past any hard-coded CUST-#### draft IDs so the first
+    // POS-created customer doesn't collide or restart at CUST-0001.
+    await reconcileCustomerSequence({ organisationId, logger });
   }
 
   let exportPath = null;

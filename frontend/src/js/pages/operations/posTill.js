@@ -55,13 +55,68 @@ function getOperatorSession() {
   };
 }
 
+function posTableOptionsHtml() {
+  if (!posTables.length) {
+    return `<option value="">No tables configured</option>`;
+  }
+  return posTables
+    .map((table) => {
+      const stateSuffix = table.status === "BLOCKED"
+        ? " (Blocked)"
+        : table.activeSessionId ? " (Occupied)" : "";
+      return `<option value="${escapeHtml(table.tableId)}" ${table.tableId === activeTableId ? "selected" : ""}>`
+        + `${escapeHtml(table.tableNumber)}${table.section ? ` · ${escapeHtml(table.section)}` : ""}${stateSuffix}`
+        + `</option>`;
+    })
+    .join("");
+}
+
+async function loadPosTables() {
+  const cafeId = resolvePosCafeId();
+  if (!cafeId) {
+    posTables = [];
+    return;
+  }
+  try {
+    const res = await apiGet(`/channels/tables?cafeId=${encodeURIComponent(cafeId)}`);
+    posTables = Array.isArray(res?.data) ? res.data : [];
+  } catch {
+    posTables = [];
+  }
+  if (!posTables.length) {
+    activeTableId = "";
+    activeTable = "";
+    return;
+  }
+  const selected = posTables.find((table) => table.tableId === activeTableId);
+  if (selected) {
+    activeTable = selected.tableNumber;
+    return;
+  }
+  const first = posTables.find((table) => table.status !== "BLOCKED") || posTables[0];
+  activeTableId = first.tableId;
+  activeTable = first.tableNumber;
+}
+
+function setActiveTableNumber(tableNumber) {
+  const value = String(tableNumber || "").trim();
+  activeTable = value;
+  const match = posTables.find(
+    (table) => String(table.tableNumber).toUpperCase() === value.toUpperCase()
+  );
+  activeTableId = match ? match.tableId : "";
+  if (match) activeTable = match.tableNumber;
+}
+
 // Master menu catalogue (Loaded dynamically from database)
 let _menuCatalogue = [];
 
 // POS State
 let cart = []; // Array of { lineId, item, qty, modifiers, notes }
 let activeServiceMode = "QUICK_SALE"; // QUICK_SALE | DINE_IN | TAKEAWAY | STAFF_MEAL | COMPLIMENTARY
-let activeTable = "Table 01 (Indoor)";
+let activeTable = "";
+let activeTableId = "";
+let posTables = []; // Dining tables loaded from /channels/tables for the selected café
 let activeToken = "A-101";
 let guestCovers = 2;
 let activeCategory = "ALL";
@@ -304,12 +359,7 @@ function renderTerminalView() {
                 <option value="AREA-GARDEN" ${activeDiningAreaId === "AREA-GARDEN" ? "selected" : ""}>Garden</option>
               </select>
               <select id="pos-table-picker" class="select" style="font-size:11.5px;padding:3px 8px;font-weight:700;">
-
-                <option value="Table 01 (Indoor)" ${activeTable === "Table 01 (Indoor)" ? "selected" : ""}>Table 01 (Indoor)</option>
-                <option value="Table 02 (Indoor)" ${activeTable === "Table 02 (Indoor)" ? "selected" : ""}>Table 02 (Indoor)</option>
-                <option value="Table 03 (Patio)" ${activeTable === "Table 03 (Patio)" ? "selected" : ""}>Table 03 (Patio)</option>
-                <option value="Table 04 (Indoor)" ${activeTable === "Table 04 (Indoor)" ? "selected" : ""}>Table 04 (Indoor)</option>
-                <option value="Table 05 (Patio)" ${activeTable === "Table 05 (Patio)" ? "selected" : ""}>Table 05 (Patio)</option>
+                ${posTableOptionsHtml()}
               </select>
               <select id="pos-covers-picker" class="select" style="font-size:11.5px;padding:3px 6px;">
                 ${[1, 2, 3, 4, 5, 6, 8].map((c) => `<option value="${c}" ${guestCovers === c ? "selected" : ""}>${c}p</option>`).join("")}
@@ -506,7 +556,7 @@ function renderTerminalView() {
               <div>
                 <h2 style="font-size:15px;font-weight:800;margin:0;color:var(--ink);">Active Order Ticket</h2>
                 <span style="font-size:11px;color:var(--muted);">
-                  ${activeServiceMode === "DINE_IN" ? `${activeTable} · ${guestCovers} Covers` : activeServiceMode === "TAKEAWAY" ? `Takeaway Token ${activeToken}` : "Quick Sale · Counter"}
+                  ${activeServiceMode === "DINE_IN" ? `${activeTable || "Select Table"} · ${guestCovers} Covers` : activeServiceMode === "TAKEAWAY" ? `Takeaway Token ${activeToken}` : "Quick Sale · Counter"}
                 </span>
               </div>
               <div style="display:flex;gap:4px;flex-wrap:wrap;">
@@ -1197,6 +1247,15 @@ export async function wirePOS(root) {
 
     // Load menu catalogue from database (replaces empty hardcoded array)
     await loadMenuCatalogue();
+
+    // Load this café's real dining tables so table selection, shifts and merges
+    // reference persisted tableIds instead of hard-coded labels.
+    await loadPosTables();
+    const tablePickerEl = root.querySelector("#pos-table-picker");
+    if (tablePickerEl) {
+      tablePickerEl.innerHTML = posTableOptionsHtml();
+      tablePickerEl.value = activeTableId;
+    }
   } catch (e) {
     console.warn("POS background data load notice:", e.message);
   }
@@ -1417,7 +1476,9 @@ function wirePOSEventListeners(root) {
   const tablePicker = root.querySelector("#pos-table-picker");
   if (tablePicker) {
     tablePicker.addEventListener("change", () => {
-      activeTable = tablePicker.value;
+      const table = posTables.find((entry) => entry.tableId === tablePicker.value);
+      activeTableId = tablePicker.value;
+      activeTable = table ? table.tableNumber : tablePicker.value;
     });
   }
 
@@ -1800,7 +1861,7 @@ function wirePOSEventListeners(root) {
     testSirenBtn.addEventListener("click", () => {
       triggerNegativeFeedbackSiren({
         rating: 1,
-        tableNumber: activeServiceMode === "DINE_IN" ? activeTable : "Table 04",
+        tableNumber: activeServiceMode === "DINE_IN" ? activeTable : "",
         comment: "Food arrived cold and iced beverage was melted. Requesting manager.",
         customerName: activeCustomer?.name || "Rahul Sharma",
       });
@@ -3279,7 +3340,7 @@ function loadTicketIntoCart(ticket, root) {
     notes: li.itemNotes,
   }));
   activeServiceMode = ticket.serviceMode || "DINE_IN";
-  activeTable = ticket.tableNumber || activeTable;
+  setActiveTableNumber(ticket.tableNumber || activeTable);
   refreshPOSView(root);
 }
 
@@ -3540,7 +3601,7 @@ function openHeldCartsModal(root) {
           lineId: li.lineId || `LINE-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`,
         }));
         activeServiceMode = targetCart.serviceMode || activeServiceMode;
-        if (targetCart.tableNumber) activeTable = targetCart.tableNumber;
+        if (targetCart.tableNumber) setActiveTableNumber(targetCart.tableNumber);
         if (targetCart.tableToken) activeToken = targetCart.tableToken;
         if (targetCart.guestCovers) guestCovers = targetCart.guestCovers;
         discountPaisa = targetCart.discountPaisa || 0;
@@ -4068,7 +4129,7 @@ function openSplitBillModal(bill, root) {
 
         if (splitMode === "EVEN") {
           await apiPost("/pos/orders/split-evenly", {
-            billId: bill.billId,
+            originalBillId: bill.billId,
             splitCount: evenCount,
           });
           showToast(`Successfully split bill evenly into ${evenCount} parts (F029).`, "mint");
@@ -4078,7 +4139,7 @@ function openSplitBillModal(bill, root) {
           refreshPOSView(root);
         } else if (splitMode === "FOOD_BEV") {
           await apiPost("/pos/orders/split-food-beverage", {
-            billId: bill.billId,
+            originalBillId: bill.billId,
           });
           showToast("Successfully split into Food & Beverage bills (F031).", "mint");
           closeModal();
@@ -4111,8 +4172,8 @@ function openSplitBillModal(bill, root) {
           }
 
           await apiPost("/pos/orders/split-items", {
-            billId: bill.billId,
-            splits: [
+            originalBillId: bill.billId,
+            splitGroups: [
               { label: "Share A", lineItems: splitAItems },
               { label: "Share B", lineItems: splitBItems },
             ],
@@ -4692,15 +4753,21 @@ if (typeof window !== "undefined") {
 // A022: Shift Table Modal
 function openShiftTableModal(root) {
   const cafeId = resolvePosCafeId();
-  const availableTables = [
-    "Table 01 (Indoor)",
-    "Table 02 (Indoor)",
-    "Table 03 (Patio)",
-    "Table 04 (Indoor)",
-    "Table 05 (Patio)",
-    "Table 06 (Indoor)",
-    "Table 07 (Patio)",
-  ].filter((t) => t !== activeTable);
+  if (!cafeId) {
+    showToast("Select a café before shifting a table.", "warning");
+    return;
+  }
+  if (!activeTableId) {
+    showToast("Select an origin table first.", "warning");
+    return;
+  }
+  const availableTables = posTables.filter(
+    (table) => table.tableId !== activeTableId && table.status !== "BLOCKED" && !table.activeSessionId
+  );
+  if (!availableTables.length) {
+    showToast("No free destination tables are available.", "warning");
+    return;
+  }
 
   openModal({
     title: `Shift Dining Table (A022) · From ${activeTable}`,
@@ -4717,7 +4784,7 @@ function openShiftTableModal(root) {
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;color:var(--ink);">Destination Table *</label>
           <select id="shift-destination-table" class="select" style="font-size:12.5px;width:100%;">
-            ${availableTables.map((t) => `<option value="${t}">${t}</option>`).join("")}
+            ${availableTables.map((table) => `<option value="${escapeHtml(table.tableId)}">${escapeHtml(table.tableNumber)}${table.section ? ` · ${escapeHtml(table.section)}` : ""}</option>`).join("")}
           </select>
         </div>
         <div>
@@ -4735,22 +4802,27 @@ function openShiftTableModal(root) {
     saveLabel: "Execute Table Shift",
     cancelLabel: "Cancel",
     onSave: async () => {
-      const toTable = document.querySelector("#shift-destination-table")?.value;
+      const toTableId = document.querySelector("#shift-destination-table")?.value;
       const reason = document.querySelector("#shift-reason-select")?.value || "Guest requested change";
-      if (!toTable) {
+      if (!toTableId) {
         showToast("Please choose a destination table.", "error");
         return;
       }
       try {
         const res = await apiPost("/pos/tables/shift", {
           cafeId,
-          fromTableNumber: activeTable,
-          toTableNumber: toTable,
+          fromTableId: activeTableId,
+          toTableId,
           reason,
         });
-        activeTable = toTable;
+        const destination = posTables.find((table) => table.tableId === toTableId);
+        if (destination) {
+          activeTableId = destination.tableId;
+          activeTable = destination.tableNumber;
+        }
+        await loadPosTables();
         closeModal();
-        showToast(res?.message || `Table shifted to ${toTable} — KOT shift notification emitted.`, "mint");
+        showToast(res?.message || `Table shifted to ${destination?.tableNumber || toTableId} — KOT shift notification emitted.`, "mint");
         refreshPOSView(root);
       } catch (err) {
         showToast(err.message || "Failed to shift table", "error");
@@ -4762,15 +4834,21 @@ function openShiftTableModal(root) {
 // F027: Merge Tables Modal
 function openMergeTableModal(root) {
   const cafeId = resolvePosCafeId();
-  const otherTables = [
-    "Table 01 (Indoor)",
-    "Table 02 (Indoor)",
-    "Table 03 (Patio)",
-    "Table 04 (Indoor)",
-    "Table 05 (Patio)",
-    "Table 06 (Indoor)",
-    "Table 07 (Patio)",
-  ].filter((t) => t !== activeTable);
+  if (!cafeId) {
+    showToast("Select a café before merging tables.", "warning");
+    return;
+  }
+  if (!activeTableId) {
+    showToast("Select a target table first.", "warning");
+    return;
+  }
+  const otherTables = posTables.filter(
+    (table) => table.tableId !== activeTableId && table.status !== "BLOCKED"
+  );
+  if (!otherTables.length) {
+    showToast("No other tables are available to merge.", "warning");
+    return;
+  }
 
   openModal({
     title: `Merge Dining Tables (F027) · Target: ${activeTable}`,
@@ -4787,10 +4865,10 @@ function openMergeTableModal(root) {
         <div>
           <label style="font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Select Source Table(s) to Merge In *</label>
           <div style="display:flex;flex-direction:column;gap:6px;max-height:160px;overflow-y:auto;background:var(--surface-sunken);padding:8px;border-radius:6px;border:1px solid var(--line);">
-            ${otherTables.map((t, idx) => `
+            ${otherTables.map((table, idx) => `
               <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
-                <input type="checkbox" class="merge-source-table-cb" value="${t}" ${idx === 0 ? "checked" : ""} />
-                <span>${t}</span>
+                <input type="checkbox" class="merge-source-table-cb" value="${escapeHtml(table.tableId)}" ${idx === 0 ? "checked" : ""} />
+                <span>${escapeHtml(table.tableNumber)}${table.section ? ` · ${escapeHtml(table.section)}` : ""}${table.activeSessionId ? " (Occupied)" : ""}</span>
               </label>
             `).join("")}
           </div>
@@ -4808,9 +4886,10 @@ function openMergeTableModal(root) {
       try {
         const res = await apiPost("/pos/tables/merge", {
           cafeId,
-          targetTableNumber: activeTable,
-          sourceTableNumbers: selectedSources,
+          targetTableId: activeTableId,
+          sourceTableIds: selectedSources,
         });
+        await loadPosTables();
         closeModal();
         showToast(res?.message || `Tables merged into ${activeTable} — consolidated KOT emitted.`, "mint");
         refreshPOSView(root);

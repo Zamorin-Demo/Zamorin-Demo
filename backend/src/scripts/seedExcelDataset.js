@@ -35,6 +35,7 @@ const { CafeInventoryConfig } = require('../models/CafeInventoryConfig');
 const { InventoryLot } = require('../models/InventoryLot');
 const { StockMovement } = require('../models/StockMovement');
 const { Bill } = require('../models/Bill');
+const { SequenceCounter } = require('../models/SequenceCounter');
 const { RegisterSession } = require('../models/RegisterSession');
 const { CashTransaction } = require('../models/CashTransaction');
 const { Shift } = require('../models/Shift');
@@ -929,6 +930,45 @@ function makeBillDocument(raw, dataset, index) {
   };
 }
 
+async function reconcileBillSequences(dataset, { organisationId, logger }) {
+  const datePart = dateKey(dataset.targetBusinessDate);
+  const bills = await Bill.find(
+    {
+      organisationId,
+      billId: { $regex: `^BILL-${datePart}-\\d+$` },
+    },
+    { billId: 1 }
+  ).lean();
+
+  let maxSuffix = 0;
+  for (const bill of bills) {
+    const match = /^BILL-(\d{8})-(\d+)$/.exec(String(bill.billId || ''));
+    if (!match || match[1] !== datePart) continue;
+    maxSuffix = Math.max(maxSuffix, Number(match[2]));
+  }
+  if (!maxSuffix) return 0;
+
+  // Imported bills carry hard-coded BILL-<date>-<seq> identifiers, so the
+  // matching sequence counter must be advanced past them. Without this the
+  // first live POS commit allocates a block from zero and collides with an
+  // imported bill (duplicate key on billId_1).
+  await SequenceCounter.updateOne(
+    { organisationId, sequenceKey: `BILL_${datePart}` },
+    {
+      $max: { currentValue: maxSuffix },
+      $setOnInsert: {
+        organisationId,
+        sequenceKey: `BILL_${datePart}`,
+        prefix: `BILL-${datePart}`,
+        minimumDigits: 4,
+      },
+    },
+    { upsert: true }
+  );
+  logger.log(`[excel-seed] bill sequence reconciled: BILL_${datePart} >= ${maxSuffix}`);
+  return maxSuffix;
+}
+
 async function seedBills(dataset, { organisationId, logger }) {
   const documents = [];
 
@@ -1086,6 +1126,9 @@ async function seedBills(dataset, { organisationId, logger }) {
     await Bill.create(document);
     created += 1;
   }
+
+  await reconcileBillSequences(dataset, { organisationId, logger });
+
   if (created) logger.log(`[excel-seed] bills created: ${created}`);
 }
 
@@ -1435,6 +1478,7 @@ async function seedExcelDataset(options = {}) {
     // The roster is cheap and week-keyed, so keep it aligned even when the
     // rest of the day's dataset is already present.
     await seedShifts(dataset, { organisationId, masterUserId, logger });
+    await reconcileBillSequences(dataset, { organisationId, logger });
     return { skipped: true, targetBusinessDate: dataset.targetBusinessDate };
   }
 

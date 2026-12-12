@@ -37,6 +37,7 @@ Tests: `test/stage06PosSuite.test.js` (10/10 ✅), `test/p09_posComprehensiveLif
 | D8 | Hold ticket (`POST /bills`, non-completed) left `saleAttemptId` null | Unique index `org_cafe_sale_attempt_unique` (sparse) treats `null` as a value → every second hold per café hit `DUPLICATE_KEY_CONFLICT` | `billController.js` now generates `saleAttemptId` from idempotency key or `SALE-<billId>` before `new Bill(...)` | ✅ live probe: repeated holds no longer 409 |
 | D9 | Preview returned `totalPaisa = 0` for bare line items | `previewReceipt` calculated totals from line items that only carried `menuItemId` (no price/name) | Added `enrichLineItemsForPreview()` resolving menu item price/name/tax/station from `MenuItem` + `OutletOffering` before totals | ✅ live probe: preview of bare `MENU-1002` returns `totalPaisa: 31500` |
 | D10 | Split audit events missing required fields | `recordAuditEvent` called with `eventType`/`details` but schema requires `module`/`action`/`metadata` | All three split services now pass `module: 'POS'`, `action: 'BILL_SPLIT_*'`, `metadata: {...}` | ✅ live probe: splits return 200 (no 500) |
+| D11 | POS grid shows "No Menu Products Configured" despite 16 items existing | `loadMenuCatalogue()` read `res.data.items` but `GET /api/v1/menu/items` returns `{ items: [...] }` directly → `_menuCatalogue` stayed empty; `wirePOS()` rendered once before async load finished and never re-rendered after load | Read `res.items` first; call `refreshPOSView(root)` after `loadMenuCatalogue`/`loadPosTables` complete so the product grid renders live | ✅ API returns 16 items; render re-triggered post-load |
 
 ### Feature matrix
 
@@ -92,7 +93,7 @@ Tests: `test/stage06PosSuite.test.js` (10/10 ✅), `test/p09_posComprehensiveLif
 | `node scripts/master_system_verification.mjs` | ✅ 36/36 checks passed — 100% PRODUCTION READY |
 | `test/stage06PosSuite.test.js` | ✅ 10/10 pass |
 | `test/p09_posComprehensiveLifecycle.test.js` | ✅ 21/21 pass |
-| `test/rec04aTransactionIntegrityCertification.test.js` | ⏳ running (background) |
+| `test/rec04aTransactionIntegrityCertification.test.js` | ✅ 28/28 pass |
 
 ---
 

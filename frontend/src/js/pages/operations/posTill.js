@@ -120,6 +120,24 @@ let posTables = []; // Dining tables loaded from /channels/tables for the select
 let activeToken = "A-101";
 let guestCovers = 2;
 let activeCategory = "ALL";
+
+// Category display labels mapped to API category codes.
+// The API stores category codes (BAKERY, COFFEE, MAIN_COURSE, OTHER)
+// while the POS displays human-readable labels. This map bridges them.
+const CATEGORY_LABELS = {
+  "COFFEE": "☕ Hot Coffees",
+  "BAKERY": "🥐 Bakery & Viennoiserie",
+  "MAIN_COURSE": "🍝 Savouries & Mains",
+  "OTHER": "🍰 Desserts & Other",
+};
+const CATEGORY_CODES = {
+  "ALL": null,
+  "☕ Hot Coffees": "COFFEE",
+  "🥐 Bakery & Viennoiserie": "BAKERY",
+  "🍝 Savouries & Mains": "MAIN_COURSE",
+  "🍰 Desserts & Other": "OTHER",
+};
+
 let activeTender = "UPI"; // UPI | CASH | CARD | COMPLIMENTARY | SPLIT
 let searchQuery = "";
 let isCompactMode = false;
@@ -274,23 +292,6 @@ function renderTerminalView() {
 
   // A060: Mirror live cart to Customer Dual-Screen
   broadcastToCustomerDualScreen(cart, taxableAmount, gst, grandTotal);
-
-  // Category display labels mapped to API category codes.
-  // The API stores category codes (BAKERY, COFFEE, MAIN_COURSE, OTHER)
-  // while the POS displays human-readable labels. This map bridges them.
-  const CATEGORY_LABELS = {
-    "COFFEE": "☕ Hot Coffees",
-    "BAKERY": "🥐 Bakery & Viennoiserie",
-    "MAIN_COURSE": "🍝 Savouries & Mains",
-    "OTHER": "🍰 Desserts & Other",
-  };
-  const CATEGORY_CODES = {
-    "ALL": null,
-    "☕ Hot Coffees": "COFFEE",
-    "🥐 Bakery & Viennoiserie": "BAKERY",
-    "🍝 Savouries & Mains": "MAIN_COURSE",
-    "🍰 Desserts & Other": "OTHER",
-  };
 
   // Build category pills from actual loaded menu data so we never show empty categories.
   const presentCodes = [...new Set(_menuCatalogue.map((i) => i.category).filter(Boolean))];

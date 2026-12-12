@@ -1215,6 +1215,14 @@ function renderKdsView() {
 // EVENT WIRING & INTERACTION LOGIC
 // -----------------------------------------------------------------------------
 export async function wirePOS(root) {
+  // Load menu catalogue first — independent of other API calls so a failure in
+  // bills/stats/session endpoints never prevents the product grid from loading.
+  try {
+    await loadMenuCatalogue();
+  } catch (e) {
+    console.warn("[POS] Failed to load menu catalogue:", e.message);
+  }
+
   // Load background operational data exactly once per mount
   try {
     const statsRes = await apiGet("/bills/history/stats");
@@ -1244,9 +1252,6 @@ export async function wirePOS(root) {
         }
       });
     }
-
-    // Load menu catalogue from database (replaces empty hardcoded array)
-    await loadMenuCatalogue();
 
     // Load this café's real dining tables so table selection, shifts and merges
     // reference persisted tableIds instead of hard-coded labels.

@@ -14,6 +14,7 @@ import { ROLES } from "../../navigation.js";
 import { generateInvoicePdf } from "../../utils/invoicePdfGenerator.js";
 import { renderCorporateInvoiceHtml } from "../../components/corporateInvoiceTemplate.js";
 import { renderPosThermalReceiptHtml } from "../../components/posThermalReceiptTemplate.js";
+import { generateQrSvg } from "../../utils/qrCodeGen.js";
 import { offlineManager, QUEUE_STATUSES } from "../../utils/offlineManager.js";
 
 
@@ -2623,6 +2624,44 @@ function openModifierModal(product, existingLine = null, root) {
 
 function openUpiQrAssistantModal(grandTotal, root, posAction = "SAVE_AND_PRINT") {
   const txnRef = `UPI-${Date.now()}`;
+  const cafeId = resolvePosCafeId();
+  const cafe = cafeId ? (state.cafes || []).find((c) => (c.cafeId || c.id) === cafeId) : null;
+  const upiId = cafe?.upiId || "";
+  const upiConfigured = Boolean(upiId && upiId.trim());
+  const upiDisplayId = upiConfigured ? upiId : "Not configured";
+
+  // UPI payment URL for the QR code (BHIM UPI standard)
+  const upiUrl = `upi://pay?pa=${encodeURIComponent(upiDisplayId)}&pn=${encodeURIComponent("Zamorin Cafe")}&am=${Math.round(grandTotal)}&cu=INR&tn=${encodeURIComponent(txnRef)}`;
+
+  let qrGenerated = false;
+  let qrSvg = "";
+
+  function generateQr() {
+    if (qrGenerated) return qrSvg;
+    qrSvg = generateQrSvg(upiUrl, {
+      size: 260,
+      margin: 4,
+      darkColor: '#18181b',
+      lightColor: '#ffffff',
+      includeLogo: false,
+    });
+    qrGenerated = true;
+    return qrSvg;
+  }
+
+  const blurredQrHtml = `
+    <div style="display:inline-block;padding:16px;background:#ffffff;border-radius:14px;border:2px solid var(--bronze-500, #b17d38);box-shadow:0 4px 14px rgba(0,0,0,0.08);margin-bottom:14px;position:relative;">
+      <div id="upi-qr-container" style="position:relative;display:inline-block;">
+        <div id="upi-qr-blur" style="filter:blur(12px);-webkit-filter:blur(12px);width:260px;height:260px;display:inline-block;"></div>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;z-index:10;background:rgba(255,255,255,0.85);border-radius:10px;">
+          <div style="font-size:12px;font-weight:700;color:#b17d38;margin-bottom:6px;">🔒 Click to generate payment QR</div>
+          <div style="font-size:10px;color:#666;">Blurred until payment channel is verified</div>
+        </div>
+        <div id="upi-qr-real" style="position:absolute;inset:0;display:none;filter:none;"></div>
+      </div>
+      <div id="upi-channel-status" style="margin-top:8px;font-size:11px;text-align:center;"></div>
+    </div>
+  `;
 
   openModal({
     title: `Dynamic UPI Payment · ₹${grandTotal.toLocaleString("en-IN")}`,
@@ -2631,53 +2670,12 @@ function openUpiQrAssistantModal(grandTotal, root, posAction = "SAVE_AND_PRINT")
       <div style="text-align:center;padding:10px 4px 6px;">
         <div style="font-size:13px;color:var(--muted);margin-bottom:12px;">Scan with Google Pay, PhonePe, Paytm or BHIM UPI</div>
 
-        <!-- High Fidelity Scannable QR Matrix Card -->
-        <div style="display:inline-block;padding:16px;background:#ffffff;border-radius:14px;border:2px solid var(--bronze-500, #b17d38);box-shadow:0 4px 14px rgba(0,0,0,0.08);margin-bottom:14px;">
-          <svg width="190" height="190" viewBox="0 0 190 190" style="display:block;margin:0 auto;">
-            <rect width="190" height="190" fill="#ffffff"/>
-            <!-- Top-Left Finder -->
-            <rect x="10" y="10" width="52" height="52" fill="#18181b" rx="6"/>
-            <rect x="20" y="20" width="32" height="32" fill="#ffffff" rx="4"/>
-            <rect x="26" y="26" width="20" height="20" fill="#18181b" rx="3"/>
-
-            <!-- Top-Right Finder -->
-            <rect x="128" y="10" width="52" height="52" fill="#18181b" rx="6"/>
-            <rect x="138" y="20" width="32" height="32" fill="#ffffff" rx="4"/>
-            <rect x="144" y="26" width="20" height="20" fill="#18181b" rx="3"/>
-
-            <!-- Bottom-Left Finder -->
-            <rect x="10" y="128" width="52" height="52" fill="#18181b" rx="6"/>
-            <rect x="20" y="138" width="32" height="32" fill="#ffffff" rx="4"/>
-            <rect x="26" y="144" width="20" height="20" fill="#18181b" rx="3"/>
-
-            <!-- Timing and Alignment Patterns -->
-            <rect x="68" y="14" width="48" height="10" fill="#18181b" rx="2"/>
-            <rect x="68" y="32" width="22" height="22" fill="#18181b" rx="2"/>
-            <rect x="98" y="40" width="18" height="26" fill="#18181b" rx="2"/>
-            <rect x="14" y="68" width="10" height="48" fill="#18181b" rx="2"/>
-            <rect x="30" y="74" width="26" height="16" fill="#18181b" rx="2"/>
-
-            <!-- QR Data Matrix Blocks -->
-            <rect x="66" y="68" width="58" height="44" fill="#18181b" rx="3"/>
-            <rect x="132" y="68" width="46" height="22" fill="#18181b" rx="2"/>
-            <rect x="132" y="98" width="20" height="22" fill="#18181b" rx="2"/>
-            <rect x="160" y="98" width="18" height="78" fill="#18181b" rx="2"/>
-            <rect x="68" y="120" width="26" height="58" fill="#18181b" rx="2"/>
-            <rect x="102" y="120" width="48" height="20" fill="#18181b" rx="2"/>
-            <rect x="102" y="148" width="48" height="30" fill="#18181b" rx="2"/>
-            <rect x="32" y="98" width="24" height="20" fill="#18181b" rx="2"/>
-
-            <!-- Central Zamorin Cafe Gold Emblem Badge -->
-            <rect x="74" y="74" width="42" height="42" fill="#ffffff" rx="8"/>
-            <rect x="77" y="77" width="36" height="36" fill="#18181b" rx="6"/>
-            <text x="95" y="100" font-size="14" font-family="'Outfit', sans-serif" font-weight="900" fill="#f59e0b" text-anchor="middle">₹</text>
-          </svg>
-        </div>
+        ${blurredQrHtml}
 
         <div style="background:var(--surface-sunken);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:0 auto 10px;max-width:320px;">
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:2px;">
             <span style="color:var(--muted);">UPI ID:</span>
-            <strong style="font-family:var(--font-mono);color:var(--ink);">zamorincafe@icici</strong>
+            <strong style="font-family:var(--font-mono);color:${upiConfigured ? 'var(--ink)' : 'var(--danger)'};">${upiDisplayId}</strong>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;">
             <span style="color:var(--muted);">Ref:</span>
@@ -2685,7 +2683,7 @@ function openUpiQrAssistantModal(grandTotal, root, posAction = "SAVE_AND_PRINT")
           </div>
         </div>
 
-        <div style="font-size:12px;color:#059669;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;">
+        <div id="upi-payment-status" style="font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;color:#059669;">
           <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#059669;animation:pulse 1.5s infinite;"></span>
           Awaiting customer confirmation on terminal...
         </div>
@@ -2697,6 +2695,49 @@ function openUpiQrAssistantModal(grandTotal, root, posAction = "SAVE_AND_PRINT")
       await executeFinalSale(grandTotal, "UPI", root, txnRef, null, posAction);
     },
   });
+
+  // Wire up the click-to-generate QR after modal is mounted
+  setTimeout(() => {
+    const qrBlur = document.getElementById("upi-qr-blur");
+    const qrReal = document.getElementById("upi-qr-real");
+    const qrContainer = document.getElementById("upi-qr-container");
+    const channelStatus = document.getElementById("upi-channel-status");
+
+    if (!upiConfigured) {
+      if (channelStatus) {
+        channelStatus.innerHTML = `<span style="color:var(--danger);font-weight:700;">⚠️ Payment channel not connected — no UPI merchant ID configured for this café.</span>`;
+      }
+      if (qrBlur) qrBlur.style.display = "none";
+      if (qrContainer) {
+        qrContainer.style.cursor = "default";
+        // Remove click handler - no click overlay for unconfigured
+      }
+      return;
+    }
+
+    // Click to generate real QR
+    const triggerGenerate = () => {
+      if (qrGenerated) return;
+      const realSvg = generateQr();
+      if (qrReal) {
+        qrReal.innerHTML = realSvg;
+        qrReal.style.display = "block";
+      }
+      if (qrBlur) qrBlur.style.display = "none";
+      if (channelStatus) {
+        channelStatus.innerHTML = `<span style="color:var(--ink);font-weight:700;">✓ Payment channel connected — QR ready to scan.</span>`;
+      }
+    };
+
+    if (qrContainer) {
+      qrContainer.style.cursor = "pointer";
+      qrContainer.addEventListener("click", triggerGenerate);
+      // Add click hint on the blur div
+      if (qrBlur) {
+        qrBlur.style.cursor = "pointer";
+      }
+    }
+  }, 100);
 }
 
 function openCardReaderModal(grandTotal, root, posAction = "SAVE_AND_PRINT") {

@@ -150,6 +150,12 @@ function renderActiveTabContent() {
       desc: "Multi-location café lifecycle, opening checklist & operational configuration.",
       actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-add-cafe" type="button">+ Add New Café</button>`
     },
+    cafe_payment: {
+      title: "Café Payment Settings",
+      icon: "💳",
+      desc: "UPI ID, merchant ID & settlement account per outlet for POS payment routing.",
+      actionsHtml: `<button class="btn btn-sm btn-ghost" id="btn-refresh-cafe-payment" type="button">↻ Refresh</button>`
+    },
     users: {
       title: "Users & Identity Directory",
       icon: "👥",
@@ -190,6 +196,9 @@ function renderActiveTabContent() {
   switch (adminState.activeTab) {
     case "cafes":
       bodyHtml = renderCafesTab();
+      break;
+    case "cafe_payment":
+      bodyHtml = renderCafePaymentTab();
       break;
     case "users":
       bodyHtml = renderUsersTab();
@@ -248,6 +257,7 @@ function renderOverviewTab() {
 
   const adminTiles = [
     { id: "cafes", icon: "🏛️", title: "Cafés & Locations", subtitle: "Multi-location café lifecycle, opening checklist & statuses", badge: `${kpis.cafes?.active || 3} Active`, badgeType: "accent" },
+    { id: "cafe_payment", icon: "💳", title: "Café Payment Settings", subtitle: "UPI ID, Merchant ID & Settlement Account per outlet", badge: "Payment Routing", badgeType: "" },
     { id: "users", icon: "👥", title: "Users & Identity", subtitle: "User credentials, access levels & JML identity lifecycles", badge: `${kpis.users?.active || 42} Users`, badgeType: "" },
     { id: "governance", icon: "🛡️", title: "Governance & Policies", subtitle: "RBAC matrix, device trust, session policies & approvals", badge: "Enforced", badgeType: "success" },
     { id: "configuration", icon: "⚙️", title: "Configuration & Schema", subtitle: "GSTIN tax registries, custom schema & templates", badge: "Governed", badgeType: "success" },
@@ -514,6 +524,197 @@ function renderCafesTab() {
 
     </div>
   `;
+}
+
+// ─── CAFÉ PAYMENT SETTINGS TAB ──────────────────────────────────────────────────
+
+function renderCafePaymentTab() {
+  const cafes = (adminState.cafes || []).filter((c) => c.status !== "ARCHIVED");
+
+  return `
+    <div class="card" style="padding:24px;">
+
+      <!-- Header -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2 style="font-size:18px;font-weight:700;margin:0 0 4px;color:var(--ink);">Café Payment Settings</h2>
+          <p style="font-size:13px;color:var(--muted);margin:0;">Configure UPI ID, Merchant ID & Settlement Account per outlet for POS payment routing and QR generation.</p>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-sm btn-ghost" id="btn-refresh-cafe-payment" type="button">↻ Refresh</button>
+        </div>
+      </div>
+
+      <div style="background:var(--surface-sunken);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:20px;">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">
+          <strong>How this works:</strong> When a cashier selects UPI at the POS terminal, the system reads the café's configured UPI ID to generate a scannable payment QR. Without a UPI ID set here, customers cannot scan to pay.
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <div style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;">
+            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">UPI ID</div>
+            <div style="font-size:12.5px;font-weight:700;color:var(--ink);">pa=...@upi</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">Payment address for UPI QR</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;">
+            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">Merchant ID</div>
+            <div style="font-size:12.5px;font-weight:700;color:var(--ink);">MID-...</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">Acquirer / gateway merchant identifier</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;">
+            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">Settlement Account</div>
+            <div style="font-size:12.5px;font-weight:700;color:var(--ink);">•••• •••• •••• 1234</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">Destination for daily settlement payouts</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cafés Payment Table -->
+      <div class="table-wrap">
+        <table class="table" style="width:100%;font-size:12.5px;">
+          <thead>
+            <tr>
+              <th>Café Code</th>
+              <th>Location Name</th>
+              <th>City</th>
+              <th>UPI ID</th>
+              <th>Merchant ID</th>
+              <th>Settlement Account</th>
+              <th style="text-align:right;">Channel Status</th>
+              <th style="text-align:right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${cafes.length === 0 ? `
+              <tr>
+                <td colspan="8" style="text-align:center; padding:32px; color:var(--muted); font-size:13px;">
+                  No café locations found. Cafés are created in the Café Location Portfolio tab.
+                </td>
+              </tr>
+            ` : cafes
+              .map((c) => {
+                const upiId = c.upiId || "";
+                const merchantId = c.merchantId || "";
+                const settlementAccount = c.settlementAccount || "";
+                const channelConfigured = Boolean(upiId && upiId.trim());
+                const channelBadge = channelConfigured
+                  ? `<span class="badge" style="font-size:10.5px;background:rgba(16,185,129,0.12);color:#15803d;">✓ Configured</span>`
+                  : `<span class="badge" style="font-size:10.5px;background:rgba(239,68,68,0.12);color:#b91c1c;">✗ Not Connected</span>`;
+
+                return `
+                <tr>
+                  <td style="font-family:var(--font-mono);font-weight:700;color:var(--bronze-600);">${escHtml(c.cafeId)}</td>
+                  <td>
+                    <strong style="color:var(--ink);">${escHtml(c.name || "Unnamed Café")}</strong>
+                    <div style="font-size:11px;color:var(--muted);">${escHtml(c.city || "")}</div>
+                  </td>
+                  <td style="color:var(--ink);">${escHtml(c.city || "—")}</td>
+                  <td style="font-family:var(--font-mono);font-size:11px;">
+                    ${upiId ? `<span style="color:var(--ink);">${escHtml(upiId)}</span>` : `<span style="color:var(--muted);">Not set</span>`}
+                  </td>
+                  <td style="font-family:var(--font-mono);font-size:11px;">
+                    ${merchantId ? `<span style="color:var(--ink);">${escHtml(merchantId)}</span>` : `<span style="color:var(--muted);">Not set</span>`}
+                  </td>
+                  <td style="font-family:var(--font-mono);font-size:11px;">
+                    ${settlementAccount ? `<span style="color:var(--ink);">${escHtml(settlementAccount)}</span>` : `<span style="color:var(--muted);">Not set</span>`}
+                  </td>
+                  <td style="text-align:right;">${channelBadge}</td>
+                  <td style="text-align:right;">
+                    <div style="display:inline-flex;gap:6px;">
+                      <button class="btn btn-xs btn-secondary" data-edit-payment="${escHtml(c.cafeId)}" type="button">Edit</button>
+                    </div>
+                  </td>
+                </tr>
+                `;
+              })
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  `;
+}
+
+async function openCafePaymentEditModal(root, cafeId) {
+  const mount = root.querySelector("#admin-modals-mount");
+  if (!mount) return;
+
+  let cafe = (adminState.cafes || []).find((c) => c.cafeId === cafeId);
+  try {
+    const res = await apiGet(`/cafes/${cafeId}`);
+    if (res?.data?.cafe) cafe = res.data.cafe;
+  } catch (_e) {}
+
+  if (!cafe) {
+    showToast("Café not found.", "warning");
+    return;
+  }
+
+  mount.innerHTML = `
+    <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
+      <div class="modal-card card" style="width:640px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px;">
+          <div>
+            <h3 style="margin:0;font-size:18px;font-weight:700;color:var(--ink);">Edit Payment Settings</h3>
+            <p style="margin:4px 0 0;font-size:12px;color:var(--muted);">${escHtml(cafe.cafeId)} · ${escHtml(cafe.name || "")}</p>
+          </div>
+          <button class="btn btn-xs btn-ghost" data-close-modal type="button">✕</button>
+        </div>
+        <form id="edit-cafe-payment-form">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:18px;">
+            Update payment routing details for this outlet. Changes take effect immediately on the next POS transaction.
+          </div>
+
+          <div class="form-group" style="margin-bottom:14px;">
+            <label class="form-label" style="font-size:12px;font-weight:700;">UPI ID <span style="font-weight:400;font-size:11px;color:var(--muted);">(e.g. zamorincafe@icici)</span></label>
+            <input type="text" id="edit-payment-upi-id" class="form-control" value="${escHtml(cafe.upiId || '')}" placeholder="zamorincafe@icici" />
+          </div>
+
+          <div class="form-group" style="margin-bottom:14px;">
+            <label class="form-label" style="font-size:12px;font-weight:700;">Merchant ID <span style="font-weight:400;font-size:11px;color:var(--muted);">(optional)</span></label>
+            <input type="text" id="edit-payment-merchant-id" class="form-control" value="${escHtml(cafe.merchantId || '')}" placeholder="MID-..." />
+          </div>
+
+          <div class="form-group" style="margin-bottom:18px;">
+            <label class="form-label" style="font-size:12px;font-weight:700;">Settlement Account <span style="font-weight:400;font-size:11px;color:var(--muted);">(optional)</span></label>
+            <input type="text" id="edit-payment-settlement-account" class="form-control" value="${escHtml(cafe.settlementAccount || '')}" placeholder="•••• •••• •••• 1234" />
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);padding-top:14px;">
+            <button class="btn btn-sm btn-ghost" data-close-modal type="button">Cancel</button>
+            <button class="btn btn-sm btn-primary" type="submit">Save Payment Settings</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+
+  mount.querySelectorAll("[data-close-modal]").forEach((b) => b.addEventListener("click", () => { mount.innerHTML = ""; }));
+
+  mount.querySelector("#edit-cafe-payment-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const upiId = mount.querySelector("#edit-payment-upi-id")?.value?.trim() || "";
+    const merchantId = mount.querySelector("#edit-payment-merchant-id")?.value?.trim() || "";
+    const settlementAccount = mount.querySelector("#edit-payment-settlement-account")?.value?.trim() || "";
+
+    try {
+      const res = await apiPatch(`/cafes/${encodeURIComponent(cafeId)}`, {
+        upiId,
+        merchantId,
+        settlementAccount,
+      });
+
+      if (res?.success) {
+        showToast("Payment settings saved.", "success");
+        mount.innerHTML = "";
+        await loadAdminData(root);
+      } else {
+        showToast(res?.message || "Failed to save payment settings.", "danger");
+      }
+    } catch (err) {
+      showToast(err?.message || "Failed to save payment settings.", "danger");
+    }
+  });
 }
 
 // ─── 3. USERS & IDENTITY TAB ──────────────────────────────────────────────────
@@ -1414,6 +1615,20 @@ function wireActiveTab(root) {
   // Wire Add Café Modal Button
   root.querySelector("#admin-add-cafe-btn")?.addEventListener("click", () => {
     openCafeCreateModal(root, { onSuccess: () => loadAdminData(root) });
+  });
+
+  // Wire Café Payment Settings Refresh
+  root.querySelector("#btn-refresh-cafe-payment")?.addEventListener("click", () => {
+    loadAdminData(root);
+    showToast("Café payment settings refreshed.", "info");
+  });
+
+  // Wire Café Payment Edit Buttons
+  root.querySelectorAll("[data-edit-payment]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cafeId = btn.dataset.editPayment;
+      if (cafeId) openCafePaymentEditModal(root, cafeId);
+    });
   });
 
   // Wire Add User Modal Button

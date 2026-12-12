@@ -117,6 +117,49 @@ let cart = []; // Array of { lineId, item, qty, modifiers, notes }
 let activeServiceMode = "QUICK_SALE"; // QUICK_SALE | DINE_IN | TAKEAWAY | STAFF_MEAL | COMPLIMENTARY
 let activeTable = "";
 let activeTableId = "";
+
+// ── Draft Persistence (A015) ──────────────────────────────────────────────
+// Auto-saves the in-progress cart to localStorage per café so a page refresh
+// does not lose items the cashier has added but not yet held or committed.
+
+function draftStorageKey(cafeId) {
+  return `zamorin_pos_draft_${cafeId || "UNKNOWN"}`;
+}
+
+function saveCartDraft() {
+  const cafeId = resolvePosCafeId();
+  if (!cafeId || typeof localStorage === "undefined") return;
+  try {
+    localStorage.setItem(draftStorageKey(cafeId), JSON.stringify(cart));
+  } catch (_e) {
+    // localStorage may be blocked/quota-exceeded; silently ignore
+  }
+}
+
+function loadCartDraft() {
+  const cafeId = resolvePosCafeId();
+  if (!cafeId || typeof localStorage === "undefined") return [];
+  try {
+    const raw = localStorage.getItem(draftStorageKey(cafeId));
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_e) {
+    return [];
+  }
+}
+
+function clearCartDraft() {
+  const cafeId = resolvePosCafeId();
+  if (!cafeId || typeof localStorage === "undefined") return;
+  try {
+    localStorage.removeItem(draftStorageKey(cafeId));
+  } catch (_e) {
+    // ignore
+  }
+}
+
+// ──────────────────────────────────────────────────────────────────────────
 let posTables = []; // Dining tables loaded from /channels/tables for the selected café
 let activeToken = "A-101";
 let guestCovers = 2;
@@ -1248,6 +1291,17 @@ export async function wirePOS(root) {
     console.warn("[POS] Failed to load menu catalogue:", e.message);
   }
 
+  // Restore any draft cart persisted for this café so a page refresh does not
+  // lose items the cashier has added but not yet held or committed.
+  try {
+    const draftCart = loadCartDraft();
+    if (draftCart && draftCart.length > 0) {
+      cart = draftCart;
+    }
+  } catch (e) {
+    console.warn("[POS] Failed to restore draft cart:", e.message);
+  }
+
   // Load background operational data exactly once per mount
   try {
     const statsRes = await apiGet("/bills/history/stats");
@@ -1347,6 +1401,22 @@ async function loadMenuCatalogue() {
   } catch (e) {
     console.warn("[POS] Failed to load menu catalogue:", e.message);
     // _menuCatalogue stays empty; POS renders "No Menu Products Configured"
+  }
+
+  // Beforeunload warning: prevent losing draft cart on accidental refresh
+  if (typeof window !== "undefined") {
+    const handler = (e) => {
+      if (cart.length > 0) {
+        e.preventDefault();
+        e.returnValue = "";
+        return e.returnValue;
+      }
+    };
+    window.addEventListener("beforeunload", handler);
+    // Clean up listener when page is hidden/navigated away normally
+    window.addEventListener("pagehide", () => {
+      window.removeEventListener("beforeunload", handler);
+    });
   }
 }
 
@@ -1665,7 +1735,7 @@ function wirePOSEventListeners(root) {
       }
       const display = root.querySelector("#pos-numpad-display");
       if (display) display.textContent = numpadBuffer || "0";
-      if (key === "+" || key === "−") refreshPOSView(root);
+      if (key === "+" || key === "−") { refreshPOSView(root); saveCartDraft(); }
     });
   });
 
@@ -1683,6 +1753,7 @@ function wirePOSEventListeners(root) {
         }
       });
       refreshPOSView(root);
+      saveCartDraft();
     });
   }
 
@@ -1731,6 +1802,7 @@ function wirePOSEventListeners(root) {
           if (input == null) return;
           line.qty = parseFloat(input);
           refreshPOSView(root);
+          saveCartDraft();
         });
       }
     });
@@ -1762,6 +1834,7 @@ function wirePOSEventListeners(root) {
       if (line) {
         line.qty += 1;
         refreshPOSView(root);
+        saveCartDraft();
       }
     });
   });
@@ -1775,6 +1848,7 @@ function wirePOSEventListeners(root) {
         cart[idx].qty -= 1;
         if (cart[idx].qty <= 0) cart.splice(idx, 1);
         refreshPOSView(root);
+        saveCartDraft();
       }
     });
   });
@@ -1790,6 +1864,7 @@ function wirePOSEventListeners(root) {
           lineId: `LINE-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`,
         });
         refreshPOSView(root);
+        saveCartDraft();
       }
     });
   });
@@ -1821,6 +1896,7 @@ function wirePOSEventListeners(root) {
           discountPaisa = 0;
           discountReason = "";
           cashReceivedAmount = 0;
+          clearCartDraft();
           refreshPOSView(root);
         },
       });
@@ -2012,6 +2088,7 @@ function wirePOSEventListeners(root) {
         cart = [];
         discountPaisa = 0;
         discountReason = "";
+        clearCartDraft();
         const openRes = await apiGet("/bills/tickets/open");
         if (openRes?.data?.tickets) openTicketsList = openRes.data.tickets;
         refreshPOSView(root);
@@ -2482,6 +2559,7 @@ function addLineToCart(product, modifiers, notes, qty = 1) {
     modifiers: modifiers || { size: "Regular", milk: "Standard", temperature: "Hot", sweetness: "Regular", addOns: [], modifierPricePaisa: 0 },
     notes: notes || "",
   });
+  saveCartDraft();
 }
 
 function openModifierModal(product, existingLine = null, root) {
@@ -2606,6 +2684,7 @@ function openModifierModal(product, existingLine = null, root) {
       }
 
       refreshPOSView(root);
+      saveCartDraft();
     },
   });
 
@@ -2942,6 +3021,7 @@ async function executeFinalSale(grandTotal, tender, root, paymentRef = "", custo
         discountReason = "";
         cashReceivedAmount = 0;
         isPaymentInProgress = false;
+        clearCartDraft();
         _offlinePendingCount = await offlineManager.getPendingCount(cafeId);
         openOfflineReceiptModal(queued);
         refreshPOSView(root);
@@ -3001,6 +3081,7 @@ async function executeFinalSale(grandTotal, tender, root, paymentRef = "", custo
                 discountReason = "";
                 cashReceivedAmount = 0;
                 isPaymentInProgress = false;
+                clearCartDraft();
                 _offlinePendingCount = await offlineManager.getPendingCount(cafeId);
                 openOfflineReceiptModal(queued);
                 refreshPOSView(root);
@@ -3070,6 +3151,7 @@ async function executeFinalSale(grandTotal, tender, root, paymentRef = "", custo
     customerAuthToken = "";
     isWalletOtpVerified = false;
     isPaymentInProgress = false;
+    clearCartDraft();
 
     openReceiptModal(billData, false);
     refreshPOSView(root);

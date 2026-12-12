@@ -10,6 +10,7 @@ import { navigate } from "./router.js";
 import { forRole, unreadCount, markRead, markAllRead } from "./notifications.js";
 import { apiGet, apiPost, clearAllAuthTokens, clearApiCacheAndInFlight } from "./apiClient.js";
 import { setSettingsActiveSection } from "./pages/admin/settingsShared.js";
+import { resetPaymentInProgress } from "../pages/operations/posTill.js";
 import { debounce } from "./utils/debounce.js";
 
 /**
@@ -595,6 +596,8 @@ export function wireBell(root) {
       globalCafeSel.value = state.selectedCafeId;
     }
     globalCafeSel.addEventListener("change", (e) => {
+      // Reset any stuck payment-in-progress state when switching cafes mid-order
+      resetPaymentInProgress();
       const newCafeId = e.target.value;
       state.selectedCafeId = newCafeId;
       state.currentCafeId = (newCafeId && newCafeId !== "ALL") ? newCafeId : "";

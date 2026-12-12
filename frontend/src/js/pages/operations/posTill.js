@@ -146,6 +146,10 @@ let discountPaisa = 0;
 let discountReason = "";
 let currentSupervisorPin = "";
 let isPaymentInProgress = false;
+
+export function resetPaymentInProgress() {
+  isPaymentInProgress = false;
+}
 let activeCustomer = null;
 let customerAuthToken = "";
 let isWalletOtpVerified = false;
@@ -2867,6 +2871,7 @@ async function executeFinalSale(grandTotal, tender, root, paymentRef = "", custo
 
     const cafeId = resolvePosCafeId();
     if (!cafeId) {
+      isPaymentInProgress = false;
       showToast("Select a café before completing this sale.", "danger");
       const cafeSelector = document.querySelector("#global-cafe-selector") || document.querySelector("#ctx-cafe-selector");
       if (cafeSelector) cafeSelector.focus();

@@ -193,6 +193,14 @@ let isPaymentInProgress = false;
 export function resetPaymentInProgress() {
   isPaymentInProgress = false;
 }
+
+// Listen for cafe-change reset events from components.js (avoids importing
+// posTill.js into components.js, which can break module load order)
+if (typeof window !== "undefined") {
+  window.addEventListener("zamorin-pos-reset-payment-in-progress", () => {
+    isPaymentInProgress = false;
+  });
+}
 let activeCustomer = null;
 let customerAuthToken = "";
 let isWalletOtpVerified = false;

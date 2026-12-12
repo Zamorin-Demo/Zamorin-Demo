@@ -253,8 +253,8 @@ function renderTerminalView() {
     const targetCode = CATEGORY_CODES[activeCategory];
     const matchesCat = activeCategory === "ALL" || !targetCode || item.category === targetCode;
     const matchesSearch = !searchQuery ||
-      item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.code.toLowerCase().includes(searchQuery.toLowerCase());
+      String(item.name || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
+      String(item.code || "").toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCat && matchesSearch;
   });
 

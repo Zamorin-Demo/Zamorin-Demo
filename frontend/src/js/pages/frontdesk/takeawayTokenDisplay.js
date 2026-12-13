@@ -49,8 +49,14 @@ function playTokenReadyChime() {
   }
 }
 
+function queryParams() {
+  const q = (location.hash.split("?")[1] || "");
+  return new URLSearchParams(q);
+}
+
 export function renderTakeawayTokenDisplay(subroute) {
-  displayCafeId = subroute || displayCafeId || state.selectedCafeId || "";
+  const qp = queryParams();
+  displayCafeId = qp.get("cafeId") || subroute || displayCafeId || state.selectedCafeId || "";
 
   return `
     <div class="tv-token-display-root" style="min-height:100vh; background:#0B0F19; color:#F8FAFC; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display:flex; flex-direction:column; padding:0; margin:0; overflow:hidden;">

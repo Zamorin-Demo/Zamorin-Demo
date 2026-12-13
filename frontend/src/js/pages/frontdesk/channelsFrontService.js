@@ -479,7 +479,11 @@ export function wireChannelsFrontService() {
 
   document.querySelectorAll("#btn-launch-token-display, #btn-launch-fullscreen-tv").forEach((btn) => {
     btn.addEventListener("click", () => {
-      window.open("#token-display", "TVTokenDisplay", "width=1920,height=1080,menubar=no,toolbar=no");
+      // Pass the bound cafeId across the new TV window so the public pickup-display
+      // endpoint is not called with an empty cafeId (which shows "Connection lost").
+      const cafeId = cachedCafeId || state.cafeContext?.cafeId || state.user?.primaryCafeId || state.selectedCafeId || "";
+      const url = cafeId ? `#token-display?cafeId=${encodeURIComponent(cafeId)}` : "#token-display";
+      window.open(url, "TVTokenDisplay", "width=1920,height=1080,menubar=no,toolbar=no");
       showToast("Takeaway TV Token Display launched.", "info");
     });
   });

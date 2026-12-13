@@ -733,6 +733,7 @@ async function publicSubmitDirectOrderHandler(req, res, next) {
   try {
     const {
       cafeId,
+      channel,
       fulfilmentMode,
       customer,
       lineItems,
@@ -745,6 +746,7 @@ async function publicSubmitDirectOrderHandler(req, res, next) {
 
     const order = await DirectOrderingService.submitDirectWebOrder({
       cafeId,
+      channel,
       fulfilmentMode,
       customer,
       lineItems,

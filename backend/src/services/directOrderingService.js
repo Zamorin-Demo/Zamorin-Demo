@@ -141,6 +141,7 @@ class DirectOrderingService {
    */
   static async submitDirectWebOrder({
     cafeId,
+    channel,
     fulfilmentMode = 'TAKEAWAY',
     customer = {},
     lineItems,

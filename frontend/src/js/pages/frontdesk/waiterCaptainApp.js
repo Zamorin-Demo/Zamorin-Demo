@@ -242,6 +242,7 @@ export async function wireWaiterCaptainApp(root, subroute) {
     const orderPayload = {
       cafeId: captainCafeId,
       channel: "CAPTAIN_APP",
+      fulfilmentMode: "DINE_IN",
       tableNumber: selectedTable.tableNumber,
       items: captainCart.map((c) => ({
         itemId: c.itemId,

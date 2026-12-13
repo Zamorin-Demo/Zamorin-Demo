@@ -16,6 +16,7 @@ const {
   updateTableStatusHandler,
   openTableSessionHandler,
   closeTableSessionHandler,
+  closeTableSessionOnlyHandler,
   mergeTablesHandler,
   shiftTableHandler,
   // QR Codes

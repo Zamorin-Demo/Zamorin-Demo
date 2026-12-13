@@ -415,6 +415,7 @@ class TableService {
    */
   static async closeTableSession({
     sessionId,
+    tableId,
     cafeId,
     organisationId,
     authContext = {},
@@ -422,13 +423,20 @@ class TableService {
     assertCafeAccess(authContext, cafeId);
 
     const normCafeId = cafeId.trim().toUpperCase();
-    const session = await TableSession.findOne({
-      sessionId,
-      cafeId: normCafeId,
-      organisationId,
-    });
+
+    // Build query filter - use sessionId if provided, otherwise look up by tableId
+    const queryFilter = { cafeId: normCafeId, organisationId };
+    if (sessionId) {
+      queryFilter.sessionId = sessionId;
+    } else if (tableId) {
+      queryFilter.tableId = tableId;
+    } else {
+      throw new ApiError(400, 'SESSION_OR_TABLE_ID_REQUIRED', 'Either sessionId or tableId is required.');
+    }
+
+    const session = await TableSession.findOne(queryFilter);
     if (!session) {
-      throw new ApiError(404, 'SESSION_NOT_FOUND', `Table session ${sessionId} not found.`);
+      throw new ApiError(404, 'SESSION_NOT_FOUND', `Table session not found for ${sessionId || tableId}.`);
     }
 
     if (session.status === 'CLOSED' || session.status === 'CANCELLED') {

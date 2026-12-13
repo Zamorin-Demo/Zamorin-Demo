@@ -259,7 +259,8 @@ export async function wireWaiterCaptainApp(root, subroute) {
 
     try {
       const res = await apiPost("/tables/session/close-only", {
-        sessionId: selectedTable.activeSessionId || selectedTable.sessionId,
+        sessionId: selectedTable.sessionId,
+        tableId: selectedTable.tableId,
         cafeId: captainCafeId,
       });
       showToast(`✅ Table ${selectedTable.tableNumber} session closed.`, "success");

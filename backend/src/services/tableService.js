@@ -524,8 +524,10 @@ class TableService {
     // Add line items as a new round
     const roundNumber = (session.rounds || []).length + 1;
     const roundLineItems = lineItems.map((li) => {
-      const unitPricePaisa = Math.round(Number(li.unitPricePaisa) || 0);
-      const quantity = Math.max(1, Math.floor(Number(li.quantity) || 1));
+      const rawPrice = Number(li.unitPricePaisa);
+      const unitPricePaisa = Number.isFinite(rawPrice) ? Math.round(rawPrice) : 0;
+      const rawQuantity = Number(li.quantity);
+      const quantity = Number.isFinite(rawQuantity) ? Math.max(1, Math.floor(rawQuantity)) : 1;
       return {
         menuItemId: String(li.menuItemId || li.itemId || '').trim().toUpperCase(),
         itemNameSnapshot: li.itemNameSnapshot || li.name || 'Item',

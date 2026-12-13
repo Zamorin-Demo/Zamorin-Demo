@@ -317,18 +317,34 @@ export async function wireWaiterCaptainApp(root, subroute) {
     }
   });
 
-  // Request Bill
+  // Bill Table - close session with billing
   root.querySelector("#btn-captain-request-bill")?.addEventListener("click", async () => {
     if (!selectedTable) return;
-    const tableIdentifier = selectedTable.tableId || selectedTable.tableNumber;
+    if (!captainCart.length) {
+      showToast("No items in cart to bill.", "warning");
+      return;
+    }
     try {
-      const res = await apiPost(`/channels/tables/${encodeURIComponent(tableIdentifier)}/request-bill`, {
-        tableNumber: selectedTable.tableNumber,
+      const res = await apiPost("/channels/tables/session/close", {
         cafeId: captainCafeId,
+        tableId: selectedTable.tableId,
+        sessionId: selectedTable.sessionId,
+        paymentMethod: "CASH",
+        tenders: [{
+          paymentMethod: "CASH",
+          amountPaisa: captainCart.reduce((sum, c) => sum + (c.pricePaisa || 0) * c.qty, 0),
+          paymentReference: `CASH-${Date.now()}`,
+        }],
       });
-      showToast(res?.data?.message || `Bill request sent to the cashier desk for Table ${selectedTable.tableNumber}.`, "success");
+      showToast(`💵 Bill created for Table ${selectedTable.tableNumber}!`, "success");
+      selectedTable = null;
+      captainCart = [];
+      updateCaptainCartFooter(root);
+      renderCaptainMenuItems(root);
+      updateCaptainTableSelectionUI(root);
+      await loadFloorTables(root);
     } catch (err) {
-      showToast(err?.message || `Could not send the bill request for Table ${selectedTable.tableNumber}. Please tell the cashier directly.`, "coral");
+      showToast(err?.message || `Failed to create bill for Table ${selectedTable.tableNumber}.`, "error");
     }
   });
 

@@ -523,8 +523,8 @@ class TableService {
 
     // Add line items as a new round
     const roundNumber = (session.rounds || []).length + 1;
-    const roundSubtotalPaisa = round.lineItems.reduce((sum, li) => sum + li.lineSubtotalPaisa, 0);
-    const roundTaxPaisa = round.lineItems.reduce((sum, li) => sum + (li.cgstPaisa || 0) + (li.sgstPaisa || 0), 0);
+    const roundSubtotalPaisa = lineItems.reduce((sum, li) => sum + li.lineSubtotalPaisa, 0);
+    const roundTaxPaisa = lineItems.reduce((sum, li) => sum + Math.round(li.lineSubtotalPaisa * 0.05), 0);
     const roundTotalPaisa = roundSubtotalPaisa + roundTaxPaisa;
 
     const round = {

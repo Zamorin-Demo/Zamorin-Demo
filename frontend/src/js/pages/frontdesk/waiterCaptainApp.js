@@ -267,7 +267,8 @@ export async function wireWaiterCaptainApp(root, subroute) {
       captainCart = [];
       updateCaptainCartFooter(root);
       renderCaptainMenuItems(root);
-      loadFloorTables(root);
+      updateCaptainTableSelectionUI(root);
+      await loadFloorTables(root);
     } catch (err) {
       showToast(err.message || "Failed to close table session.", "error");
     }
@@ -384,19 +385,28 @@ async function loadFloorTables(root) {
       const tableId = card.getAttribute("data-table");
       const tableNumber = card.getAttribute("data-num");
       selectedTable = { tableId, tableNumber };
-
-      const label = root.querySelector("#captain-active-table-label");
-      if (label) label.textContent = `Table ${tableNumber}`;
-
-      const orderingView = root.querySelector("#captain-ordering-view");
-      if (orderingView) orderingView.style.display = "flex";
-
-      const modal = root.querySelector("#captain-tables-modal");
-      if (modal) modal.style.display = "none";
-
+      updateCaptainTableSelectionUI(root);
       renderCaptainMenuItems(root);
     });
   });
+}
+
+function updateCaptainTableSelectionUI(root) {
+  const orderingView = root.querySelector("#captain-ordering-view");
+  const tablesModal = root.querySelector("#captain-tables-modal");
+  const tableLabel = root.querySelector("#captain-active-table-label");
+
+  if (selectedTable) {
+    // Show ordering view, hide table picker
+    if (orderingView) orderingView.style.display = "flex";
+    if (tablesModal) tablesModal.style.display = "none";
+    if (tableLabel) tableLabel.textContent = `Table ${selectedTable.tableNumber}`;
+  } else {
+    // Hide ordering view, show table picker
+    if (orderingView) orderingView.style.display = "none";
+    if (tablesModal) tablesModal.style.display = "flex";
+    if (tableLabel) tableLabel.textContent = "None Selected";
+  }
 }
 
 async function loadCaptainMenu(root) {

@@ -134,6 +134,41 @@ async function closeTableSessionOnlyHandler(req, res, next) {
   }
 }
 
+async function fireKOTHandler(req, res, next) {
+  try {
+    const { tableId } = req.params;
+    const { cafeId, lineItems, items } = req.body || {};
+    const targetCafeId = cafeId || req.auth.primaryCafeId || 'ZC-0001';
+
+    // Accept both 'lineItems' (canonical) and 'items' (captain app / POS frontend)
+    const normalizedLineItems = Array.isArray(lineItems) ? lineItems : (Array.isArray(items) ? items : []);
+
+    if (!normalizedLineItems.length) {
+      throw new ApiError(400, 'LINE_ITEMS_REQUIRED', 'At least one line item is required.');
+    }
+
+    const session = await TableService.addItemsToSession({
+      tableId,
+      cafeId: targetCafeId,
+      organisationId: req.auth.organisationId,
+      lineItems: normalizedLineItems,
+      authContext: req.auth,
+    });
+
+    return res.status(200).json({
+      success: true,
+      data: {
+        sessionId: session.sessionId,
+        tableNumber: session.tableNumber,
+        roundsAdded: normalizedLineItems.length,
+        cumulativeTotalPaisa: session.cumulativeTotalPaisa || 0,
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
 async function mergeTablesHandler(req, res, next) {
   try {
     const { targetTableId, sourceTableIds, cafeId } = req.body || {};
@@ -1425,6 +1460,7 @@ module.exports = {
   updateWaitlistStatusHandler,
   notifyWaitlistGuestHandler,
   attachWaitlistPreOrderHandler,
+  fireKOTHandler,
   // Channel Orders & Config
   listChannelOrdersHandler,
   updateOrderStatusHandler,

@@ -471,6 +471,96 @@ class TableService {
   }
 
   /**
+   * Add line items to an active table session's rounds.
+   * Used by Captain App "Fire KOT" to add items to a table session.
+   */
+  static async addItemsToSession({
+    tableId,
+    cafeId,
+    organisationId,
+    lineItems = [],
+    authContext = {},
+  }) {
+    assertCafeAccess(authContext, cafeId);
+
+    const normCafeId = cafeId.trim().toUpperCase();
+
+    // Find the table
+    const table = await DiningTable.findOne({
+      tableId,
+      cafeId: normCafeId,
+      organisationId,
+    });
+    if (!table) {
+      throw new ApiError(404, 'TABLE_NOT_FOUND', `Table ${tableId} not found.`);
+    }
+
+    // Find or create an active session for this table
+    let session = await TableSession.findOne({
+      tableId,
+      cafeId: normCafeId,
+      organisationId,
+      status: 'ACTIVE',
+    });
+
+    if (!session) {
+      // No active session - create one
+      session = await TableSession.create({
+        organisationId,
+        cafeId: normCafeId,
+        tableId,
+        tableNumber: table.tableNumber,
+        covers: 1,
+        status: 'ACTIVE',
+        customerName: 'Walk-in Customer',
+        customerPhone: '',
+        rounds: [],
+        cumulativeTotalPaisa: 0,
+        openedByUserId: authContext.userId || null,
+      });
+    }
+
+    // Add line items as a new round
+    const round = {
+      lineItems: lineItems.map((li) => ({
+        menuItemId: String(li.menuItemId || li.itemId || '').trim().toUpperCase(),
+        itemNameSnapshot: li.itemNameSnapshot || li.name || 'Item',
+        quantity: Math.max(1, Math.floor(Number(li.quantity || 1))),
+        unitPricePaisa: Math.round(Number(li.unitPricePaisa || 0)),
+        lineSubtotalPaisa: Math.round(Number(li.unitPricePaisa || 0)) * Math.max(1, Math.floor(Number(li.quantity || 1))),
+        taxRatePercent: li.taxRatePercent || 5,
+        cgstPaisa: 0,
+        sgstPaisa: 0,
+        lineTotalPaisa: Math.round(Number(li.unitPricePaisa || 0)) * Math.max(1, Math.floor(Number(li.quantity || 1))),
+        modifiers: li.modifiers || {},
+        variantSnapshot: li.variantSnapshot || null,
+        comboSnapshot: li.comboSnapshot || null,
+        itemNotes: li.itemNotes || '',
+      })),
+    };
+
+    session.rounds.push(round);
+
+    // Update cumulative total
+    session.cumulativeTotalPaisa = (session.cumulativeTotalPaisa || 0) + round.lineItems.reduce(
+      (sum, li) => sum + li.lineSubtotalPaisa,
+      0
+    );
+
+    await session.save();
+
+    // Update table status to OCCUPIED if not already
+    if (table.status !== 'OCCUPIED') {
+      await DiningTable.updateOne(
+        { tableId, cafeId: normCafeId, organisationId },
+        { $set: { status: 'OCCUPIED', activeSessionId: session.sessionId } }
+      );
+    }
+
+    return session;
+  }
+
+  /**
    * F027: Table Merging
    * Merges one or more source tables into a target table, consolidating
    * active sessions, order rounds, line items, and covers.

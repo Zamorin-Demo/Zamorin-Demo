@@ -269,22 +269,18 @@ export async function wireWaiterCaptainApp(root, subroute) {
       return;
     }
 
-    const orderPayload = {
-      cafeId: captainCafeId,
-      channel: "CAPTAIN_APP",
-      fulfilmentMode: "DINE_IN",
-      tableNumber: selectedTable.tableNumber,
-      items: captainCart.map((c) => ({
-        itemId: c.itemId,
-        name: c.name,
-        quantity: c.qty,
-        unitPricePaisa: c.pricePaisa,
-      })),
-    };
-
     // If browser is offline, queue immediately
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
-      queueOfflineKot(orderPayload);
+      const offlinePayload = {
+        cafeId: captainCafeId,
+        lineItems: captainCart.map((c) => ({
+          itemId: c.itemId,
+          itemNameSnapshot: c.name,
+          quantity: c.qty,
+          unitPricePaisa: c.pricePaisa,
+        })),
+      };
+      queueOfflineKot(offlinePayload);
       showToast(`📡 Offline: KOT queued for Table ${selectedTable.tableNumber}. Will sync upon reconnect!`, "warning");
       captainCart = [];
       updateCaptainCartFooter(root);
@@ -293,7 +289,15 @@ export async function wireWaiterCaptainApp(root, subroute) {
     }
 
     try {
-      await apiPost("/channels/public/direct-order", orderPayload);
+      const res = await apiPost(`/channels/tables/${selectedTable.tableId}/kot`, {
+        cafeId: captainCafeId,
+        lineItems: captainCart.map((c) => ({
+          itemId: c.itemId,
+          itemNameSnapshot: c.name,
+          quantity: c.qty,
+          unitPricePaisa: c.pricePaisa,
+        })),
+      });
       showToast(`🔥 KOT fired for Table ${selectedTable.tableNumber}!`, "success");
       captainCart = [];
       updateCaptainCartFooter(root);

@@ -125,6 +125,7 @@ router.patch('/tables/:tableId/status', authorize('TABLES_WRITE', { allowedRoles
 router.post('/tables/session/open', authorize('TABLES_WRITE', { allowedRoles: ['MASTER', 'CAFE_ADMIN'] }), openTableSessionHandler);
 router.post('/tables/session/close', authorize('TABLES_WRITE', { allowedRoles: ['MASTER', 'CAFE_ADMIN'] }), closeTableSessionHandler);
 router.post('/tables/session/close-only', authorize('TABLES_WRITE', { allowedRoles: ['MASTER', 'CAFE_ADMIN'] }), closeTableSessionOnlyHandler);
+router.post('/tables/:tableId/kot', authorize('TABLES_WRITE', { allowedRoles: ['MASTER', 'CAFE_ADMIN'] }), fireKOTHandler);
 router.post('/tables/merge', authorize('TABLES_WRITE', { allowedRoles: ['MASTER', 'CAFE_ADMIN'] }), mergeTablesHandler);
 router.post('/tables/shift', authorize('TABLES_WRITE', { allowedRoles: ['MASTER', 'CAFE_ADMIN'] }), shiftTableHandler);
 

@@ -757,6 +757,7 @@ async function publicSubmitDirectOrderHandler(req, res, next) {
       paymentMethod,
       paymentReference,
       idempotencyKey,
+      tableNumber,
       organisationId = req.auth?.organisationId || 'ZAMORIN',
     } = req.body || {};
 
@@ -770,6 +771,7 @@ async function publicSubmitDirectOrderHandler(req, res, next) {
       paymentMethod,
       paymentReference,
       idempotencyKey,
+      tableNumber,
       organisationId,
     });
     return res.status(201).json({ success: true, data: order });

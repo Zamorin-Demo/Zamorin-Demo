@@ -149,6 +149,7 @@ class DirectOrderingService {
     paymentMethod = 'CASH',
     paymentReference = '',
     idempotencyKey = null,
+    tableNumber,
     organisationId = 'ZAMORIN',
   }) {
     if (!cafeId) {

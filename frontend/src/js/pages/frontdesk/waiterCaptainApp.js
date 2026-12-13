@@ -240,7 +240,7 @@ export async function wireWaiterCaptainApp(root, subroute) {
 
     try {
       console.log("[POS] Closing session:", { sessionId: selectedTable.sessionId, tableId: selectedTable.tableId, cafeId: captainCafeId });
-      const res = await apiPost("/tables/session/close-only", {
+      const res = await apiPost("/channels/tables/session/close-only", {
         sessionId: selectedTable.sessionId,
         tableId: selectedTable.tableId,
         cafeId: captainCafeId,

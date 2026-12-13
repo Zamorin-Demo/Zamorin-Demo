@@ -118,6 +118,22 @@ async function closeTableSessionHandler(req, res, next) {
   }
 }
 
+async function closeTableSessionOnlyHandler(req, res, next) {
+  try {
+    const { sessionId, cafeId } = req.body || {};
+    const targetCafeId = cafeId || req.auth.primaryCafeId || 'ZC-0001';
+    const result = await TableService.closeTableSession({
+      sessionId,
+      cafeId: targetCafeId,
+      organisationId: req.auth.organisationId,
+      authContext: req.auth,
+    });
+    return res.status(200).json({ success: true, data: result });
+  } catch (err) {
+    next(err);
+  }
+}
+
 async function mergeTablesHandler(req, res, next) {
   try {
     const { targetTableId, sourceTableIds, cafeId } = req.body || {};
@@ -1390,6 +1406,7 @@ module.exports = {
   updateTableStatusHandler,
   openTableSessionHandler,
   closeTableSessionHandler,
+  closeTableSessionOnlyHandler,
   mergeTablesHandler,
   shiftTableHandler,
   // QR Codes

@@ -7,7 +7,7 @@
  */
 
 import { apiGet, apiPost } from "../../apiClient.js";
-import { showToast } from "../../components.js";
+import { showToast, confirmAction } from "../../components.js";
 import { state } from "../../state.js";
 
 let captainCafeId = "";
@@ -152,6 +152,9 @@ export function renderWaiterCaptainApp(subroute) {
             <button id="btn-captain-request-bill" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2); color:#E2E8F0; padding:8px 14px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;">
               💵 Bill Table
             </button>
+            <button id="btn-captain-close-session" style="background:rgba(239,68,68,0.2); border:1px solid rgba(239,68,68,0.4); color:#FCA5A5; padding:8px 14px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;">
+              ❌ Close Session
+            </button>
             <button id="btn-captain-fire-kot" style="background:#10B981; color:#FFFFFF; border:none; padding:8px 16px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer;">
               🔥 Fire KOT
             </button>
@@ -226,6 +229,48 @@ export async function wireWaiterCaptainApp(root, subroute) {
   // Search input
   root.querySelector("#captain-search-input")?.addEventListener("input", (e) => {
     renderCaptainMenuItems(root, e.target.value.toLowerCase());
+  });
+
+  // Close Table Session (without billing) - releases table back to AVAILABLE
+  root.querySelector("#btn-captain-close-session")?.addEventListener("click", async () => {
+    if (!selectedTable) {
+      showToast("Please select a table first.", "warning");
+      return;
+    }
+    if (!captainCart.length) {
+      const confirmed = await confirmAction({
+        title: "Close Empty Session?",
+        message: `Close table session for ${selectedTable.tableNumber} without billing? There are no items ordered. The table will be released back to AVAILABLE.`,
+        confirmLabel: "Close Session",
+        cancelLabel: "Cancel",
+        danger: true,
+      });
+      if (!confirmed) return;
+    } else {
+      const confirmed = await confirmAction({
+        title: "Close Session with Unbilled Items?",
+        message: `Close table session for ${selectedTable.tableNumber}? There are ${captainCart.length} item(s) in cart that have not been billed. They will be lost.`,
+        confirmLabel: "Close & Discard",
+        cancelLabel: "Cancel",
+        danger: true,
+      });
+      if (!confirmed) return;
+    }
+
+    try {
+      const res = await apiPost("/tables/session/close-only", {
+        sessionId: selectedTable.activeSessionId || selectedTable.sessionId,
+        cafeId: captainCafeId,
+      });
+      showToast(`✅ Table ${selectedTable.tableNumber} session closed.`, "success");
+      selectedTable = null;
+      captainCart = [];
+      updateCaptainCartFooter(root);
+      renderCaptainMenuItems(root);
+      loadFloorTables(root);
+    } catch (err) {
+      showToast(err.message || "Failed to close table session.", "error");
+    }
   });
 
   // Fire KOT with Offline Outbox Auto-Sync (PWA Enabler)

@@ -408,6 +408,61 @@ class TableService {
   }
 
   /**
+   * Closes an active table session without billing.
+   * Used when a table session was opened but no items were ordered,
+   * or when staff need to release an occupied table without creating a bill.
+   * Frees the table back to AVAILABLE status.
+   */
+  static async closeTableSession({
+    sessionId,
+    cafeId,
+    organisationId,
+    authContext = {},
+  }) {
+    assertCafeAccess(authContext, cafeId);
+
+    const normCafeId = cafeId.trim().toUpperCase();
+    const session = await TableSession.findOne({
+      sessionId,
+      cafeId: normCafeId,
+      organisationId,
+    });
+    if (!session) {
+      throw new ApiError(404, 'SESSION_NOT_FOUND', `Table session ${sessionId} not found.`);
+    }
+
+    if (session.status === 'CLOSED' || session.status === 'CANCELLED') {
+      return { session, alreadyClosed: true };
+    }
+
+    session.status = 'CLOSED';
+    session.closedAt = new Date();
+    session.closedByUserId = authContext.userId || null;
+    await session.save();
+
+    // Release table to AVAILABLE
+    await DiningTable.updateOne(
+      { tableId: session.tableId, cafeId: normCafeId, organisationId },
+      { $set: { status: 'AVAILABLE', activeSessionId: null } }
+    );
+
+    await auditService.recordAuditEvent({
+      organisationId,
+      cafeId: normCafeId,
+      actorUserId: authContext.userId || null,
+      actorRole: authContext.role || 'CAFE_ADMIN',
+      module: 'TABLES',
+      action: 'TABLE_SESSION_CLOSED',
+      entityType: 'TABLE_SESSION',
+      entityId: session.sessionId,
+      reason: `Closed table session ${session.tableNumber} without billing`,
+      result: 'SUCCESS',
+    }).catch(() => {});
+
+    return { session, alreadyClosed: false };
+  }
+
+  /**
    * F027: Table Merging
    * Merges one or more source tables into a target table, consolidating
    * active sessions, order rounds, line items, and covers.

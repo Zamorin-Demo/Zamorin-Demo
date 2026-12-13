@@ -514,6 +514,7 @@ class TableService {
         status: 'ACTIVE',
         customerName: 'Walk-in Customer',
         customerPhone: '',
+        sessionId: `SESS-${Date.now()}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
         rounds: [],
         cumulativeTotalPaisa: 0,
         openedByUserId: authContext.userId || null,

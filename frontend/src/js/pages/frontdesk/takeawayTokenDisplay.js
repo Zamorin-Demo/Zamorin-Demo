@@ -148,7 +148,31 @@ export function wireTakeawayTokenDisplay(root, subroute) {
   refreshIntervalTimer = setInterval(() => fetchTokens(root), 4000);
 }
 
+// Guard: show a clear "select a café" message when no café is bound, so we
+// never attempt the pickup-display route with an empty cafeId.
+function showNoCafeSelected(root) {
+  let note = root.querySelector("#tv-no-cafe-note");
+  if (!note) {
+    note = document.createElement("div");
+    note.id = "tv-no-cafe-note";
+    note.style.cssText = "position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#7f1d1d;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;font-weight:700;z-index:60;box-shadow:0 4px 12px rgba(0,0,0,0.4);";
+    root.appendChild(note);
+  }
+  note.textContent = "No café selected — please select an outlet before opening the TV token display.";
+  root.querySelector("#tv-stale-note")?.remove();
+}
+
+function hideNoCafeSelected(root) {
+  root.querySelector("#tv-no-cafe-note")?.remove();
+}
+
 async function fetchTokens(root) {
+  if (!displayCafeId) {
+    showNoCafeSelected(root);
+    return;
+  }
+  hideNoCafeSelected(root);
+
   try {
     let preparing = [];
     let ready = [];

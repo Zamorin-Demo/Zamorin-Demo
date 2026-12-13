@@ -168,23 +168,24 @@ class DirectOrderingService {
 
     const normCafeId = cafeId.trim().toUpperCase();
 
-    // Check idempotency
-    if (idempotencyKey) {
-      const existing = await ChannelOrder.findOne({
-        organisationId,
-        cafeId: normCafeId,
-        idempotencyKey,
-      });
-      if (existing) {
-        return {
-          duplicate: true,
-          orderId: existing.orderId,
-          orderNumber: existing.orderNumber,
-          status: existing.status,
-          totalPaisa: existing.pricing.totalPaisa,
-          pickupTokenNumber: existing.pickupTokenNumber,
-        };
-      }
+    const datePart = new Date().toISOString().slice(0, 10);
+    const tableRef = String(tableNumber || '').trim().toUpperCase() || 'UNKNOWN';
+    const generatedIdempotencyKey = idempotencyKey || `ORD-${normCafeId}-${channel}-${tableRef}-${datePart}`;
+
+    const existing = await ChannelOrder.findOne({
+      organisationId,
+      cafeId: normCafeId,
+      idempotencyKey: generatedIdempotencyKey,
+    });
+    if (existing) {
+      return {
+        duplicate: true,
+        orderId: existing.orderId,
+        orderNumber: existing.orderNumber,
+        status: existing.status,
+        totalPaisa: existing.pricing.totalPaisa,
+        pickupTokenNumber: existing.pickupTokenNumber,
+      };
     }
 
     const channelConfig = await OnlineChannelConfig.findOne({
@@ -343,7 +344,7 @@ class DirectOrderingService {
       status: 'RECEIVED',
       pickupTokenNumber,
       pickupTokenId,
-      idempotencyKey,
+      idempotencyKey: generatedIdempotencyKey,
       lifecycleHistory: [
         {
           status: 'RECEIVED',

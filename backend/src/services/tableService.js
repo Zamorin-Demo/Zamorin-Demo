@@ -523,8 +523,27 @@ class TableService {
 
     // Add line items as a new round
     const roundNumber = (session.rounds || []).length + 1;
-    const roundSubtotalPaisa = lineItems.reduce((sum, li) => sum + li.lineSubtotalPaisa, 0);
-    const roundTaxPaisa = lineItems.reduce((sum, li) => sum + Math.round(li.lineSubtotalPaisa * 0.05), 0);
+    const roundLineItems = lineItems.map((li) => {
+      const unitPricePaisa = Math.round(Number(li.unitPricePaisa) || 0);
+      const quantity = Math.max(1, Math.floor(Number(li.quantity) || 1));
+      return {
+        menuItemId: String(li.menuItemId || li.itemId || '').trim().toUpperCase(),
+        itemNameSnapshot: li.itemNameSnapshot || li.name || 'Item',
+        quantity,
+        unitPricePaisa,
+        lineSubtotalPaisa: unitPricePaisa * quantity,
+        taxRatePercent: typeof li.taxRatePercent === 'number' ? li.taxRatePercent : 5,
+        cgstPaisa: 0,
+        sgstPaisa: 0,
+        lineTotalPaisa: unitPricePaisa * quantity,
+        modifiers: li.modifiers || {},
+        variantSnapshot: li.variantSnapshot || null,
+        comboSnapshot: li.comboSnapshot || null,
+        itemNotes: li.itemNotes || '',
+      };
+    });
+    const roundSubtotalPaisa = roundLineItems.reduce((sum, li) => sum + li.lineSubtotalPaisa, 0);
+    const roundTaxPaisa = roundLineItems.reduce((sum, li) => sum + li.cgstPaisa + li.sgstPaisa, 0);
     const roundTotalPaisa = roundSubtotalPaisa + roundTaxPaisa;
 
     const round = {
@@ -532,21 +551,7 @@ class TableService {
       roundNumber,
       channel: 'TABLE_CAPTAIN',
       submittedAt: new Date(),
-      lineItems: lineItems.map((li) => ({
-        menuItemId: String(li.menuItemId || li.itemId || '').trim().toUpperCase(),
-        itemNameSnapshot: li.itemNameSnapshot || li.name || 'Item',
-        quantity: Math.max(1, Math.floor(Number(li.quantity || 1))),
-        unitPricePaisa: Math.round(Number(li.unitPricePaisa || 0)),
-        lineSubtotalPaisa: Math.round(Number(li.unitPricePaisa || 0)) * Math.max(1, Math.floor(Number(li.quantity || 1))),
-        taxRatePercent: li.taxRatePercent || 5,
-        cgstPaisa: 0,
-        sgstPaisa: 0,
-        lineTotalPaisa: Math.round(Number(li.unitPricePaisa || 0)) * Math.max(1, Math.floor(Number(li.quantity || 1))),
-        modifiers: li.modifiers || {},
-        variantSnapshot: li.variantSnapshot || null,
-        comboSnapshot: li.comboSnapshot || null,
-        itemNotes: li.itemNotes || '',
-      })),
+      lineItems: roundLineItems,
       roundSubtotalPaisa,
       roundTaxPaisa,
       roundTotalPaisa,

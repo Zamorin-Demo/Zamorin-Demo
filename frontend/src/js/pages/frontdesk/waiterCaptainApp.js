@@ -366,7 +366,7 @@ async function loadFloorTables(root) {
   grid.innerHTML = cachedTables.map((t) => {
     const isOccupied = t.status === "OCCUPIED";
     return `
-      <div class="captain-table-card" data-table="${t.tableId}" data-num="${t.tableNumber}" style="
+      <div class="captain-table-card" data-table="${t.tableId}" data-num="${t.tableNumber}" data-session-id="${t.activeSessionId || ''}" style="
         background:${isOccupied ? '#1E293B' : '#064E3B'};
         border:1.5px solid ${isOccupied ? '#F59E0B' : '#10B981'};
         border-radius:12px; padding:14px 8px; text-align:center; cursor:pointer;
@@ -384,7 +384,8 @@ async function loadFloorTables(root) {
     card.addEventListener("click", () => {
       const tableId = card.getAttribute("data-table");
       const tableNumber = card.getAttribute("data-num");
-      selectedTable = { tableId, tableNumber };
+      const sessionId = card.getAttribute("data-session-id") || undefined;
+      selectedTable = { tableId, tableNumber, sessionId };
       updateCaptainTableSelectionUI(root);
       renderCaptainMenuItems(root);
     });

@@ -521,7 +521,16 @@ class TableService {
     }
 
     // Add line items as a new round
+    const roundNumber = (session.rounds || []).length + 1;
+    const roundSubtotalPaisa = round.lineItems.reduce((sum, li) => sum + li.lineSubtotalPaisa, 0);
+    const roundTaxPaisa = round.lineItems.reduce((sum, li) => sum + (li.cgstPaisa || 0) + (li.sgstPaisa || 0), 0);
+    const roundTotalPaisa = roundSubtotalPaisa + roundTaxPaisa;
+
     const round = {
+      roundId: `ROUND-${Date.now()}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
+      roundNumber,
+      channel: 'TABLE_CAPTAIN',
+      submittedAt: new Date(),
       lineItems: lineItems.map((li) => ({
         menuItemId: String(li.menuItemId || li.itemId || '').trim().toUpperCase(),
         itemNameSnapshot: li.itemNameSnapshot || li.name || 'Item',
@@ -537,6 +546,10 @@ class TableService {
         comboSnapshot: li.comboSnapshot || null,
         itemNotes: li.itemNotes || '',
       })),
+      roundSubtotalPaisa,
+      roundTaxPaisa,
+      roundTotalPaisa,
+      status: 'RECEIVED',
     };
 
     session.rounds.push(round);

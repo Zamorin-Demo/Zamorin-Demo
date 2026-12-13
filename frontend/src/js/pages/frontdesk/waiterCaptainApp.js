@@ -354,7 +354,7 @@ export async function wireWaiterCaptainApp(root, subroute) {
 
 async function loadFloorTables(root) {
   try {
-    const res = await apiGet(`/channels/tables?cafeId=${captainCafeId}`);
+    const res = await apiGet(`/channels/tables?cafeId=${captainCafeId}`, { bypassCache: true });
     cachedTables = res.data?.tables || res.data || [];
   } catch (e) {
     cachedTables = [];

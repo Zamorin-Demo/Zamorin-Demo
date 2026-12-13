@@ -237,32 +237,15 @@ export async function wireWaiterCaptainApp(root, subroute) {
       showToast("Please select a table first.", "warning");
       return;
     }
-    if (!captainCart.length) {
-      const confirmed = await confirmAction({
-        title: "Close Empty Session?",
-        message: `Close table session for ${selectedTable.tableNumber} without billing? There are no items ordered. The table will be released back to AVAILABLE.`,
-        confirmLabel: "Close Session",
-        cancelLabel: "Cancel",
-        danger: true,
-      });
-      if (!confirmed) return;
-    } else {
-      const confirmed = await confirmAction({
-        title: "Close Session with Unbilled Items?",
-        message: `Close table session for ${selectedTable.tableNumber}? There are ${captainCart.length} item(s) in cart that have not been billed. They will be lost.`,
-        confirmLabel: "Close & Discard",
-        cancelLabel: "Cancel",
-        danger: true,
-      });
-      if (!confirmed) return;
-    }
 
     try {
+      console.log("[POS] Closing session:", { sessionId: selectedTable.sessionId, tableId: selectedTable.tableId, cafeId: captainCafeId });
       const res = await apiPost("/tables/session/close-only", {
         sessionId: selectedTable.sessionId,
         tableId: selectedTable.tableId,
         cafeId: captainCafeId,
       });
+      console.log("[POS] Close session response:", res);
       showToast(`✅ Table ${selectedTable.tableNumber} session closed.`, "success");
       selectedTable = null;
       captainCart = [];

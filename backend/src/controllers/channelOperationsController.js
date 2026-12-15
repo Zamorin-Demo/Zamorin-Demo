@@ -162,13 +162,27 @@ async function fireKOTHandler(req, res, next) {
     const channelOrderId = `ORD-KOT-${Date.now()}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
     const roundNumber = session.roundsCount || 1;
     const orderNumber = `#KOT-T${session.tableNumber || tableId.slice(-4)}-R${roundNumber}`;
-    const channelLineItems = normalizedLineItems.map((it) => ({
-      menuItemId: it.itemId || it.menuItemId || '',
-      itemNameSnapshot: it.itemNameSnapshot || it.name || 'Item',
-      quantity: Number(it.quantity || it.qty || 1),
-      unitPricePaisa: Number(it.unitPricePaisa || it.pricePaisa || 0),
-      lineTotalPaisa: Number(it.quantity || it.qty || 1) * Number(it.unitPricePaisa || it.pricePaisa || 0),
-    }));
+    const channelLineItems = normalizedLineItems.map((it) => {
+      const qty = Number(it.quantity || it.qty || 1);
+      const unit = Number(it.unitPricePaisa || it.pricePaisa || 0);
+      const lineSubtotalPaisa = qty * unit;
+      const taxRatePercent = 5;
+      const taxAmountPaisa = Math.floor(lineSubtotalPaisa * (taxRatePercent / 100));
+      const cgstPaisa = Math.floor(taxAmountPaisa / 2);
+      const sgstPaisa = taxAmountPaisa - cgstPaisa;
+      return {
+        menuItemId: it.itemId || it.menuItemId || '',
+        itemNameSnapshot: it.itemNameSnapshot || it.name || 'Item',
+        quantity: qty,
+        unitPricePaisa: unit,
+        lineSubtotalPaisa,
+        taxRatePercent,
+        cgstPaisa,
+        sgstPaisa,
+        lineTotalPaisa: lineSubtotalPaisa + taxAmountPaisa,
+        modifiers: {},
+      };
+    });
     const totalPaisa = channelLineItems.reduce((s, it) => s + it.lineTotalPaisa, 0);
     await ChannelOrder.create({
       orderId: channelOrderId,

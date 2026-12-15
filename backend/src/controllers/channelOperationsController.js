@@ -161,7 +161,7 @@ async function fireKOTHandler(req, res, next) {
     // which already create ChannelOrder records in qrOrderingService).
     const channelOrderId = `ORD-KOT-${Date.now()}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
     const roundNumber = session.roundsCount || 1;
-    const orderNumber = `#KOT-T${session.tableNumber || tableId.slice(-4)}-R${roundNumber}`;
+    const orderNumber = `#KOT-${session.tableNumber || tableId.slice(-4)}-R${roundNumber}`;
     const channelLineItems = normalizedLineItems.map((it) => {
       const qty = Number(it.quantity || it.qty || 1);
       const unit = Number(it.unitPricePaisa || it.pricePaisa || 0);

@@ -322,26 +322,19 @@ export async function wireWaiterCaptainApp(root, subroute) {
     }
   });
 
-  // Bill Table - close session with billing
+  // Bill Table - close session with billing.
+  // The bill total is computed server-side from the session's accumulated
+  // rounds (not the transient cart, which is empty after a KOT fire).
   root.querySelector("#btn-captain-request-bill")?.addEventListener("click", async () => {
     if (!selectedTable) return;
-    if (!captainCart.length) {
-      showToast("No items in cart to bill.", "warning");
-      return;
-    }
     try {
       const res = await apiPost("/channels/tables/session/close", {
         cafeId: captainCafeId,
         tableId: selectedTable.tableId,
         sessionId: selectedTable.sessionId,
         paymentMethod: "CASH",
-        tenders: [{
-          paymentMethod: "CASH",
-          amountPaisa: captainCart.reduce((sum, c) => sum + (c.pricePaisa || 0) * c.qty, 0),
-          paymentReference: `CASH-${Date.now()}`,
-        }],
       });
-      showToast(`💵 Bill created for Table ${selectedTable.tableNumber}!`, "success");
+      showToast(`💵 Bill created for Table ${selectedTable.tableNumber}! Invoice: ${res?.data?.bill?.billId || 'N/A'}`, "success");
       selectedTable = null;
       captainCart = [];
       updateCaptainCartFooter(root);
@@ -349,7 +342,7 @@ export async function wireWaiterCaptainApp(root, subroute) {
       updateCaptainTableSelectionUI(root);
       await loadFloorTables(root);
     } catch (err) {
-      showToast(err?.message || `Failed to create bill for Table ${selectedTable.tableNumber}.`, "error");
+      showToast(err.message || "Failed to settle bill.", "error");
     }
   });
 

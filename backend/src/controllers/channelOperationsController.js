@@ -12,6 +12,7 @@
  *   - Aggregator webhook intake and P12 settlement reconciliation
  */
 
+const crypto = require('crypto');
 const { TableService } = require('../services/tableService');
 const { QrOrderingService } = require('../services/qrOrderingService');
 const { TableReservationService } = require('../services/tableReservationService');
@@ -153,6 +154,49 @@ async function fireKOTHandler(req, res, next) {
       organisationId: req.auth.organisationId,
       lineItems: normalizedLineItems,
       authContext: req.auth,
+    });
+
+    // Mirror this tableside captain KOT into the ChannelOrder feed so it
+    // surfaces on the Live Channel Orders Feed (consistent with QR table orders,
+    // which already create ChannelOrder records in qrOrderingService).
+    const channelOrderId = `ORD-KOT-${Date.now()}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+    const roundNumber = session.roundsCount || 1;
+    const orderNumber = `#KOT-T${session.tableNumber || tableId.slice(-4)}-R${roundNumber}`;
+    const channelLineItems = normalizedLineItems.map((it) => ({
+      menuItemId: it.itemId || it.menuItemId || '',
+      itemNameSnapshot: it.itemNameSnapshot || it.name || 'Item',
+      quantity: Number(it.quantity || it.qty || 1),
+      unitPricePaisa: Number(it.unitPricePaisa || it.pricePaisa || 0),
+      lineTotalPaisa: Number(it.quantity || it.qty || 1) * Number(it.unitPricePaisa || it.pricePaisa || 0),
+    }));
+    const totalPaisa = channelLineItems.reduce((s, it) => s + it.lineTotalPaisa, 0);
+    await ChannelOrder.create({
+      orderId: channelOrderId,
+      orderNumber,
+      organisationId: req.auth.organisationId,
+      cafeId: targetCafeId,
+      channel: 'TABLE_SERVICE',
+      fulfilmentMode: 'DINE_IN',
+      tableNumber: session.tableNumber,
+      tableSessionId: session.sessionId,
+      customer: { name: 'Walk-in Customer', phone: '' },
+      lineItems: channelLineItems,
+      pricing: {
+        subtotalPaisa: totalPaisa,
+        taxPaisa: 0,
+        totalPaisa,
+      },
+      paymentState: 'PENDING',
+      status: 'ACCEPTED',
+      idempotencyKey: channelOrderId,
+      lifecycleHistory: [
+        {
+          status: 'ACCEPTED',
+          actorUserId: req.auth.userId || 'CAPTAIN',
+          timestamp: new Date(),
+          notes: `Captain KOT fired for Table ${session.tableNumber}`,
+        },
+      ],
     });
 
     return res.status(200).json({

@@ -81,7 +81,12 @@ if (typeof window !== "undefined") {
 }
 
 export function renderWaiterCaptainApp(subroute) {
-  captainCafeId = subroute || captainCafeId || state.selectedCafeId || state.user?.primaryCafeId || "";
+  // Resolve cafe context for this captain session.
+  // Priority: explicit URL subroute > current global cafe selection > user's
+  // primary cafe > last-known captainCafeId > empty. Re-read state on every
+  // render so switching cafes globally is honoured instead of sticking to a
+  // stale module-level value.
+  captainCafeId = subroute || state.selectedCafeId || state.user?.primaryCafeId || captainCafeId || "";
 
   return `
     <div class="captain-app-root" style="max-width:520px; margin:0 auto; min-height:100vh; background:#0F172A; color:#F8FAFC; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display:flex; flex-direction:column;">

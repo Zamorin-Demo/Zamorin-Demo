@@ -1374,8 +1374,10 @@ async function openTableQrModal(tableId, tableNumber) {
       title: `Table ${tableNumber} QR Code`,
       content: `
         <div style="text-align:center; padding:16px;">
-          <div style="display:inline-block; padding:12px; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; margin-bottom:12px;">
-            ${qrData.svg}
+          <div style="display:flex; justify-content:center; width:100%; margin-bottom:12px;">
+            <div style="display:inline-block; padding:14px; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; max-width:100%; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+              ${(qrData.svg || '').replace('<svg ', '<svg style="width:100%; max-width:460px; height:auto;" ')}
+            </div>
           </div>
           <p style="font-size:12px; color:#64748B; margin:0 0 12px 0;">
             Token: <code style="font-size:11px; background:#F1F5F9; padding:2px 6px; border-radius:4px;">${qrData.opaqueToken.slice(0, 16)}...</code>

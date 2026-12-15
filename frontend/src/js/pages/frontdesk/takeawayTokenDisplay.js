@@ -56,7 +56,9 @@ function queryParams() {
 
 export function renderTakeawayTokenDisplay(subroute) {
   const qp = queryParams();
-  displayCafeId = qp.get("cafeId") || subroute || displayCafeId || state.selectedCafeId || "";
+  // Re-read state on every render so switching cafes globally is honoured
+  // instead of sticking to a stale module-level value.
+  displayCafeId = qp.get("cafeId") || subroute || state.selectedCafeId || displayCafeId || "";
 
   return `
     <div class="tv-token-display-root" style="min-height:100vh; background:#0B0F19; color:#F8FAFC; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display:flex; flex-direction:column; padding:0; margin:0; overflow:hidden;">

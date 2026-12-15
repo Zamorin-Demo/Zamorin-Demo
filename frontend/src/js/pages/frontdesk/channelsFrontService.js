@@ -891,6 +891,9 @@ function renderOrdersFeed(orders) {
                   <button class="btn-order-action" data-id="${o.orderId}" data-act="ACCEPTED" style="background:#16223F; color:#FFFFFF; border:none; padding:3px 8px; border-radius:4px; font-size:10px; cursor:pointer;">Accept</button>
                 ` : o.status === 'ACCEPTED' ? `
                   <button class="btn-order-action" data-id="${o.orderId}" data-act="READY_FOR_PICKUP" style="background:#059669; color:#FFFFFF; border:none; padding:3px 8px; border-radius:4px; font-size:10px; cursor:pointer;">Food Ready</button>
+                  <button class="btn-order-cancel" data-id="${o.orderId}" style="background:#DC2626; color:#FFFFFF; border:none; padding:3px 8px; border-radius:4px; font-size:10px; cursor:pointer; margin-left:4px;">Cancel</button>
+                ` : o.status === 'PREPARING' ? `
+                  <button class="btn-order-cancel" data-id="${o.orderId}" style="background:#DC2626; color:#FFFFFF; border:none; padding:3px 8px; border-radius:4px; font-size:10px; cursor:pointer;">Cancel Order</button>
                 ` : ''}
               </td>
             ` : ''}
@@ -916,6 +919,38 @@ function renderOrdersFeed(orders) {
       }
     });
   });
+
+  // Cancel order buttons (requires reason)
+  document.querySelectorAll(".btn-order-cancel").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const orderId = btn.getAttribute("data-id");
+      const row = btn.closest("tr");
+      const orderNumber = row?.querySelector("td")?.textContent?.trim() || orderId;
+      openCancelOrderModal(orderId, orderNumber);
+    });
+  });
+}
+
+async function openCancelOrderModal(orderId, orderNumber) {
+  const reason = await askText({
+    title: `Cancel Order ${orderNumber}`,
+    label: "Cancellation reason (required)",
+    type: "text",
+    validate: (v) => (v && v.trim().length > 0 ? "" : "Please enter a cancellation reason."),
+  });
+  if (!reason) return;
+
+  try {
+    await apiPatch(`/api/v1/channels/orders/${orderId}/status`, {
+      status: "CANCELLED",
+      reason: reason.trim(),
+      cafeId: cachedCafeId,
+    });
+    showToast(`Order ${orderNumber} cancelled.`, "success");
+    fetchOrders();
+  } catch (err) {
+    showToast(err.message || "Failed to cancel order.", "error");
+  }
 }
 
 async function fetchPickupTokens() {

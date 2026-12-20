@@ -13,6 +13,68 @@ let cachedTokens = [];
 let cachedConfig = null;
 let cachedAggregatorStatus = { zomato: { isPaused: false }, swiggy: { isPaused: false } };
 let cachedCafeId = "";
+let cachedTimelineCapacity = 0; // sum of dining table seating capacity
+
+// Timeline hour slots shown on the Host Desk shift board (F297–F301)
+const TIMELINE_SLOTS = [
+  "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM",
+  "7:00 PM", "8:00 PM", "9:00 PM", "10:00 PM"
+];
+const SLOT_HOUR_MAP = {
+  "12:00 PM": 12, "1:00 PM": 13, "2:00 PM": 14, "3:00 PM": 15,
+  "7:00 PM": 19, "8:00 PM": 20, "9:00 PM": 21, "10:00 PM": 22
+};
+
+function hourSlotKey(dateStr) {
+  if (!dateStr) return null;
+  const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return null;
+  const hour = d.getHours();
+  return TIMELINE_SLOTS.find((s) => SLOT_HOUR_MAP[s] === hour) || null;
+}
+
+// Compute live hourly load (covers) from real reservations + waitlist vs table capacity
+function computeTimelineLoad() {
+  const slotLoad = {};
+  TIMELINE_SLOTS.forEach((s) => (slotLoad[s] = 0));
+
+  [...(cachedReservations || []), ...(cachedWaitlist || [])].forEach((entry) => {
+    const time = entry.bookingTime || entry.arrivalTime;
+    const slot = hourSlotKey(time);
+    if (slot) {
+      slotLoad[slot] += Number(entry.partySize || 0);
+    }
+  });
+
+  return TIMELINE_SLOTS.map((slot) => {
+    const load = slotLoad[slot];
+    const pct = cachedTimelineCapacity > 0 ? load / cachedTimelineCapacity : 0;
+    let status = "OPEN";
+    if (pct >= 0.8) status = "PEAK";
+    else if (pct <= 0.3 && load > 0) status = "LOW";
+    else if (pct <= 0.3) status = "OPEN";
+    return { slot, covers: load, status };
+  });
+}
+
+function renderTimeline() {
+  const container = document.getElementById("timeline-slots");
+  const capacityEl = document.getElementById("timeline-floor-capacity");
+  if (!container) return;
+  if (capacityEl) {
+    capacityEl.textContent = `Floor Capacity: ${cachedTimelineCapacity || 84} Covers${
+      cachedTimelineCapacity === 0 ? " (approx.)" : ""
+    }`;
+  }
+  const slots = computeTimelineLoad();
+  container.innerHTML = slots.map((s) => `
+    <div style="background:${s.status === 'PEAK' ? '#FEF2F2' : s.status === 'OPEN' ? '#F0FDF4' : '#F8FAFC'}; border:1px solid ${s.status === 'PEAK' ? '#FECACA' : s.status === 'OPEN' ? '#BBF7D0' : '#E2E8F0'}; border-radius:8px; padding:8px; text-align:center;">
+      <div style="font-size:11px; font-weight:800; color:#16223F;">${s.slot}</div>
+      <div style="font-size:13px; font-weight:900; color:${s.status === 'PEAK' ? '#DC2626' : s.status === 'OPEN' ? '#16A34A' : '#64748B'}; margin-top:2px;">${s.covers}p</div>
+      <div style="font-size:9.5px; font-weight:700; color:${s.status === 'PEAK' ? '#B91C1C' : s.status === 'OPEN' ? '#15803D' : '#94A3B8'}; text-transform:uppercase;">${s.status}</div>
+    </div>
+  `).join("");
+}
 
 export function setChannelsActiveTab(tab) {
   activeSubTab = tab || "tables";
@@ -159,25 +221,10 @@ function renderReservationsTab() {
           <h4 style="margin:0; font-size:14px; font-weight:700; color:#16223F;">📅 Today's Shift Booking Timeline & Table Load (F297–F301)</h4>
           <span style="font-size:11px; color:#64748B;">Lunch (12:00–16:00) & Dinner (19:00–23:00) Slot Capacities</span>
         </div>
-        <span style="font-size:11px; font-weight:700; color:#059669; background:#ECFDF5; padding:3px 8px; border-radius:6px;">Floor Capacity: 84 Covers</span>
+        <span id="timeline-floor-capacity" style="font-size:11px; font-weight:700; color:#059669; background:#ECFDF5; padding:3px 8px; border-radius:6px;">Floor Capacity: 84 Covers</span>
       </div>
-      <div style="display:grid; grid-template-columns:repeat(8, 1fr); gap:8px;">
-        ${[
-          { slot: "12:00 PM", covers: 14, status: "OPEN" },
-          { slot: "1:00 PM", covers: 28, status: "PEAK" },
-          { slot: "2:00 PM", covers: 18, status: "OPEN" },
-          { slot: "3:00 PM", covers: 8, status: "LOW" },
-          { slot: "7:00 PM", covers: 22, status: "OPEN" },
-          { slot: "8:00 PM", covers: 36, status: "PEAK" },
-          { slot: "9:00 PM", covers: 24, status: "OPEN" },
-          { slot: "10:00 PM", covers: 12, status: "LOW" },
-        ].map((s) => `
-          <div style="background:${s.status === 'PEAK' ? '#FEF2F2' : s.status === 'OPEN' ? '#F0FDF4' : '#F8FAFC'}; border:1px solid ${s.status === 'PEAK' ? '#FECACA' : s.status === 'OPEN' ? '#BBF7D0' : '#E2E8F0'}; border-radius:8px; padding:8px; text-align:center;">
-            <div style="font-size:11px; font-weight:800; color:#16223F;">${s.slot}</div>
-            <div style="font-size:13px; font-weight:900; color:${s.status === 'PEAK' ? '#DC2626' : s.status === 'OPEN' ? '#16A34A' : '#64748B'}; margin-top:2px;">${s.covers}p</div>
-            <div style="font-size:9.5px; font-weight:700; color:${s.status === 'PEAK' ? '#B91C1C' : s.status === 'OPEN' ? '#15803D' : '#94A3B8'}; text-transform:uppercase;">${s.status}</div>
-          </div>
-        `).join("")}
+      <div style="display:grid; grid-template-columns:repeat(8, 1fr); gap:8px;" id="timeline-slots">
+        <!-- Live hourly load rendered by renderTimeline() -->
       </div>
     </div>
 
@@ -651,6 +698,13 @@ async function fetchReservationsAndWaitlist() {
     const summary = res.data || {};
     cachedReservations = summary.reservations || [];
     cachedWaitlist = summary.waitlistQueue || [];
+    cachedTables = summary.tables || [];
+
+    // Floor capacity = sum of dining table seating capacity
+    cachedTimelineCapacity = (cachedTables || []).reduce(
+      (sum, t) => sum + Number(t.seatingCapacity || 0),
+      0
+    );
 
     const resBadge = document.getElementById("res-count-badge");
     if (resBadge) resBadge.textContent = `${cachedReservations.length} Today`;
@@ -660,6 +714,7 @@ async function fetchReservationsAndWaitlist() {
 
     renderReservationsList(cachedReservations);
     renderWaitlistQueue(cachedWaitlist);
+    renderTimeline();
   } catch (err) {
     console.error("Failed to load host desk summary:", err);
   }

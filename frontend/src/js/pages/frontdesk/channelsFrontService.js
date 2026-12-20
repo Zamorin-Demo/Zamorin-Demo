@@ -955,6 +955,20 @@ async function openCancelOrderModal(orderId, orderNumber) {
 
 async function fetchPickupTokens() {
   try {
+    // Guard: no café bound → show a clear message instead of calling the route
+    // with an empty cafeId (which returns ROUTE_NOT_FOUND / "connection lost").
+    if (!cachedCafeId) {
+      const tokensList = document.getElementById("pickup-tokens-list");
+      if (tokensList) {
+        tokensList.innerHTML = `<div style="padding:20px; text-align:center; color:#7f1d1d; font-size:13px;">No café selected — please select an outlet to load pickup tokens.</div>`;
+      }
+      const prepRoot = document.getElementById("public-display-preparing");
+      if (prepRoot) prepRoot.innerHTML = `<span style="font-size:12px; color:#94A3B8;">No café selected</span>`;
+      const readyRoot = document.getElementById("public-display-ready");
+      if (readyRoot) readyRoot.innerHTML = `<span style="font-size:12px; color:#94A3B8;">No café selected</span>`;
+      return;
+    }
+
     const resTokens = await apiGet(`/api/v1/channels/pickup-tokens?cafeId=${cachedCafeId}`);
     cachedTokens = resTokens.data || [];
     renderPickupTokensList(cachedTokens);

@@ -1554,7 +1554,25 @@ function openNewReservationModal() {
   }, 100);
 }
 
-function openAddWaitlistModal() {
+async function openAddWaitlistModal() {
+  // Ensure table data is loaded so we can check availability accurately.
+  if (!cachedTables || cachedTables.length === 0) {
+    try {
+      await fetchTables();
+    } catch {}
+  }
+
+  // Walk-in should be seated directly when tables are available.
+  // Only offer waitlist when no table can accommodate the party.
+  const availableTables = (cachedTables || []).filter(
+    (t) => t.status === "AVAILABLE" && Number(t.seatingCapacity || 0) >= 1
+  );
+
+  if (availableTables.length > 0) {
+    openSeatWalkInModal(availableTables);
+    return;
+  }
+
   openModal({
     title: "Add Walk-In Party to Waitlist",
     content: `
@@ -1576,6 +1594,9 @@ function openAddWaitlistModal() {
             <label style="font-size:12px; font-weight:600; color:#16223F; display:block; margin-bottom:4px;">Estimated Wait (min)</label>
             <input type="number" id="modal-wl-wait" value="15" min="5" style="width:100%; padding:8px; border:1px solid #CBD5E1; border-radius:6px;" />
           </div>
+        </div>
+        <div style="font-size:11px; color:#DC2626; background:#FEF2F2; padding:6px 8px; border-radius:6px; border:1px solid #FECACA;">
+          No tables available right now — party will be waitlisted.
         </div>
         <button type="submit" class="btn" style="background:#D4AF37; color:#16223F; border:none; padding:10px; font-weight:700; border-radius:6px; cursor:pointer; margin-top:8px;">
           Issue Waitlist Ticket
@@ -1604,10 +1625,65 @@ function openAddWaitlistModal() {
           showToast(`Waitlist ticket ${res.data.queueNumber} issued.`, "success");
           fetchReservationsAndWaitlist();
         } catch (err) {
-          showToast(err.message, "error");
+          // Backend guard: tables may have become available in the meantime.
+          if (err.code === 'TABLES_AVAILABLE') {
+            showToast(err.message, "warning");
+            fetchTables();
+            openAddWaitlistModal();
+          } else {
+            showToast(err.message, "error");
+          }
         }
       });
     }
+  }, 100);
+}
+
+/**
+ * Seat a walk-in directly at an available table instead of waitlisting.
+ * Reuses the existing table session open endpoint.
+ */
+function openSeatWalkInModal(availableTables) {
+  const tableOptions = availableTables
+    .map(
+      (t) => `
+      <button class="btn-seat-walkin" data-tableid="${t.tableId}" data-tablenum="${t.tableNumber}" style="width:100%; text-align:left; background:#FFFFFF; border:1px solid #CBD5E1; padding:8px 10px; border-radius:6px; font-size:12px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+        <span>Table ${t.tableNumber} · ${t.seatingCapacity} seats</span>
+        <span style="font-size:11px; color:#16A34A; font-weight:700;">AVAILABLE</span>
+      </button>
+    `
+    ).join("");
+
+  openModal({
+    title: "Seat Walk-In Directly",
+    content: `
+      <p style="font-size:13px; color:#16223F; margin:0 0 12px 0;">
+        Tables are available — seat the walk-in party directly instead of waitlisting.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:6px; max-height:300px; overflow-y:auto;">
+        ${tableOptions}
+      </div>
+    `,
+  });
+
+  setTimeout(() => {
+    document.querySelectorAll(".btn-seat-walkin").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const tableId = btn.getAttribute("data-tableid");
+        try {
+          await apiPost("/api/v1/channels/tables/session/open", {
+            tableId,
+            cafeId: cachedCafeId,
+            covers: 2,
+          });
+          showToast("Walk-in seated at table.", "success");
+          fetchTables();
+          fetchReservationsAndWaitlist();
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      });
+    });
   }, 100);
 }
 

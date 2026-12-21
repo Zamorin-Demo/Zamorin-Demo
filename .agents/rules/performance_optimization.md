@@ -176,16 +176,33 @@ matching is offline-only.
 
 ---
 
-## 8. Measurement Rules (Tier 0 — enforce once harness is repaired)
+## 8. Measurement Rules (Tier 0 — harness REPAIRED 2026-12-21)
 
 1. **No performance claim without a baseline.** p50/p95 must come from
-   `scripts/audit_api_performance.mjs` (currently broken: wrong auth headers, 4 dead paths —
-   repair is the first task) with real tokens and real routes.
+   `scripts/audit_api_performance.mjs` — repaired: real Bearer login (device-aware),
+   endpoint list verified against routes, PASS = p95 ≤ 500 ms **and** 2xx status,
+   self-contained boot via `startDev.js` + `FORCE_IN_MEMORY_DB=true`.
 2. New endpoints that add heavy queries must be added to that audit script's endpoint list.
 3. Keep emitting `Server-Timing` (`middleware/requestContext.js:42-50`); extend with
    db/compress breakdown when instrumented. ⏳
-4. Known-broken perf scripts must not be cited as evidence: `audit_stage5_performance.mjs`
-   (no-op asserts), `run_real_scalability_benchmark.mjs` (`Backend/` capitalization).
+4. Known-broken perf scripts (do not cite as evidence): `audit_stage5_performance.mjs`
+   (no-op asserts), `run_real_scalability_benchmark.mjs` (`Backend/` path fixed
+   2026-12-21, otherwise unvalidated).
+
+### Recorded baseline (2026-12-21, in-memory Mongo, seeded demo data, localhost)
+
+| Metric | Value |
+|---|---|
+| Endpoints | 27/27 PASS, 0 WARN, 0 FAIL |
+| p50 overall | **13.1 ms** (target ≤ 200 ms) |
+| p95 overall | **25.7 ms** (target ≤ 500 ms) |
+| Slowest p95 | Dashboard Overview 29.5 ms, Dashboard Metrics 27.7 ms, Expenses 21.2 ms |
+| Login roundtrip | 530 ms (scrypt + session create, expected) |
+
+⚠️ **Caveat**: this baseline runs on *small seeded data*, so it detects regressions but
+does **not** expose the O(N) scaling defects (unbounded finds, N+1 loops). To measure
+those, re-run against a scaled dataset (`scripts/generate_scalability_fixture.mjs`) —
+the before/after gap between small and scaled data is the real optimization signal.
 
 ---
 
@@ -204,7 +221,8 @@ matching is offline-only.
 
 ## 10. Deferred / Pending (tracked for later revisions of this file)
 
-- ⏳ Baseline p50/p95 recorded → confirm budget numbers in §7.
+- ✅ Baseline p50/p95 recorded 2026-12-21 (§8) on small seeded data — §7 budgets confirmed
+  for regression purposes; scaled-data baseline still ⏳ (see §8 caveat).
 - ⏳ Tier 1 fixes landed (GRN batching, `StockMovement.referenceId` index, async compression,
   RBAC/auth cache, receipt storage-reference) → move those rules from "fix pending" to enforced.
 - ⏳ Server-side cache TTLs tuned from real traffic → firm up §4.1 numbers.

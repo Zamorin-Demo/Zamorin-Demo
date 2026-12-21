@@ -1750,11 +1750,56 @@ const verifyDeliveryAndSubmitBill = asyncHandler(async (request, response) => {
     const fname = file ? file.originalname : (fileName || billDocument?.filename || `vendor_bill_${purchaseOrderId}.pdf`);
     const mtype = file ? file.mimetype : (fileType || billDocument?.mimeType || 'application/pdf');
     const size = file ? file.size : (fileBase64 ? Buffer.from(fileBase64, 'base64').length : (billDocument?.sizeBytes || 1024));
-    let b64Data = null;
+
+    // Resolve the payload bytes (multer staging file or inline body base64).
+    let bytesBuffer = null;
     if (file && fs.existsSync(file.path)) {
-      b64Data = fs.readFileSync(file.path, 'base64');
-    } else {
-      b64Data = fileBase64 || billDocument?.dataBase64 || null;
+      bytesBuffer = await fs.promises.readFile(file.path);
+    } else if (fileBase64 || billDocument?.dataBase64) {
+      bytesBuffer = Buffer.from(fileBase64 || billDocument.dataBase64, 'base64');
+    }
+
+    // Persist through the canonical document storage adapter instead of
+    // embedding base64 in the PurchaseOrder document: inline binaries inflate
+    // every order JSON response, bloat documents toward the 16MB Mongo limit
+    // and replicate across the cluster. The frozen vendor-bill workflow is
+    // unchanged — same submission formats (PDF/JPEG/PNG), same fields, same
+    // download endpoint. If durable storage is unavailable we fall back to the
+    // legacy inline representation so bill submission NEVER fails.
+    let storedPath = '';
+    let storedKey = null;
+    let legacyB64 = null;
+    if (bytesBuffer && bytesBuffer.length > 0) {
+      try {
+        const storageKey = documentStorageAdapter.generateStorageKey({
+          organisationId: request.auth.organisationId,
+          cafeId: order.cafeId,
+          classification: 'procurement_receipts',
+          documentId: attachId,
+          mimeType: mtype,
+        });
+        const putResult = await documentStorageAdapter.put({
+          buffer: bytesBuffer,
+          storageKey,
+          mimeType: mtype,
+          sizeBytes: bytesBuffer.length,
+          organisationId: request.auth.organisationId,
+          metadata: { purchaseOrderId, attachmentId: attachId },
+        });
+        storedPath = putResult.storagePath || '';
+        storedKey = putResult.storageKey || storageKey;
+        // The multer staging file in os.tmpdir() is no longer the source of truth.
+        if (file?.path) {
+          fs.promises.unlink(file.path).catch(() => {});
+        }
+      } catch (storageErr) {
+        console.error(
+          `[procurement] durable receipt storage failed (${storageErr.message}); falling back to inline base64`
+        );
+        storedPath = '';
+        storedKey = null;
+        legacyB64 = bytesBuffer.toString('base64');
+      }
     }
 
     receiptAttachment = {
@@ -1762,8 +1807,9 @@ const verifyDeliveryAndSubmitBill = asyncHandler(async (request, response) => {
       filename: fname,
       mimeType: mtype,
       sizeBytes: size,
-      dataBase64: b64Data,
-      storagePath: file ? file.path : '',
+      dataBase64: legacyB64,
+      storagePath: storedPath,
+      storageKey: storedKey,
       uploadedAt: new Date(),
       uploadedByUserId: request.auth.userId,
       uploadedByRole: request.auth.role,
@@ -2191,15 +2237,39 @@ const downloadOrderReceiptBill = asyncHandler(async (request, response) => {
   response.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(attach.filename || 'vendor_bill.pdf')}"`);
 
   if (attach.dataBase64) {
+    // Legacy attachments (pre storageKey): bytes inline in the document.
     const buf = Buffer.from(attach.dataBase64, 'base64');
     return response.status(200).send(buf);
-  } else if (attach.storagePath && fs.existsSync(attach.storagePath)) {
-    return fs.createReadStream(attach.storagePath).pipe(response);
-  } else {
-    // Fallback: send text representation
-    const textData = `Vendor Bill for PO ${purchaseOrderId}\nAttachment: ${attach.filename}\nUploaded: ${attach.uploadedAt}`;
-    return response.status(200).send(Buffer.from(textData));
   }
+
+  if (attach.storageKey) {
+    // New attachments: stream from the canonical storage adapter
+    // (local disk in dev, GridFS / S3 in production), then send as a buffer —
+    // identical semantics to the legacy dataBase64 branch (payloads are capped
+    // at 15MB and downloads are single-user handoffs).
+    try {
+      const stream = await documentStorageAdapter.getStream({
+        storageKey: attach.storageKey,
+      });
+      const chunks = [];
+      for await (const chunk of stream) {
+        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+      }
+      return response.status(200).send(Buffer.concat(chunks));
+    } catch (streamErr) {
+      console.error(
+        `[procurement] attachment stream failed for ${attach.storageKey} (${streamErr.message}); trying legacy storagePath`
+      );
+    }
+  }
+
+  if (attach.storagePath && fs.existsSync(attach.storagePath)) {
+    return fs.createReadStream(attach.storagePath).pipe(response);
+  }
+
+  // Fallback: send text representation
+  const textData = `Vendor Bill for PO ${purchaseOrderId}\nAttachment: ${attach.filename}\nUploaded: ${attach.uploadedAt}`;
+  return response.status(200).send(Buffer.from(textData));
 });
 
 /**

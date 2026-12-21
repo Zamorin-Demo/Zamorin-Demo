@@ -33,3 +33,37 @@
 
     encode gzip zstd
 }
+
+# Local development: the sslip.io hostname resolves to the PUBLIC demo IP, so
+# Caddy on a dev machine can never complete ACME validation for it (Let's
+# Encrypt reaches the EC2 box, not localhost). Explicit :80 = HTTP-only site
+# (no auto-TLS redirect), so the local stack's frontend is browsable at
+# http://localhost/ ; API stays same-origin through the same reverse_proxy.
+localhost:80, 127.0.0.1:80 {
+    root * /srv/frontend
+    file_server
+
+    handle /api/* {
+        reverse_proxy backend:4000
+    }
+
+    handle /health {
+        reverse_proxy backend:4000
+    }
+
+    handle /health/* {
+        reverse_proxy backend:4000
+    }
+
+    handle {
+        try_files {path} /index.html
+    }
+
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options SAMEORIGIN
+        Referrer-Policy strict-origin-when-cross-origin
+    }
+
+    encode gzip zstd
+}

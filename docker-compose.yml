@@ -22,11 +22,17 @@ services:
         hard: 65536
     environment:
       MONGO_INITDB_DATABASE: zamorin_cafe_erp
-    entrypoint: [ "/bin/sh", "-c", "mongod --replSet rs0 --bind_ip_all & MONGOD_PID=$$!; until mongosh --eval 'rs.status().ok || rs.initiate({_id: \"rs0\", members: [{_id: 0, host: \"mongodb:27017\"}]})' >/dev/null 2>&1; do sleep 1; done; echo 'MongoDB Replica Set rs0 initialized'; wait $$MONGOD_PID" ]
+    # Stock entrypoint `rs.status().ok || rs.initiate(...)` THROWS on a fresh
+    # volume (rs.status() errors when no config exists), so rs.initiate() is
+    # never reached and the loop spins forever while a plain-ping healthcheck
+    # passes — backend then loops on ReplicaSetNoPrimary. This variant catches
+    # the error, initiates once with the docker DNS name, and waits for an
+    # electable primary before reporting ready.
+    entrypoint: [ "/bin/sh", "-c", "mongod --replSet rs0 --bind_ip_all & MONGOD_PID=$$!; until mongosh --quiet --eval 'try { rs.status().ok } catch (e) { rs.initiate({_id: \"rs0\", members: [{_id: 0, host: \"mongodb:27017\"}]}); 0 }' >/dev/null 2>&1; do sleep 1; done; until mongosh --quiet --eval 'db.hello().isWritablePrimary' 2>/dev/null | grep -q true; do sleep 1; done; echo 'MongoDB Replica Set rs0 initialized (primary elected)'; wait $$MONGOD_PID" ]
     volumes:
       - mongo_data:/data/db
     healthcheck:
-      test: ["CMD-SHELL", "mongosh --eval 'db.adminCommand(\"ping\").ok' --quiet"]
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.hello().isWritablePrimary' | grep -q true"]
       interval: 5s
       timeout: 5s
       retries: 10

@@ -254,6 +254,9 @@ function createZeroDepCompression() {
     const originalSend = res.send.bind(res);
 
     res.send = function (body) {
+      // Duplicate send while an async compression is in flight: ignore it
+      // (ending here would race the pending compressed write).
+      if (res._zamorinCompressing) return res;
       if (res.headersSent || !body) return originalSend(body);
 
       const isBuffer = Buffer.isBuffer(body);
@@ -269,25 +272,40 @@ function createZeroDepCompression() {
       }
 
       res.setHeader('Vary', 'Accept-Encoding');
-      if (acceptEncoding.includes('br')) {
+
+      // Async compression on the libuv threadpool — never block the event
+      // loop with *Sync zlib (the previous brotliCompressSync/gzipSync
+      // implementation cost tens of ms of blocked main-thread time per
+      // large response under concurrency).
+      const encoding = acceptEncoding.includes('br') ? 'br' : 'gzip';
+      res._zamorinCompressing = true;
+
+      const finish = (err, compressed) => {
+        if (err || !Buffer.isBuffer(compressed)) {
+          // Compression failed — fall back to the original body as-is.
+          if (!res.headersSent) originalSend(body);
+          return;
+        }
         try {
-          const compressed = zlib.brotliCompressSync(buf, {
-            params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 },
-          });
-          res.setHeader('Content-Encoding', 'br');
+          res.setHeader('Content-Encoding', encoding);
           res.setHeader('Content-Length', compressed.length);
-          return res.end(compressed);
-        } catch (_) {}
-      } else if (acceptEncoding.includes('gzip')) {
-        try {
-          const compressed = zlib.gzipSync(buf, { level: 6 });
-          res.setHeader('Content-Encoding', 'gzip');
-          res.setHeader('Content-Length', compressed.length);
-          return res.end(compressed);
-        } catch (_) {}
+          res.end(compressed, () => {});
+        } catch (_) {
+          // Response already closed (client aborted) — nothing to do.
+        }
+      };
+
+      if (encoding === 'br') {
+        zlib.brotliCompress(
+          buf,
+          { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 } },
+          finish
+        );
+      } else {
+        zlib.gzip(buf, { level: 6 }, finish);
       }
 
-      return originalSend(body);
+      return res;
     };
 
     next();

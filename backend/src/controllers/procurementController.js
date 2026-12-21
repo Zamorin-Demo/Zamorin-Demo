@@ -977,6 +977,26 @@ const receiveOrder = asyncHandler(async (request, response) => {
   const grnItems = [];
   const now = new Date();
 
+  // Batch preload: fetch every delivered item's stock config in ONE query
+  // instead of one findOne per line item (N+1). The map is refreshed from each
+  // $inc result below, so a repeated itemId later in the same GRN observes its
+  // own prior increment — exactly matching the previous read-after-write
+  // behaviour of the per-line findOne.
+  const stockConfigMap = new Map();
+  const preloadedItemIds = [...new Set(
+    deliveries.map((d) => normalizeId(d.itemId)).filter(Boolean)
+  )];
+  if (preloadedItemIds.length > 0) {
+    const preloadedConfigs = await CafeInventoryConfig.find({
+      organisationId: request.auth.organisationId,
+      cafeId: order.cafeId,
+      itemId: { $in: preloadedItemIds },
+    });
+    for (const cfg of preloadedConfigs) {
+      stockConfigMap.set(cfg.itemId, cfg);
+    }
+  }
+
   for (const del of deliveries) {
     const iId = normalizeId(del.itemId);
     const lineItem = order.lineItems.find(
@@ -1035,24 +1055,8 @@ const receiveOrder = asyncHandler(async (request, response) => {
 
     // Only ACCEPTED quantity updates inventory and creates StockMovement
     if (acceptedQty > 0) {
-      let stockConfig = await CafeInventoryConfig.findOne({
-        organisationId: request.auth.organisationId,
-        cafeId: order.cafeId,
-        itemId: iId,
-      });
-
-      if (!stockConfig) {
-        stockConfig = new CafeInventoryConfig({
-          organisationId: request.auth.organisationId,
-          cafeId: order.cafeId,
-          itemId: iId,
-          currentQuantityBase: 0,
-          availableQuantityBase: 0,
-          createdByUserId: request.auth.userId,
-        });
-      }
-
-      const balanceBefore = Number(stockConfig.currentQuantityBase || 0);
+      const stockConfig = stockConfigMap.get(iId);
+      const balanceBefore = Number(stockConfig?.currentQuantityBase || 0);
       const balanceAfter = balanceBefore + acceptedQty;
 
       const movId = await SequenceCounter.generateId({
@@ -1089,7 +1093,7 @@ const receiveOrder = asyncHandler(async (request, response) => {
       await movement.save();
       movementsCreated.push(movId);
 
-      await CafeInventoryConfig.findOneAndUpdate(
+      const updatedStockConfig = await CafeInventoryConfig.findOneAndUpdate(
         {
           organisationId: request.auth.organisationId,
           cafeId: order.cafeId,
@@ -1101,6 +1105,11 @@ const receiveOrder = asyncHandler(async (request, response) => {
         },
         { upsert: true, new: true }
       );
+      if (updatedStockConfig) {
+        // Keep the preloaded map current so a repeated itemId reads its own
+        // just-applied increment (the per-line findOne used to re-read this).
+        stockConfigMap.set(iId, updatedStockConfig);
+      }
 
       // Create InventoryLot in AVAILABLE status
       const lotId = await SequenceCounter.generateId({
@@ -1805,6 +1814,25 @@ const verifyDeliveryAndSubmitBill = asyncHandler(async (request, response) => {
       const movementsCreated = [];
       const grnItems = [];
 
+      // Batch preload (inside the transaction): one query for all delivered
+      // items' stock configs instead of one findOne per line (N+1). Refreshed
+      // from each $inc result below so repeated itemIds observe their own prior
+      // increments — identical to the previous per-line read-after-write.
+      const stockConfigMap = new Map();
+      const preloadedItemIds = [...new Set(
+        rawDeliveries.map((d) => normalizeId(d.itemId)).filter(Boolean)
+      )];
+      if (preloadedItemIds.length > 0) {
+        const preloadedConfigs = await CafeInventoryConfig.find({
+          organisationId: request.auth.organisationId,
+          cafeId: freshOrder.cafeId,
+          itemId: { $in: preloadedItemIds },
+        }, null, sessionOpt);
+        for (const cfg of preloadedConfigs) {
+          stockConfigMap.set(cfg.itemId, cfg);
+        }
+      }
+
       // Itemized verification
       for (const del of rawDeliveries) {
         const iId = normalizeId(del.itemId);
@@ -1836,28 +1864,8 @@ const verifyDeliveryAndSubmitBill = asyncHandler(async (request, response) => {
 
         // ── ACTION 1: Automatically add accepted items to inventory ──────────────
         if (acceptedQty > 0) {
-          let stockConfig = await CafeInventoryConfig.findOne(
-            {
-              organisationId: request.auth.organisationId,
-              cafeId: freshOrder.cafeId,
-              itemId: iId,
-            },
-            null,
-            sessionOpt
-          );
-
-          if (!stockConfig) {
-            stockConfig = new CafeInventoryConfig({
-              organisationId: request.auth.organisationId,
-              cafeId: freshOrder.cafeId,
-              itemId: iId,
-              currentQuantityBase: 0,
-              availableQuantityBase: 0,
-              createdByUserId: request.auth.userId,
-            });
-          }
-
-          const balanceBefore = Number(stockConfig.currentQuantityBase || 0);
+          const stockConfig = stockConfigMap.get(iId);
+          const balanceBefore = Number(stockConfig?.currentQuantityBase || 0);
           const balanceAfter = balanceBefore + acceptedQty;
 
           const movId = await SequenceCounter.generateId({
@@ -1895,7 +1903,7 @@ const verifyDeliveryAndSubmitBill = asyncHandler(async (request, response) => {
           await movement.save(sessionOpt);
           movementsCreated.push(movId);
 
-          await CafeInventoryConfig.findOneAndUpdate(
+          const updatedStockConfig = await CafeInventoryConfig.findOneAndUpdate(
             {
               organisationId: request.auth.organisationId,
               cafeId: freshOrder.cafeId,
@@ -1907,6 +1915,11 @@ const verifyDeliveryAndSubmitBill = asyncHandler(async (request, response) => {
             },
             { upsert: true, returnDocument: 'after', ...sessionOpt }
           );
+          if (updatedStockConfig) {
+            // Keep the preloaded map current so a repeated itemId reads its own
+            // just-applied increment (the per-line findOne used to re-read this).
+            stockConfigMap.set(iId, updatedStockConfig);
+          }
 
           const lotId = await SequenceCounter.generateId({
             organisationId: request.auth.organisationId,
@@ -3450,6 +3463,25 @@ const createGoodsReceipt = asyncHandler(async (request, response) => {
       const grnItems = [];
       const movementsCreated = [];
 
+      // Batch preload (transaction-aware): one query for all inspected items'
+      // stock configs instead of one findOne per line (N+1). Refreshed from
+      // each $inc result below so repeated itemIds observe their own prior
+      // increments — identical to the previous per-line read-after-write.
+      const stockConfigMap = new Map();
+      const preloadedItemIds = [...new Set(
+        items.map((it) => normalizeId(it.itemId)).filter(Boolean)
+      )];
+      if (preloadedItemIds.length > 0) {
+        const preloadedConfigs = await CafeInventoryConfig.find({
+          organisationId: request.auth.organisationId,
+          cafeId: po.cafeId,
+          itemId: { $in: preloadedItemIds },
+        }, null, sessionOpt);
+        for (const cfg of preloadedConfigs) {
+          stockConfigMap.set(cfg.itemId, cfg);
+        }
+      }
+
       try {
         for (const item of items) {
           const itemId = normalizeId(item.itemId);
@@ -3543,16 +3575,12 @@ const createGoodsReceipt = asyncHandler(async (request, response) => {
           }
 
           if (acceptedQty > 0) {
-            let config = await CafeInventoryConfig.findOne({
-              organisationId: request.auth.organisationId,
-              cafeId: po.cafeId,
-              itemId,
-            }, null, sessionOpt);
+            const config = stockConfigMap.get(itemId);
 
             const balanceBefore = config ? (config.currentQuantityBase || 0) : 0;
             const balanceAfter = balanceBefore + acceptedQty;
 
-            await CafeInventoryConfig.findOneAndUpdate(
+            const updatedConfig = await CafeInventoryConfig.findOneAndUpdate(
               {
                 organisationId: request.auth.organisationId,
                 cafeId: po.cafeId,
@@ -3569,6 +3597,11 @@ const createGoodsReceipt = asyncHandler(async (request, response) => {
               },
               { upsert: true, new: true, ...sessionOpt }
             );
+            if (updatedConfig) {
+              // Keep the preloaded map current so a repeated itemId reads its
+              // own just-applied increment (the old findOne re-read this).
+              stockConfigMap.set(itemId, updatedConfig);
+            }
             if (!session) {
               compensatingActions.push(async () => {
                 await CafeInventoryConfig.findOneAndUpdate(

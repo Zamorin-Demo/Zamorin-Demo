@@ -1,9 +1,10 @@
 # MANDATORY RULES: PERFORMANCE OPTIMIZATION & COMPLEXITY BUDGETS
 
-> **Status**: v1 — PROVISIONAL (drafted from full codebase complexity analysis, Dec 2026).
-> **Validation**: Rules marked ⏳ are pending confirmation against the p50/p95 baseline
-> (Tier 0 perf-harness repair) and Tier 1 fixes. All other rules are already evidence-backed
-> by file:line findings and are **in force immediately**.
+> **Status**: v1.1 — Tier 0 (perf harness) + Tier 1 (hot-path fixes) landed 2026-12-21
+> (see §8 for before/after numbers, §10 for the change log).
+> **Validation**: Baseline recorded and re-measured after Tier 1. Remaining ⏳ markers await
+> scaled-data measurement and Tier 2+ work. All unmarked rules are evidence-backed by
+> file:line findings and are **in force immediately**.
 > **Scope**: Every new or modified file in `backend/src/`, `frontend/src/`, and `scripts/`.
 > **Freeze interplay**: This file NEVER overrides `.agents/rules/vendor_order_lifecycle_freeze.md`
 > or `.agents/rules/auth_design_freeze.md` — see §0.
@@ -45,8 +46,10 @@
 - **No queries inside `for`/`forEach`/`map` loops.** Batch with `find({field: {$in: [...]}})`,
   `bulkWrite`, or at minimum `Promise.all` (bounded concurrency). Budget: **≤ 5 sequential
   DB roundtrips per request handler** unless the handler is a documented batch job.
-  Current offenders to avoid copying: `bomDepletionService.js:135-188`, `procurementController.js:1839-1936`,
-  `attendanceController.js:647-682`, `leaveReconciliationService.js:73-148`.
+  Current offenders to avoid copying: `bomDepletionService.js:135-188`,
+  `attendanceController.js:647-682`, `leaveReconciliationService.js:73-148`
+  (the procurement per-line config loops were batched 2026-12-21 — copy that
+  preload-map pattern instead).
 - Independent awaits MUST be wrapped in `Promise.all` (anti-pattern: `inventoryController.js:2063-2093`
   — 6 serial finds where 5 are independent).
 - **Writes: use `$inc` / `$push` / `findOneAndUpdate` atomics — never read-modify-`save()`.**
@@ -77,8 +80,12 @@
 ## 2. Transaction & Concurrency Rules
 
 1. **Transaction length budget: ≤ 10 DB roundtrips inside any single transaction.**
-   ⏳ (validate with baseline) All per-line-item work must be pre-fetched/batched *before*
-   or collapsed *within* the transaction (GRN verify currently ~6 RTT × line items).
+   All per-line-item work must be pre-fetched/batched *before* or collapsed *within*
+   the transaction. **Enforced since 2026-12-21**: GRN verify, receiveOrder and the
+   incoming-inspection flow preload `CafeInventoryConfig` in ONE query and refresh the
+   map from each `$inc` result (so repeated itemIds keep read-after-write semantics);
+   sequence IDs come from the 50-block `SequenceCounter` pool. Remaining per-line
+   in-txn work is only the unavoidable movement/lot writes.
 2. **Never grow a transaction with report/read-only work.** Read models (`financialSummary`
    recompute in `vendorLedgerService.js:156-223`) must be computed outside the write
    transaction or maintained incrementally.
@@ -96,17 +103,28 @@
 
 ## 3. API & Middleware Rules
 
-1. **Auth/RBAC reads are budgeted at ≤ 1 RTT per request** — ⏳ pending cache implementation.
-   Until then, new route files MUST NOT add extra per-request DB lookups beyond the standard
-   `authenticate` + `authorize` chain; if you need org/role context, take it from `req`.
-2. **Compression stays non-blocking** — never call `*Sync` zlib functions on the event loop
-   (`server.js:274,283` is the known offender; fix pending Tier 1). New response helpers must use async/streaming compression.
+1. **Auth/RBAC reads are budgeted at ≤ 1 RTT per request** — **enforced since 2026-12-21**:
+   `verifyAccessToken` fetches session + user concurrently in one `Promise.all` batch, and
+   `RolePermission.findEffectiveRules` serves from a 10 s read-through cache (rows are
+   seed-time-static; cache auto-disabled under `NODE_TEST_CONTEXT`; rules are cached as
+   hydrated docs because `authorize()` calls `rule.isCurrentlyEffective()` — never switch
+   this to `.lean()` without inlining that date check). New route files MUST NOT add extra
+   per-request DB lookups beyond the standard `authenticate` + `authorize` chain; if you
+   need org/role context, take it from `req`.
+2. **Compression stays non-blocking** — never call `*Sync` zlib functions on the event loop.
+   **Enforced since 2026-12-21**: the zero-dep compressor in `server.js` uses async
+   `zlib.brotliCompress` / `zlib.gzip` (libuv threadpool) with an in-flight guard against
+   duplicate sends. New response helpers must use async/streaming compression.
 3. **Audit writes: fire-and-forget or `Promise.all` after the response decision** — never add a
    new `await recordRequestAudit(...)` that delays `return response` by a full insert roundtrip
    when the audit result isn't needed for the response.
 4. **Response payloads**: no base64 binaries inside JSON (exports and receipts must stream or use
-   a storage reference — `reportController.js:3716`, `procurementController.js:1746` are the
-   known offenders). Uploads stream to disk (15 MB cap) and download via `createReadStream().pipe()`.
+   a storage reference). **Receipts enforced since 2026-12-21**: GRN / vendor-bill attachments
+   persist through `documentStorageAdapter` (opaque `storageKey`, no raw filenames in keys) and
+   download via the adapter stream; legacy inline `dataBase64` documents are still served
+   (do not re-inline new bytes — fallback only fires when durable storage is down).
+   Remaining offender: `reportController.js:3716` (exports, see §5.3). Uploads keep the
+   15 MB cap.
 5. **Every new list endpoint ships with**: `page`/`limit` (server-side capped), `.lean()`,
    `.select()`, indexed `sort`, and a `countDocuments` in `Promise.all` with the find —
    copy `listOrders` (`procurementController.js:430-466`).
@@ -204,6 +222,25 @@ does **not** expose the O(N) scaling defects (unbounded finds, N+1 loops). To me
 those, re-run against a scaled dataset (`scripts/generate_scalability_fixture.mjs`) —
 the before/after gap between small and scaled data is the real optimization signal.
 
+### After Tier 1 (2026-12-21, same harness, same machine)
+
+| Metric | Baseline | After Tier 1 |
+|---|---|---|
+| Endpoints PASS | 27/27 | 27/27 |
+| p50 overall | 13.1 ms | **10.8 ms (−18%)** |
+| p95 overall | 25.7 ms | **21.5 ms (−16%)** |
+| Slowest p95 | Dashboard Overview 29.5 ms | Dashboard Overview ~24 ms |
+
+Landed in `0943dc8` (async compression, parallel auth, RBAC cache, tenant-scoped BOM
+guard), `95aa11f` (7 per-line `CafeInventoryConfig` N+1 loops → batched preloads),
+`6cbf05a` (receipts → document storage adapter). Canonical suite 552/552 and the frozen
+`vendorOrderLifecycle` suite 5/5 stayed green throughout.
+
+⚠️ **Process lesson**: the repaired harness caught a 12-endpoint 500-regression that the
+552-test suite missed (tests mock `findEffectiveRules`; `.lean()` had stripped the
+`isCurrentlyEffective()` instance method `authorize()` calls). For auth/RBAC/serialization
+changes, the 2xx-checking benchmark is the required gate — unit tests alone are not.
+
 ---
 
 ## 9. PR Review Checklist (paste into review)
@@ -221,9 +258,18 @@ the before/after gap between small and scaled data is the real optimization sign
 
 ## 10. Deferred / Pending (tracked for later revisions of this file)
 
-- ✅ Baseline p50/p95 recorded 2026-12-21 (§8) on small seeded data — §7 budgets confirmed
-  for regression purposes; scaled-data baseline still ⏳ (see §8 caveat).
-- ⏳ Tier 1 fixes landed (GRN batching, `StockMovement.referenceId` index, async compression,
-  RBAC/auth cache, receipt storage-reference) → move those rules from "fix pending" to enforced.
-- ⏳ Server-side cache TTLs tuned from real traffic → firm up §4.1 numbers.
+- ✅ Baseline p50/p95 recorded 2026-12-21 (§8) on small seeded data; re-measured after
+  Tier 1 (p50 13.1 → 10.8 ms, p95 25.7 → 21.5 ms, 27/27 PASS). §7 budgets confirmed for
+  regression purposes; scaled-data baseline still ⏳ (see §8 caveat).
+- ✅ Tier 1 landed 2026-12-21: async compression, parallel session+user verification,
+  RBAC read-through cache, tenant-scoped BOM idempotency guard (`0943dc8`); GRN /
+  receiveOrder / incoming-inspection / vendor-bill-posting / approval-revalidation /
+  cycle-count N+1 batching (`95aa11f`); receipts → `documentStorageAdapter` storage
+  references (`6cbf05a`). `StockMovement.referenceId` field index already existed
+  (verified — earlier "missing index" claim was wrong); those queries are now org-scoped.
+- ⏳ Tier 2 (next revision): unbounded finds (`billController.js:1401`,
+  `procurementController.js` list endpoints without `limit`), export base64
+  (`reportController.js:3716`), `attendanceController.js` / `leaveReconciliationService.js`
+  per-line loops, `inventoryController.js` count-posting read-modify-save → `$inc`,
+  dashboard/report result caching (§4.1 TTLs from real traffic).
 - ⏳ R02 index manifest applied in production → flip §1.3 dual-source rule to strict.

@@ -1349,29 +1349,29 @@ export function showToast(message, type = "mint", title = "") {
    Helper Components (KPI card, Empty state, Skeleton, Button State)
    ------------------------------------------------------------------------- */
 export function kpiCard({ label, value, trend = "", trendType = "up", onClick }) {
-  const trendClass = trendType === "up" ? "" : trendType === "down" ? " down" : "";
+  const trendClass = trendType === "down" ? " down" : "";
   return `
-    <article class="card kpi-card ${onClick ? "interactive" : ""}" ${onClick ? `data-action="${onClick}"` : ""}>
-      <div class="kpi-label">${label}</div>
-      <div class="kpi-value">${value}</div>
-      ${trend ? `<div class="trend${trendClass}"><small>${trend}</small></div>` : ""}
+    <article class="z-kpi-card ${onClick ? "interactive" : ""}" ${onClick ? `data-action="${onClick}"` : ""}>
+      <div class="z-kpi-label">${label}</div>
+      <div class="z-kpi-value">${value}</div>
+      ${trend ? `<div class="z-trend${trendClass}"><small>${trend}</small></div>` : ""}
     </article>
   `;
 }
 
 export function emptyState({ title = "No records found", body = "", iconName = "box", actionLabel = null, actionId = null }) {
   return `
-    <div class="empty-state-card" style="text-align:center; padding:36px 20px;">
+    <div class="z-empty-state" style="padding:36px 20px;">
       <div class="empty-icon" style="margin-bottom:12px; opacity:0.6;">${icon(iconName || "box")}</div>
-      <h3 class="empty-title" style="font-size:16px; font-weight:700; color:var(--ink); margin:0 0 6px;">${title}</h3>
-      ${body ? `<p class="empty-body" style="font-size:13.5px; color:var(--muted); margin:0 0 ${actionLabel ? "16px" : "0"}; line-height:1.5;">${body}</p>` : ""}
-      ${actionLabel ? `<button class="btn btn-secondary btn-sm" id="${actionId || "btn-empty-state-action"}" type="button">${actionLabel}</button>` : ""}
+      <h3 class="z-empty-state-title" style="margin:0 0 6px;">${title}</h3>
+      ${body ? `<p class="z-empty-state-desc" style="font-size:13.5px; color:var(--muted); margin:0 0 ${actionLabel ? "16px" : "0"}; line-height:1.5;">${body}</p>` : ""}
+      ${actionLabel ? `<button class="z-btn z-btn-ghost z-btn-sm" id="${actionId || "btn-empty-state-action"}" type="button">${actionLabel}</button>` : ""}
     </div>
   `;
 }
 
 export function skeleton(height = "80px") {
-  return `<div class="skeleton" style="height:${height};border-radius:var(--radius-md);" aria-busy="true"></div>`;
+  return `<div class="z-skeleton" style="height:${height};" aria-busy="true"></div>`;
 }
 
 export function renderTableLoadingSkeleton(rows = 5, cols = 4) {
@@ -1379,7 +1379,7 @@ export function renderTableLoadingSkeleton(rows = 5, cols = 4) {
     <div class="table-skeleton-wrap" aria-busy="true" style="padding:16px; display:flex; flex-direction:column; gap:12px;">
       ${Array.from({ length: rows }).map(() => `
         <div style="display:grid; grid-template-columns:repeat(${cols}, 1fr); gap:16px;">
-          ${Array.from({ length: cols }).map(() => `<div class="skeleton" style="height:28px; border-radius:var(--radius-xs);"></div>`).join("")}
+          ${Array.from({ length: cols }).map(() => `<div class="z-skeleton" style="height:28px;"></div>`).join("")}
         </div>
       `).join("")}
     </div>

@@ -53,11 +53,17 @@ const ROLE_INITIALS = {
 
 const SIDEBAR_COLLAPSED_KEY = "zamorin-sidebar-collapsed";
 
+/**
+ * The sidebar rests CLOSED (68 px icon rail) unless the user has explicitly
+ * opened it before — an unset key means "never chosen", which we treat as the
+ * closed default rather than as "expanded".
+ */
 export function isSidebarCollapsed() {
   try {
-    return localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "true";
+    const stored = localStorage.getItem(SIDEBAR_COLLAPSED_KEY);
+    return stored === null ? true : stored === "true";
   } catch {
-    return false;
+    return true;
   }
 }
 
@@ -115,15 +121,13 @@ export function renderSidebar() {
 
   const groupsHtml = model
     .map((g) => {
-      const pinned = g.pinned.map((it) => subHtml(it)).join("");
-      const moreActive = g.more.some((it) => isNavRouteActive(it.route, current));
-      const groupActive = moreActive || g.pinned.some((it) => isNavRouteActive(it.route, current));
-      const more = g.more.length
-        ? `<details class="mo"${moreActive ? " open" : ""}><summary class="more">More (${g.more.length})</summary>${g.more.map((it) => subHtml(it)).join("")}</details>`
-        : "";
+      // Pinned and overflow items render as one flat list — there is no nested
+      // "More (n)" sub-accordion inside a group anymore.
+      const items = [...g.pinned, ...g.more];
+      const groupActive = items.some((it) => isNavRouteActive(it.route, current));
       return `<details class="zs-group"${groupActive ? " open" : ""} data-group="${escNav(g.title)}">
         <summary class="gs" title="${escNav(g.title)}">${groupIconSvg(g.icon)}<span class="gs-label">${escNav(g.title)}</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></summary>
-        ${pinned}${more}
+        ${items.map((it) => subHtml(it)).join("")}
       </details>`;
     })
     .join("");
@@ -151,7 +155,6 @@ export function updateSidebarActive(currentRoute) {
     a.classList.toggle("on", on);
     if (on) {
       a.setAttribute("aria-current", "page");
-      a.closest("details.mo")?.setAttribute("open", "");
       a.closest("details.zs-group")?.setAttribute("open", "");
     } else {
       a.removeAttribute("aria-current");
@@ -178,6 +181,11 @@ export function renderStaffBottomBar() {
   host.querySelectorAll(".nav-link").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); navigate(a.dataset.route); }));
 }
 
+// One document-level listener for the "click the page, sidebar folds back to
+// its icon rail" behaviour — wireSidebar() can run again on a shell remount
+// (role change), so guard against stacking duplicates.
+let outsideClickCollapseWired = false;
+
 export function wireSidebar(root) {
   root.querySelectorAll(".nav-link").forEach((el) => {
     el.addEventListener("click", (e) => {
@@ -198,18 +206,49 @@ export function wireSidebar(root) {
     });
   });
 
+  // Accordion behaviour: opening a group closes whichever group was open.
+  // Skipped while a search query is filtering the list — search deliberately
+  // opens every group that still has a match.
+  root.querySelectorAll("details.zs-group").forEach((group) => {
+    group.addEventListener("toggle", () => {
+      if (!group.open) return;
+      if ((root.querySelector("#sidebar-menu-search")?.value || "").trim()) return;
+      root.querySelectorAll("details.zs-group").forEach((other) => {
+        if (other !== group) other.open = false;
+      });
+    });
+  });
+
+  // Resting state is the icon rail: clicking the page content folds an
+  // expanded panel back down. Desktop only — at ≤1024 px the sidebar is a
+  // drawer whose visibility comes from .open, not from the rail state, and
+  // clicks there are handled by closeMobileDrawer().
+  if (!outsideClickCollapseWired) {
+    outsideClickCollapseWired = true;
+    document.addEventListener("click", (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      if (window.innerWidth <= 1024 || isSidebarCollapsed()) return;
+      const sb = document.getElementById("sidebar");
+      if (!sb || sb.contains(target)) return;
+      if (target.closest("#sidebar-toggle-btn, #sidebar-collapse-btn")) return;
+      if (!target.closest(".main-shell, #page-content")) return;
+      setSidebarCollapsed(true);
+    });
+  }
+
   const search = root.querySelector("#sidebar-menu-search");
   const empty = root.querySelector("#sidebar-menu-empty");
   if (search) {
     const groups = [...root.querySelectorAll("details.zs-group")];
     const restore = new WeakMap();
-    groups.forEach((g) => restore.set(g, { open: g.hasAttribute("open"), mo: [...g.querySelectorAll("details.mo")].map((d) => d.hasAttribute("open")) }));
+    groups.forEach((g) => restore.set(g, { open: g.hasAttribute("open") }));
     let searching = false;
     search.addEventListener("input", () => {
       const q = search.value.trim().toLowerCase();
       if (q && !searching) {
         searching = true;
-        groups.forEach((g) => restore.set(g, { open: g.hasAttribute("open"), mo: [...g.querySelectorAll("details.mo")].map((d) => d.hasAttribute("open")) }));
+        groups.forEach((g) => restore.set(g, { open: g.hasAttribute("open") }));
       }
       let any = false;
       groups.forEach((g) => {
@@ -218,11 +257,6 @@ export function wireSidebar(root) {
           const match = !q || a.textContent.toLowerCase().includes(q);
           a.hidden = !match;
           if (match) hit = true;
-        });
-        g.querySelectorAll("details.mo").forEach((d) => {
-          const anyVisible = [...d.querySelectorAll("a.sub")].some((a) => !a.hidden);
-          d.hidden = !anyVisible;
-          if (q && anyVisible) d.setAttribute("open", "");
         });
         g.hidden = !hit;
         if (q && hit) g.setAttribute("open", "");
@@ -235,7 +269,6 @@ export function wireSidebar(root) {
           const st = restore.get(g);
           if (!st) return;
           g.toggleAttribute("open", st.open);
-          g.querySelectorAll("details.mo").forEach((d, i) => d.toggleAttribute("open", Boolean(st.mo[i])));
         });
       }
     });

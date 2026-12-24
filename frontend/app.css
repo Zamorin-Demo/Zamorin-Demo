@@ -6507,6 +6507,42 @@ h1, h2, h3, h4 { font-family: inherit; color: var(--ink); }
 }
 
 /* ============================================================
+   SHELL BEHAVIOUR OVERRIDES
+   - The hamburger beside the brand is a mobile-drawer affordance only: hidden
+     above the 1024 px drawer breakpoint, visible at or below it. (The generic
+     .topbar-action-btn rule further up the file sets display:inline-flex and
+     would otherwise win the cascade, so this selector is scoped to .zs-topbar.)
+   - The sidebar panel spans the whole viewport height below the top bar, with a
+     small corner radius on the edge it presents to the content.
+   ============================================================ */
+.zs-topbar .sidebar-topbar-toggle { display: none; }
+@media (max-width: 1024px) {
+  .zs-topbar .sidebar-topbar-toggle { display: inline-flex; }
+}
+
+.zs-shell .sidebar {
+  height: calc(100vh - var(--topbar-height));
+  min-height: calc(100vh - var(--topbar-height));
+  border-radius: 0 10px 10px 0;
+}
+@media (max-width: 1024px) {
+  /* Drawer: it must start below the top bar and run to the bottom of the
+     viewport (the nav bar keeps its space). A legacy .sidebar rule further up
+     the file pins top:0 with !important and height:100dvh, so this needs
+     matching importance — .zs-shell .sidebar already outranks it on specificity.
+     z-index clears the top bar so the drawer's own header row is never clipped
+     behind it. */
+  .zs-shell .sidebar {
+    top: var(--topbar-height) !important;
+    bottom: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    z-index: 50 !important;
+  }
+  .zs-shell .sidebar-overlay { top: var(--topbar-height) !important; }
+}
+
+/* ============================================================
    KIT v3 PAGES: page header, tabs, cards, tables, KPI tiles (Main / Components boards)
    Targets the class names the existing pages already use, so no page markup has to change.
    ============================================================ */

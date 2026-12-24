@@ -27,17 +27,17 @@ export function renderNotificationCentre() {
           <div style="color:var(--ink); font-size:22px; font-weight:700;" class="font-display">Notification Centre</div>
           <div style="color:var(--muted);" style="font-size:13.5px;" id="notif-unread-count">Loading…</div>
         </div>
-        <button class="btn btn-ghost" id="mark-all-read-btn">Mark all as read</button>
+        <button class="z-btn z-btn-ghost" id="mark-all-read-btn">Mark all as read</button>
       </div>
 
       <div class="flex gap-sm" style="margin-bottom:16px;" id="notif-tabs">
         ${["all", "unread", "action"].map(
-          (t) => `<button class="btn btn-ghost ${activeTab === t ? "selected" : ""}" data-tab="${t}" style="padding:9px 16px; font-size:12.5px;">${{ all: "All", unread: "Unread", action: "Action Required" }[t]}</button>`
+          (t) => `<button class="z-btn z-btn-ghost ${activeTab === t ? "selected" : ""}" data-tab="${t}" style="padding:9px 16px; font-size:12.5px;">${{ all: "All", unread: "Unread", action: "Action Required" }[t]}</button>`
         ).join("")}
       </div>
 
       <div class="flex-col gap-md" id="notif-list">
-        <div class="glass" style="padding:32px; text-align:center;">
+        <div class="z-card" style="padding:32px; text-align:center;">
           <div style="color:var(--muted);">Loading notifications…</div>
         </div>
       </div>
@@ -77,7 +77,7 @@ async function loadNotifications(root) {
     renderList(root);
   } catch {
     root.querySelector("#notif-list").innerHTML = `
-      <div class="glass empty-state">
+      <div class="z-card empty-state">
         <div class="empty-state-title">Could not load</div>
         <div style="color:var(--muted);">Notifications unavailable right now.</div>
       </div>`;
@@ -98,26 +98,26 @@ function renderList(root) {
   if (!listEl) return;
 
   if (list.length === 0) {
-    listEl.innerHTML = `<div class="glass empty-state"><div class="empty-state-title">Nothing here</div><div>You're all caught up.</div></div>`;
+    listEl.innerHTML = `<div class="z-card empty-state"><div class="empty-state-title">Nothing here</div><div>You're all caught up.</div></div>`;
     return;
   }
 
   listEl.innerHTML = list.map((n) => {
     const isRead = n.status === "READ";
-    const pill = n.severity === "high" || n.severity === "critical" ? "pill-coral"
-      : n.severity === "warning" ? "pill-amber" : "pill-mint";
+    const pill = n.severity === "high" || n.severity === "critical" ? "z-pill-coral"
+      : n.severity === "warning" ? "z-pill-amber" : "z-pill-mint";
     return `
-      <div class="glass" style="padding:16px; display:flex; justify-content:space-between; align-items:flex-start; ${isRead ? "opacity:0.6;" : ""}" data-notif-id="${n._id || n.id}">
+      <div class="z-card" style="padding:16px; display:flex; justify-content:space-between; align-items:flex-start; ${isRead ? "opacity:0.6;" : ""}" data-notif-id="${n._id || n.id}">
         <div style="flex:1;">
           <div class="flex items-center gap-sm" style="margin-bottom:6px;">
-            <div class="pill ${pill}" style="padding:3px 9px; font-size:10.5px;">${n.category || n.type || "Info"}</div>
+            <div class="z-pill ${pill}" style="padding:3px 9px; font-size:10.5px;">${n.category || n.type || "Info"}</div>
             ${!isRead ? `<div style="width:7px;height:7px;border-radius:50%;background:var(--color-accent-mint-bright);"></div>` : ""}
           </div>
           <div style="color:var(--ink); font-weight:600; font-size:13.5px;">${n.title || n.subject || "Notification"}</div>
           <div style="color:var(--muted);" style="font-size:12px; margin-top:2px;">${n.message || n.body || ""}</div>
           <div style="color:var(--muted);" style="font-size:10.5px; margin-top:6px;">${timeAgo(n.createdAt)}</div>
         </div>
-        <button class="btn btn-ghost" style="padding:7px 12px; font-size:11.5px;" data-notif-open="${n._id || n.id}" data-deeplink="${n.deepLink || n.link || "dashboard"}">Open</button>
+        <button class="z-btn z-btn-ghost" style="padding:7px 12px; font-size:11.5px;" data-notif-open="${n._id || n.id}" data-deeplink="${n.deepLink || n.link || "dashboard"}">Open</button>
       </div>
     `;
   }).join("");

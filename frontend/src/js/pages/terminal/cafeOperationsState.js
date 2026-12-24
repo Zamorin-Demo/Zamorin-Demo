@@ -32,7 +32,7 @@ const STATE_CONFIG = {
     primaryAction: 'unlock',
     secondaryLabel: 'Switch Operator',
     secondaryAction: 'switch',
-    badge: { text: 'LOCKED', cls: 'status warning' },
+    badge: { text: 'LOCKED', cls: 'z-badge warning' },
   },
   SESSION_EXPIRED: {
     icon: '⏱️',
@@ -43,7 +43,7 @@ const STATE_CONFIG = {
     primaryAction: 'signin',
     secondaryLabel: 'Return to Attendance Kiosk',
     secondaryAction: 'kiosk',
-    badge: { text: 'SESSION EXPIRED', cls: 'status error' },
+    badge: { text: 'SESSION EXPIRED', cls: 'z-badge error' },
   },
   DEVICE_NOT_REGISTERED: {
     icon: '📱',
@@ -53,7 +53,7 @@ const STATE_CONFIG = {
     primaryLabel: null,
     secondaryLabel: 'Return to Attendance Kiosk',
     secondaryAction: 'kiosk',
-    badge: { text: 'NOT REGISTERED', cls: 'status neutral' },
+    badge: { text: 'NOT REGISTERED', cls: 'z-badge neutral' },
     footnote: 'Contact your system administrator to enroll this device.',
   },
   DEVICE_NOT_TRUSTED: {
@@ -64,7 +64,7 @@ const STATE_CONFIG = {
     primaryLabel: null,
     secondaryLabel: 'Return to Attendance Kiosk',
     secondaryAction: 'kiosk',
-    badge: { text: 'UNTRUSTED', cls: 'status error' },
+    badge: { text: 'UNTRUSTED', cls: 'z-badge error' },
     footnote: 'If you believe this is an error, contact your administrator.',
   },
   WRONG_CAFE: {
@@ -75,7 +75,7 @@ const STATE_CONFIG = {
     primaryLabel: null,
     secondaryLabel: 'Return to Attendance Kiosk',
     secondaryAction: 'kiosk',
-    badge: { text: 'CAFE MISMATCH', cls: 'status error' },
+    badge: { text: 'CAFE MISMATCH', cls: 'z-badge error' },
     footnote: 'Contact your administrator if you believe you should have access to this cafe.',
   },
   DEVICE_REVOKED: {
@@ -85,7 +85,7 @@ const STATE_CONFIG = {
     body: 'This Cafe Operations Device has been revoked. Operational access is permanently blocked on this device.',
     primaryLabel: null,
     secondaryLabel: null,
-    badge: { text: 'REVOKED', cls: 'status error' },
+    badge: { text: 'REVOKED', cls: 'z-badge error' },
     footnote: 'Contact your system administrator for a replacement device.',
   },
   DEVICE_LOST: {
@@ -95,7 +95,7 @@ const STATE_CONFIG = {
     body: 'This device has been reported as lost. Cafe Operations access is blocked for security. If you have found this device, please contact your administrator immediately.',
     primaryLabel: null,
     secondaryLabel: null,
-    badge: { text: 'REPORTED LOST', cls: 'status error' },
+    badge: { text: 'REPORTED LOST', cls: 'z-badge error' },
     footnote: 'Secure this device and report its location to your system administrator.',
   },
   DEVICE_RETIRED: {
@@ -105,7 +105,7 @@ const STATE_CONFIG = {
     body: 'This Cafe Operations Device has been retired from service. Please use the replacement device assigned for this cafe.',
     primaryLabel: null,
     secondaryLabel: null,
-    badge: { text: 'RETIRED', cls: 'status neutral' },
+    badge: { text: 'RETIRED', cls: 'z-badge neutral' },
     footnote: 'Contact your administrator to obtain the active replacement device.',
   },
   DEVICE_REPLACED: {
@@ -115,7 +115,7 @@ const STATE_CONFIG = {
     body: 'This device has been replaced. The old device is no longer authorised for Cafe Operations. Please use the new registered device.',
     primaryLabel: null,
     secondaryLabel: null,
-    badge: { text: 'REPLACED', cls: 'status neutral' },
+    badge: { text: 'REPLACED', cls: 'z-badge neutral' },
     footnote: 'Contact your administrator for the new device details.',
   },
   OFFLINE: {
@@ -127,7 +127,7 @@ const STATE_CONFIG = {
     primaryAction: 'retry',
     secondaryLabel: 'Return to Attendance Kiosk',
     secondaryAction: 'kiosk',
-    badge: { text: 'OFFLINE', cls: 'status error' },
+    badge: { text: 'OFFLINE', cls: 'z-badge error' },
     footnote: 'Data from your last session may be available in offline mode. Authorization requires connectivity.',
   },
   SYNC_PENDING: {
@@ -138,7 +138,7 @@ const STATE_CONFIG = {
     primaryLabel: 'Retry Sync',
     primaryAction: 'retry',
     secondaryLabel: null,
-    badge: { text: 'SYNC PENDING', cls: 'status warning' },
+    badge: { text: 'SYNC PENDING', cls: 'z-badge warning' },
     footnote: 'Wait for synchronisation to complete before performing financial operations.',
   },
   SYNC_FAILED: {
@@ -150,7 +150,7 @@ const STATE_CONFIG = {
     primaryAction: 'retry',
     secondaryLabel: 'Return to Attendance Kiosk',
     secondaryAction: 'kiosk',
-    badge: { text: 'SYNC FAILED', cls: 'status error' },
+    badge: { text: 'SYNC FAILED', cls: 'z-badge error' },
     footnote: 'Do not perform financial operations until sync is confirmed.',
   },
   NO_ACCESS: {
@@ -162,7 +162,7 @@ const STATE_CONFIG = {
     primaryAction: 'signin',
     secondaryLabel: 'Return to Attendance Kiosk',
     secondaryAction: 'kiosk',
-    badge: { text: 'ACCESS DENIED', cls: 'status error' },
+    badge: { text: 'ACCESS DENIED', cls: 'z-badge error' },
     footnote: 'If you believe this is incorrect, contact your system administrator.',
   },
 };
@@ -240,7 +240,7 @@ export function renderCafeOperationsState(stateKey = 'NO_ACCESS', extra = {}) {
         <div style="display:flex; flex-direction:column; gap:10px;">
           ${cfg.primaryLabel ? `
             <button
-              class="btn btn-primary"
+              class="z-btn z-btn-primary"
               id="ops-state-primary-btn"
               type="button"
               data-action="${cfg.primaryAction || ''}"
@@ -252,7 +252,7 @@ export function renderCafeOperationsState(stateKey = 'NO_ACCESS', extra = {}) {
 
           ${cfg.secondaryLabel ? `
             <button
-              class="btn btn-ghost"
+              class="z-btn z-btn-ghost"
               id="ops-state-secondary-btn"
               type="button"
               data-action="${cfg.secondaryAction || ''}"

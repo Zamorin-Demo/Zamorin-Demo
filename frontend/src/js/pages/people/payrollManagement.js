@@ -42,12 +42,12 @@ const STATUS_LABELS = {
 };
 
 const STATUS_COLORS = {
-  DRAFT: "pill-dark",
-  CALCULATED: "pill-amber",
-  SUBMITTED: "pill-amber",
-  APPROVED: "pill-mint",
-  PAID: "pill-mint",
-  VOIDED: "pill-coral",
+  DRAFT: "z-pill-dark",
+  CALCULATED: "z-pill-amber",
+  SUBMITTED: "z-pill-amber",
+  APPROVED: "z-pill-mint",
+  PAID: "z-pill-mint",
+  VOIDED: "z-pill-coral",
 };
 
 function escapeHtml(value) {
@@ -209,10 +209,10 @@ function getDevCafesFixture() {
 function renderHeader(userRole, isPrimaryMaster) {
   const isOwner = userRole === "OWNER";
   const badge = isOwner
-    ? `<span class="badge" style="background:rgba(201,154,92,0.2); color:#c99a5c; font-weight:800; font-size:11px; padding:4px 8px; border-radius:12px;">OWNER Governance</span>`
+    ? `<span class="z-badge" style="background:rgba(201,154,92,0.2); color:#c99a5c; font-weight:800; font-size:11px; padding:4px 8px; border-radius:12px;">OWNER Governance</span>`
     : isPrimaryMaster
-    ? `<span class="badge" style="background:rgba(16,185,129,0.2); color:#10b981; font-weight:800; font-size:11px; padding:4px 8px; border-radius:12px;">Primary Master</span>`
-    : `<span class="badge" style="background:var(--surface-sunken); color:var(--muted); font-weight:700; font-size:11px; padding:4px 8px; border-radius:12px;">Operational Master</span>`;
+    ? `<span class="z-badge" style="background:rgba(16,185,129,0.2); color:#10b981; font-weight:800; font-size:11px; padding:4px 8px; border-radius:12px;">Primary Master</span>`
+    : `<span class="z-badge" style="background:var(--surface-sunken); color:var(--muted); font-weight:700; font-size:11px; padding:4px 8px; border-radius:12px;">Operational Master</span>`;
 
   return `
     <header class="page-header" style="margin-bottom: 24px;">
@@ -222,7 +222,7 @@ function renderHeader(userRole, isPrimaryMaster) {
             <h1 style="font-size: 26px; font-weight: 700; color: var(--ink); margin: 0;">
               Zamorin Payroll Control Centre
             </h1>
-            <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-014 PAYROLL</span>
+            <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-014 PAYROLL</span>
             ${badge}
           </div>
           <p style="color: var(--muted); font-size: 14px; margin: 4px 0 0; line-height: 1.45;">
@@ -230,11 +230,11 @@ function renderHeader(userRole, isPrimaryMaster) {
           </p>
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-          <button class="btn btn-secondary" type="button" data-payroll-sync-btn style="display:flex; align-items:center; gap:6px; font-weight:600;">
+          <button class="z-btn z-btn-secondary" type="button" data-payroll-sync-btn style="display:flex; align-items:center; gap:6px; font-weight:600;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             Sync Payroll Data
           </button>
-          <button class="btn btn-ghost" type="button" data-payroll-integrity-btn style="font-weight:600;">
+          <button class="z-btn z-btn-ghost" type="button" data-payroll-integrity-btn style="font-weight:600;">
             🛡️ View Integrity Cert
           </button>
         </div>
@@ -323,31 +323,31 @@ function renderOverviewTab(overview, runs, userRole) {
 
       <!-- KPI GRID -->
       <div class="grid grid-4" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px;">
-        <div class="card kpi-card">
+        <div class="z-card z-kpi-card">
           <div style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; font-weight: 650; letter-spacing: 0.04em;">Active Employees</div>
           <div class="kpi-value" style="color: var(--ink);">${k.employeesInPayroll || 0}</div>
           <div style="font-size: 11px; color: var(--success); margin-top: 4px; font-weight: 600;">Across ${k.activeRunsCount || runs.length} Cafés</div>
         </div>
 
-        <div class="card kpi-card">
+        <div class="z-card z-kpi-card">
           <div style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; font-weight: 650; letter-spacing: 0.04em;">Total Gross Earnings</div>
           <div class="kpi-value" style="color: var(--bronze-600);">${formatMoney(k.grossPaise || 0)}</div>
           <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">MoM Variance: +${k.grossVariancePct || 0}%</div>
         </div>
 
-        <div class="card kpi-card">
+        <div class="z-card z-kpi-card">
           <div style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; font-weight: 650; letter-spacing: 0.04em;">Total Deductions</div>
           <div class="kpi-value" style="color: var(--danger);">${formatMoney(k.deductionPaise || 0)}</div>
           <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">PF, ESI, PT, TDS, EMIs</div>
         </div>
 
-        <div class="card kpi-card">
+        <div class="z-card z-kpi-card">
           <div style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; font-weight: 650; letter-spacing: 0.04em;">Net Disbursement</div>
           <div class="kpi-value" style="color: var(--success);">${formatMoney(k.netPayPaise || 0)}</div>
           <div style="font-size: 11px; color: var(--success); margin-top: 4px; font-weight: 600;">100% Reconciled</div>
         </div>
 
-        <div class="card kpi-card">
+        <div class="z-card z-kpi-card">
           <div style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; font-weight: 650; letter-spacing: 0.04em;">Total Employer CTC</div>
           <div class="kpi-value" style="color: var(--ink);">${formatMoney(k.totalEmployerCostPaise || 0)}</div>
           <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Includes PF/ESI Matching</div>
@@ -355,7 +355,7 @@ function renderOverviewTab(overview, runs, userRole) {
       </div>
 
       <!-- WORKFLOW STEPPER -->
-      <div class="card card-pad">
+      <div class="z-card z-card-pad">
         <div style="font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 12px;">
           Payroll Lifecycle Stepper · ${formatPeriod(overview?.activePeriod || defaultPeriodKey())}
         </div>
@@ -392,7 +392,7 @@ function renderOverviewTab(overview, runs, userRole) {
       ${
         overview?.actionItems?.length > 0
           ? `
-        <div class="card card-pad" style="border-left: 4px solid var(--warning); background: var(--surface-sunken);">
+        <div class="z-card z-card-pad" style="border-left: 4px solid var(--warning); background: var(--surface-sunken);">
           <div style="font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 10px;">
             ⚠️ Action Centre (Requires Attention)
           </div>
@@ -404,7 +404,7 @@ function renderOverviewTab(overview, runs, userRole) {
                 <span style="font-size: 13px; color: var(--ink); flex: 1; min-width: 200px;">${escapeHtml(item.message)}</span>
                 ${
                   !isOwner
-                    ? `<button class="btn btn-sm btn-ghost" type="button" data-quick-action="${escapeHtml(item.id)}">${escapeHtml(item.actionLabel)}</button>`
+                    ? `<button class="z-btn z-btn-sm z-btn-ghost" type="button" data-quick-action="${escapeHtml(item.id)}">${escapeHtml(item.actionLabel)}</button>`
                     : ""
                 }
               </div>
@@ -415,7 +415,7 @@ function renderOverviewTab(overview, runs, userRole) {
         </div>
       `
           : `
-        <div class="card card-pad" style="border-left: 4px solid var(--success); background: var(--surface-sunken);">
+        <div class="z-card z-card-pad" style="border-left: 4px solid var(--success); background: var(--surface-sunken);">
           <span style="font-size: 13px; color: var(--success); font-weight: 600;">✓ All active payroll operations are balanced and up to date.</span>
         </div>
       `
@@ -425,7 +425,7 @@ function renderOverviewTab(overview, runs, userRole) {
       <div style="width: 100%; min-width: 0;">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
           <h3 style="font-size: 16px; font-weight: 700; color: var(--ink); margin: 0;">Active Period Runs</h3>
-          <button class="btn btn-sm btn-ghost" type="button" data-switch-tab="runs">View All Runs →</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" type="button" data-switch-tab="runs">View All Runs →</button>
         </div>
         ${renderRunsTable(runs.slice(0, 5), userRole)}
       </div>
@@ -449,10 +449,10 @@ function renderReadinessTab(overview) {
         ${list
           .map(
             (item) => `
-          <div class="card card-pad">
+          <div class="z-card z-card-pad">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 8px; flex-wrap: wrap;">
               <span style="font-weight: 700; font-size: 14px; color: var(--ink);">${escapeHtml(item.domain)}</span>
-              <span class="pill ${item.status === "READY" ? "pill-mint" : "pill-amber"}">${escapeHtml(item.status)}</span>
+              <span class="z-pill ${item.status === "READY" ? "z-pill-mint" : "z-pill-amber"}">${escapeHtml(item.status)}</span>
             </div>
             <p style="font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.4;">
               ${escapeHtml(item.description)}
@@ -481,7 +481,7 @@ function renderRunsTable(runs, userRole) {
 
   return `
     <div class="table-wrap" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
-      <table class="data-table" style="width: 100%; border-collapse: collapse; font-size: 13px;">
+      <table class="z-data-table" style="width: 100%; border-collapse: collapse; font-size: 13px;">
         <thead>
           <tr style="text-align: left; border-bottom: 1.5px solid var(--line); background: var(--surface-sunken);">
             <th style="padding: 12px 14px; font-weight: 700; white-space: nowrap; min-width: 140px;">Run ID</th>
@@ -510,7 +510,7 @@ function renderRunsTable(runs, userRole) {
                 ${escapeHtml(run.cafeName || run.cafeId)}
               </td>
               <td style="padding: 12px 14px; text-align: center; white-space: nowrap;">
-                <span class="pill ${STATUS_COLORS[run.status] || "pill-dark"}" style="font-weight: 700; font-size: 11.5px; padding: 3px 10px;">
+                <span class="z-pill ${STATUS_COLORS[run.status] || "z-pill-dark"}" style="font-weight: 700; font-size: 11.5px; padding: 3px 10px;">
                   ${escapeHtml(STATUS_LABELS[run.status] || run.status)}
                 </span>
               </td>
@@ -529,7 +529,7 @@ function renderRunsTable(runs, userRole) {
               <td style="padding: 12px 14px; text-align: right;">
                 <div style="display: inline-flex; gap: 6px; justify-content: flex-end; align-items: center; flex-wrap: nowrap;">
                   <button
-                    class="btn btn-sm btn-secondary"
+                    class="z-btn z-btn-sm z-btn-secondary"
                     style="padding: 4px 10px; font-size: 11.5px; font-weight: 600;"
                     type="button"
                     data-payroll-action="payslips"
@@ -542,34 +542,34 @@ function renderRunsTable(runs, userRole) {
                       ? `
                     ${
                       run.status === "DRAFT"
-                        ? `<button class="btn btn-sm btn-primary" style="padding: 4px 12px; font-size: 11.5px; font-weight: 700;" type="button" data-payroll-action="calculate" data-payroll-run="${escapeHtml(run.payrollRunId)}">Calculate</button>`
+                        ? `<button class="z-btn z-btn-sm z-btn-primary" style="padding: 4px 12px; font-size: 11.5px; font-weight: 700;" type="button" data-payroll-action="calculate" data-payroll-run="${escapeHtml(run.payrollRunId)}">Calculate</button>`
                         : ""
                     }
                     ${
                       run.status === "CALCULATED"
-                        ? `<button class="btn btn-sm btn-primary" style="padding: 4px 12px; font-size: 11.5px; font-weight: 700;" type="button" data-payroll-action="submit" data-payroll-run="${escapeHtml(run.payrollRunId)}">Submit</button>`
+                        ? `<button class="z-btn z-btn-sm z-btn-primary" style="padding: 4px 12px; font-size: 11.5px; font-weight: 700;" type="button" data-payroll-action="submit" data-payroll-run="${escapeHtml(run.payrollRunId)}">Submit</button>`
                         : ""
                     }
                     ${
                       run.status === "SUBMITTED"
-                        ? `<button class="btn btn-sm btn-primary" style="padding: 4px 12px; font-size: 11.5px; font-weight: 700;" type="button" data-payroll-action="approve" data-payroll-run="${escapeHtml(run.payrollRunId)}">Approve</button>`
+                        ? `<button class="z-btn z-btn-sm z-btn-primary" style="padding: 4px 12px; font-size: 11.5px; font-weight: 700;" type="button" data-payroll-action="approve" data-payroll-run="${escapeHtml(run.payrollRunId)}">Approve</button>`
                         : ""
                     }
                     ${
                       run.status === "APPROVED"
                         ? `
-                        <button class="btn btn-sm btn-secondary" style="padding: 4px 10px; font-size: 11.5px; font-weight: 600;" type="button" data-payroll-action="issue-payslips" data-payroll-run="${escapeHtml(run.payrollRunId)}">Issue</button>
-                        <button class="btn btn-sm btn-primary" style="padding: 4px 12px; font-size: 11.5px; font-weight: 700;" type="button" data-payroll-action="pay" data-payroll-run="${escapeHtml(run.payrollRunId)}">Record Pay</button>
+                        <button class="z-btn z-btn-sm z-btn-secondary" style="padding: 4px 10px; font-size: 11.5px; font-weight: 600;" type="button" data-payroll-action="issue-payslips" data-payroll-run="${escapeHtml(run.payrollRunId)}">Issue</button>
+                        <button class="z-btn z-btn-sm z-btn-primary" style="padding: 4px 12px; font-size: 11.5px; font-weight: 700;" type="button" data-payroll-action="pay" data-payroll-run="${escapeHtml(run.payrollRunId)}">Record Pay</button>
                       `
                         : ""
                     }
                     ${
                       !["PAID", "VOIDED"].includes(run.status)
-                        ? `<button class="btn btn-sm btn-ghost" style="padding: 4px 8px; font-size: 11.5px; color: var(--danger); font-weight: 600;" type="button" data-payroll-action="void" data-payroll-run="${escapeHtml(run.payrollRunId)}">Void</button>`
+                        ? `<button class="z-btn z-btn-sm z-btn-ghost" style="padding: 4px 8px; font-size: 11.5px; color: var(--danger); font-weight: 600;" type="button" data-payroll-action="void" data-payroll-run="${escapeHtml(run.payrollRunId)}">Void</button>`
                         : ""
                     }
                   `
-                      : `<span class="pill pill-dark" style="font-size: 10px;">Read Only</span>`
+                      : `<span class="z-pill z-pill-dark" style="font-size: 10px;">Read Only</span>`
                   }
                 </div>
               </td>
@@ -593,25 +593,25 @@ function renderRunsTab(runs, userRole) {
     <div style="display: flex; flex-direction: column; gap: 16px; width: 100%; min-width: 0;">
       <!-- TOP STAT STRIP -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
-        <div class="card" style="padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
+        <div class="z-card" style="padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
           <div style="font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px;">Active Payroll Runs</div>
           <div style="font-size: 22px; font-weight: 800; color: var(--ink); font-family: var(--font-heading); margin-top: 4px;">${runs.length} <span style="font-size: 13px; font-weight: 600; color: var(--muted);">Batches</span></div>
           <div style="font-size: 11.5px; color: #059669; font-weight: 600; margin-top: 2px;">● All Operating Locations</div>
         </div>
 
-        <div class="card" style="padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
+        <div class="z-card" style="padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
           <div style="font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px;">Total Gross Payroll</div>
           <div style="font-size: 22px; font-weight: 800; color: var(--bronze-600); font-family: var(--font-heading); margin-top: 4px;">${formatMoney(totalGross)}</div>
           <div style="font-size: 11.5px; color: var(--muted); margin-top: 2px;">Calculated earnings baseline</div>
         </div>
 
-        <div class="card" style="padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
+        <div class="z-card" style="padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
           <div style="font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px;">Net Disbursement Liability</div>
           <div style="font-size: 22px; font-weight: 800; color: #059669; font-family: var(--font-heading); margin-top: 4px;">${formatMoney(totalNet)}</div>
           <div style="font-size: 11.5px; color: var(--muted); margin-top: 2px;">Pending and approved payouts</div>
         </div>
 
-        <div class="card" style="padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
+        <div class="z-card" style="padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
           <div style="font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px;">Pending Approval</div>
           <div style="font-size: 22px; font-weight: 800; color: ${pendingApproval > 0 ? "var(--warning)" : "var(--ink)"}; font-family: var(--font-heading); margin-top: 4px;">${pendingApproval} <span style="font-size: 13px; font-weight: 600; color: var(--muted);">Runs</span></div>
           <div style="font-size: 11.5px; color: var(--muted); margin-top: 2px;">Awaiting Master/Owner sign-off</div>
@@ -619,11 +619,11 @@ function renderRunsTab(runs, userRole) {
       </div>
 
       <!-- MAIN TABLE CARD -->
-      <div class="card" style="padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
+      <div class="z-card" style="padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
           <div style="display: flex; gap: 8px; align-items: center;">
             <label style="font-size: 13px; color: var(--muted); font-weight: 600;">Status:</label>
-            <select class="select" data-filter-status style="min-height: 34px; padding: 4px 12px; font-size: 12.5px; border-radius: 6px;">
+            <select class="z-input z-select" data-filter-status style="min-height: 34px; padding: 4px 12px; font-size: 12.5px; border-radius: 6px;">
               <option value="">All Statuses</option>
               ${Object.entries(STATUS_LABELS)
                 .map(
@@ -653,25 +653,25 @@ function renderEmployeesTab(runs) {
     <div style="display: flex; flex-direction: column; gap: 16px; width: 100%; min-width: 0;">
       <!-- TOP STAT STRIP -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
-        <div class="card" style="padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
+        <div class="z-card" style="padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
           <div style="font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px;">Staff Analyzed</div>
           <div style="font-size: 22px; font-weight: 800; color: var(--ink); font-family: var(--font-heading); margin-top: 4px;">0 <span style="font-size: 13px; font-weight: 600; color: var(--muted);">Employees</span></div>
           <div style="font-size: 11.5px; color: #059669; font-weight: 600; margin-top: 2px;">● Authoritative Workforce Master</div>
         </div>
 
-        <div class="card" style="padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
+        <div class="z-card" style="padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
           <div style="font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px;">Average Gross Pay</div>
           <div style="font-size: 22px; font-weight: 800; color: var(--bronze-600); font-family: var(--font-heading); margin-top: 4px;">₹0</div>
           <div style="font-size: 11.5px; color: var(--muted); margin-top: 2px;">Per-employee monthly baseline</div>
         </div>
 
-        <div class="card" style="padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
+        <div class="z-card" style="padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
           <div style="font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px;">Average Net Pay</div>
           <div style="font-size: 22px; font-weight: 800; color: #059669; font-family: var(--font-heading); margin-top: 4px;">₹0</div>
           <div style="font-size: 11.5px; color: var(--muted); margin-top: 2px;">Direct account disbursement</div>
         </div>
 
-        <div class="card" style="padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
+        <div class="z-card" style="padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
           <div style="font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px;">Total Deductions</div>
           <div style="font-size: 22px; font-weight: 800; color: var(--danger); font-family: var(--font-heading); margin-top: 4px;">₹0</div>
           <div style="font-size: 11.5px; color: var(--muted); margin-top: 2px;">EPF + ESI + PT + TDS</div>
@@ -679,7 +679,7 @@ function renderEmployeesTab(runs) {
       </div>
 
       <!-- MAIN TABLE CARD -->
-      <div class="card" style="padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
+      <div class="z-card" style="padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs);">
         <div style="margin-bottom: 16px;">
           <h3 style="font-size: 16px; font-weight: 800; color: var(--ink); margin: 0 0 4px 0;">Employee Calculation Trace & Drill-Down</h3>
           <p style="color: var(--muted); font-size: 12.5px; margin: 0;">
@@ -688,7 +688,7 @@ function renderEmployeesTab(runs) {
         </div>
 
         <div class="table-wrap" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
-          <table class="data-table" style="width: 100%; border-collapse: collapse; font-size: 13px;">
+          <table class="z-data-table" style="width: 100%; border-collapse: collapse; font-size: 13px;">
             <thead>
               <tr style="text-align: left; border-bottom: 1.5px solid var(--line); background: var(--surface-sunken);">
                 <th style="padding: 12px 14px; font-weight: 700; white-space: nowrap; min-width: 180px;">Employee</th>
@@ -734,7 +734,7 @@ function renderEmployeesTab(runs) {
                     ${formatMoney(emp.net)}
                   </td>
                   <td style="padding: 12px 14px; text-align: center; white-space: nowrap;">
-                    <button class="btn btn-sm btn-secondary" style="padding: 4px 10px; font-size: 11.5px; font-weight: 600;" type="button" data-view-trace="${escapeHtml(emp.id)}">Audit Trace</button>
+                    <button class="z-btn z-btn-sm z-btn-secondary" style="padding: 4px 10px; font-size: 11.5px; font-weight: 600;" type="button" data-view-trace="${escapeHtml(emp.id)}">Audit Trace</button>
                   </td>
                 </tr>
               `
@@ -763,7 +763,7 @@ function renderReconciliationTab(overview) {
           <h3 style="font-size: 18px; font-weight: 700; color: var(--ink); margin: 0 0 6px 0;">Gross-to-Net Balance &amp; Invariant Verification</h3>
           <p style="color: var(--muted); font-size: 13px; margin: 0;">Strict mathematical verification ensuring Total Gross - Total Deductions === Net Pay across all active runs.</p>
         </div>
-        <div class="card card-pad" style="text-align: center; padding: 40px 20px;">
+        <div class="z-card z-card-pad" style="text-align: center; padding: 40px 20px;">
           <div style="font-size: 32px; margin-bottom: 12px;">📊</div>
           <div style="font-weight: 700; color: var(--ink); font-size: 15px; margin-bottom: 6px;">No Payroll Data for Reconciliation</div>
           <div style="color: var(--muted); font-size: 13px;">Generate and finalise payroll runs to see gross-to-net balance verification.</div>
@@ -815,7 +815,7 @@ function renderReconciliationTab(overview) {
 
       <div class="grid grid-2" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px;">
         <!-- EARNINGS SUMMARY -->
-        <div class="card card-pad">
+        <div class="z-card z-card-pad">
           <div style="font-size: 14px; font-weight: 700; color: var(--bronze-600); margin-bottom: 14px;">(+) Total Gross Earnings</div>
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <div style="display: flex; justify-content: space-between;"><span style="color: var(--muted);">Total Gross Pay (all components)</span><span style="color: var(--bronze-600); font-weight: 700;">${formatMoney(grossPaise)}</span></div>
@@ -826,7 +826,7 @@ function renderReconciliationTab(overview) {
         </div>
 
         <!-- DEDUCTIONS SUMMARY -->
-        <div class="card card-pad">
+        <div class="z-card z-card-pad">
           <div style="font-size: 14px; font-weight: 700; color: var(--danger); margin-bottom: 14px;">(-) Total Statutory &amp; Policy Deductions</div>
           <div style="display: flex; flex-direction: column; gap: 8px;">
             ${deductionRowsHtml || '<div style="color: var(--muted); font-size: 12px;">No itemised statutory deductions recorded for this period.</div>'}
@@ -837,13 +837,13 @@ function renderReconciliationTab(overview) {
       </div>
 
       <!-- INVARIANT BANNER — real computed values, honest status -->
-      <div class="card card-pad" style="border-left: 4px solid ${invariantOk ? "var(--success)" : "var(--danger)"}; background: var(--surface-sunken);">
+      <div class="z-card z-card-pad" style="border-left: 4px solid ${invariantOk ? "var(--success)" : "var(--danger)"}; background: var(--surface-sunken);">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
           <div>
             <div style="font-size: 14px; font-weight: 700; color: ${invariantOk ? "var(--success)" : "var(--danger)"};">Mathematical Balance: Gross (${formatMoney(grossPaise)}) - Deductions (${formatMoney(deductionPaise)}) ${invariantOk ? "===" : "≠"} Net Disbursement (${formatMoney(netPayPaise)})</div>
             <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">${invariantOk ? "Zero rounding error detected. Integer paise representation verified." : "Gross-to-net invariant violated — investigate before disbursement."}</div>
           </div>
-          <span class="pill ${invariantOk ? "pill-mint" : "pill-coral"}" style="font-size: 12px; font-weight: 700;">${invariantOk ? "BALANCED" : "VARIANCE DETECTED"}</span>
+          <span class="z-pill ${invariantOk ? "z-pill-mint" : "z-pill-coral"}" style="font-size: 12px; font-weight: 700;">${invariantOk ? "BALANCED" : "VARIANCE DETECTED"}</span>
         </div>
       </div>
     </div>
@@ -864,27 +864,27 @@ function renderPaymentsTab(userRole) {
         const cafeName = run.cafeName || run.cafeId || "Café";
         const beneficiaries = run.employeeCount || run.beneficiaryCount || 0;
         const netPaise = run.netPayPaise || 0;
-        const statusClass = run.status === "APPROVED_READY" ? "pill-mint"
-          : run.status === "PAID" ? "pill-cobalt" : "pill-amber";
+        const statusClass = run.status === "APPROVED_READY" ? "z-pill-mint"
+          : run.status === "PAID" ? "pill-cobalt" : "z-pill-amber";
         const canExport = run.status === "APPROVED_READY" || run.status === "PAID";
         const runId = escapeHtml(run.runId || run._id || "");
         return `
-          <div class="card card-pad">
+          <div class="z-card z-card-pad">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 8px; flex-wrap: wrap;">
               <span style="font-weight: 700; font-size: 14px; color: var(--ink);">${escapeHtml(String(batchId))}</span>
-              <span class="pill ${statusClass}">${escapeHtml(run.status || "PENDING")}</span>
+              <span class="z-pill ${statusClass}">${escapeHtml(run.status || "PENDING")}</span>
             </div>
             <div style="font-size: 12px; color: var(--muted); margin-bottom: 8px;">Café: ${escapeHtml(String(cafeName))} (${beneficiaries} Beneficiaries)</div>
             <div class="kpi-value" style="color: var(--success); margin-bottom: 12px;">${formatMoney(netPaise)}</div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               ${canExport
-                ? `<button class="btn btn-sm btn-ghost" type="button" data-download-neft data-run-id="${runId}">Export NEFT Format</button>
-                   <button class="btn btn-sm btn-ghost" type="button" data-view-payment-items data-run-id="${runId}">View Beneficiaries</button>`
-                : `<button class="btn btn-sm btn-ghost" type="button" disabled>Awaiting Run Approval</button>`}
+                ? `<button class="z-btn z-btn-sm z-btn-ghost" type="button" data-download-neft data-run-id="${runId}">Export NEFT Format</button>
+                   <button class="z-btn z-btn-sm z-btn-ghost" type="button" data-view-payment-items data-run-id="${runId}">View Beneficiaries</button>`
+                : `<button class="z-btn z-btn-sm z-btn-ghost" type="button" disabled>Awaiting Run Approval</button>`}
             </div>
           </div>`;
       }).join("")
-    : `<div class="card card-pad" style="text-align: center; padding: 40px 20px; grid-column: 1 / -1;">
+    : `<div class="z-card z-card-pad" style="text-align: center; padding: 40px 20px; grid-column: 1 / -1;">
         <div style="font-size: 32px; margin-bottom: 12px;">🏦</div>
         <div style="font-weight: 700; color: var(--ink); font-size: 15px; margin-bottom: 6px;">No Payment Batches Generated</div>
         <div style="color: var(--muted); font-size: 13px;">Approve payroll runs and generate payment batches to see NEFT disbursement details here.</div>
@@ -899,7 +899,7 @@ function renderPaymentsTab(userRole) {
             Bank payment batch generation, masked account verification, and NEFT payment registers.
           </p>
         </div>
-        ${!isOwner ? `<button class="btn btn-primary" type="button" data-generate-payment-batch>⚡ Generate Payment Batch</button>` : ""}
+        ${!isOwner ? `<button class="z-btn z-btn-primary" type="button" data-generate-payment-batch>⚡ Generate Payment Batch</button>` : ""}
       </div>
       <div class="grid grid-2" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px;">
         ${batchCards}
@@ -915,10 +915,10 @@ function renderComplianceTab(compliance) {
   // Status pill derived from the backend's honest scheme status. Anything other than
   // a confirmed APPLIED shows as an "awaiting data" amber pill rather than COMPLIANT.
   const statusPill = (status) => {
-    if (status === "APPLIED") return `<span class="pill pill-mint">APPLIED</span>`;
-    if (status === "NOT_APPLICABLE") return `<span class="pill pill-mint">NIL RETURN</span>`;
-    if (status === "COMPLIANT") return `<span class="pill pill-mint">COMPLIANT</span>`;
-    return `<span class="pill pill-amber">${escapeHtml(status || "NO_DATA")}</span>`;
+    if (status === "APPLIED") return `<span class="z-pill z-pill-mint">APPLIED</span>`;
+    if (status === "NOT_APPLICABLE") return `<span class="z-pill z-pill-mint">NIL RETURN</span>`;
+    if (status === "COMPLIANT") return `<span class="z-pill z-pill-mint">COMPLIANT</span>`;
+    return `<span class="z-pill z-pill-amber">${escapeHtml(status || "NO_DATA")}</span>`;
   };
   const dataNote = c.dataAvailability && c.dataAvailability !== "AVAILABLE"
     ? `<div style="padding: 8px 12px; background: rgba(217, 119, 6, 0.08); border: 1px solid var(--amber, #d97706); border-radius: 6px; font-size: 12px; color: var(--amber, #d97706); font-weight: 600; margin-bottom: 14px;">
@@ -943,7 +943,7 @@ function renderComplianceTab(compliance) {
       ${dataNote}
 
       <div class="grid grid-2" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px;">
-        <div class="card card-pad">
+        <div class="z-card z-card-pad">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 8px; flex-wrap: wrap;">
             <span style="font-weight: 700; font-size: 14px; color: var(--ink);">EPF / ECR Schema 2.0</span>
             ${statusPill(c.epf?.status)}
@@ -952,7 +952,7 @@ function renderComplianceTab(compliance) {
           ${amountLine("EPF", c.epf?.actualEmployeeDeductionPaise)}
         </div>
 
-        <div class="card card-pad">
+        <div class="z-card z-card-pad">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 8px; flex-wrap: wrap;">
             <span style="font-weight: 700; font-size: 14px; color: var(--ink);">ESI (Employee State Insurance)</span>
             ${statusPill(c.esi?.status)}
@@ -961,7 +961,7 @@ function renderComplianceTab(compliance) {
           ${amountLine("ESI", c.esi?.actualEmployeeDeductionPaise)}
         </div>
 
-        <div class="card card-pad">
+        <div class="z-card z-card-pad">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 8px; flex-wrap: wrap;">
             <span style="font-weight: 700; font-size: 14px; color: var(--ink);">Salary TDS (Section 192)</span>
             ${statusPill(c.salaryTds?.status)}
@@ -970,7 +970,7 @@ function renderComplianceTab(compliance) {
           ${amountLine("TDS", c.salaryTds?.actualDeductionPaise)}
         </div>
 
-        <div class="card card-pad">
+        <div class="z-card z-card-pad">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 8px; flex-wrap: wrap;">
             <span style="font-weight: 700; font-size: 14px; color: var(--ink);">Professional Tax</span>
             ${statusPill(c.professionalTax?.status)}
@@ -995,7 +995,7 @@ function renderAuditTab() {
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 8px;">
-        <div class="card card-pad" style="text-align: center; padding: 32px 20px; color: var(--muted); font-size: 13px;">
+        <div class="z-card z-card-pad" style="text-align: center; padding: 32px 20px; color: var(--muted); font-size: 13px;">
           No payroll audit events recorded for this period. Lifecycle actions will appear here automatically.
         </div>
       </div>
@@ -1011,7 +1011,7 @@ function renderSimpleTab(title, description, content) {
         <h3 style="font-size: 18px; font-weight: 700; color: var(--ink); margin: 0 0 6px 0;">${escapeHtml(title)}</h3>
         <p style="color: var(--muted); font-size: 13px; margin: 0;">${escapeHtml(description)}</p>
       </div>
-      <div class="card card-pad" style="text-align: center; padding: 32px 20px;">
+      <div class="z-card z-card-pad" style="text-align: center; padding: 32px 20px;">
         <div style="font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px;">${escapeHtml(content)}</div>
         <div style="font-size: 12px; color: var(--success); font-weight: 600;">✓ Module synchronized with master payroll engine.</div>
       </div>
@@ -1065,7 +1065,7 @@ function renderAccessDenied() {
         Payroll operations and financial compensation controls are restricted to Zamorin Masters and Owners.
         To view your personal payslips, visit the <strong>My Payslips</strong> section.
       </p>
-      <a class="btn btn-primary" href="#staff-payslips" style="text-decoration: none;">
+      <a class="z-btn z-btn-primary" href="#staff-payslips" style="text-decoration: none;">
         Go to My Payslips
       </a>
     </div>
@@ -1080,13 +1080,13 @@ function openCreateRunModal(root) {
   const overlay = document.createElement("div");
   overlay.className = "dialog-overlay";
   overlay.innerHTML = `
-    <div class="glass-dark dialog-box" role="dialog" aria-modal="true" style="max-width: 500px; padding: 24px; border-radius: 14px;">
+    <div class="z-card dialog-box" role="dialog" aria-modal="true" style="max-width: 500px; padding: 24px; border-radius: 14px;">
       <h3 style="font-size: 18px; font-weight: 700; color: var(--gold-300, #F3D088); margin: 0 0 16px 0;">Create New Payroll Run</h3>
       <form data-create-payroll-form>
         <div class="flex-col gap-md">
           <div>
             <label style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary, #A0AEC0); margin-bottom: 6px;">Café Scope</label>
-            <select name="cafeId" class="form-control" required style="width: 100%;">
+            <select name="cafeId" class="z-input" required style="width: 100%;">
               <option value="">Select Café</option>
               ${cafes.map((c) => `<option value="${escapeHtml(c.cafeId)}">${escapeHtml(c.name || c.cafeId)} (${escapeHtml(c.cafeId)})</option>`).join("")}
             </select>
@@ -1094,17 +1094,17 @@ function openCreateRunModal(root) {
 
           <div>
             <label style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary, #A0AEC0); margin-bottom: 6px;">Payroll Period (YYYY-MM)</label>
-            <input type="text" name="periodKey" class="form-control" value="${escapeHtml(defaultPeriod)}" required pattern="^\\d{4}-\\d{2}$" style="width: 100%;" />
+            <input type="text" name="periodKey" class="z-input" value="${escapeHtml(defaultPeriod)}" required pattern="^\\d{4}-\\d{2}$" style="width: 100%;" />
           </div>
 
           <div>
             <label style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary, #A0AEC0); margin-bottom: 6px;">Run Notes</label>
-            <textarea name="notes" class="form-control" placeholder="Optional operation notes..." rows="3" style="width: 100%;"></textarea>
+            <textarea name="notes" class="z-input" placeholder="Optional operation notes..." rows="3" style="width: 100%;"></textarea>
           </div>
 
           <div class="flex gap-sm" style="justify-content: flex-end; margin-top: 10px;">
-            <button type="button" class="btn btn-ghost" data-dialog-cancel>Cancel</button>
-            <button type="submit" class="btn btn-primary">Create Run</button>
+            <button type="button" class="z-btn z-btn-ghost" data-dialog-cancel>Cancel</button>
+            <button type="submit" class="z-btn z-btn-primary">Create Run</button>
           </div>
         </div>
       </form>
@@ -1468,73 +1468,73 @@ function renderPayrollControlCentre(root) {
       title: "Pre-Payroll Readiness & Prep",
       icon: "📋",
       desc: "Upstream attendance pipelines, advance deduction locks, and leave synchronization.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-sync-prep" type="button">Sync Attendance Pipelines</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-sync-prep" type="button">Sync Attendance Pipelines</button>`
     },
     runs: {
       title: "Monthly Payroll Runs",
       icon: "⚙️",
       desc: "Calculate, review, approve & issue monthly payroll runs across all operating cafés.",
-      actionsHtml: !isOwner ? `<button class="btn btn-sm btn-primary" id="btn-child-create-run" type="button">+ Create Payroll Run</button>` : ''
+      actionsHtml: !isOwner ? `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-create-run" type="button">+ Create Payroll Run</button>` : ''
     },
     employees: {
       title: "Employee Compensation Drilldown",
       icon: "👥",
       desc: "Line-by-line earnings breakdown, tax calculations, EPF/ESI contributions, and net payouts.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-export-staff" type="button">Export Staff Master</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-export-staff" type="button">Export Staff Master</button>`
     },
     exceptions: {
       title: "Exception Centre & Quality Gates",
       icon: "⚠️",
       desc: "Quality gate inspections, calculation anomalies, missing bank details, and blocker resolutions.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-run-gates" type="button">Run Gate Checks</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-run-gates" type="button">Run Gate Checks</button>`
     },
     adjustments: {
       title: "Adjustments & Variable Pay",
       icon: "📝",
       desc: "Manual arrears, performance bonuses, overtime hours, and supervisor additions.",
-      actionsHtml: !isOwner ? `<button class="btn btn-sm btn-primary" id="btn-child-add-adj" type="button">+ Add Adjustment</button>` : ''
+      actionsHtml: !isOwner ? `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-add-adj" type="button">+ Add Adjustment</button>` : ''
     },
     reconciliation: {
       title: "Gross-to-Net Reconciliation",
       icon: "⚖️",
       desc: "Gross-to-net mathematical invariants and subledger balancing across all payroll runs.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-verify-inv" type="button">Verify Invariants</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-verify-inv" type="button">Verify Invariants</button>`
     },
     payments: {
       title: "Payments & Banking Batches",
       icon: "💳",
       desc: "Payment batch generation, NEFT bank registers, and payout status verification.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-gen-batch" type="button">+ Generate Payment Batch</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-gen-batch" type="button">+ Generate Payment Batch</button>`
     },
     payslips: {
       title: "Payslips Generation & Workspace",
       icon: "📄",
       desc: "Bulk issue, tamper-evident digital sign-off, PDF generation, and delivery tracking.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-bulk-payslips" type="button">Bulk Issue Payslips</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-bulk-payslips" type="button">Bulk Issue Payslips</button>`
     },
     compliance: {
       title: "Statutory & Tax Compliance",
       icon: "📜",
       desc: "TDS Section 192, EPF, ESI, and Kerala Professional Tax statutory challans and schedules.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-gen-challans" type="button">Generate Challans</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-gen-challans" type="button">Generate Challans</button>`
     },
     year_end: {
       title: "Year-End & YTD Accumulators",
       icon: "📅",
       desc: "Form 16 preparation, financial year closure, and cumulative YTD tax and deduction totals.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-export-ytd" type="button">Export YTD Summary</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-export-ytd" type="button">Export YTD Summary</button>`
     },
     reports: {
       title: "Financial Reports & Variance",
       icon: "📊",
       desc: "Finance journal vouchers, month-on-month variance, and bank disbursement advice.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-export-reports" type="button">Export Financial JV</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-export-reports" type="button">Export Financial JV</button>`
     },
     audit: {
       title: "Authoritative Payroll Audit Trail",
       icon: "🔒",
       desc: "Immutable event ledger documenting every lifecycle change, approval, and adjustment.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-download-audit" type="button">Download Audit Log</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-download-audit" type="button">Download Audit Log</button>`
     },
   };
 
@@ -1547,7 +1547,7 @@ function renderPayrollControlCentre(root) {
         isOverview
           ? renderHeader(userRole, isPrimaryMaster)
           : `
-        <div class="card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px); margin-bottom:20px;">
+        <div class="z-card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px); margin-bottom:20px;">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
             <div>
               <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; font-size:12.5px; color:var(--muted);">

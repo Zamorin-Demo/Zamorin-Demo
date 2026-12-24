@@ -153,7 +153,7 @@ function renderIdle() {
           <button
             type="submit"
             id="cde-submit-btn"
-            class="btn btn-primary btn-block"
+            class="z-btn z-btn-primary z-btn-block"
             style="height:46px; font-weight:700; font-size:15px; margin-top:4px;"
             ${_busy ? 'disabled' : ''}
             aria-busy="${_busy}"
@@ -236,7 +236,7 @@ function renderSuccess(device) {
         <button
           type="button"
           id="cde-continue-btn"
-          class="btn btn-primary btn-block"
+          class="z-btn z-btn-primary z-btn-block"
           style="height:46px; font-weight:700; font-size:15px;"
         >Continue to Sign-In</button>
 
@@ -267,11 +267,11 @@ function renderExpiredOrInvalid(tone) {
             : 'This registration code is invalid or has already been used. Please check the code or ask your administrator for a new one.'}
         </p>
 
-        <button type="button" id="cde-retry-btn" class="btn btn-primary btn-block"
+        <button type="button" id="cde-retry-btn" class="z-btn z-btn-primary z-btn-block"
           style="height:44px; font-weight:700; margin-bottom:10px;">
           Try a Different Code
         </button>
-        <button type="button" id="cde-back-btn2" class="btn btn-secondary btn-block"
+        <button type="button" id="cde-back-btn2" class="z-btn z-btn-secondary z-btn-block"
           style="height:40px; font-size:13px;">
           ← Back to Operator Sign-In
         </button>

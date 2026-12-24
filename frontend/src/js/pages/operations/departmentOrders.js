@@ -103,14 +103,14 @@ export function renderDepartmentOrders(subroute) {
         <div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <h1 class="page-title" style="font-size:26px; font-weight:700; color:var(--ink); margin:0;">Institutional &amp; Department Orders</h1>
-            <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-007 DEPT</span>
+            <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-007 DEPT</span>
           </div>
           <p class="page-subtitle" style="font-size:14px; color:var(--muted); margin:4px 0 0;">
             Authoritative institutional order lifecycle: Requests • Quotes • Approvals • Schedules • Fulfilment • Institutional Credit • Settlements • Reconciliation.
           </p>
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <button class="btn btn-secondary" id="refresh-dept-btn" type="button" style="display:flex; align-items:center; gap:6px; font-weight:600;">
+          <button class="z-btn z-btn-secondary" id="refresh-dept-btn" type="button" style="display:flex; align-items:center; gap:6px; font-weight:600;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             Refresh Orders
           </button>
@@ -138,37 +138,37 @@ function renderActiveTabContent(orders, filtered, totalOutstanding, totalSettled
       title: "Orders Register",
       icon: "📑",
       desc: "Institutional booking register, order lifecycle, items, status & delivery receipts.",
-      actionsHtml: `<button class="btn btn-primary btn-sm" id="add-dept-order-btn" type="button" style="font-size:12px; font-weight:700;">+ New Department Order</button>`
+      actionsHtml: `<button class="z-btn z-btn-primary z-btn-sm" id="add-dept-order-btn" type="button" style="font-size:12px; font-weight:700;">+ New Department Order</button>`
     },
     quotes: {
       title: "Requests & Quotations",
       icon: "📝",
       desc: "Institutional RFQs, catering quotes, pricing estimates & client approvals.",
-      actionsHtml: `<button class="btn btn-primary btn-sm" id="new-quote-btn" type="button" style="font-size:12px; font-weight:700;">+ Create Quote</button>`
+      actionsHtml: `<button class="z-btn z-btn-primary z-btn-sm" id="new-quote-btn" type="button" style="font-size:12px; font-weight:700;">+ Create Quote</button>`
     },
     schedule: {
       title: "Fulfilment Schedule & Calendar",
       icon: "📅",
       desc: "7-day commitment schedule, dispatch windows, and kitchen preparation loads.",
-      actionsHtml: `<button class="btn btn-ghost btn-sm" id="dept-sync-calendar-btn" type="button" style="font-size:12px;">📅 Sync Schedule</button>`
+      actionsHtml: `<button class="z-btn z-btn-ghost z-btn-sm" id="dept-sync-calendar-btn" type="button" style="font-size:12px;">📅 Sync Schedule</button>`
     },
     accounts: {
       title: "Institutional Clients & Accounts",
       icon: "🏛️",
       desc: "Approved institutions, authorized signatories, billing terms and credit limits.",
-      actionsHtml: `<button class="btn btn-primary btn-sm" id="add-client-btn" type="button" style="font-size:12px; font-weight:700;">+ Add Institution</button>`
+      actionsHtml: `<button class="z-btn z-btn-primary z-btn-sm" id="add-client-btn" type="button" style="font-size:12px; font-weight:700;">+ Add Institution</button>`
     },
     credit: {
       title: "Credit Ledger & Receivables Settlement",
       icon: "💳",
       desc: "Open credit tracking, advance collections, invoice status & settlement posting.",
-      actionsHtml: `<button class="btn btn-ghost btn-sm" id="export-credit-btn" type="button" style="font-size:12px;">📑 Export Receivables</button>`
+      actionsHtml: `<button class="z-btn z-btn-ghost z-btn-sm" id="export-credit-btn" type="button" style="font-size:12px;">📑 Export Receivables</button>`
     },
     integrity: {
       title: "Integrity, Audit & ZURF Reporting",
       icon: "🛡️",
       desc: "Immutable change logs, multi-store reconciliation, and ZURF export certificates.",
-      actionsHtml: `<button class="btn btn-primary btn-sm" id="export-zurf-btn" type="button" style="font-size:12px; font-weight:700;">📑 ZURF Export</button>`
+      actionsHtml: `<button class="z-btn z-btn-primary z-btn-sm" id="export-zurf-btn" type="button" style="font-size:12px; font-weight:700;">📑 ZURF Export</button>`
     },
   };
 
@@ -248,17 +248,17 @@ function renderOverviewTab(orders, totalOutstanding, totalSettled, upcomingCount
 
     <!-- Top KPI Grid -->
     <div class="grid grid-3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:20px;">
-      <article class="card kpi-card" style="padding:18px;border-left:4px solid var(--warning, #f59e0b);border-radius:var(--radius-card, 12px);border:1px solid var(--line);border-left:4px solid var(--warning, #f59e0b);box-shadow:var(--shadow-xs);background:var(--surface);">
+      <article class="z-card z-kpi-card" style="padding:18px;border-left:4px solid var(--warning, #f59e0b);border-radius:var(--radius-card, 12px);border:1px solid var(--line);border-left:4px solid var(--warning, #f59e0b);box-shadow:var(--shadow-xs);background:var(--surface);">
         <div class="kpi-label" style="font-size:11.5px;text-transform:uppercase;color:var(--muted);font-weight:700;letter-spacing:0.04em;">Outstanding Institutional Credit</div>
         <div class="kpi-value" style="font-size:24px;font-weight:800;color:var(--warning);margin:4px 0;font-family:var(--font-mono);">₹${(totalOutstanding / 100).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div>
         <div class="kpi-trend trend-down" style="font-size:12px;color:var(--muted);">Institutional Tab Receivable</div>
       </article>
-      <article class="card kpi-card" style="padding:18px;border-left:4px solid var(--success, #10b981);border-radius:var(--radius-card, 12px);border:1px solid var(--line);border-left:4px solid var(--success, #10b981);box-shadow:var(--shadow-xs);background:var(--surface);">
+      <article class="z-card z-kpi-card" style="padding:18px;border-left:4px solid var(--success, #10b981);border-radius:var(--radius-card, 12px);border:1px solid var(--line);border-left:4px solid var(--success, #10b981);box-shadow:var(--shadow-xs);background:var(--surface);">
         <div class="kpi-label" style="font-size:11.5px;text-transform:uppercase;color:var(--muted);font-weight:700;letter-spacing:0.04em;">Reconciled &amp; Settled (Month)</div>
         <div class="kpi-value" style="font-size:24px;font-weight:800;color:var(--success);margin:4px 0;font-family:var(--font-mono);">₹${(totalSettled / 100).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div>
         <div class="kpi-trend trend-up" style="font-size:12px;color:var(--muted);">Payment Received &amp; Posted</div>
       </article>
-      <article class="card kpi-card" style="padding:18px;border-left:4px solid var(--bronze-500, #b45309);border-radius:var(--radius-card, 12px);border:1px solid var(--line);border-left:4px solid var(--bronze-500, #b45309);box-shadow:var(--shadow-xs);background:var(--surface);">
+      <article class="z-card z-kpi-card" style="padding:18px;border-left:4px solid var(--bronze-500, #b45309);border-radius:var(--radius-card, 12px);border:1px solid var(--line);border-left:4px solid var(--bronze-500, #b45309);box-shadow:var(--shadow-xs);background:var(--surface);">
         <div class="kpi-label" style="font-size:11.5px;text-transform:uppercase;color:var(--muted);font-weight:700;letter-spacing:0.04em;">Upcoming Commitments (7 Days)</div>
         <div class="kpi-value" style="font-size:24px;font-weight:800;color:var(--ink);margin:4px 0;">${upcomingCount} Orders</div>
         <div class="kpi-trend trend-up" style="font-size:12px;color:var(--muted);">Scheduled / Confirmed</div>
@@ -266,23 +266,23 @@ function renderOverviewTab(orders, totalOutstanding, totalSettled, upcomingCount
     </div>
 
     <!-- Operational Control Strip -->
-    <div class="card" style="padding:14px 20px;margin-bottom:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card, 12px);box-shadow:var(--shadow-xs);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+    <div class="z-card" style="padding:14px 20px;margin-bottom:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card, 12px);box-shadow:var(--shadow-xs);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
       <div style="display:flex;align-items:center;gap:8px;">
         <span style="font-size:14px;">⚡</span>
         <span style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted);letter-spacing:0.04em;">Operational Pulse:</span>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-        <span class="badge-tag badge-accent" style="font-weight:700;font-size:11.5px;padding:4px 10px;">TODAY: 1 ORDER</span>
-        <span class="badge-tag badge-neutral" style="font-weight:600;font-size:11.5px;padding:4px 10px;">NEXT 7 DAYS: ${upcomingCount}</span>
-        <span class="badge-tag badge-neutral" style="font-weight:600;font-size:11.5px;padding:4px 10px;">AWAITING APPROVAL: 0</span>
-        <span class="badge-tag badge-success" style="font-weight:700;font-size:11.5px;padding:4px 10px;">OVERDUE: ₹0.00</span>
-        <span class="badge-tag badge-success" style="font-weight:700;font-size:11.5px;padding:4px 10px;">● PO COMPLIANCE: 100%</span>
+        <span class="z-badge z-badge-accent" style="font-weight:700;font-size:11.5px;padding:4px 10px;">TODAY: 1 ORDER</span>
+        <span class="z-badge z-badge-neutral" style="font-weight:600;font-size:11.5px;padding:4px 10px;">NEXT 7 DAYS: ${upcomingCount}</span>
+        <span class="z-badge z-badge-neutral" style="font-weight:600;font-size:11.5px;padding:4px 10px;">AWAITING APPROVAL: 0</span>
+        <span class="z-badge z-badge-success" style="font-weight:700;font-size:11.5px;padding:4px 10px;">OVERDUE: ₹0.00</span>
+        <span class="z-badge z-badge-success" style="font-weight:700;font-size:11.5px;padding:4px 10px;">● PO COMPLIANCE: 100%</span>
       </div>
     </div>
 
     <!-- 7-Day Forecasting Load & Recent Register Preview -->
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:20px;margin-bottom:20px;">
-      <div class="card" style="padding:22px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-card, 12px);box-shadow:var(--shadow-xs);">
+      <div class="z-card" style="padding:22px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-card, 12px);box-shadow:var(--shadow-xs);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line);">
           <div>
             <h3 style="font-size:15px;font-weight:700;margin:0 0 2px;color:var(--ink);display:flex;align-items:center;gap:6px;">
@@ -290,7 +290,7 @@ function renderOverviewTab(orders, totalOutstanding, totalSettled, upcomingCount
             </h3>
             <p style="font-size:11.5px;color:var(--muted);margin:0;">Kitchen batch preparation &amp; scheduled dispatch slots</p>
           </div>
-          <span class="badge-tag badge-accent" style="font-weight:700;font-size:11px;">${upcomingCount} Active</span>
+          <span class="z-badge z-badge-accent" style="font-weight:700;font-size:11px;">${upcomingCount} Active</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;">
           <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--surface-sunken, rgba(0,0,0,0.02));border-radius:8px;border:1px solid var(--line);flex-wrap:wrap;gap:8px;">
@@ -299,8 +299,8 @@ function renderOverviewTab(orders, totalOutstanding, totalSettled, upcomingCount
               <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Univ. of Calicut (Dean Office) · Senate Hall</div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span class="badge-tag badge-accent" style="font-size:11px;font-weight:700;">1 Order</span>
-              <span class="badge-tag badge-neutral" style="font-size:11px;font-weight:600;">👥 20 Heads</span>
+              <span class="z-badge z-badge-accent" style="font-size:11px;font-weight:700;">1 Order</span>
+              <span class="z-badge z-badge-neutral" style="font-size:11px;font-weight:600;">👥 20 Heads</span>
               <span style="font-family:var(--font-mono);font-weight:800;color:var(--ink);font-size:13px;">₹5,670.00</span>
             </div>
           </div>
@@ -310,8 +310,8 @@ function renderOverviewTab(orders, totalOutstanding, totalSettled, upcomingCount
               <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">NIT Calicut (CS Dept) · Seminar Complex</div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span class="badge-tag badge-accent" style="font-size:11px;font-weight:700;">1 Order</span>
-              <span class="badge-tag badge-neutral" style="font-size:11px;font-weight:600;">👥 30 Heads</span>
+              <span class="z-badge z-badge-accent" style="font-size:11px;font-weight:700;">1 Order</span>
+              <span class="z-badge z-badge-neutral" style="font-size:11px;font-weight:600;">👥 30 Heads</span>
               <span style="font-family:var(--font-mono);font-weight:800;color:var(--ink);font-size:13px;">₹14,805.00</span>
             </div>
           </div>
@@ -326,7 +326,7 @@ function renderOverviewTab(orders, totalOutstanding, totalSettled, upcomingCount
         </div>
       </div>
 
-      <div class="card" style="padding:22px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-card, 12px);box-shadow:var(--shadow-xs);">
+      <div class="z-card" style="padding:22px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-card, 12px);box-shadow:var(--shadow-xs);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line);">
           <div>
             <h3 style="font-size:15px;font-weight:700;margin:0 0 2px;color:var(--ink);display:flex;align-items:center;gap:6px;">
@@ -334,7 +334,7 @@ function renderOverviewTab(orders, totalOutstanding, totalSettled, upcomingCount
             </h3>
             <p style="font-size:11.5px;color:var(--muted);margin:0;">Credit exposure against authorized credit ceilings</p>
           </div>
-          <span class="badge-tag badge-neutral" style="font-weight:600;font-size:11px;">Governed AR</span>
+          <span class="z-badge z-badge-neutral" style="font-weight:600;font-size:11px;">Governed AR</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;">
           <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--surface-sunken, rgba(0,0,0,0.02));border-radius:8px;border:1px solid var(--line);flex-wrap:wrap;gap:8px;">
@@ -362,7 +362,7 @@ function renderOverviewTab(orders, totalOutstanding, totalSettled, upcomingCount
               <div style="font-weight:700;font-size:13.5px;color:var(--ink);">IIM Kozhikode</div>
               <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Executive Programmes • Net 30 Term</div>
             </div>
-            <span class="badge-tag badge-success" style="font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;">
+            <span class="z-badge z-badge-success" style="font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;">
               <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;"></span>
               Settled (₹0.00 Bal)
             </span>
@@ -479,25 +479,25 @@ export function wireDepartmentOrders(root, subroute) {
 
 function renderOrdersTab(orders, totalCount) {
   return `
-    <div class="card" style="padding:20px;margin-bottom:20px;">
+    <div class="z-card" style="padding:20px;margin-bottom:20px;">
       <!-- Search & Filters -->
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px;">
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           ${["ALL", "CONFIRMED", "IN_FULFILMENT", "FULFILLED", "CREDIT_OPEN", "SETTLED"].map(
             (status) => `
-            <button class="btn btn-sm ${activeStatusFilter === status ? "btn-primary" : "btn-ghost"}" data-dept-filter="${status}" type="button">
+            <button class="z-btn z-btn-sm ${activeStatusFilter === status ? "z-btn-primary" : "z-btn-ghost"}" data-dept-filter="${status}" type="button">
               ${status === "ALL" ? "All Orders" : status.replace("_", " ")}
             </button>`
           ).join("")}
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
-          <input type="text" id="dept-search-input" class="input" placeholder="Search Order #, Institution, PO, C/O..." value="${searchQuery}" style="max-width:260px;" />
+          <input type="text" id="dept-search-input" class="z-input" placeholder="Search Order #, Institution, PO, C/O..." value="${searchQuery}" style="max-width:260px;" />
         </div>
       </div>
 
       <!-- Orders Table -->
       <div class="table-wrap" style="overflow-x:auto;width:100%;border-radius:var(--radius-sm, 6px);border:1px solid var(--line);">
-        <table class="table" style="width:100%;border-collapse:collapse;font-size:12.5px;">
+        <table class="z-data-table" style="width:100%;border-collapse:collapse;font-size:12.5px;">
           <thead>
             <tr style="border-bottom:1px solid var(--line);background:var(--surface-sunken, rgba(0,0,0,0.02));text-align:left;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">
               <th style="padding:10px 14px;white-space:nowrap;">Order #</th>
@@ -552,29 +552,29 @@ function renderOrdersTab(orders, totalCount) {
                     }
                   </td>
                   <td style="padding:12px 14px;text-align:center;white-space:nowrap;vertical-align:top;">
-                    <span class="badge-tag ${isFulfilled ? "badge-success" : "badge-accent"}" style="font-size:11px;font-weight:700;">
+                    <span class="z-badge ${isFulfilled ? "z-badge-success" : "z-badge-accent"}" style="font-size:11px;font-weight:700;">
                       ${o.fulfilmentStatus || "SCHEDULED"}
                     </span>
                   </td>
                   <td style="padding:12px 14px;text-align:center;white-space:nowrap;vertical-align:top;">
-                    <span class="badge-tag ${isSettled ? "badge-success" : "badge-warning"}" style="font-size:11px;font-weight:700;">
+                    <span class="z-badge ${isSettled ? "z-badge-success" : "z-badge-warning"}" style="font-size:11px;font-weight:700;">
                       ${isSettled ? "SETTLED" : "CREDIT OPEN"}
                     </span>
                   </td>
                   <td style="padding:12px 14px;text-align:right;white-space:nowrap;vertical-align:top;">
                     <div style="display:inline-flex;gap:6px;align-items:center;">
-                      <button class="btn btn-xs btn-ghost" data-view-360="${o.orderId}" type="button" style="padding:4px 9px;font-size:11.5px;font-weight:600;">View 360</button>
+                      <button class="z-btn z-btn-xs z-btn-ghost" data-view-360="${o.orderId}" type="button" style="padding:4px 9px;font-size:11.5px;font-weight:600;">View 360</button>
                       ${
                         !isFulfilled
-                          ? `<button class="btn btn-xs btn-ghost" data-fulfil-dept="${o.orderId}" type="button" style="padding:4px 9px;font-size:11.5px;font-weight:600;color:var(--bronze-700);">Fulfil</button>`
+                          ? `<button class="z-btn z-btn-xs z-btn-ghost" data-fulfil-dept="${o.orderId}" type="button" style="padding:4px 9px;font-size:11.5px;font-weight:600;color:var(--bronze-700);">Fulfil</button>`
                           : ""
                       }
                       ${
                         !isSettled
-                          ? `<button class="btn btn-xs btn-primary" data-settle-dept="${o.orderId}" type="button" style="padding:4px 10px;font-size:11.5px;font-weight:700;">Settle</button>`
+                          ? `<button class="z-btn z-btn-xs z-btn-primary" data-settle-dept="${o.orderId}" type="button" style="padding:4px 10px;font-size:11.5px;font-weight:700;">Settle</button>`
                           : ""
                       }
-                      <button class="btn btn-xs btn-ghost" data-print-dept="${o.orderId}" type="button" style="padding:4px 9px;font-size:11.5px;font-weight:600;">Order Sheet</button>
+                      <button class="z-btn z-btn-xs z-btn-ghost" data-print-dept="${o.orderId}" type="button" style="padding:4px 9px;font-size:11.5px;font-weight:600;">Order Sheet</button>
                     </div>
                   </td>
                 </tr>`;
@@ -592,17 +592,17 @@ function renderOrdersTab(orders, totalCount) {
 function renderQuotesTab() {
   const quotes = liveQuotes || SAMPLE_QUOTES;
   return `
-    <div class="card" style="padding:24px;margin-bottom:20px;">
+    <div class="z-card" style="padding:24px;margin-bottom:20px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
         <div>
           <h3 style="font-size:18px;font-weight:700;margin:0 0 4px;color:var(--ink);">Institutional Quotes &amp; Enquiries</h3>
           <p style="font-size:13px;color:var(--muted);margin:0;">Formal institutional quotes with effective pricing, validity dates, and one-click order conversion.</p>
         </div>
-        <button class="btn btn-primary" id="create-quote-top-btn" type="button" style="font-size:12.5px; font-weight:700;">+ Create Quote</button>
+        <button class="z-btn z-btn-primary" id="create-quote-top-btn" type="button" style="font-size:12.5px; font-weight:700;">+ Create Quote</button>
       </div>
 
       <div class="table-wrap" style="overflow-x:auto;width:100%;border-radius:var(--radius-sm, 6px);border:1px solid var(--line);">
-        <table class="table" style="width:100%;border-collapse:collapse;font-size:12.5px;">
+        <table class="z-data-table" style="width:100%;border-collapse:collapse;font-size:12.5px;">
           <thead>
             <tr style="border-bottom:1px solid var(--line);background:var(--surface-sunken, rgba(0,0,0,0.02));text-align:left;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">
               <th style="padding:10px 14px;white-space:nowrap;">Quote #</th>
@@ -629,15 +629,15 @@ function renderQuotesTab() {
                   <td style="padding:12px 14px;text-align:center;white-space:nowrap;">
                     ${
                       q.status === "CONVERTED"
-                        ? `<span class="badge-tag badge-success" style="font-weight:700;font-size:11px;">CONVERTED</span>`
-                        : `<span class="badge-tag badge-accent" style="font-weight:700;font-size:11px;">SENT</span>`
+                        ? `<span class="z-badge z-badge-success" style="font-weight:700;font-size:11px;">CONVERTED</span>`
+                        : `<span class="z-badge z-badge-accent" style="font-weight:700;font-size:11px;">SENT</span>`
                     }
                   </td>
                   <td style="padding:12px 14px;text-align:right;white-space:nowrap;">
                     ${
                       q.status === "CONVERTED"
                         ? `<span style="font-size:11.5px; color:#059669; font-weight:700;">✓ Active Order</span>`
-                        : `<button class="btn btn-xs btn-primary" data-convert-quote="${q.quoteId}" type="button" style="padding:5px 12px;font-size:11.5px;font-weight:700;">Convert to Order</button>`
+                        : `<button class="z-btn z-btn-xs z-btn-primary" data-convert-quote="${q.quoteId}" type="button" style="padding:5px 12px;font-size:11.5px;font-weight:700;">Convert to Order</button>`
                     }
                   </td>
                 </tr>
@@ -652,31 +652,31 @@ function renderQuotesTab() {
 
 function renderScheduleTab(orders) {
   return `
-    <div class="card" style="padding:22px;margin-bottom:20px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-card, 12px);box-shadow:var(--shadow-xs);">
+    <div class="z-card" style="padding:22px;margin-bottom:20px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-card, 12px);box-shadow:var(--shadow-xs);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px;">
         <div>
           <h3 style="font-size:16px;font-weight:700;margin:0 0 3px;color:var(--ink);">Institutional Fulfilment Schedule</h3>
           <p style="font-size:12px;color:var(--muted);margin:0;">Daily and weekly institutional delivery manifests across all authorized café branches.</p>
         </div>
-        <span class="badge-tag badge-neutral" style="font-size:11px;font-weight:600;">
+        <span class="z-badge z-badge-neutral" style="font-size:11px;font-weight:600;">
           <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;margin-right:4px;"></span>
           Kitchen Dispatch Synchronized
         </span>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;">
-        <div class="card" style="background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card, 12px);padding:18px;box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card, 12px);padding:18px;box-shadow:var(--shadow-xs);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line);">
             <div style="display:flex;align-items:center;gap:8px;">
               <span style="font-size:15px;">📅</span>
               <span style="font-weight:700;font-size:13.5px;color:var(--ink);">Thursday, 20 Aug 2026</span>
             </div>
-            <span class="badge-tag badge-accent" style="font-weight:700;font-size:11px;padding:3px 9px;">1 Delivery Scheduled</span>
+            <span class="z-badge z-badge-accent" style="font-weight:700;font-size:11px;padding:3px 9px;">1 Delivery Scheduled</span>
           </div>
           <div style="padding:14px;background:var(--surface-sunken, rgba(0,0,0,0.02));border-radius:8px;border:1px solid var(--line);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
               <span style="font-weight:700;color:var(--bronze-600);font-family:var(--font-mono);font-size:13px;">DO-2026-0001</span>
-              <span class="badge-tag badge-neutral" style="font-size:11px;font-weight:600;">⏰ 10:00 - 10:30 AM</span>
+              <span class="z-badge z-badge-neutral" style="font-size:11px;font-weight:600;">⏰ 10:00 - 10:30 AM</span>
             </div>
             <div style="font-weight:700;font-size:13.5px;color:var(--ink);margin-bottom:2px;">Corporate Client (Dean Office)</div>
             <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">20 Guests • Pour-Over Specialty Coffee, Croissants</div>
@@ -686,18 +686,18 @@ function renderScheduleTab(orders) {
           </div>
         </div>
 
-        <div class="card" style="background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card, 12px);padding:18px;box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card, 12px);padding:18px;box-shadow:var(--shadow-xs);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line);">
             <div style="display:flex;align-items:center;gap:8px;">
               <span style="font-size:15px;">📅</span>
               <span style="font-weight:700;font-size:13.5px;color:var(--ink);">Friday, 21 Aug 2026</span>
             </div>
-            <span class="badge-tag badge-accent" style="font-weight:700;font-size:11px;padding:3px 9px;">1 Delivery Scheduled</span>
+            <span class="z-badge z-badge-accent" style="font-weight:700;font-size:11px;padding:3px 9px;">1 Delivery Scheduled</span>
           </div>
           <div style="padding:14px;background:var(--surface-sunken, rgba(0,0,0,0.02));border-radius:8px;border:1px solid var(--line);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
               <span style="font-weight:700;color:var(--bronze-600);font-family:var(--font-mono);font-size:13px;">DO-2026-0002</span>
-              <span class="badge-tag badge-neutral" style="font-size:11px;font-weight:600;">⏰ 01:00 - 01:30 PM</span>
+              <span class="z-badge z-badge-neutral" style="font-size:11px;font-weight:600;">⏰ 01:00 - 01:30 PM</span>
             </div>
             <div style="font-weight:700;font-size:13.5px;color:var(--ink);margin-bottom:2px;">NIT Calicut (Computer Science)</div>
             <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">30 Guests • Cold Brew Bottles, Panini</div>
@@ -714,17 +714,17 @@ function renderScheduleTab(orders) {
 function renderAccountsTab() {
   const accounts = liveAccounts || SAMPLE_ACCOUNTS;
   return `
-    <div class="card" style="padding:24px;margin-bottom:20px;">
+    <div class="z-card" style="padding:24px;margin-bottom:20px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
         <div>
           <h3 style="font-size:18px;font-weight:700;margin:0 0 4px;color:var(--ink);">Institutional Credit Accounts</h3>
           <p style="font-size:13px;color:var(--muted);margin:0;">Governed credit limits, purchase order mandates, and billing cycle configurations.</p>
         </div>
-        <button class="btn btn-primary" id="add-client-top-btn" type="button" style="font-size:12.5px; font-weight:700;">+ Add Institution</button>
+        <button class="z-btn z-btn-primary" id="add-client-top-btn" type="button" style="font-size:12.5px; font-weight:700;">+ Add Institution</button>
       </div>
 
       <div class="table-wrap" style="overflow-x:auto;width:100%;border-radius:var(--radius-sm, 6px);border:1px solid var(--line);">
-        <table class="table" style="width:100%;border-collapse:collapse;font-size:12.5px;">
+        <table class="z-data-table" style="width:100%;border-collapse:collapse;font-size:12.5px;">
           <thead>
             <tr style="border-bottom:1px solid var(--line);background:var(--surface-sunken, rgba(0,0,0,0.02));text-align:left;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">
               <th style="padding:10px 14px;white-space:nowrap;">Account ID</th>
@@ -748,10 +748,10 @@ function renderAccountsTab() {
                   <td style="padding:12px 14px;font-family:var(--font-mono);white-space:nowrap;">₹${acc.creditLimit.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</td>
                   <td style="padding:12px 14px;font-family:var(--font-mono);font-weight:700;color:${acc.currentExposure > 0 ? "var(--warning)" : "var(--ink)"};white-space:nowrap;">₹${acc.currentExposure.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</td>
                   <td style="padding:12px 14px;text-align:center;white-space:nowrap;">
-                    <span class="badge-tag badge-${acc.poRequired ? "success" : "neutral"}" style="font-weight:700;font-size:11px;">${acc.poRequired ? "YES" : "NO"}</span>
+                    <span class="z-badge z-badge- ${acc.poRequired ? "success" : "neutral"}" style="font-weight:700;font-size:11px;">${acc.poRequired ? "YES" : "NO"}</span>
                   </td>
                   <td style="padding:12px 14px;white-space:nowrap;font-weight:600;color:var(--ink);">${acc.paymentTerms || acc.billingCycle}</td>
-                  <td style="padding:12px 14px;text-align:center;white-space:nowrap;"><span class="badge-tag badge-success" style="font-weight:700;font-size:11px;">${acc.status}</span></td>
+                  <td style="padding:12px 14px;text-align:center;white-space:nowrap;"><span class="z-badge z-badge-success" style="font-weight:700;font-size:11px;">${acc.status}</span></td>
                 </tr>
               `).join("")
             }
@@ -764,27 +764,27 @@ function renderAccountsTab() {
 
 function renderCreditTab(orders, totalOutstanding, totalSettled) {
   return `
-    <div class="card" style="padding:22px;margin-bottom:20px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-card, 12px);box-shadow:var(--shadow-xs);">
+    <div class="z-card" style="padding:22px;margin-bottom:20px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-card, 12px);box-shadow:var(--shadow-xs);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px;">
         <div>
           <h3 style="font-size:16px;font-weight:700;margin:0 0 3px;color:var(--ink);">Institutional Credit &amp; Receivables Ledger</h3>
           <p style="font-size:12px;color:var(--muted);margin:0;">Aging analysis, outstanding credit exposure, and recorded bank settlement postings.</p>
         </div>
-        <span class="badge-tag badge-neutral" style="font-size:11px;font-weight:600;">Real-Time AR Ledger</span>
+        <span class="z-badge z-badge-neutral" style="font-size:11px;font-weight:600;">Real-Time AR Ledger</span>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:20px;">
-        <div class="card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid #10b981;border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid #10b981;border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:0.04em;">Current (0–30 Days)</div>
           <div style="font-size:22px;font-weight:800;color:var(--ink);font-family:var(--font-mono);margin:6px 0 2px;">₹${(totalOutstanding / 100).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div>
           <div style="font-size:11.5px;color:#10b981;font-weight:600;">Within credit terms (Active)</div>
         </div>
-        <div class="card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid #f59e0b;border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid #f59e0b;border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:0.04em;">Aging (31–60 Days)</div>
           <div style="font-size:22px;font-weight:800;color:var(--ink);font-family:var(--font-mono);margin:6px 0 2px;">₹0.00</div>
           <div style="font-size:11.5px;color:var(--muted);">Zero overdue balances</div>
         </div>
-        <div class="card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid #ef4444;border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid #ef4444;border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:0.04em;">Overdue (60+ Days)</div>
           <div style="font-size:22px;font-weight:800;color:var(--ink);font-family:var(--font-mono);margin:6px 0 2px;">₹0.00</div>
           <div style="font-size:11.5px;color:var(--muted);">Zero default exposure</div>
@@ -796,20 +796,20 @@ function renderCreditTab(orders, totalOutstanding, totalSettled) {
 
 function renderIntegrityTab(orders) {
   return `
-    <div class="card" style="padding:22px;margin-bottom:20px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-card, 12px);box-shadow:var(--shadow-xs);">
+    <div class="z-card" style="padding:22px;margin-bottom:20px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-card, 12px);box-shadow:var(--shadow-xs);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px;">
         <div>
           <h3 style="font-size:16px;font-weight:700;margin:0 0 3px;color:var(--ink);">Three-Way Reconciliation &amp; Integrity Health</h3>
           <p style="font-size:12px;color:var(--muted);margin:0;">Authoritative cross-check between Ordered items, Delivery acknowledgements, and Settlements.</p>
         </div>
-        <span class="badge-tag badge-success" style="font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;">
+        <span class="z-badge z-badge-success" style="font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;">
           <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;"></span>
           100% Integrity Score
         </span>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:12px;">
-        <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--surface);border-radius:var(--radius-card, 10px);border:1px solid var(--line);border-left:4px solid #10b981;box-shadow:var(--shadow-xs);flex-wrap:wrap;gap:12px;">
+        <div class="z-card" style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--surface);border-radius:var(--radius-card, 10px);border:1px solid var(--line);border-left:4px solid #10b981;box-shadow:var(--shadow-xs);flex-wrap:wrap;gap:12px;">
           <div style="display:flex;align-items:center;gap:14px;">
             <div style="width:38px;height:38px;border-radius:8px;background:rgba(16,185,129,0.12);color:#10b981;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0;">
               🛡️
@@ -819,13 +819,13 @@ function renderIntegrityTab(orders) {
               <div style="font-size:12px;color:var(--muted);margin-top:2px;">All active orders over ₹10,000 have valid Purchase Order references attached.</div>
             </div>
           </div>
-          <span class="badge-tag badge-success" style="font-size:11.5px;font-weight:700;padding:4px 12px;display:inline-flex;align-items:center;gap:6px;">
+          <span class="z-badge z-badge-success" style="font-size:11.5px;font-weight:700;padding:4px 12px;display:inline-flex;align-items:center;gap:6px;">
             <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;"></span>
             VERIFIED PASS
           </span>
         </div>
 
-        <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--surface);border-radius:var(--radius-card, 10px);border:1px solid var(--line);border-left:4px solid #10b981;box-shadow:var(--shadow-xs);flex-wrap:wrap;gap:12px;">
+        <div class="z-card" style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--surface);border-radius:var(--radius-card, 10px);border:1px solid var(--line);border-left:4px solid #10b981;box-shadow:var(--shadow-xs);flex-wrap:wrap;gap:12px;">
           <div style="display:flex;align-items:center;gap:14px;">
             <div style="width:38px;height:38px;border-radius:8px;background:rgba(16,185,129,0.12);color:#10b981;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0;">
               📦
@@ -835,13 +835,13 @@ function renderIntegrityTab(orders) {
               <div style="font-size:12px;color:var(--muted);margin-top:2px;">All completed orders contain recorded receiving contact names and device acknowledgements.</div>
             </div>
           </div>
-          <span class="badge-tag badge-success" style="font-size:11.5px;font-weight:700;padding:4px 12px;display:inline-flex;align-items:center;gap:6px;">
+          <span class="z-badge z-badge-success" style="font-size:11.5px;font-weight:700;padding:4px 12px;display:inline-flex;align-items:center;gap:6px;">
             <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;"></span>
             VERIFIED PASS
           </span>
         </div>
 
-        <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--surface);border-radius:var(--radius-card, 10px);border:1px solid var(--line);border-left:4px solid #10b981;box-shadow:var(--shadow-xs);flex-wrap:wrap;gap:12px;">
+        <div class="z-card" style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--surface);border-radius:var(--radius-card, 10px);border:1px solid var(--line);border-left:4px solid #10b981;box-shadow:var(--shadow-xs);flex-wrap:wrap;gap:12px;">
           <div style="display:flex;align-items:center;gap:14px;">
             <div style="width:38px;height:38px;border-radius:8px;background:rgba(16,185,129,0.12);color:#10b981;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0;">
               💳
@@ -851,7 +851,7 @@ function renderIntegrityTab(orders) {
               <div style="font-size:12px;color:var(--muted);margin-top:2px;">No institutional account exceeds its approved credit ceiling.</div>
             </div>
           </div>
-          <span class="badge-tag badge-success" style="font-size:11.5px;font-weight:700;padding:4px 12px;display:inline-flex;align-items:center;gap:6px;">
+          <span class="z-badge z-badge-success" style="font-size:11.5px;font-weight:700;padding:4px 12px;display:inline-flex;align-items:center;gap:6px;">
             <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;"></span>
             VERIFIED PASS
           </span>
@@ -866,52 +866,52 @@ function openNewOrderWizard(root) {
     title: "Create Institutional Department Order (Wizard)",
     maxWidth: "750px",
     body: `
-      <form id="new-dept-order-form" class="form-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
-        <div class="field" style="grid-column:1/-1;">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Institution Name *</label>
-          <input type="text" id="dept-institution" class="input" placeholder="e.g. Corporate Client" required />
+      <form id="new-dept-order-form" class="z-form-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+        <div class="z-field" style="grid-column:1/-1;">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Institution Name *</label>
+          <input type="text" id="dept-institution" class="z-input" placeholder="e.g. Corporate Client" required />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Department / Cost Centre *</label>
-          <input type="text" id="dept-name" class="input" placeholder="e.g. Dean Office / Academic Affairs" required />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Department / Cost Centre *</label>
+          <input type="text" id="dept-name" class="z-input" placeholder="e.g. Dean Office / Academic Affairs" required />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Care Of / Authorized Representative *</label>
-          <input type="text" id="dept-care-of" class="input" placeholder="e.g. Dr. K. S. Namboodiri" required />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Care Of / Authorized Representative *</label>
+          <input type="text" id="dept-care-of" class="z-input" placeholder="e.g. Dr. K. S. Namboodiri" required />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Purchase Order (PO) Number</label>
-          <input type="text" id="dept-po" class="input" placeholder="e.g. UOC-ACAD-2026-088" />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Purchase Order (PO) Number</label>
+          <input type="text" id="dept-po" class="z-input" placeholder="e.g. UOC-ACAD-2026-088" />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Café Location *</label>
-          <select id="dept-cafe" class="select" required>
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Café Location *</label>
+          <select id="dept-cafe" class="z-input z-select" required>
             ${cachedCafes.length > 0 ? cachedCafes.map(c => `<option value="${escapeHtml(c.cafeId)}">${escapeHtml(c.cafeId)} · ${escapeHtml(c.name || c.cafeId)}</option>`).join('') : '<option value="">No active cafés</option>'}
           </select>
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Fulfilment Date *</label>
-          <input type="date" id="dept-fulfil-date" class="input" value="${new Date().toISOString().slice(0, 10)}" required />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Fulfilment Date *</label>
+          <input type="date" id="dept-fulfil-date" class="z-input" value="${new Date().toISOString().slice(0, 10)}" required />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Service Time Window</label>
-          <input type="text" id="dept-window" class="input" value="10:00 - 10:30 AM" />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Service Time Window</label>
+          <input type="text" id="dept-window" class="z-input" value="10:00 - 10:30 AM" />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Estimated Headcount *</label>
-          <input type="number" id="dept-headcount" class="input" min="1" value="20" required />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Estimated Headcount *</label>
+          <input type="number" id="dept-headcount" class="z-input" min="1" value="20" required />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Total Order Amount (₹) *</label>
-          <input type="number" id="dept-amount" class="input" min="1" placeholder="e.g. 5670" required />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Total Order Amount (₹) *</label>
+          <input type="number" id="dept-amount" class="z-input" min="1" placeholder="e.g. 5670" required />
         </div>
-        <div class="field" style="grid-column:1/-1;">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Delivery Location Details (Building / Room)</label>
-          <input type="text" id="dept-location" class="input" placeholder="e.g. Senate Hall, 2nd Floor, Main Administrative Building" />
+        <div class="z-field" style="grid-column:1/-1;">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Delivery Location Details (Building / Room)</label>
+          <input type="text" id="dept-location" class="z-input" placeholder="e.g. Senate Hall, 2nd Floor, Main Administrative Building" />
         </div>
-        <div class="field" style="grid-column:1/-1;">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Catering Items &amp; Instructions *</label>
-          <textarea id="dept-items" class="textarea" rows="2" placeholder="e.g. 20× Specialty Coffee, 20× Butter Croissants" required></textarea>
+        <div class="z-field" style="grid-column:1/-1;">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Catering Items &amp; Instructions *</label>
+          <textarea id="dept-items" class="z-input z-textarea" rows="2" placeholder="e.g. 20× Specialty Coffee, 20× Butter Croissants" required></textarea>
         </div>
       </form>
     `,
@@ -973,34 +973,34 @@ function openCreateQuoteModal(root) {
     title: "Create Institutional Quote / Proposal",
     maxWidth: "600px",
     body: `
-      <form id="create-quote-form" class="form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-        <div class="field" style="grid-column:1/-1;">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Institution Name *</label>
-          <input type="text" id="quote-inst" class="input" placeholder="e.g. Farook College Autonomous" required />
+      <form id="create-quote-form" class="z-form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div class="z-field" style="grid-column:1/-1;">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Institution Name *</label>
+          <input type="text" id="quote-inst" class="z-input" placeholder="e.g. Farook College Autonomous" required />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Department *</label>
-          <input type="text" id="quote-dept" class="input" placeholder="e.g. Postgraduate Commerce Dept" required />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Department *</label>
+          <input type="text" id="quote-dept" class="z-input" placeholder="e.g. Postgraduate Commerce Dept" required />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Contact Person *</label>
-          <input type="text" id="quote-contact" class="input" placeholder="e.g. Dr. Basheer A." required />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Contact Person *</label>
+          <input type="text" id="quote-contact" class="z-input" placeholder="e.g. Dr. Basheer A." required />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Valid Until *</label>
-          <input type="date" id="quote-valid" class="input" value="${new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10)}" required />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Valid Until *</label>
+          <input type="date" id="quote-valid" class="z-input" value="${new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10)}" required />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Estimated Headcount *</label>
-          <input type="number" id="quote-headcount" class="input" min="1" value="50" required />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Estimated Headcount *</label>
+          <input type="number" id="quote-headcount" class="z-input" min="1" value="50" required />
         </div>
-        <div class="field" style="grid-column:1/-1;">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Total Proposed Amount (₹) *</label>
-          <input type="number" id="quote-amount" class="input" min="1" placeholder="e.g. 22500" required />
+        <div class="z-field" style="grid-column:1/-1;">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Total Proposed Amount (₹) *</label>
+          <input type="number" id="quote-amount" class="z-input" min="1" placeholder="e.g. 22500" required />
         </div>
-        <div class="field" style="grid-column:1/-1;">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Menu Package Description *</label>
-          <textarea id="quote-items" class="textarea" rows="2" placeholder="e.g. Executive High Tea Service with Specialty Pour-Over & Artisanal Pastries" required></textarea>
+        <div class="z-field" style="grid-column:1/-1;">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Menu Package Description *</label>
+          <textarea id="quote-items" class="z-input z-textarea" rows="2" placeholder="e.g. Executive High Tea Service with Specialty Pour-Over & Artisanal Pastries" required></textarea>
         </div>
       </form>
     `,
@@ -1052,33 +1052,33 @@ function openConvertQuoteModal(quoteId, root) {
     title: `Convert Quote to Order — ${quote.quoteId}`,
     maxWidth: "600px",
     body: `
-      <form id="convert-quote-form" class="form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <form id="convert-quote-form" class="z-form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
         <div style="grid-column:1/-1;padding:12px 14px;background:var(--surface-sunken, rgba(0,0,0,0.02));border:1px solid var(--line);border-radius:6px;font-size:12.5px;">
           <div style="font-weight:700;color:var(--ink);font-size:13.5px;">${quote.institutionName}</div>
           <div style="color:var(--muted);margin-top:2px;">${quote.departmentName} • Contact: ${quote.contactPerson}</div>
           <div style="margin-top:6px;font-weight:600;color:var(--bronze-600);">Quote Amount: ₹${quote.amount.toLocaleString("en-IN", { minimumFractionDigits: 2 })} (${quote.headcount} Guests)</div>
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Purchase Order (PO) Number</label>
-          <input type="text" id="convert-po" class="input" placeholder="e.g. PO-2026-${quote.quoteId.replace('QUO-', '')}" />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Purchase Order (PO) Number</label>
+          <input type="text" id="convert-po" class="z-input" placeholder="e.g. PO-2026-${quote.quoteId.replace('QUO-', '')}" />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Fulfilment Date *</label>
-          <input type="date" id="convert-date" class="input" value="${new Date().toISOString().slice(0, 10)}" required />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Fulfilment Date *</label>
+          <input type="date" id="convert-date" class="z-input" value="${new Date().toISOString().slice(0, 10)}" required />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Promised Time Window *</label>
-          <input type="text" id="convert-window" class="input" value="10:00 - 10:30 AM" required />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Promised Time Window *</label>
+          <input type="text" id="convert-window" class="z-input" value="10:00 - 10:30 AM" required />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Café Location *</label>
-          <select id="convert-cafe" class="select" required>
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Café Location *</label>
+          <select id="convert-cafe" class="z-input z-select" required>
             ${cachedCafes.length > 0 ? cachedCafes.map(c => `<option value="${escapeHtml(c.cafeId)}">${escapeHtml(c.cafeId)} · ${escapeHtml(c.name || c.cafeId)}</option>`).join('') : '<option value="">No active cafés</option>'}
           </select>
         </div>
-        <div class="field" style="grid-column:1/-1;">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Delivery Location (Campus / Floor / Room)</label>
-          <input type="text" id="convert-loc" class="input" placeholder="e.g. Main Auditorium Green Room" />
+        <div class="z-field" style="grid-column:1/-1;">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Delivery Location (Campus / Floor / Room)</label>
+          <input type="text" id="convert-loc" class="z-input" placeholder="e.g. Main Auditorium Green Room" />
         </div>
       </form>
     `,
@@ -1137,41 +1137,41 @@ function openAddInstitutionModal(root) {
     title: "Onboard Institutional Credit Account",
     maxWidth: "600px",
     body: `
-      <form id="add-inst-form" class="form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-        <div class="field" style="grid-column:1/-1;">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Institution Name *</label>
-          <input type="text" id="inst-name" class="input" placeholder="e.g. Indian Institute of Management Kozhikode" required />
+      <form id="add-inst-form" class="z-form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div class="z-field" style="grid-column:1/-1;">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Institution Name *</label>
+          <input type="text" id="inst-name" class="z-input" placeholder="e.g. Indian Institute of Management Kozhikode" required />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Primary Department / Division *</label>
-          <input type="text" id="inst-dept" class="input" placeholder="e.g. Executive Education Centre" required />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Primary Department / Division *</label>
+          <input type="text" id="inst-dept" class="z-input" placeholder="e.g. Executive Education Centre" required />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Authorized Signatory / Contact *</label>
-          <input type="text" id="inst-contact" class="input" placeholder="e.g. Registrar Office / Dean" required />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Authorized Signatory / Contact *</label>
+          <input type="text" id="inst-contact" class="z-input" placeholder="e.g. Registrar Office / Dean" required />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Approved Credit Limit (₹) *</label>
-          <input type="number" id="inst-credit-limit" class="input" min="10000" step="5000" value="150000" required />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Approved Credit Limit (₹) *</label>
+          <input type="number" id="inst-credit-limit" class="z-input" min="10000" step="5000" value="150000" required />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Billing Cycle &amp; Terms *</label>
-          <select id="inst-terms" class="select" required>
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Billing Cycle &amp; Terms *</label>
+          <select id="inst-terms" class="z-input z-select" required>
             <option value="NET 30">Monthly Statement · NET 30</option>
             <option value="NET 15">Bi-Weekly Statement · NET 15</option>
             <option value="PER_ORDER">Invoice Per Order · NET 7</option>
           </select>
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">Purchase Order Mandate *</label>
-          <select id="inst-po-mandate" class="select" required>
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">Purchase Order Mandate *</label>
+          <select id="inst-po-mandate" class="z-input z-select" required>
             <option value="YES">Mandatory (PO required before dispatch)</option>
             <option value="NO">Optional (Authorized email approval accepted)</option>
           </select>
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;font-size:12.5px;">GSTIN / Tax ID</label>
-          <input type="text" id="inst-gstin" class="input" placeholder="e.g. 32AAAAA0000A1Z5" />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;font-size:12.5px;">GSTIN / Tax ID</label>
+          <input type="text" id="inst-gstin" class="z-input" placeholder="e.g. 32AAAAA0000A1Z5" />
         </div>
       </form>
     `,
@@ -1268,13 +1268,13 @@ function openFulfilModal(orderId, root) {
     maxWidth: "500px",
     body: `
       <form id="fulfil-form" style="display:flex;flex-direction:column;gap:14px;">
-        <div class="field">
-          <label class="label" style="font-weight:600;">Receiving Person Name *</label>
-          <input type="text" id="receiving-name" class="input" placeholder="e.g. Dr. K. S. Namboodiri / Staff Rep" required />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;">Receiving Person Name *</label>
+          <input type="text" id="receiving-name" class="z-input" placeholder="e.g. Dr. K. S. Namboodiri / Staff Rep" required />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;">Discrepancy Notes (if any)</label>
-          <textarea id="discrepancy-notes" class="textarea" rows="2" placeholder="Leave blank if fulfilled in full as requested"></textarea>
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;">Discrepancy Notes (if any)</label>
+          <textarea id="discrepancy-notes" class="z-input z-textarea" rows="2" placeholder="Leave blank if fulfilled in full as requested"></textarea>
         </div>
       </form>
     `,
@@ -1314,22 +1314,22 @@ function openSettleModal(orderId, root) {
         <div style="padding:10px;background:var(--background);border-radius:6px;font-size:13px;">
           Outstanding Balance: <strong style="color:var(--warning);">₹${(balance / 100).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;">Settlement Amount (₹) *</label>
-          <input type="number" id="settle-amount" class="input" value="${balance / 100}" max="${balance / 100}" min="1" required />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;">Settlement Amount (₹) *</label>
+          <input type="number" id="settle-amount" class="z-input" value="${balance / 100}" max="${balance / 100}" min="1" required />
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;">Payment Method *</label>
-          <select id="settle-method" class="select" required>
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;">Payment Method *</label>
+          <select id="settle-method" class="z-input z-select" required>
             <option value="BANK_TRANSFER">Bank Transfer (NEFT / RTGS)</option>
             <option value="UPI">Institutional UPI</option>
             <option value="CHEQUE">Institutional Cheque</option>
             <option value="CREDIT_NOTE">Credit Note Offset</option>
           </select>
         </div>
-        <div class="field">
-          <label class="label" style="font-weight:600;">Transaction Reference / Cheque #</label>
-          <input type="text" id="settle-ref" class="input" placeholder="e.g. UTR893274928" />
+        <div class="z-field">
+          <label class="z-form-label" style="font-weight:600;">Transaction Reference / Cheque #</label>
+          <input type="text" id="settle-ref" class="z-input" placeholder="e.g. UTR893274928" />
         </div>
       </form>
     `,

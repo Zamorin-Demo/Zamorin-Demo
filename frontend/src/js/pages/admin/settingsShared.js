@@ -636,27 +636,27 @@ function renderOverview() {
           <h1 class="page-title">
             <span style="font-size:22px;">⚙️</span>
             <span>Settings, Account &amp; Preferences</span>
-            <span class="status info" style="font-size:11px; padding:2px 8px; border-radius:999px;">Universal Personal Hub</span>
+            <span class="z-badge info" style="font-size:11px; padding:2px 8px; border-radius:999px;">Universal Personal Hub</span>
           </h1>
           <p class="page-subtitle">Configure your personal work identity, authenticators, preferences, and workspace roams across your devices.</p>
         </div>
       </header>
 
       <!-- Identity & Security Banner -->
-      <div class="glass-card" style="padding:16px 20px; margin-bottom:20px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; border:1px solid var(--line); background:var(--surface);">
+      <div class="z-card" style="padding:16px 20px; margin-bottom:20px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; border:1px solid var(--line); background:var(--surface);">
         <div style="display:flex; align-items:center; gap:14px;">
           <div class="user-avatar lg" style="width:48px; height:48px; font-size:18px; background:var(--surface-sunken); border:2px solid var(--bronze-500); color:var(--ink);">${escHtml(displayName.charAt(0).toUpperCase())}</div>
           <div>
             <div style="font-size:16px; font-weight:700; color:var(--ink); font-family:var(--font-display);">${escHtml(displayName)}</div>
             <div style="font-size:12px; color:var(--muted); margin-top:2px; display:flex; align-items:center; gap:8px;">
-              <span class="status success" style="font-size:10.5px; padding:1px 6px;">${escHtml(roleLabel)}</span>
+              <span class="z-badge success" style="font-size:10.5px; padding:1px 6px;">${escHtml(roleLabel)}</span>
               <span>ID: <strong>${escHtml(user.userId || "USR-0001")}</strong></span>
               <span>· ${escHtml(user.organisationId || "Zamorin Speciality Coffee")}</span>
             </div>
           </div>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
-          <span class="status success" style="font-size:11px; padding:3px 8px;">
+          <span class="z-badge success" style="font-size:11px; padding:3px 8px;">
             <span style="font-size:8px;">●</span> Verified Active Session
           </span>
         </div>
@@ -666,7 +666,7 @@ function renderOverview() {
       <div style="margin-bottom:24px; position:relative;">
         <input
           id="settings-search-input"
-          class="form-input"
+          class="z-input"
           type="text"
           value="${escHtml(_searchQuery)}"
           placeholder="Search profile, payslips, loans, password, language, notifications, access, theme..."
@@ -674,7 +674,7 @@ function renderOverview() {
         />
         <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:16px; color:var(--muted); pointer-events:none;">🔍</span>
         ${_searchQuery ? `
-          <button id="settings-clear-search" class="btn btn-ghost btn-sm" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); padding:2px 8px; font-size:11px;" type="button">Clear</button>
+          <button id="settings-clear-search" class="z-btn z-btn-ghost z-btn-sm" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); padding:2px 8px; font-size:11px;" type="button">Clear</button>
         ` : ""}
       </div>
 
@@ -731,8 +731,8 @@ function renderProfile() {
           <div style="font-size:16px; font-weight:700; color:var(--ink); font-family:var(--font-display);">${escHtml(displayName)}</div>
           <div class="settings-field-helper" style="margin-top:2px;">JPG or PNG, max 2MB. Profile photos are checked for workplace compliance.</div>
           <div style="margin-top:10px; display:flex; gap:8px;">
-            <button class="btn btn-ghost btn-sm" id="settings-photo-upload-btn" type="button">Upload Photo</button>
-            <button class="btn btn-ghost btn-sm" id="settings-photo-remove-btn" type="button">Remove</button>
+            <button class="z-btn z-btn-ghost z-btn-sm" id="settings-photo-upload-btn" type="button">Upload Photo</button>
+            <button class="z-btn z-btn-ghost z-btn-sm" id="settings-photo-remove-btn" type="button">Remove</button>
           </div>
         </div>
       </div>
@@ -775,7 +775,7 @@ function renderProfile() {
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:8px; border-top:1px solid var(--line); padding-top:14px;">
-        <button class="btn btn-primary btn-sm" id="settings-profile-save" type="button">Save Profile Changes</button>
+        <button class="z-btn z-btn-primary z-btn-sm" id="settings-profile-save" type="button">Save Profile Changes</button>
       </div>
     </div>
 
@@ -831,7 +831,7 @@ function renderProfile() {
           <h2 class="settings-card-title">Controlled Change Requests</h2>
           <div class="settings-card-subtitle">Requests to update legal name, tax documents or official identification.</div>
         </div>
-        <button class="btn btn-ghost btn-sm" id="settings-profile-name-change" type="button">Request Legal Name Change →</button>
+        <button class="z-btn z-btn-ghost z-btn-sm" id="settings-profile-name-change" type="button">Request Legal Name Change →</button>
       </div>
 
       ${p?.pendingChangeRequests?.length > 0 ? `
@@ -909,7 +909,7 @@ function renderEmployment() {
         <h3 class="settings-card-title">My Payslips &amp; Tax Slips</h3>
         <div class="settings-card-subtitle">Access monthly payslips, statutory Form V breakdown and annual compensation summaries.</div>
         <div style="margin-top:12px;">
-          <button class="btn btn-ghost btn-sm" type="button">Open Payslips Hub →</button>
+          <button class="z-btn z-btn-ghost z-btn-sm" type="button">Open Payslips Hub →</button>
         </div>
       </div>
 
@@ -918,7 +918,7 @@ function renderEmployment() {
         <h3 class="settings-card-title">Loans &amp; Salary Advances</h3>
         <div class="settings-card-subtitle">Review active advance balance, statutory deduction schedules and submit advance requests.</div>
         <div style="margin-top:12px;">
-          <button class="btn btn-ghost btn-sm" type="button">Open Loans &amp; Advances →</button>
+          <button class="z-btn z-btn-ghost z-btn-sm" type="button">Open Loans &amp; Advances →</button>
         </div>
       </div>
     </div>
@@ -930,7 +930,7 @@ function renderEmployment() {
           <h2 class="settings-card-title">Official Employment Documents</h2>
           <div class="settings-card-subtitle">HR-issued records, appointment letters, and statutory declarations.</div>
         </div>
-        <button class="btn btn-secondary btn-sm" id="btn-goto-doc-hub" type="button" style="font-weight:600;">
+        <button class="z-btn z-btn-secondary z-btn-sm" id="btn-goto-doc-hub" type="button" style="font-weight:600;">
           Open Document Hub 📁 →
         </button>
       </div>
@@ -947,7 +947,7 @@ function renderEmployment() {
               <div style="font-size:13.5px; font-weight:700; color:var(--ink);">📄 ${doc.title}</div>
               <div class="settings-field-helper" style="margin-top:2px;">Issued: ${doc.date} · Format: ${doc.type}</div>
             </div>
-            <span class="badge badge-subtle" style="font-size:11.5px; font-weight:600; padding:4px 10px; border-radius:var(--radius-sm, 6px); background:var(--surface); color:var(--muted); border:1px solid var(--line);">Verified in HR Records</span>
+            <span class="z-badge z-badge-subtle" style="font-size:11.5px; font-weight:600; padding:4px 10px; border-radius:var(--radius-sm, 6px); background:var(--surface); color:var(--muted); border:1px solid var(--line);">Verified in HR Records</span>
           </div>
         `).join("")}
       </div>
@@ -1044,7 +1044,7 @@ function renderAccess() {
       </div>
 
       <div style="display:flex; justify-content:flex-end; margin-top:8px;">
-        <button class="btn btn-primary btn-sm" id="settings-access-submit" type="button">Submit Access Request</button>
+        <button class="z-btn z-btn-primary z-btn-sm" id="settings-access-submit" type="button">Submit Access Request</button>
       </div>
     </div>
   `;
@@ -1102,7 +1102,7 @@ function renderDelegation() {
       </div>
 
       <div style="display:flex; justify-content:flex-end; margin-top:8px;">
-        <button class="btn btn-primary btn-sm" id="settings-delegate-submit" type="button">Create Delegation</button>
+        <button class="z-btn z-btn-primary z-btn-sm" id="settings-delegate-submit" type="button">Create Delegation</button>
       </div>
     </div>
 
@@ -1128,7 +1128,7 @@ function renderDelegation() {
               <div style="display:flex; align-items:center; gap:8px;">
                 <span class="settings-status-chip ${item.status === 'ACTIVE' ? 'success' : 'warning'}">${escHtml(item.status)}</span>
                 ${item.status === 'ACTIVE' || item.status === 'SCHEDULED' ? `
-                  <button class="btn btn-ghost btn-sm" data-revoke-delegation="${escHtml(item.delegationId)}" type="button">Revoke</button>
+                  <button class="z-btn z-btn-ghost z-btn-sm" data-revoke-delegation="${escHtml(item.delegationId)}" type="button">Revoke</button>
                 ` : ""}
               </div>
             </div>
@@ -1165,7 +1165,7 @@ function renderSecurity() {
             <div class="settings-toggle-title">Password</div>
             <div class="settings-toggle-desc">Active and verified. Rotated recently according to security policy.</div>
           </div>
-          <button class="btn btn-ghost btn-sm" id="settings-change-password-btn" type="button">Change Password</button>
+          <button class="z-btn z-btn-ghost z-btn-sm" id="settings-change-password-btn" type="button">Change Password</button>
         </div>
 
         <div class="settings-toggle-row">
@@ -1173,7 +1173,7 @@ function renderSecurity() {
             <div class="settings-toggle-title">Two-Factor Authentication (MFA)</div>
             <div class="settings-toggle-desc">Time-based one-time password (TOTP) authenticator app for high-risk operations.</div>
           </div>
-          <button class="btn btn-ghost btn-sm" id="settings-mfa-btn" type="button">Configure MFA</button>
+          <button class="z-btn z-btn-ghost z-btn-sm" id="settings-mfa-btn" type="button">Configure MFA</button>
         </div>
 
         <div class="settings-toggle-row">
@@ -1181,7 +1181,7 @@ function renderSecurity() {
             <div class="settings-toggle-title">Emergency Backup Recovery Codes</div>
             <div class="settings-toggle-desc">One-time printable backup codes if your authenticator device is lost.</div>
           </div>
-          <button class="btn btn-ghost btn-sm" id="settings-recovery-codes-btn" type="button">View Codes</button>
+          <button class="z-btn z-btn-ghost z-btn-sm" id="settings-recovery-codes-btn" type="button">View Codes</button>
         </div>
       </div>
     </div>
@@ -1194,7 +1194,7 @@ function renderSecurity() {
           <h2 class="settings-card-title">Biometric Passkeys (Face ID / Fingerprint / Windows Hello)</h2>
           <div class="settings-card-subtitle">Fast, passwordless hardware authentication bound to your registered devices.</div>
         </div>
-        <button class="btn btn-primary btn-sm" id="settings-register-passkey-btn" type="button">
+        <button class="z-btn z-btn-primary z-btn-sm" id="settings-register-passkey-btn" type="button">
           ➕ Register New Passkey
         </button>
       </div>
@@ -1203,7 +1203,7 @@ function renderSecurity() {
         <div style="color:var(--muted); font-size:13px; padding:12px 0;">Loading registered biometric passkeys...</div>
       </div>
       <div id="settings-revoke-all-passkeys-wrap" style="display:none; margin-top:10px; text-align:right;">
-        <button id="settings-revoke-all-passkeys-btn" class="btn btn-ghost btn-sm" type="button" style="color:var(--danger, #b23b35); font-size:12px;">
+        <button id="settings-revoke-all-passkeys-btn" class="z-btn z-btn-ghost z-btn-sm" type="button" style="color:var(--danger, #b23b35); font-size:12px;">
           🗑️ Revoke All Passkeys (clear all registered devices)
         </button>
       </div>
@@ -1290,7 +1290,7 @@ function renderDevices() {
           <div class="settings-toggle-title">Application Local Cache</div>
           <div class="settings-toggle-desc">0 pending offline actions. All business records synchronized to cloud.</div>
         </div>
-        <button class="btn btn-ghost btn-sm" id="settings-clear-cache-btn" type="button">Clear Local Cache</button>
+        <button class="z-btn z-btn-ghost z-btn-sm" id="settings-clear-cache-btn" type="button">Clear Local Cache</button>
       </div>
     </div>
   `;
@@ -1311,7 +1311,7 @@ function renderRecovery() {
         <h3 class="settings-card-title">I Lost a Device</h3>
         <div class="settings-card-subtitle">Immediately terminate active sessions on the missing phone or laptop and revoke all cached keys.</div>
         <div style="margin-top:14px;">
-          <button class="btn btn-ghost btn-sm" id="settings-lost-device-btn" type="button" style="color:var(--danger, #b23b35);">Start Lost Device Flow →</button>
+          <button class="z-btn z-btn-ghost z-btn-sm" id="settings-lost-device-btn" type="button" style="color:var(--danger, #b23b35);">Start Lost Device Flow →</button>
         </div>
       </div>
 
@@ -1320,7 +1320,7 @@ function renderRecovery() {
         <h3 class="settings-card-title">Secure My Account</h3>
         <div class="settings-card-subtitle">Suspected compromise: instantly rotate passwords, revoke other sessions, and audit access history.</div>
         <div style="margin-top:14px;">
-          <button class="btn btn-ghost btn-sm" id="settings-secure-account-btn" type="button" style="color:var(--danger, #b23b35);">Secure Account Now →</button>
+          <button class="z-btn z-btn-ghost z-btn-sm" id="settings-secure-account-btn" type="button" style="color:var(--danger, #b23b35);">Secure Account Now →</button>
         </div>
       </div>
     </div>
@@ -1429,8 +1429,8 @@ function renderNotifications() {
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:16px; margin-top:8px;">
-        <button class="btn btn-ghost btn-sm" id="settings-notif-test" type="button">Send Test Alert</button>
-        <button class="btn btn-primary btn-sm" id="settings-notif-save" type="button">Save Notification Preferences</button>
+        <button class="z-btn z-btn-ghost z-btn-sm" id="settings-notif-test" type="button">Send Test Alert</button>
+        <button class="z-btn z-btn-primary z-btn-sm" id="settings-notif-save" type="button">Save Notification Preferences</button>
       </div>
     </div>
   `;
@@ -1513,7 +1513,7 @@ function renderLanguage() {
           <div class="settings-field-label">Time Display Format</div>
           <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 12px; background:var(--surface-sunken); border:1px solid var(--line); border-radius:var(--radius-sm, 6px);">
             <span style="font-size:13.5px; font-weight:600; color:var(--ink);">${state.settings?.timeFormat === "24h" ? "24-hour (21:00)" : "12-hour (9:00 PM)"}</span>
-            <button class="btn btn-ghost btn-sm" id="settings-toggle-time-format" type="button">Toggle</button>
+            <button class="z-btn z-btn-ghost z-btn-sm" id="settings-toggle-time-format" type="button">Toggle</button>
           </div>
         </div>
       </div>
@@ -1547,7 +1547,7 @@ function renderAppearance() {
           const isSelected = currentTheme === t.code;
           return `
             <button
-              class="btn btn-ghost ${isSelected ? "selected" : ""}"
+              class="z-btn z-btn-ghost ${isSelected ? "selected" : ""}"
               data-theme-btn="${t.code}"
               type="button"
               style="padding:16px 12px; display:flex; flex-direction:column; align-items:center; gap:8px; border:2px solid ${isSelected ? "var(--bronze-500, #c9933e)" : "var(--line)"}; background:var(--surface-sunken); border-radius:var(--radius-md, 10px);"
@@ -1577,7 +1577,7 @@ function renderAppearance() {
           <div style="display:flex; gap:8px;">
             ${FONT_SIZES.map((f) => `
               <button
-                class="btn btn-ghost btn-sm ${currentFont === f.code ? "selected" : ""}"
+                class="z-btn z-btn-ghost z-btn-sm ${currentFont === f.code ? "selected" : ""}"
                 data-font="${f.code}"
                 data-font-name="${f.name}"
                 type="button"
@@ -1593,7 +1593,7 @@ function renderAppearance() {
           <div class="settings-field-label">Font Family</div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             ${FONT_FAMILIES.map((f) => `
-              <button class="btn btn-ghost btn-sm ${(document.documentElement.getAttribute("data-font-family") || "inter") === f.code ? "selected" : ""}"
+              <button class="z-btn z-btn-ghost z-btn-sm ${(document.documentElement.getAttribute("data-font-family") || "inter") === f.code ? "selected" : ""}"
                 data-font-family="${f.code}" data-font-family-name="${f.label}" type="button"
                 title="${f.desc}" aria-pressed="${(document.documentElement.getAttribute("data-font-family") || "inter") === f.code}">${f.label}</button>
             `).join("")}
@@ -1606,7 +1606,7 @@ function renderAppearance() {
           <div style="display:flex; gap:8px;">
             ${DENSITIES.map((d) => `
               <button
-                class="btn btn-ghost btn-sm ${currentDensity === d.code ? "selected" : ""}"
+                class="z-btn z-btn-ghost z-btn-sm ${currentDensity === d.code ? "selected" : ""}"
                 data-density="${d.code}"
                 type="button"
                 style="flex:1; justify-content:center; font-weight:700;"
@@ -1619,7 +1619,7 @@ function renderAppearance() {
       </div>
 
       <div style="display:flex; justify-content:flex-end; margin-top:8px; border-top:1px solid var(--line); padding-top:14px;">
-        <button class="btn btn-ghost btn-sm" id="settings-appearance-reset" type="button">Restore Appearance Defaults</button>
+        <button class="z-btn z-btn-ghost z-btn-sm" id="settings-appearance-reset" type="button">Restore Appearance Defaults</button>
       </div>
     </div>
   `;
@@ -1680,7 +1680,7 @@ function renderAccessibility() {
       </div>
 
       <div style="display:flex; justify-content:flex-end; margin-top:8px; border-top:1px solid var(--line); padding-top:14px;">
-        <button class="btn btn-ghost btn-sm" id="settings-a11y-reset" type="button">Restore Accessibility Defaults</button>
+        <button class="z-btn z-btn-ghost z-btn-sm" id="settings-a11y-reset" type="button">Restore Accessibility Defaults</button>
       </div>
     </div>
   `;
@@ -1752,7 +1752,7 @@ function renderWorkspace() {
       </div>
 
       <div style="display:flex; justify-content:flex-end; margin-top:12px; border-top:1px solid var(--line); padding-top:14px;">
-        <button class="btn btn-primary btn-sm" id="settings-ws-save" type="button">Save Workspace Preferences</button>
+        <button class="z-btn z-btn-primary z-btn-sm" id="settings-ws-save" type="button">Save Workspace Preferences</button>
       </div>
     </div>
   `;
@@ -1822,7 +1822,7 @@ function renderPrivacy() {
       </div>
 
       <div style="display:flex; justify-content:flex-end; margin-top:8px;">
-        <button class="btn btn-primary btn-sm" id="settings-privacy-submit" type="button">Submit Governed Privacy Request</button>
+        <button class="z-btn z-btn-primary z-btn-sm" id="settings-privacy-submit" type="button">Submit Governed Privacy Request</button>
       </div>
     </div>
   `;
@@ -1863,9 +1863,9 @@ function renderConnected() {
       </div>
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-        <button id="btn-sync-gbp-reviews" class="btn btn-sm btn-primary" type="button">↻ Sync Google Reviews</button>
-        <button id="btn-connect-gbp" class="btn btn-sm btn-secondary" type="button">🔗 Link Location</button>
-        <button id="btn-disconnect-gbp" class="btn btn-sm btn-ghost" type="button" style="color:var(--coral,#ef4444);">Disconnect</button>
+        <button id="btn-sync-gbp-reviews" class="z-btn z-btn-sm z-btn-primary" type="button">↻ Sync Google Reviews</button>
+        <button id="btn-connect-gbp" class="z-btn z-btn-sm z-btn-secondary" type="button">🔗 Link Location</button>
+        <button id="btn-disconnect-gbp" class="z-btn z-btn-sm z-btn-ghost" type="button" style="color:var(--coral,#ef4444);">Disconnect</button>
       </div>
 
       <div id="gbp-recent-reviews" style="margin-top:16px;display:flex;flex-direction:column;gap:8px;">
@@ -1925,8 +1925,8 @@ function renderConnected() {
       </div>
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-        <button id="btn-save-scale-config" class="btn btn-sm btn-primary" type="button">💾 Save Hardware Config</button>
-        <button id="btn-test-barcode-print" class="btn btn-sm btn-secondary" type="button">🏷️ Test Print Sample Label</button>
+        <button id="btn-save-scale-config" class="z-btn z-btn-sm z-btn-primary" type="button">💾 Save Hardware Config</button>
+        <button id="btn-test-barcode-print" class="z-btn z-btn-sm z-btn-secondary" type="button">🏷️ Test Print Sample Label</button>
       </div>
     </div>
   `;
@@ -1999,7 +1999,7 @@ function renderHelp() {
           <h2 class="settings-card-title">Support &amp; Issue Tickets</h2>
           <div class="settings-card-subtitle">Submit support requests or view status of reported tickets.</div>
         </div>
-        <button class="btn btn-primary btn-sm" id="settings-open-ticket-btn" type="button">
+        <button class="z-btn z-btn-primary z-btn-sm" id="settings-open-ticket-btn" type="button">
           ➕ New Support Ticket
         </button>
       </div>
@@ -2013,7 +2013,7 @@ function renderHelp() {
           <div class="settings-toggle-title">Technical Support Contact</div>
           <div class="settings-toggle-desc">support@zamorincafe.com · For urgent till or access concerns, contact your administrator.</div>
         </div>
-        <button class="btn btn-ghost btn-sm" id="settings-copy-diagnostics" type="button">Copy Safe Diagnostics</button>
+        <button class="z-btn z-btn-ghost z-btn-sm" id="settings-copy-diagnostics" type="button">Copy Safe Diagnostics</button>
       </div>
     </div>
   `;
@@ -2081,7 +2081,7 @@ function renderUpdatesSection() {
         </div>
 
         <div style="display:flex; align-items:center; gap:8px;">
-          <button class="btn btn-secondary btn-sm" id="settings-check-updates-btn" type="button" style="display:flex; align-items:center; gap:6px; font-weight:700;">
+          <button class="z-btn z-btn-secondary z-btn-sm" id="settings-check-updates-btn" type="button" style="display:flex; align-items:center; gap:6px; font-weight:700;">
             <span id="settings-check-icon">🔄</span>
             <span id="settings-check-text">Check for Updates (Refresh)</span>
           </button>
@@ -2093,13 +2093,13 @@ function renderUpdatesSection() {
     <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; flex-wrap:wrap;">
       <div class="tab-group" style="margin:0;">
         <button class="tab-item ${_updatesFilterTab === "all" ? "active" : ""}" data-update-tab="all" type="button">
-          All Targeted Updates <span class="badge" style="margin-left:4px;">${releases.length}</span>
+          All Targeted Updates <span class="z-badge" style="margin-left:4px;">${releases.length}</span>
         </button>
         <button class="tab-item ${_updatesFilterTab === "available" ? "active" : ""}" data-update-tab="available" type="button">
-          Available <span class="badge" style="margin-left:4px; ${unappliedCount > 0 ? "background:var(--color-accent-amber); color:#fff;" : ""}">${unappliedCount}</span>
+          Available <span class="z-badge" style="margin-left:4px; ${unappliedCount > 0 ? "background:var(--color-accent-amber); color:#fff;" : ""}">${unappliedCount}</span>
         </button>
         <button class="tab-item ${_updatesFilterTab === "installed" ? "active" : ""}" data-update-tab="installed" type="button">
-          Installed History <span class="badge" style="margin-left:4px;">${installedCount}</span>
+          Installed History <span class="z-badge" style="margin-left:4px;">${installedCount}</span>
         </button>
       </div>
     </div>
@@ -2135,17 +2135,17 @@ function renderUpdatesSection() {
         else if (rel.targetAudience.includes("OWNER")) audienceLabel = "💼 Executive Owner";
         else if (rel.targetAudience.includes("MASTER")) audienceLabel = "🔑 All Master Admins";
 
-        const categoryPill = `<span class="status info" style="font-size:10.5px; padding:1px 6px;">${escHtml(rel.category)}</span>`;
+        const categoryPill = `<span class="z-badge info" style="font-size:10.5px; padding:1px 6px;">${escHtml(rel.category)}</span>`;
 
         return `
-          <div class="glass-card" style="padding:18px 20px; border:1px solid ${isInstalled ? "var(--line)" : "var(--bronze-500, #c9933e)"}; background:var(--surface); border-radius:var(--radius-md, 8px);">
+          <div class="z-card" style="padding:18px 20px; border:1px solid ${isInstalled ? "var(--line)" : "var(--bronze-500, #c9933e)"}; background:var(--surface); border-radius:var(--radius-md, 8px);">
             <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:12px;">
               <div>
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
                   <span style="font-family:var(--font-mono); font-weight:800; font-size:15px; color:var(--ink); background:var(--surface-sunken); padding:2px 8px; border-radius:4px; border:1px solid var(--line);">${escHtml(rel.version)}</span>
                   ${criticalityBadge}
                   ${categoryPill}
-                  <span class="status success" style="font-size:10.5px; padding:1px 6px;">${escHtml(audienceLabel)}</span>
+                  <span class="z-badge success" style="font-size:10.5px; padding:1px 6px;">${escHtml(audienceLabel)}</span>
                 </div>
                 <h3 style="font-size:16px; font-weight:700; color:var(--ink); margin:4px 0 2px; font-family:var(--font-display);">${escHtml(rel.title)}</h3>
                 <div style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
@@ -2180,19 +2180,19 @@ function renderUpdatesSection() {
               </div>
 
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <button class="btn btn-secondary btn-sm" data-download-release="${escHtml(rel.releaseId)}" data-version="${escHtml(rel.version)}" type="button">
+                <button class="z-btn z-btn-secondary z-btn-sm" data-download-release="${escHtml(rel.releaseId)}" data-version="${escHtml(rel.version)}" type="button">
                   📥 Download Package (JSON)
                 </button>
 
                 ${isInstalled ? `
-                  <button class="btn btn-ghost btn-sm" data-verify-release="${escHtml(rel.releaseId)}" type="button">
+                  <button class="z-btn z-btn-ghost z-btn-sm" data-verify-release="${escHtml(rel.releaseId)}" type="button">
                     🛡️ Verify Invariants
                   </button>
                 ` : `
-                  <button class="btn btn-primary btn-sm" data-apply-release="${escHtml(rel.releaseId)}" data-version="${escHtml(rel.version)}" type="button" style="font-weight:700;">
+                  <button class="z-btn z-btn-primary z-btn-sm" data-apply-release="${escHtml(rel.releaseId)}" data-version="${escHtml(rel.version)}" type="button" style="font-weight:700;">
                     ⚡ Apply &amp; Reflect in App
                   </button>
-                  <button class="btn btn-ghost btn-sm" data-verify-release="${escHtml(rel.releaseId)}" type="button">
+                  <button class="z-btn z-btn-ghost z-btn-sm" data-verify-release="${escHtml(rel.releaseId)}" type="button">
                     🛡️ Verify Manifest
                   </button>
                 `}
@@ -2211,7 +2211,7 @@ function renderUpdatesSection() {
             <div style="display:flex; align-items:center; gap:8px;">
               <span style="font-size:18px;">👑</span>
               <h2 class="settings-card-title">Publish &amp; Broadcast Targeted Release</h2>
-              <span class="status success" style="font-size:10.5px; padding:1px 6px;">Master Command</span>
+              <span class="z-badge success" style="font-size:10.5px; padding:1px 6px;">Master Command</span>
             </div>
             <div class="settings-card-subtitle">
               Publish new application updates with granular audience targeting (Primary Master, Staff, Café Operations, Owners, or Universal) and automated in-app notifications.
@@ -2294,7 +2294,7 @@ function renderUpdatesSection() {
           </div>
 
           <div style="grid-column: 1 / -1; display:flex; justify-content:flex-end; gap:10px; padding-top:12px; border-top:1px solid var(--line);">
-            <button class="btn btn-primary" id="settings-pub-submit-btn" type="submit" style="font-weight:700;">
+            <button class="z-btn z-btn-primary" id="settings-pub-submit-btn" type="submit" style="font-weight:700;">
               📢 Publish &amp; Broadcast Update
             </button>
           </div>
@@ -2325,7 +2325,7 @@ function renderTemplatesSection() {
           <h2 class="settings-card-title">Café Configuration Templates (Blueprints)</h2>
           <div class="settings-card-subtitle">Standardized operational parameters for new and existing branches: Cutoff hours, approval limits, and packaging defaults.</div>
         </div>
-        <button id="settings-create-template-toggle" class="btn btn-primary btn-sm" style="font-weight:700;">
+        <button id="settings-create-template-toggle" class="z-btn z-btn-primary z-btn-sm" style="font-weight:700;">
           + Create Blueprint Template
         </button>
       </div>
@@ -2356,8 +2356,8 @@ function renderTemplatesSection() {
             <label for="tpl-default" style="font-size:13px; color:var(--ink); cursor:pointer;">Set as default blueprint for newly onboarded cafés</label>
           </div>
           <div style="grid-column: 1 / -1; display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
-            <button type="button" id="settings-cancel-template-btn" class="btn btn-secondary btn-sm">Cancel</button>
-            <button type="submit" id="settings-save-template-btn" class="btn btn-primary btn-sm">Save Template</button>
+            <button type="button" id="settings-cancel-template-btn" class="z-btn z-btn-secondary z-btn-sm">Cancel</button>
+            <button type="submit" id="settings-save-template-btn" class="z-btn z-btn-primary z-btn-sm">Save Template</button>
           </div>
         </form>
       </div>
@@ -2391,10 +2391,10 @@ function renderTemplatesSection() {
           </select>
         </div>
         <div style="display:flex; gap:8px;">
-          <button type="button" id="tpl-preview-btn" class="btn btn-secondary btn-sm" style="height:38px;">
+          <button type="button" id="tpl-preview-btn" class="z-btn z-btn-secondary z-btn-sm" style="height:38px;">
             Preview Overrides
           </button>
-          <button type="button" id="tpl-apply-btn" class="btn btn-primary btn-sm" style="height:38px;">
+          <button type="button" id="tpl-apply-btn" class="z-btn z-btn-primary z-btn-sm" style="height:38px;">
             Apply Blueprint
           </button>
         </div>
@@ -2434,13 +2434,13 @@ export function renderSettingsShared() {
     ]);
     if (!STAFF_PERMITTED_SECTIONS.has(_activeSection)) {
       return renderSettingsShell("overview", `
-        <div class="card" style="padding:32px; text-align:center; background:var(--surface); border:1px solid var(--line); border-radius:12px;">
+        <div class="z-card" style="padding:32px; text-align:center; background:var(--surface); border:1px solid var(--line); border-radius:12px;">
           <div style="font-size:40px; margin-bottom:12px;">⛔</div>
           <h2 style="font-size:18px; font-weight:800; color:var(--ink); margin-bottom:8px;">Access Restricted</h2>
           <p style="font-size:13px; color:var(--muted); max-width:440px; margin:0 auto 16px;">
             Standard Staff accounts cannot access administrative settings or organization governance modules.
           </p>
-          <button class="btn btn-primary btn-sm" data-settings-back type="button">
+          <button class="z-btn z-btn-primary z-btn-sm" data-settings-back type="button">
             Return to Allowed Settings
           </button>
         </div>
@@ -3171,10 +3171,10 @@ function _wireSecurity(root) {
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
                 <span class="settings-status-chip success" style="font-size:9.5px;">Active</span>
-                <button class="btn btn-ghost btn-sm" data-rename-passkey="${escHtml(p.credentialId)}" data-current-name="${escHtml(name)}" type="button" style="color:var(--ink-secondary, #475569);">
+                <button class="z-btn z-btn-ghost z-btn-sm" data-rename-passkey="${escHtml(p.credentialId)}" data-current-name="${escHtml(name)}" type="button" style="color:var(--ink-secondary, #475569);">
                   ✏️ Rename
                 </button>
-                <button class="btn btn-ghost btn-sm" data-revoke-passkey="${escHtml(p.credentialId)}" type="button" style="color:var(--danger, #b23b35);">
+                <button class="z-btn z-btn-ghost z-btn-sm" data-revoke-passkey="${escHtml(p.credentialId)}" type="button" style="color:var(--danger, #b23b35);">
                   🗑️ Revoke
                 </button>
               </div>
@@ -3436,7 +3436,7 @@ function _wireSecurity(root) {
           <div style="background:var(--surface-sunken); border-radius:var(--radius-sm); padding:16px 20px; margin:12px 0;">${codesHtml}</div>
           <div style="color:var(--color-accent-amber); font-size:12px; font-weight:600;">⚠ Do not share these codes. Do not store them digitally where they can be intercepted.</div>
         `,
-        footer: `<button class="btn btn-primary" type="button" id="settings-close-recovery-modal-btn">I've stored these safely</button>`,
+        footer: `<button class="z-btn z-btn-primary" type="button" id="settings-close-recovery-modal-btn">I've stored these safely</button>`,
         size: "sm",
       });
       document.getElementById('settings-close-recovery-modal-btn')?.addEventListener('click', () => {
@@ -3479,10 +3479,10 @@ function _wireSecurity(root) {
               ${isLocked ? `<div style="color:var(--danger, #b23b35); font-size:12px; font-weight:600; margin-top:4px;">⚠ Application PIN is temporarily locked due to repeated incorrect entries.</div>` : ""}
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <button class="btn btn-ghost btn-sm" id="settings-change-app-pin-btn" type="button" style="color:var(--ink);">
+              <button class="z-btn z-btn-ghost z-btn-sm" id="settings-change-app-pin-btn" type="button" style="color:var(--ink);">
                 ✏️ Change PIN
               </button>
-              <button class="btn btn-ghost btn-sm" id="settings-disable-app-pin-btn" type="button" style="color:var(--danger, #b23b35);">
+              <button class="z-btn z-btn-ghost z-btn-sm" id="settings-disable-app-pin-btn" type="button" style="color:var(--danger, #b23b35);">
                 🚫 Disable PIN
               </button>
             </div>
@@ -3505,7 +3505,7 @@ function _wireSecurity(root) {
               <div style="font-size:13.5px; font-weight:700; color:var(--ink);">Application PIN (Optional)</div>
               <div class="settings-field-helper" style="margin-top:2px;">Enrolling a personal 6-digit PIN allows quick workstation unlock without re-typing your full password.</div>
             </div>
-            <button class="btn btn-primary btn-sm" id="settings-setup-app-pin-btn" type="button">
+            <button class="z-btn z-btn-primary z-btn-sm" id="settings-setup-app-pin-btn" type="button">
               ➕ Configure 6-Digit PIN
             </button>
           </div>
@@ -3579,8 +3579,8 @@ function _wireSecurity(root) {
           <div style="font-size:11.5px; color:var(--muted);">PIN must be exactly 6 numeric digits. Repeated (e.g. 111111) or consecutive sequences (e.g. 123456) are rejected.</div>
           <div id="pin-setup-error" style="color:var(--danger, #b23b35); font-size:12px; display:none;"></div>
           <div style="display:flex; gap:8px; margin-top:6px;">
-            <button type="button" class="btn btn-primary btn-sm" id="pin-setup-submit-btn">Save Application PIN</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="pin-setup-cancel-btn">Cancel</button>
+            <button type="button" class="z-btn z-btn-primary z-btn-sm" id="pin-setup-submit-btn">Save Application PIN</button>
+            <button type="button" class="z-btn z-btn-ghost z-btn-sm" id="pin-setup-cancel-btn">Cancel</button>
           </div>
         </div>
       </div>
@@ -3663,8 +3663,8 @@ function _wireSecurity(root) {
           </div>
           <div id="pin-change-error" style="color:var(--danger, #b23b35); font-size:12px; display:none;"></div>
           <div style="display:flex; gap:8px; margin-top:6px;">
-            <button type="button" class="btn btn-primary btn-sm" id="pin-change-submit-btn">Update PIN</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="pin-change-cancel-btn">Cancel</button>
+            <button type="button" class="z-btn z-btn-primary z-btn-sm" id="pin-change-submit-btn">Update PIN</button>
+            <button type="button" class="z-btn z-btn-ghost z-btn-sm" id="pin-change-cancel-btn">Cancel</button>
           </div>
         </div>
       </div>
@@ -3735,8 +3735,8 @@ function _wireSecurity(root) {
           </div>
           <div id="pin-disable-error" style="color:var(--danger, #b23b35); font-size:12px; display:none;"></div>
           <div style="display:flex; gap:8px; margin-top:6px;">
-            <button type="button" class="btn btn-danger btn-sm" id="pin-disable-submit-btn">Disable PIN</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="pin-disable-cancel-btn">Cancel</button>
+            <button type="button" class="z-btn z-btn-danger z-btn-sm" id="pin-disable-submit-btn">Disable PIN</button>
+            <button type="button" class="z-btn z-btn-ghost z-btn-sm" id="pin-disable-cancel-btn">Cancel</button>
           </div>
         </div>
       </div>
@@ -3878,7 +3878,7 @@ async function _wireHelp(root) {
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
               ${(t.status === 'WAITING_FOR_EMPLOYEE' || t.status === 'OPEN' || t.status === 'IN_PROGRESS') ? `
-                <button class="btn btn-ghost btn-xs" data-reply-ticket="${escHtml(t.caseId)}" style="font-size:11px; padding:3px 8px;">💬 Reply</button>
+                <button class="z-btn z-btn-ghost z-btn-xs" data-reply-ticket="${escHtml(t.caseId)}" style="font-size:11px; padding:3px 8px;">💬 Reply</button>
               ` : ''}
               <span class="settings-status-chip ${t.status === 'CLOSED' || t.status === 'RESOLVED' ? 'success' : 'warning'}" style="font-size:10px;">${escHtml(t.status)}</span>
             </div>
@@ -3919,7 +3919,7 @@ async function _wireHelp(root) {
               <div class="settings-field-helper">${escHtml(t.caseId)} · By: ${escHtml(t.reportedByUserId || t.senderEmail || 'Employee')} · ${escHtml(t.category)} · ${new Date(t.createdAt).toLocaleDateString("en-IN")}</div>
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
-              <button class="btn btn-secondary btn-xs" data-manage-ticket="${escHtml(t.caseId)}" style="font-size:11px; padding:3px 8px;">Review</button>
+              <button class="z-btn z-btn-secondary z-btn-xs" data-manage-ticket="${escHtml(t.caseId)}" style="font-size:11px; padding:3px 8px;">Review</button>
               <span class="settings-status-chip ${t.status === 'CLOSED' || t.status === 'RESOLVED' ? 'success' : 'warning'}" style="font-size:10px;">${escHtml(t.status)}</span>
             </div>
           </div>
@@ -3962,16 +3962,16 @@ function openSupportTicketModal(root) {
   modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:1060; padding:16px;";
 
   modal.innerHTML = `
-    <div class="card" style="width:100%; max-width:480px; padding:24px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-lg);">
+    <div class="z-card" style="width:100%; max-width:480px; padding:24px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-lg);">
       <div class="flex items-center justify-between" style="margin-bottom:14px;">
         <div id="st-modal-title" style="font-size:16px; font-weight:700; color:var(--ink);">Submit Support Ticket</div>
-        <button class="btn btn-sm btn-ghost" id="st-close-btn" aria-label="Close ticket modal" style="padding:4px 8px;">✕</button>
+        <button class="z-btn z-btn-sm z-btn-ghost" id="st-close-btn" aria-label="Close ticket modal" style="padding:4px 8px;">✕</button>
       </div>
 
       <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:18px;">
         <div>
           <label style="font-size:12px; font-weight:600; color:var(--ink); display:block; margin-bottom:4px;">Category</label>
-          <select id="st-category" class="form-input" style="width:100%;">
+          <select id="st-category" class="z-input" style="width:100%;">
             <option value="GENERAL_INQUIRY">General Inquiry</option>
             <option value="ATTENDANCE_ISSUE">Attendance &amp; Clock-in Issue</option>
             <option value="BILLING_QUERY">Payroll &amp; Billing Query</option>
@@ -3982,18 +3982,18 @@ function openSupportTicketModal(root) {
 
         <div>
           <label style="font-size:12px; font-weight:600; color:var(--ink); display:block; margin-bottom:4px;">Subject / Summary</label>
-          <input type="text" id="st-summary" class="form-input" placeholder="Brief summary of the issue..." style="width:100%;" />
+          <input type="text" id="st-summary" class="z-input" placeholder="Brief summary of the issue..." style="width:100%;" />
         </div>
 
         <div>
           <label style="font-size:12px; font-weight:600; color:var(--ink); display:block; margin-bottom:4px;">Description</label>
-          <textarea id="st-description" class="form-input" rows="3" placeholder="Explain the problem in detail..." style="width:100%; resize:none;"></textarea>
+          <textarea id="st-description" class="z-input" rows="3" placeholder="Explain the problem in detail..." style="width:100%; resize:none;"></textarea>
         </div>
       </div>
 
       <div class="flex justify-end gap-sm">
-        <button class="btn btn-secondary btn-sm" id="st-cancel-btn">Cancel</button>
-        <button class="btn btn-primary btn-sm" id="st-submit-btn">Submit Ticket</button>
+        <button class="z-btn z-btn-secondary z-btn-sm" id="st-cancel-btn">Cancel</button>
+        <button class="z-btn z-btn-primary z-btn-sm" id="st-submit-btn">Submit Ticket</button>
       </div>
     </div>
   `;
@@ -4048,13 +4048,13 @@ function openEmployeeReplyModal(ticket, root) {
   const msgs = (ticket.responses || []).filter((r) => r.visibility !== 'INTERNAL');
 
   modal.innerHTML = `
-    <div class="card" style="width:100%; max-width:500px; padding:24px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-lg); max-height:85vh; display:flex; flex-direction:column;">
+    <div class="z-card" style="width:100%; max-width:500px; padding:24px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-lg); max-height:85vh; display:flex; flex-direction:column;">
       <div class="flex items-center justify-between" style="margin-bottom:12px;">
         <div>
           <div id="erm-modal-title" style="font-size:15px; font-weight:700; color:var(--ink);">${escHtml(ticket.caseId)}: ${escHtml(ticket.summary)}</div>
           <div class="settings-field-helper">Status: ${escHtml(ticket.status)}</div>
         </div>
-        <button class="btn btn-sm btn-ghost" id="erm-close-btn" aria-label="Close reply modal" style="padding:4px 8px;">✕</button>
+        <button class="z-btn z-btn-sm z-btn-ghost" id="erm-close-btn" aria-label="Close reply modal" style="padding:4px 8px;">✕</button>
       </div>
 
       <div style="flex:1; overflow-y:auto; margin-bottom:14px; display:flex; flex-direction:column; gap:8px; border:1px solid var(--line); border-radius:6px; padding:10px; background:var(--surface-sunken);">
@@ -4073,12 +4073,12 @@ function openEmployeeReplyModal(ticket, root) {
 
       <div style="margin-bottom:12px;">
         <label style="font-size:12px; font-weight:600; color:var(--ink); display:block; margin-bottom:4px;">Your Reply</label>
-        <textarea id="erm-message" class="form-input" rows="3" placeholder="Type your response to support..." style="width:100%; resize:none;"></textarea>
+        <textarea id="erm-message" class="z-input" rows="3" placeholder="Type your response to support..." style="width:100%; resize:none;"></textarea>
       </div>
 
       <div class="flex justify-end gap-sm">
-        <button class="btn btn-secondary btn-sm" id="erm-cancel-btn">Close</button>
-        <button class="btn btn-primary btn-sm" id="erm-send-btn">Send Reply</button>
+        <button class="z-btn z-btn-secondary z-btn-sm" id="erm-cancel-btn">Close</button>
+        <button class="z-btn z-btn-primary z-btn-sm" id="erm-send-btn">Send Reply</button>
       </div>
     </div>
   `;
@@ -4127,13 +4127,13 @@ function openManageTicketModal(ticket, root) {
   const msgs = ticket.responses || [];
 
   modal.innerHTML = `
-    <div class="card" style="width:100%; max-width:560px; padding:24px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-lg); max-height:90vh; display:flex; flex-direction:column;">
+    <div class="z-card" style="width:100%; max-width:560px; padding:24px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-lg); max-height:90vh; display:flex; flex-direction:column;">
       <div class="flex items-center justify-between" style="margin-bottom:12px;">
         <div>
           <div id="mtm-modal-title" style="font-size:15px; font-weight:700; color:var(--ink);">${escHtml(ticket.caseId)}: ${escHtml(ticket.summary)}</div>
-          <div class="settings-field-helper">Reporter: ${escHtml(ticket.reportedByUserId || ticket.senderEmail)} · Status: <span class="badge" style="font-weight:700;">${escHtml(ticket.status)}</span></div>
+          <div class="settings-field-helper">Reporter: ${escHtml(ticket.reportedByUserId || ticket.senderEmail)} · Status: <span class="z-badge" style="font-weight:700;">${escHtml(ticket.status)}</span></div>
         </div>
-        <button class="btn btn-sm btn-ghost" id="mtm-close-btn" aria-label="Close manage ticket modal" style="padding:4px 8px;">✕</button>
+        <button class="z-btn z-btn-sm z-btn-ghost" id="mtm-close-btn" aria-label="Close manage ticket modal" style="padding:4px 8px;">✕</button>
       </div>
 
       <div style="flex:1; overflow-y:auto; margin-bottom:14px; display:flex; flex-direction:column; gap:8px; border:1px solid var(--line); border-radius:6px; padding:10px; background:var(--surface-sunken);">
@@ -4153,9 +4153,9 @@ function openManageTicketModal(ticket, root) {
 
       <!-- Quick Status Actions -->
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--line);">
-        <button class="btn btn-secondary btn-xs" id="mtm-act-progress" ${ticket.status === 'IN_PROGRESS' ? 'disabled' : ''}>Move to In Progress</button>
-        <button class="btn btn-secondary btn-xs" id="mtm-act-resolve" ${ticket.status === 'RESOLVED' || ticket.status === 'CLOSED' ? 'disabled' : ''}>Resolve Ticket</button>
-        <button class="btn btn-secondary btn-xs" id="mtm-act-close" ${ticket.status === 'CLOSED' ? 'disabled' : ''}>Close Ticket</button>
+        <button class="z-btn z-btn-secondary z-btn-xs" id="mtm-act-progress" ${ticket.status === 'IN_PROGRESS' ? 'disabled' : ''}>Move to In Progress</button>
+        <button class="z-btn z-btn-secondary z-btn-xs" id="mtm-act-resolve" ${ticket.status === 'RESOLVED' || ticket.status === 'CLOSED' ? 'disabled' : ''}>Resolve Ticket</button>
+        <button class="z-btn z-btn-secondary z-btn-xs" id="mtm-act-close" ${ticket.status === 'CLOSED' ? 'disabled' : ''}>Close Ticket</button>
       </div>
 
       <!-- Reply Box -->
@@ -4166,12 +4166,12 @@ function openManageTicketModal(ticket, root) {
             <input type="checkbox" id="mtm-internal-check" /> Internal Note (Staff cannot view)
           </label>
         </div>
-        <textarea id="mtm-reply-msg" class="form-input" rows="3" placeholder="Type reply or internal note..." style="width:100%; resize:none;"></textarea>
+        <textarea id="mtm-reply-msg" class="z-input" rows="3" placeholder="Type reply or internal note..." style="width:100%; resize:none;"></textarea>
       </div>
 
       <div class="flex justify-end gap-sm">
-        <button class="btn btn-secondary btn-sm" id="mtm-cancel-btn">Close</button>
-        <button class="btn btn-primary btn-sm" id="mtm-send-btn">Post Response</button>
+        <button class="z-btn z-btn-secondary z-btn-sm" id="mtm-cancel-btn">Close</button>
+        <button class="z-btn z-btn-primary z-btn-sm" id="mtm-send-btn">Post Response</button>
       </div>
     </div>
   `;
@@ -4391,7 +4391,7 @@ async function _wireUpdates(root) {
               ${(v.componentsVerified || []).map((c) => `
                 <div style="display:flex; align-items:center; justify-content:space-between; padding:6px 10px; background:var(--surface-sunken); border:1px solid var(--line); border-radius:4px; font-size:12.5px;">
                   <span>${escHtml(c.name)}</span>
-                  <span class="status success" style="font-size:10.5px; padding:1px 6px;">● ${escHtml(c.status)}</span>
+                  <span class="z-badge success" style="font-size:10.5px; padding:1px 6px;">● ${escHtml(c.status)}</span>
                 </div>
               `).join("")}
             </div>
@@ -4403,7 +4403,7 @@ async function _wireUpdates(root) {
           const modal = openModal({
             title: `🛡️ Release Verification Certificate: ${releaseId}`,
             content: modalHtml,
-            footer: `<button class="btn btn-primary" type="button" id="settings-close-verify-modal">Close Verification</button>`,
+            footer: `<button class="z-btn z-btn-primary" type="button" id="settings-close-verify-modal">Close Verification</button>`,
             size: "md",
           });
           document.getElementById("settings-close-verify-modal")?.addEventListener("click", () => {

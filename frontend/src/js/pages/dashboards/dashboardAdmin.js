@@ -88,9 +88,9 @@ function getGreeting() {
 
 function getConnectivityStatus() {
   if (!navigator.onLine) {
-    return { label: "Offline", isOnline: false, badgeClass: "status error", iconText: "🔴" };
+    return { label: "Offline", isOnline: false, badgeClass: "z-badge error", iconText: "🔴" };
   }
-  return { label: "Online", isOnline: true, badgeClass: "status success", iconText: "🟢" };
+  return { label: "Online", isOnline: true, badgeClass: "z-badge success", iconText: "🟢" };
 }
 
 export const DEFAULT_CAFE_ADMIN_PAYLOAD = {
@@ -146,7 +146,7 @@ export function renderAdminDashboard() {
     <div class="page-enter cafe-ops-dashboard-root" style="max-width:1440px; margin:0 auto; padding-bottom:48px;">
 
       <!-- AREA 1: Fixed Operational Context Strip (§18-20, §45) -->
-      <div id="cafe-ops-context-strip" class="glass" style="
+      <div id="cafe-ops-context-strip" class="z-card" style="
         padding:14px 20px;
         margin-bottom:20px;
         display:flex;
@@ -199,7 +199,7 @@ export function renderAdminDashboard() {
 
         <!-- Connection & Sync Indicators -->
         <div style="display:flex; align-items:center; gap:10px;">
-          <span id="admin-dash-sync-badge" class="status neutral" style="font-size:11px; font-weight:700; padding:3px 8px;" title="Data synchronized with server">⚡ Synced</span>
+          <span id="admin-dash-sync-badge" class="z-badge z-badge-dark" style="font-size:11px; font-weight:700; padding:3px 8px;" title="Data synchronized with server">⚡ Synced</span>
           <span id="admin-dash-conn-badge" class="${conn.badgeClass}" style="font-size:11px; font-weight:700; padding:3px 8px;">${conn.iconText} ${conn.label}</span>
         </div>
       </div>
@@ -209,7 +209,7 @@ export function renderAdminDashboard() {
         <div id="admin-dash-global-banner-text" style="display:flex; align-items:center; gap:8px;">
           <span>⚠️</span> <span>Terminal is currently operating in offline mode. Cached data is shown.</span>
         </div>
-        <button id="admin-dash-banner-retry" class="btn btn-ghost" style="padding:2px 10px; font-size:12px; color:#fff;" type="button">Retry Connection</button>
+        <button id="admin-dash-banner-retry" class="z-btn z-btn-ghost" style="padding:2px 10px; font-size:12px; color:#fff;" type="button">Retry Connection</button>
       </div>
 
       <!-- Page Header & Context Strip matching reference HRIS standard -->
@@ -219,8 +219,8 @@ export function renderAdminDashboard() {
             <h1 class="page-title" style="font-size:24px; font-weight:800; margin:0; color:var(--ink); letter-spacing:-0.3px;">
               ${getGreeting()}, ${operatorName.split(" ")[0]} 👋
             </h1>
-            <span class="status info" style="font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">SCR-002</span>
-            <span class="status warning" style="font-size:10px; font-weight:800; letter-spacing:0.5px;">CAFE OPERATIONS</span>
+            <span class="z-badge z-badge-info" style="font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">SCR-002</span>
+            <span class="z-badge z-badge-warning" style="font-size:10px; font-weight:800; letter-spacing:0.5px;">CAFE OPERATIONS</span>
           </div>
           <p style="font-size:13px; color:var(--muted); margin:0 0 10px;" id="admin-dash-subtitle">
             ${cafeName} · Operational Command, Live Counter Shift &amp; Shift Register
@@ -244,40 +244,40 @@ export function renderAdminDashboard() {
         </div>
 
         <div id="admin-dash-cafe-status" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <div id="cafe-operating-status-badge" class="status success" style="font-size:12px; font-weight:700; padding:6px 14px; letter-spacing:0.04em;">
+          <div id="cafe-operating-status-badge" class="z-badge z-badge-success" style="font-size:12px; font-weight:700; padding:6px 14px; letter-spacing:0.04em;">
             🟢 OPEN · OPERATIONAL
           </div>
-          <button class="btn btn-sm btn-secondary" onclick="window.__refreshAdminDashboard ? window.__refreshAdminDashboard() : window.__navigate('dashboard')" type="button" style="font-size:12px; font-weight:600;">
+          <button class="z-btn z-btn-sm z-btn-secondary" onclick="window.__refreshAdminDashboard ? window.__refreshAdminDashboard() : window.__navigate('dashboard')" type="button" style="font-size:12px; font-weight:600;">
             🔄 Refresh
           </button>
         </div>
       </div>
 
       <!-- Quick Actions Bar (§63-64) -->
-      <div class="card" style="padding:18px 20px; margin-bottom:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+      <div class="z-card z-card-pad" style="padding:18px 20px; margin-bottom:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
         <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin-bottom:12px;">
           CAFE OPERATIONS FAST ACTIONS
         </div>
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="window.__navigate('pos')" type="button" style="padding:8px 16px; font-size:12.5px; font-weight:600; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-primary" onclick="window.__navigate('pos')" type="button" style="padding:8px 16px; font-size:12.5px; font-weight:600; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
             ${icon("pos")} <span>New Bill (POS)</span>
           </button>
-          <button class="btn btn-secondary" onclick="window.__navigate('attendance')" type="button" style="padding:8px 14px; font-size:12.5px; font-weight:600; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-secondary" onclick="window.__navigate('attendance')" type="button" style="padding:8px 14px; font-size:12.5px; font-weight:600; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
             ${icon("attendance")} <span>Attendance</span>
           </button>
-          <button class="btn btn-secondary" onclick="window.__navigate('expenses')" type="button" style="padding:8px 14px; font-size:12.5px; font-weight:600; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-secondary" onclick="window.__navigate('expenses')" type="button" style="padding:8px 14px; font-size:12.5px; font-weight:600; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
             ${icon("finance")} <span>Record Expense</span>
           </button>
-          <button class="btn btn-secondary" onclick="window.__navigate('inventory')" type="button" style="padding:8px 14px; font-size:12.5px; font-weight:600; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-secondary" onclick="window.__navigate('inventory')" type="button" style="padding:8px 14px; font-size:12.5px; font-weight:600; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
             ${icon("inventory")} <span>Stock Check</span>
           </button>
-          <button class="btn btn-secondary" onclick="window.__navigate('procurement')" type="button" style="padding:8px 14px; font-size:12.5px; font-weight:600; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-secondary" onclick="window.__navigate('procurement')" type="button" style="padding:8px 14px; font-size:12.5px; font-weight:600; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
             ${icon("inventory")} <span>Receive Delivery</span>
           </button>
-          <button class="btn btn-secondary" onclick="window.__navigate('sales-cash')" type="button" style="padding:8px 14px; font-size:12.5px; font-weight:600; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-secondary" onclick="window.__navigate('sales-cash')" type="button" style="padding:8px 14px; font-size:12.5px; font-weight:600; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
             ${icon("finance")} <span>Cash Session</span>
           </button>
-          <button class="btn btn-secondary" onclick="window.__navigate('dept-orders')" type="button" style="padding:8px 14px; font-size:12.5px; font-weight:600; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-secondary" onclick="window.__navigate('dept-orders')" type="button" style="padding:8px 14px; font-size:12.5px; font-weight:600; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
             ${icon("tasks")} <span>Dept Orders</span>
           </button>
         </div>
@@ -285,10 +285,10 @@ export function renderAdminDashboard() {
 
       <!-- AREA 3: Action Required (§25-28) -->
       <div id="admin-dash-action-required-container" style="margin-bottom:20px;">
-        <div class="card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">          <div id="admin-dash-action-required-list">
+        <div class="z-card z-card-pad" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">          <div id="admin-dash-action-required-list">
             <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; margin-bottom:10px; border-radius:12px; background:var(--surface-sunken); border:1px solid var(--line); flex-wrap:wrap; gap:12px;">
               <div style="display:flex; align-items:flex-start; gap:10px;">
-                <span class="badge-tag badge-warning" style="font-size:10px; font-weight:700;">MEDIUM</span>
+                <span class="z-badge z-badge-warning" style="font-size:10px; font-weight:700;">MEDIUM</span>
                 <div>
                   <div style="font-weight:700; color:var(--ink); font-size:13.5px; display:flex; align-items:center; gap:8px;">
                     <span>Mid-Shift Cash Drawer Reconciliation</span>
@@ -297,7 +297,7 @@ export function renderAdminDashboard() {
                   <div style="font-size:12px; color:var(--muted); margin-top:2px;">Counter Till #1 reaches ₹25,000 threshold for vault drop.</div>
                 </div>
               </div>
-              <button class="btn btn-sm btn-secondary" onclick="window.__navigate('sales-cash')" type="button" style="font-size:12px; font-weight:600; white-space:nowrap;">
+              <button class="z-btn z-btn-sm z-btn-secondary" onclick="window.__navigate('sales-cash')" type="button" style="font-size:12px; font-weight:600; white-space:nowrap;">
                 Review →
               </button>
             </div>
@@ -307,7 +307,7 @@ export function renderAdminDashboard() {
 
       <!-- AREA 4: Previous Day Carryover (§29) — conditional -->
       <div id="admin-dash-carryover-container" style="display:none; margin-bottom:20px;">
-        <div class="card" style="padding:16px 20px; border-left:4px solid var(--color-accent-blue, #60a5fa); background:var(--surface); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card z-card-pad" style="padding:16px 20px; border-left:4px solid var(--color-accent-blue, #60a5fa); background:var(--surface); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-weight:700; font-size:13.5px; color:var(--ink); margin-bottom:6px; display:flex; align-items:center; gap:6px;">
             <span>📅</span> <span>Carryover from Previous Business Day</span>
           </div>
@@ -317,7 +317,7 @@ export function renderAdminDashboard() {
 
       <!-- Resume Work Continuity Banner (§55) — conditional -->
       <div id="admin-dash-resume-work-container" style="display:none; margin-bottom:20px;">
-        <div class="card" style="padding:16px 20px; border-left:4px solid #059669; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; background:var(--surface); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card z-card-pad" style="padding:16px 20px; border-left:4px solid #059669; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; background:var(--surface); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="display:flex; align-items:center; gap:10px;">
             <span>▶️</span>
             <div>
@@ -325,7 +325,7 @@ export function renderAdminDashboard() {
               <div style="font-size:12px; color:var(--muted);" id="resume-work-desc">You have an unfinished operational task.</div>
             </div>
           </div>
-          <button class="btn btn-primary btn-sm" id="resume-work-btn" type="button" style="font-size:12px; font-weight:600;">Continue →</button>
+          <button class="z-btn z-btn-primary z-btn-sm" id="resume-work-btn" type="button" style="font-size:12px; font-weight:600;">Continue →</button>
         </div>
       </div>
 
@@ -360,7 +360,7 @@ export function renderAdminDashboard() {
       <!-- AREA 6: Sales by Hour Chart & Operational Alerts (§32-34) -->
       <div style="display:grid; grid-template-columns: 1.6fr 1fr; gap:16px; margin-bottom:20px;" class="dash-grid-two-col">
         <!-- Sales by Hour Chart -->
-        <div class="card" style="padding:20px; display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card z-card-pad" style="padding:20px; display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
             <div>
               <div style="color:var(--ink); font-weight:700; font-size:15px;" class="font-display">Sales by Hour — Today</div>
@@ -374,19 +374,19 @@ export function renderAdminDashboard() {
         </div>
 
         <!-- Operational Alerts Panel -->
-        <div class="card" style="padding:20px; display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card z-card-pad" style="padding:20px; display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
             <div style="color:var(--ink); font-weight:700; font-size:15px;" class="font-display">Operational Alerts</div>
-            <button class="btn btn-ghost btn-xs" id="admin-dash-alerts-ack-all" type="button" style="font-size:11px; font-weight:600; color:var(--bronze-600);">Acknowledge All</button>
+            <button class="z-btn z-btn-ghost z-btn-xs" id="admin-dash-alerts-ack-all" type="button" style="font-size:11px; font-weight:600; color:var(--bronze-600);">Acknowledge All</button>
           </div>
           <div id="admin-attention-feed" style="flex:1; overflow-y:auto; max-height:260px; display:flex; flex-direction:column; gap:10px;">
             <div style="padding:12px 14px; border-radius:10px; background:var(--surface-sunken); border:1px solid var(--line);">
-              <span class="badge-tag badge-warning" style="font-size:10px; font-weight:700; margin-bottom:4px; display:inline-block;">LOW STOCK</span>
+              <span class="z-badge z-badge-warning" style="font-size:10px; font-weight:700; margin-bottom:4px; display:inline-block;">LOW STOCK</span>
               <div style="font-weight:700; font-size:13px; color:var(--ink);">2 Low Stock Items</div>
               <div style="color:var(--muted); font-size:11.5px; margin-top:2px;">Wayanad Robusta &amp; Dairy Milk below par level.</div>
             </div>
             <div style="padding:12px 14px; border-radius:10px; background:var(--surface-sunken); border:1px solid var(--line);">
-              <span class="badge-tag badge-accent" style="font-size:10px; font-weight:700; margin-bottom:4px; display:inline-block;">EXPENSES</span>
+              <span class="z-badge z-badge-accent" style="font-size:10px; font-weight:700; margin-bottom:4px; display:inline-block;">EXPENSES</span>
               <div style="font-weight:700; font-size:13px; color:var(--ink);">1 Draft Expense Claim</div>
               <div style="color:var(--muted); font-size:11.5px; margin-top:2px;">Local dairy replenishment ready for submission.</div>
             </div>
@@ -397,10 +397,10 @@ export function renderAdminDashboard() {
       <!-- AREA 7: Core Operations Grid (§36-47) -->
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-bottom:20px;">
         <!-- Sales & Cash -->
-        <div class="card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card z-card-pad" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
             <div style="font-weight:700; font-size:15px; color:var(--ink);" class="font-display">💵 Sales &amp; Cash</div>
-            <span id="cash-session-badge" class="badge-tag badge-success" style="font-size:10.5px; font-weight:700;">SESSION ACTIVE</span>
+            <span id="cash-session-badge" class="z-badge z-badge-success" style="font-size:10.5px; font-weight:700;">SESSION ACTIVE</span>
           </div>
           <div id="admin-dash-cash-content" style="font-size:13px;">
             <div style="background:var(--surface-sunken); padding:10px 12px; border-radius:8px; border:1px solid var(--line); margin-bottom:10px;">
@@ -429,10 +429,10 @@ export function renderAdminDashboard() {
         </div>
 
         <!-- Attendance Today -->
-        <div class="card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card z-card-pad" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
             <div style="font-weight:700; font-size:15px; color:var(--ink);" class="font-display">👥 Attendance Today</div>
-            <button class="btn btn-ghost btn-xs" onclick="window.__navigate('attendance')" type="button" style="font-size:11.5px; font-weight:600; color:var(--bronze-600);">Open Roster →</button>
+            <button class="z-btn z-btn-ghost z-btn-xs" onclick="window.__navigate('attendance')" type="button" style="font-size:11.5px; font-weight:600; color:var(--bronze-600);">Open Roster →</button>
           </div>
           <div id="admin-dash-attendance-content" style="font-size:13px;">
             <div style="background:var(--surface-sunken); padding:10px 12px; border-radius:8px; border:1px solid var(--line); margin-bottom:10px;">
@@ -447,10 +447,10 @@ export function renderAdminDashboard() {
         </div>
 
         <!-- Stock Health -->
-        <div class="card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card z-card-pad" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
             <div style="font-weight:700; font-size:15px; color:var(--ink);" class="font-display">📦 Stock Health</div>
-            <button class="btn btn-ghost btn-xs" onclick="window.__navigate('inventory')" type="button" style="font-size:11.5px; font-weight:600; color:var(--bronze-600);">View Stockroom →</button>
+            <button class="z-btn z-btn-ghost z-btn-xs" onclick="window.__navigate('inventory')" type="button" style="font-size:11.5px; font-weight:600; color:var(--bronze-600);">View Stockroom →</button>
           </div>
           <div id="admin-dash-stock-content" style="font-size:13px;">
             <div style="background:var(--surface-sunken); padding:10px 12px; border-radius:8px; border:1px solid var(--line); margin-bottom:10px;">
@@ -465,10 +465,10 @@ export function renderAdminDashboard() {
         </div>
 
         <!-- Expenses -->
-        <div class="card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card z-card-pad" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
             <div style="font-weight:700; font-size:15px; color:var(--ink);" class="font-display">🧾 Expenses</div>
-            <button class="btn btn-ghost btn-xs" onclick="window.__navigate('expenses')" type="button" style="font-size:11.5px; font-weight:600; color:var(--bronze-600);">Manage →</button>
+            <button class="z-btn z-btn-ghost z-btn-xs" onclick="window.__navigate('expenses')" type="button" style="font-size:11.5px; font-weight:600; color:var(--bronze-600);">Manage →</button>
           </div>
           <div id="admin-dash-expense-content" style="font-size:13px;">
             <div style="background:var(--surface-sunken); padding:10px 12px; border-radius:8px; border:1px solid var(--line); margin-bottom:10px;">
@@ -486,10 +486,10 @@ export function renderAdminDashboard() {
       <!-- AREA 8: Supply, Orders & Next Up (§48-52) -->
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:16px; margin-bottom:20px;">
         <!-- Procurement & Deliveries -->
-        <div class="card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card z-card-pad" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
             <div style="font-weight:700; font-size:15px; color:var(--ink);" class="font-display">🚚 Procurement &amp; Deliveries</div>
-            <button class="btn btn-ghost btn-xs" onclick="window.__navigate('procurement')" type="button" style="font-size:11.5px; font-weight:600; color:var(--bronze-600);">Open →</button>
+            <button class="z-btn z-btn-ghost z-btn-xs" onclick="window.__navigate('procurement')" type="button" style="font-size:11.5px; font-weight:600; color:var(--bronze-600);">Open →</button>
           </div>
           <div id="admin-dash-procurement-content" style="font-size:13px;">
             <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
@@ -503,10 +503,10 @@ export function renderAdminDashboard() {
         </div>
 
         <!-- Department Orders -->
-        <div class="glass" style="padding:20px;">
+        <div class="z-card" style="padding:20px;">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
             <div style="font-weight:700; font-size:14px; color:var(--ink);" class="font-display">🏛️ Department Orders</div>
-            <button class="btn btn-ghost" onclick="window.__navigate('dept-orders')" type="button" style="font-size:11.5px; padding:2px 6px; color:var(--color-accent-amber);">Open &rarr;</button>
+            <button class="z-btn z-btn-ghost" onclick="window.__navigate('dept-orders')" type="button" style="font-size:11.5px; padding:2px 6px; color:var(--color-accent-amber);">Open &rarr;</button>
           </div>
           <div id="admin-dash-dept-orders-content" style="font-size:13px;">
             <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
@@ -520,7 +520,7 @@ export function renderAdminDashboard() {
         </div>
 
         <!-- Next Up (Timeline) -->
-        <div class="glass" style="padding:20px;">
+        <div class="z-card" style="padding:20px;">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
             <div style="font-weight:700; font-size:14px; color:var(--ink);" class="font-display">⏱️ Next Up</div>
             <span style="font-size:11px; color:var(--muted);">Today's deadlines</span>
@@ -538,11 +538,11 @@ export function renderAdminDashboard() {
 
       <!-- Maintenance & Quality Attention (Conditional §56, §57) -->
       <div id="admin-dash-maintenance-quality-row" style="display:none; grid-template-columns: 1fr 1fr; gap:18px; margin-bottom:22px;">
-        <div class="glass" id="maintenance-attention-card" style="padding:16px 20px; border-left:3px solid var(--color-accent-amber);">
+        <div class="z-card" id="maintenance-attention-card" style="padding:16px 20px; border-left:3px solid var(--color-accent-amber);">
           <div style="font-weight:700; font-size:13.5px; color:var(--ink); margin-bottom:4px;">🛠️ Equipment &amp; Maintenance Attention</div>
           <div id="maintenance-attention-text" style="font-size:12px; color:var(--muted);">1 active maintenance ticket logged.</div>
         </div>
-        <div class="glass" id="quality-attention-card" style="padding:16px 20px; border-left:3px solid var(--color-accent-mint-bright);">
+        <div class="z-card" id="quality-attention-card" style="padding:16px 20px; border-left:3px solid var(--color-accent-mint-bright);">
           <div style="font-weight:700; font-size:13.5px; color:var(--ink); margin-bottom:4px;">📋 Quality &amp; Compliance Attention</div>
           <div id="quality-attention-text" style="font-size:12px; color:var(--muted);">1 operational checklist due today.</div>
         </div>
@@ -551,7 +551,7 @@ export function renderAdminDashboard() {
       <!-- AREA 9 & 10: Continuity, Activity & Device Health (§53-61) -->
       <div style="display:grid; grid-template-columns: 1.6fr 1fr; gap:18px;" class="dash-grid-two-col">
         <!-- Recent Operational Activity -->
-        <div class="glass" style="padding:20px;">
+        <div class="z-card" style="padding:20px;">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
             <div style="font-weight:700; font-size:14px; color:var(--ink);" class="font-display">📋 Recent Activity</div>
             <span style="font-size:11px; color:var(--muted);">This café · Last 24h</span>
@@ -573,10 +573,10 @@ export function renderAdminDashboard() {
         </div>
 
         <!-- Terminal, Peripherals & System Health (§58-61) -->
-        <div class="glass" style="padding:20px;">
+        <div class="z-card" style="padding:20px;">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
             <div style="font-weight:700; font-size:14px; color:var(--ink);" class="font-display">🛡️ Terminal &amp; Systems</div>
-            <span class="status success" style="font-size:10.5px; font-weight:700;">TRUSTED</span>
+            <span class="z-badge z-badge-success" style="font-size:10.5px; font-weight:700;">TRUSTED</span>
           </div>
           <div id="admin-dash-device-health-content" style="font-size:12.5px;">
             <div style="display:flex; justify-content:space-between; margin-bottom:4px; font-size:12px;">
@@ -615,7 +615,7 @@ function renderSalesByHourChart(salesByHour = []) {
         <span style="font-size:28px; margin-bottom:6px; opacity:0.6;">☕</span>
         <div style="font-weight:600; color:var(--ink); font-size:13.5px; margin-bottom:4px;">No sales recorded for this Business Date yet.</div>
         <div style="font-size:12px; margin-bottom:12px;">Start creating bills from POS &amp; Billing.</div>
-        <button class="btn btn-primary" onclick="window.__navigate('pos')" type="button" style="padding:4px 12px; font-size:12px;">Open POS</button>
+        <button class="z-btn z-btn-primary" onclick="window.__navigate('pos')" type="button" style="padding:4px 12px; font-size:12px;">Open POS</button>
       </div>
     `;
   }
@@ -764,7 +764,7 @@ export async function hydrateAdminDashboard(root) {
     const actions = payload.actionRequired || [];
 
     if (actionCountBadge) {
-      actionCountBadge.className = actions.length > 0 ? "status error" : "status success";
+      actionCountBadge.className = actions.length > 0 ? "z-badge error" : "z-badge success";
       actionCountBadge.textContent = actions.length > 0 ? `${actions.length} Action${actions.length > 1 ? "s" : ""} Needed` : "Healthy";
     }
 
@@ -781,7 +781,7 @@ export async function hydrateAdminDashboard(root) {
         actionList.innerHTML = actions
           .map((item) => {
             const isCrit = item.severity === "CRITICAL";
-            const badgeClass = isCrit ? "status error" : item.severity === "HIGH" ? "status error" : "status neutral";
+            const badgeClass = isCrit ? "z-badge error" : item.severity === "HIGH" ? "z-badge error" : "z-badge neutral";
             const agingText = fmtAging(item.openedAt);
             return `
               <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px; margin-bottom:8px; border-radius:var(--radius-sm); background:var(--bg-surface-2, rgba(255,255,255,0.04)); border-left:3px solid ${isCrit ? 'var(--color-accent-crimson, #ef4444)' : 'var(--color-accent-amber, #d4a359)'}; flex-wrap:wrap; gap:8px;">
@@ -795,7 +795,7 @@ export async function hydrateAdminDashboard(root) {
                     <div style="font-size:11.5px; color:var(--muted);">${item.description || ""}</div>
                   </div>
                 </div>
-                <button class="btn btn-ghost" data-action-route="${item.route || 'inventory'}" type="button" style="font-size:12px; padding:3px 10px; color:var(--color-accent-amber); white-space:nowrap;">
+                <button class="z-btn z-btn-ghost" data-action-route="${item.route || 'inventory'}" type="button" style="font-size:12px; padding:3px 10px; color:var(--color-accent-amber); white-space:nowrap;">
                   Review &rarr;
                 </button>
               </div>
@@ -886,7 +886,7 @@ export async function hydrateAdminDashboard(root) {
     const cashContent = root.querySelector("#admin-dash-cash-content");
     const cashBadge = root.querySelector("#cash-session-badge");
     if (cashBadge) {
-      cashBadge.className = "status success";
+      cashBadge.className = "z-badge success";
       cashBadge.textContent = "SESSION ACTIVE";
     }
     if (cashContent) {
@@ -913,7 +913,7 @@ export async function hydrateAdminDashboard(root) {
           <span style="color:var(--muted);">Cash Status:</span>
           <span style="font-weight:600; color:var(--color-accent-mint-bright, #34d399);">Reconciled</span>
         </div>
-        <button class="btn btn-secondary" onclick="window.__navigate('sales-cash')" type="button" style="width:100%; padding:4px 10px; font-size:12px;">Open CashBook &rarr;</button>
+        <button class="z-btn z-btn-secondary" onclick="window.__navigate('sales-cash')" type="button" style="width:100%; padding:4px 10px; font-size:12px;">Open CashBook &rarr;</button>
       `;
     }
 
@@ -985,7 +985,7 @@ export async function hydrateAdminDashboard(root) {
           <span style="color:var(--muted);">Submitted Today:</span>
           <span style="font-weight:600; color:var(--color-accent-mint-bright, #34d399);">${exp.submitted || 0}</span>
         </div>
-        <button class="btn btn-secondary" onclick="window.__navigate('expenses')" type="button" style="width:100%; padding:4px 10px; font-size:12px;">+ New Expense Draft</button>
+        <button class="z-btn z-btn-secondary" onclick="window.__navigate('expenses')" type="button" style="width:100%; padding:4px 10px; font-size:12px;">+ New Expense Draft</button>
       `;
     }
 

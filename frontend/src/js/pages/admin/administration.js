@@ -102,8 +102,8 @@ export function renderAdmin(subroute) {
             <h1 class="page-title" style="font-size:26px; font-weight:700; margin:0; color:var(--ink);">
               Administration &amp; Governance
             </h1>
-            <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-027 ADMIN</span>
-            <span class="badge" style="background:${isPrimary ? "rgba(16,185,129,0.2)" : "var(--surface-sunken)"}; color:${isPrimary ? "#10b981" : "var(--muted)"}; font-weight:700; font-size:11px; padding:4px 8px; border-radius:12px;">
+            <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-027 ADMIN</span>
+            <span class="z-badge" style="background:${isPrimary ? "rgba(16,185,129,0.2)" : "var(--surface-sunken)"}; color:${isPrimary ? "var(--ok)" : "var(--muted)"}; font-weight:700; font-size:11px; padding:4px 8px; border-radius:12px;">
               ${isPrimary ? "PRIMARY MASTER" : "OPERATIONAL MASTER"}
             </span>
           </div>
@@ -115,10 +115,10 @@ export function renderAdmin(subroute) {
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           ${
             !isPrimary && isMaster
-              ? `<button class="btn btn-ghost" id="admin-request-primary-btn" type="button">📩 Request Primary Action</button>`
+              ? `<button class="z-btn z-btn-ghost" id="admin-request-primary-btn" type="button">📩 Request Primary Action</button>`
               : ""
           }
-          <button class="btn btn-secondary" id="admin-live-refresh-btn" type="button" style="display:flex; align-items:center; gap:6px; font-weight:600;">
+          <button class="z-btn z-btn-secondary" id="admin-live-refresh-btn" type="button" style="display:flex; align-items:center; gap:6px; font-weight:600;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             Refresh Admin
           </button>
@@ -148,45 +148,45 @@ function renderActiveTabContent() {
       title: "Café Location Portfolio",
       icon: "🏛️",
       desc: "Multi-location café lifecycle, opening checklist & operational configuration.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-add-cafe" type="button">+ Add New Café</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-add-cafe" type="button">+ Add New Café</button>`
     },
     cafe_payment: {
       title: "Café Payment Settings",
       icon: "💳",
       desc: "UPI ID, merchant ID & settlement account per outlet for POS payment routing.",
-      actionsHtml: `<button class="btn btn-sm btn-ghost" id="btn-refresh-cafe-payment" type="button">↻ Refresh</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-ghost" id="btn-refresh-cafe-payment" type="button">↻ Refresh</button>`
     },
     users: {
       title: "Users & Identity Directory",
       icon: "👥",
       desc: "User credentials, access levels, café scopes and JML identity lifecycles.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-add-user" type="button">+ Add New User</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-add-user" type="button">+ Add New User</button>`
     },
     governance: {
       title: "Governance & Security Policies",
       icon: "🛡️",
       desc: "Strict RBAC matrix, trusted POS devices, session controls & security approvals.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-new-policy" type="button">+ New Security Policy</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-new-policy" type="button">+ New Security Policy</button>`
     },
     configuration: {
       title: "Configuration, Tax & Custom Fields",
       icon: "⚙️",
       desc: "Organisation profile, GSTIN tax registries, custom schema & templates.",
       actionsHtml: ["MASTER", "PRIMARY_MASTER"].includes(String(state.user?.role || state.role || "").toUpperCase())
-        ? `<button class="btn btn-sm btn-primary" id="btn-child-add-custom-field" type="button">+ Add Custom Field</button>`
+        ? `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-add-custom-field" type="button">+ Add Custom Field</button>`
         : ""
     },
     audit: {
       title: "Immutable Audit Log & Forensics",
       icon: "📜",
       desc: "Cryptographic tamper-evident activity ledger and sensitive read tracking.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-export-audit" type="button">Export Audit Log</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-export-audit" type="button">Export Audit Log</button>`
     },
     data_management: {
       title: "Data Management & Recovery",
       icon: "🗑️",
       desc: "Controlled trash bin, soft-deletions, retention policies & recovery.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-refresh-trash" type="button">↻ Refresh Trash Bin</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-refresh-trash" type="button">↻ Refresh Trash Bin</button>`
     },
   };
 
@@ -221,11 +221,11 @@ function renderActiveTabContent() {
 
   return `
     <div style="display:flex; flex-direction:column; gap:16px;">
-      <div class="card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+      <div class="z-card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
           <div>
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; font-size:12.5px; color:var(--muted);">
-              <button id="admin-back-to-hub-btn" data-back-to-hub="true" data-admin-back-to-hub="true" class="btn-link" style="color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:4px; font-weight:600; cursor:pointer; background:none; border:none; padding:0;">
+              <button id="admin-back-to-hub-btn" data-back-to-hub="true" data-admin-back-to-hub="true" class="z-btn-link" style="color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:4px; font-weight:600; cursor:pointer; background:none; border:none; padding:0;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
                 Administration
               </button>
@@ -342,13 +342,13 @@ function renderOverviewTab() {
       <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin-bottom:20px;">
 
         <!-- Left: Governance Work Queue -->
-        <div class="card" style="padding:22px;">
+        <div class="z-card" style="padding:22px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
             <div>
               <h2 style="font-size:16px;font-weight:700;margin:0 0 4px;color:var(--ink);">Governance Work Queue</h2>
               <p style="font-size:12px;color:var(--muted);margin:0;">Pending administrative actions, access reviews, and identity reconciliation tasks.</p>
             </div>
-            <span class="badge" style="font-size:11px;">${queue.length} Tasks</span>
+            <span class="z-badge" style="font-size:11px;">${queue.length} Tasks</span>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:10px;max-height:280px;overflow-y:auto;">
@@ -359,12 +359,12 @@ function renderOverviewTab() {
                     .map((item) => {
                       const tagBadge =
                         item.agingTag === "CRITICAL_OVERDUE"
-                          ? `<span class="status danger" style="font-size:10px;">CRITICAL OVERDUE</span>`
+                          ? `<span class="z-badge danger" style="font-size:10px;">CRITICAL OVERDUE</span>`
                           : item.agingTag === "OVERDUE"
-                          ? `<span class="status warning" style="font-size:10px;">OVERDUE</span>`
+                          ? `<span class="z-badge warning" style="font-size:10px;">OVERDUE</span>`
                           : item.agingTag === "DUE_TODAY"
-                          ? `<span class="status info" style="font-size:10px;">DUE TODAY</span>`
-                          : `<span class="status" style="font-size:10px;background:var(--surface-sunken);">NEW</span>`;
+                          ? `<span class="z-badge info" style="font-size:10px;">DUE TODAY</span>`
+                          : `<span class="z-badge" style="font-size:10px;background:var(--surface-sunken);">NEW</span>`;
 
                       return `
                       <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface-sunken);border:1px solid var(--line);">
@@ -375,7 +375,7 @@ function renderOverviewTab() {
                             <div style="font-size:11.5px;color:var(--muted);">${item.target} · Owner: ${item.owner} · ${item.age}</div>
                           </div>
                         </div>
-                        <button class="btn btn-xs btn-ghost" data-queue-nav="${item.route}" type="button">Resolve →</button>
+                        <button class="z-btn z-btn-xs z-btn-ghost" data-queue-nav="${item.route}" type="button">Resolve →</button>
                       </div>
                     `;
                     })
@@ -385,7 +385,7 @@ function renderOverviewTab() {
         </div>
 
         <!-- Right: Governance Control Status Continuous Self-Check -->
-        <div class="card" style="padding:22px;">
+        <div class="z-card" style="padding:22px;">
           <h2 style="font-size:16px;font-weight:700;margin:0 0 4px;color:var(--ink);">Governance Control Status</h2>
           <p style="font-size:12px;color:var(--muted);margin:0 0 14px;">Deterministic policy self-check suite.</p>
 
@@ -398,7 +398,7 @@ function renderOverviewTab() {
                   <div style="font-size:12.5px;font-weight:600;color:var(--ink);">${c.label}</div>
                   <div style="font-size:11px;color:var(--muted);">${c.detail}</div>
                 </div>
-                <span class="status ${c.status === "PASS" ? "success" : c.status === "WARNING" ? "warning" : "danger"}" style="font-size:10px;">
+                <span class="z-badge ${c.status === "PASS" ? "success" : c.status === "WARNING" ? "warning" : "danger"}" style="font-size:10px;">
                   ${c.status}
                 </span>
               </div>
@@ -420,7 +420,7 @@ function renderCafesTab() {
   const cafes = adminState.cafes || [];
 
   return `
-    <div class="card" style="padding:24px;">
+    <div class="z-card" style="padding:24px;">
 
       <!-- Top Action Bar -->
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:12px;">
@@ -429,23 +429,23 @@ function renderCafesTab() {
           <p style="font-size:13px;color:var(--muted);margin:0;">Multi-location branches, assigned administrators, device bindings, and lifecycle states.</p>
         </div>
         <div style="display:flex;gap:10px;">
-          <button class="btn btn-sm btn-ghost" id="admin-refresh-cafes-btn" type="button">↻ Refresh</button>
-          <button class="btn btn-sm btn-primary" id="admin-add-cafe-btn" type="button">+ Add New Café</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" id="admin-refresh-cafes-btn" type="button">↻ Refresh</button>
+          <button class="z-btn z-btn-sm z-btn-primary" id="admin-add-cafe-btn" type="button">+ Add New Café</button>
         </div>
       </div>
 
       <!-- Filters & Search Toolbar -->
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
         <div style="display:flex;gap:10px;flex-wrap:wrap;flex:1;">
-          <input type="text" id="admin-cafe-search" class="form-control form-control-sm" placeholder="Search by name, code, city, admin..." style="max-width:280px;" />
-          <select id="admin-cafe-filter-status" class="form-control form-control-sm" style="width:140px;">
+          <input type="text" id="admin-cafe-search" class="z-input z-input-sm" placeholder="Search by name, code, city, admin..." style="max-width:280px;" />
+          <select id="admin-cafe-filter-status" class="z-input z-input-sm" style="width:140px;">
             <option value="">All Statuses</option>
             <option value="ACTIVE">Active</option>
             <option value="SETUP">Setup</option>
             <option value="TEMPORARILY_CLOSED">Temporarily Closed</option>
             <option value="DEACTIVATED">Deactivated</option>
           </select>
-          <select id="admin-cafe-filter-city" class="form-control form-control-sm" style="width:130px;">
+          <select id="admin-cafe-filter-city" class="z-input z-input-sm" style="width:130px;">
             <option value="">All Cities</option>
             <option value="Bengaluru">Bengaluru</option>
             <option value="Kozhikode">Kozhikode</option>
@@ -458,7 +458,7 @@ function renderCafesTab() {
 
       <!-- Cafés Table -->
       <div class="table-wrap">
-        <table class="table" style="width:100%;font-size:12.5px;">
+        <table class="z-data-table" style="width:100%;font-size:12.5px;">
           <thead>
             <tr>
               <th>Café Code</th>
@@ -482,12 +482,12 @@ function renderCafesTab() {
               .map((c) => {
                 const statusBadge =
                   c.status === "ACTIVE"
-                    ? `<span class="status success" style="font-size:10px;">ACTIVE</span>`
+                    ? `<span class="z-badge success" style="font-size:10px;">ACTIVE</span>`
                     : c.status === "TEMPORARILY_CLOSED"
-                    ? `<span class="status warning" style="font-size:10px;">TEMP CLOSED</span>`
+                    ? `<span class="z-badge warning" style="font-size:10px;">TEMP CLOSED</span>`
                     : c.status === "SETUP" || c.status === "DRAFT"
-                    ? `<span class="status info" style="font-size:10px;">SETUP</span>`
-                    : `<span class="status danger" style="font-size:10px;">DEACTIVATED</span>`;
+                    ? `<span class="z-badge info" style="font-size:10px;">SETUP</span>`
+                    : `<span class="z-badge danger" style="font-size:10px;">DEACTIVATED</span>`;
 
                 return `
                 <tr>
@@ -503,15 +503,15 @@ function renderCafesTab() {
                   </td>
                   <td style="color:var(--ink);font-weight:600;">${Number(c.staffCount || 0)} Staff</td>
                   <td>
-                    <span class="badge" style="font-size:10.5px;">${escHtml(c.setupCompleteness || "5/5 Complete")}</span>
+                    <span class="z-badge" style="font-size:10.5px;">${escHtml(c.setupCompleteness || "5/5 Complete")}</span>
                   </td>
                   <td>${statusBadge}</td>
                   <td style="text-align:right;">
                     <div style="display:inline-flex;gap:6px;">
-                      <button class="btn btn-xs btn-ghost" data-view-cafe="${escHtml(c.cafeId)}" type="button">View</button>
-                      <button class="btn btn-xs btn-secondary" data-access-cafe="${escHtml(c.cafeId)}" type="button" style="color:var(--bronze-500);font-weight:700;">Access</button>
-                      <button class="btn btn-xs btn-ghost" data-edit-cafe="${escHtml(c.cafeId)}" type="button">Edit</button>
-                      <button class="btn btn-xs btn-ghost" data-cafe-actions-menu="${escHtml(c.cafeId)}" type="button">More ▾</button>
+                      <button class="z-btn z-btn-xs z-btn-ghost" data-view-cafe="${escHtml(c.cafeId)}" type="button">View</button>
+                      <button class="z-btn z-btn-xs z-btn-secondary" data-access-cafe="${escHtml(c.cafeId)}" type="button" style="color:var(--bronze-500);font-weight:700;">Access</button>
+                      <button class="z-btn z-btn-xs z-btn-ghost" data-edit-cafe="${escHtml(c.cafeId)}" type="button">Edit</button>
+                      <button class="z-btn z-btn-xs z-btn-ghost" data-cafe-actions-menu="${escHtml(c.cafeId)}" type="button">More ▾</button>
                     </div>
                   </td>
                 </tr>
@@ -532,7 +532,7 @@ function renderCafePaymentTab() {
   const cafes = (adminState.cafes || []).filter((c) => c.status !== "ARCHIVED");
 
   return `
-    <div class="card" style="padding:24px;">
+    <div class="z-card" style="padding:24px;">
 
       <!-- Header -->
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
@@ -541,7 +541,7 @@ function renderCafePaymentTab() {
           <p style="font-size:13px;color:var(--muted);margin:0;">Configure UPI ID, Merchant ID & Settlement Account per outlet for POS payment routing and QR generation.</p>
         </div>
         <div style="display:flex;gap:10px;">
-          <button class="btn btn-sm btn-ghost" id="btn-refresh-cafe-payment" type="button">↻ Refresh</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" id="btn-refresh-cafe-payment" type="button">↻ Refresh</button>
         </div>
       </div>
 
@@ -570,7 +570,7 @@ function renderCafePaymentTab() {
 
       <!-- Cafés Payment Table -->
       <div class="table-wrap">
-        <table class="table" style="width:100%;font-size:12.5px;">
+        <table class="z-data-table" style="width:100%;font-size:12.5px;">
           <thead>
             <tr>
               <th>Café Code</th>
@@ -597,8 +597,8 @@ function renderCafePaymentTab() {
                 const settlementAccount = c.settlementAccount || "";
                 const channelConfigured = Boolean(upiId && upiId.trim());
                 const channelBadge = channelConfigured
-                  ? `<span class="badge" style="font-size:10.5px;background:rgba(16,185,129,0.12);color:#15803d;">✓ Configured</span>`
-                  : `<span class="badge" style="font-size:10.5px;background:rgba(239,68,68,0.12);color:#b91c1c;">✗ Not Connected</span>`;
+                  ? `<span class="z-badge" style="font-size:10.5px;background:rgba(16,185,129,0.12);color:#15803d;">✓ Configured</span>`
+                  : `<span class="z-badge" style="font-size:10.5px;background:rgba(239,68,68,0.12);color:#b91c1c;">✗ Not Connected</span>`;
 
                 return `
                 <tr>
@@ -620,7 +620,7 @@ function renderCafePaymentTab() {
                   <td style="text-align:right;">${channelBadge}</td>
                   <td style="text-align:right;">
                     <div style="display:inline-flex;gap:6px;">
-                      <button class="btn btn-xs btn-secondary" data-edit-payment="${escHtml(c.cafeId)}" type="button">Edit</button>
+                      <button class="z-btn z-btn-xs z-btn-secondary" data-edit-payment="${escHtml(c.cafeId)}" type="button">Edit</button>
                     </div>
                   </td>
                 </tr>
@@ -652,37 +652,37 @@ async function openCafePaymentEditModal(root, cafeId) {
 
   mount.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card card" style="width:640px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
+      <div class="modal-card z-card" style="width:640px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px;">
           <div>
             <h3 style="margin:0;font-size:18px;font-weight:700;color:var(--ink);">Edit Payment Settings</h3>
             <p style="margin:4px 0 0;font-size:12px;color:var(--muted);">${escHtml(cafe.cafeId)} · ${escHtml(cafe.name || "")}</p>
           </div>
-          <button class="btn btn-xs btn-ghost" data-close-modal type="button">✕</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" data-close-modal type="button">✕</button>
         </div>
         <form id="edit-cafe-payment-form">
           <div style="font-size:12px;color:var(--muted);margin-bottom:18px;">
             Update payment routing details for this outlet. Changes take effect immediately on the next POS transaction.
           </div>
 
-          <div class="form-group" style="margin-bottom:14px;">
-            <label class="form-label" style="font-size:12px;font-weight:700;">UPI ID <span style="font-weight:400;font-size:11px;color:var(--muted);">(e.g. zamorincafe@icici)</span></label>
-            <input type="text" id="edit-payment-upi-id" class="form-control" value="${escHtml(cafe.upiId || '')}" placeholder="zamorincafe@icici" />
+          <div class="z-form-group" style="margin-bottom:14px;">
+            <label class="z-form-label" style="font-size:12px;font-weight:700;">UPI ID <span style="font-weight:400;font-size:11px;color:var(--muted);">(e.g. zamorincafe@icici)</span></label>
+            <input type="text" id="edit-payment-upi-id" class="z-input" value="${escHtml(cafe.upiId || '')}" placeholder="zamorincafe@icici" />
           </div>
 
-          <div class="form-group" style="margin-bottom:14px;">
-            <label class="form-label" style="font-size:12px;font-weight:700;">Merchant ID <span style="font-weight:400;font-size:11px;color:var(--muted);">(optional)</span></label>
-            <input type="text" id="edit-payment-merchant-id" class="form-control" value="${escHtml(cafe.merchantId || '')}" placeholder="MID-..." />
+          <div class="z-form-group" style="margin-bottom:14px;">
+            <label class="z-form-label" style="font-size:12px;font-weight:700;">Merchant ID <span style="font-weight:400;font-size:11px;color:var(--muted);">(optional)</span></label>
+            <input type="text" id="edit-payment-merchant-id" class="z-input" value="${escHtml(cafe.merchantId || '')}" placeholder="MID-..." />
           </div>
 
-          <div class="form-group" style="margin-bottom:18px;">
-            <label class="form-label" style="font-size:12px;font-weight:700;">Settlement Account <span style="font-weight:400;font-size:11px;color:var(--muted);">(optional)</span></label>
-            <input type="text" id="edit-payment-settlement-account" class="form-control" value="${escHtml(cafe.settlementAccount || '')}" placeholder="•••• •••• •••• 1234" />
+          <div class="z-form-group" style="margin-bottom:18px;">
+            <label class="z-form-label" style="font-size:12px;font-weight:700;">Settlement Account <span style="font-weight:400;font-size:11px;color:var(--muted);">(optional)</span></label>
+            <input type="text" id="edit-payment-settlement-account" class="z-input" value="${escHtml(cafe.settlementAccount || '')}" placeholder="•••• •••• •••• 1234" />
           </div>
 
           <div style="display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);padding-top:14px;">
-            <button class="btn btn-sm btn-ghost" data-close-modal type="button">Cancel</button>
-            <button class="btn btn-sm btn-primary" type="submit">Save Payment Settings</button>
+            <button class="z-btn z-btn-sm z-btn-ghost" data-close-modal type="button">Cancel</button>
+            <button class="z-btn z-btn-sm z-btn-primary" type="submit">Save Payment Settings</button>
           </div>
         </form>
       </div>
@@ -724,7 +724,7 @@ function renderUsersTab() {
   const users = adminState.users || [];
 
   return `
-    <div class="card" style="padding:24px;">
+    <div class="z-card" style="padding:24px;">
 
       <!-- Top Action Bar -->
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:gap:12px;">
@@ -733,23 +733,23 @@ function renderUsersTab() {
           <p style="font-size:13px;color:var(--muted);margin:0;">Identity lifecycle management, role governance, café scopes, and device binding controls.</p>
         </div>
         <div style="display:flex;gap:10px;">
-          <button class="btn btn-sm btn-ghost" id="admin-refresh-users-btn" type="button">↻ Refresh</button>
-          <button class="btn btn-sm btn-primary" id="admin-add-user-btn" type="button">+ Add New User</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" id="admin-refresh-users-btn" type="button">↻ Refresh</button>
+          <button class="z-btn z-btn-sm z-btn-primary" id="admin-add-user-btn" type="button">+ Add New User</button>
         </div>
       </div>
 
       <!-- Filters & Search Toolbar -->
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
         <div style="display:flex;gap:10px;flex-wrap:wrap;flex:1;">
-          <input type="text" id="admin-user-search" class="form-control form-control-sm" placeholder="Search by name, ID, email..." style="max-width:260px;" />
-          <select id="admin-user-filter-role" class="form-control form-control-sm" style="width:140px;">
+          <input type="text" id="admin-user-search" class="z-input z-input-sm" placeholder="Search by name, ID, email..." style="max-width:260px;" />
+          <select id="admin-user-filter-role" class="z-input z-input-sm" style="width:140px;">
             <option value="">All Roles</option>
             <option value="MASTER">Master</option>
             <option value="OWNER">Owner</option>
             <option value="CAFE_ADMIN">Cafe Admin</option>
             <option value="STAFF">Staff</option>
           </select>
-          <select id="admin-user-filter-status" class="form-control form-control-sm" style="width:140px;">
+          <select id="admin-user-filter-status" class="z-input z-input-sm" style="width:140px;">
             <option value="">All Statuses</option>
             <option value="ACTIVE">Active</option>
             <option value="INVITED">Pending Setup</option>
@@ -764,7 +764,7 @@ function renderUsersTab() {
 
       <!-- Users Directory Table -->
       <div class="table-wrap">
-        <table class="table" style="width:100%;font-size:12.5px;">
+        <table class="z-data-table" style="width:100%;font-size:12.5px;">
           <thead>
             <tr>
               <th>User ID</th>
@@ -788,16 +788,16 @@ function renderUsersTab() {
                 const authorityBadge =
                   u.role === "MASTER"
                     ? u.isPrimaryMaster
-                      ? `<span class="pill pill-mint" style="font-size:10px;font-weight:700;">PRIMARY</span>`
-                      : `<span class="pill pill-dark" style="font-size:10px;font-weight:700;">NORMAL</span>`
+                      ? `<span class="z-pill z-pill-mint" style="font-size:10px;font-weight:700;">PRIMARY</span>`
+                      : `<span class="z-pill z-pill-dark" style="font-size:10px;font-weight:700;">NORMAL</span>`
                     : "—";
 
                 const statusBadge =
                   u.accountStatus === "ACTIVE"
-                    ? `<span class="status success" style="font-size:10px;">ACTIVE</span>`
+                    ? `<span class="z-badge success" style="font-size:10px;">ACTIVE</span>`
                     : u.accountStatus === "SUSPENDED"
-                    ? `<span class="status warning" style="font-size:10px;">SUSPENDED</span>`
-                    : `<span class="status danger" style="font-size:10px;">DEACTIVATED</span>`;
+                    ? `<span class="z-badge warning" style="font-size:10px;">SUSPENDED</span>`
+                    : `<span class="z-badge danger" style="font-size:10px;">DEACTIVATED</span>`;
 
                 return `
                 <tr>
@@ -806,15 +806,15 @@ function renderUsersTab() {
                     <strong style="color:var(--ink);">${u.fullName || u.email}</strong>
                     <div style="font-size:11px;color:var(--muted);">${u.email}</div>
                   </td>
-                  <td><span class="badge" style="font-size:10.5px;font-weight:700;">${u.role}</span></td>
+                  <td><span class="z-badge" style="font-size:10.5px;font-weight:700;">${u.role}</span></td>
                   <td>${authorityBadge}</td>
                   <td style="color:var(--ink);">${(u.assignedCafeIds || []).join(", ") || "Global Portfolio"}</td>
                   <td>${statusBadge}</td>
                   <td style="text-align:right;">
                     <div style="display:inline-flex;gap:6px;">
-                      <button class="btn btn-xs btn-ghost" data-view-user="${u.userId}" type="button">Profile</button>
-                      <button class="btn btn-xs btn-ghost" data-user-impact="${u.userId}" type="button">Access</button>
-                      <button class="btn btn-xs btn-ghost" data-user-more="${u.userId}" type="button">Manage ▾</button>
+                      <button class="z-btn z-btn-xs z-btn-ghost" data-view-user="${u.userId}" type="button">Profile</button>
+                      <button class="z-btn z-btn-xs z-btn-ghost" data-user-impact="${u.userId}" type="button">Access</button>
+                      <button class="z-btn z-btn-xs z-btn-ghost" data-user-more="${u.userId}" type="button">Manage ▾</button>
                     </div>
                   </td>
                 </tr>
@@ -839,20 +839,20 @@ function renderGovernanceTab() {
     <div class="governance-section">
 
       <!-- Subnavigation Toolbar -->
-      <div class="card" style="padding:12px 18px;margin-bottom:16px;">
+      <div class="z-card" style="padding:12px 18px;margin-bottom:16px;">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
           <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--bronze-600);letter-spacing:0.06em;">
             Governance Sub-Panels:
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn btn-xs ${sub === "roles" ? "btn-primary" : "btn-ghost"}" data-gov-sub="roles" type="button">Access &amp; Roles</button>
-            <button class="btn btn-xs ${sub === "policies" ? "btn-primary" : "btn-ghost"}" data-gov-sub="policies" type="button">Governance Policies</button>
-            <button class="btn btn-xs ${sub === "matrix" ? "btn-primary" : "btn-ghost"}" data-gov-sub="matrix" type="button">Effective Access Matrix</button>
-            <button class="btn btn-xs ${sub === "devices" ? "btn-primary" : "btn-ghost"}" data-gov-sub="devices" type="button">Devices &amp; Sessions</button>
-            <button class="btn btn-xs ${sub === "services" ? "btn-primary" : "btn-ghost"}" data-gov-sub="services" type="button">Machine Identities</button>
-            <button class="btn btn-xs ${sub === "reviews" ? "btn-primary" : "btn-ghost"}" data-gov-sub="reviews" type="button">Access Reviews</button>
-            <button class="btn btn-xs ${sub === "requests" ? "btn-primary" : "btn-ghost"}" data-gov-sub="requests" type="button">Admin Requests</button>
-            <button class="btn btn-xs ${sub === "integrity" ? "btn-primary" : "btn-ghost"}" data-gov-sub="integrity" type="button">Control Status &amp; SoD</button>
+            <button class="z-btn z-btn-xs ${sub === "roles" ? "z-btn-primary" : "z-btn-ghost"}" data-gov-sub="roles" type="button">Access &amp; Roles</button>
+            <button class="z-btn z-btn-xs ${sub === "policies" ? "z-btn-primary" : "z-btn-ghost"}" data-gov-sub="policies" type="button">Governance Policies</button>
+            <button class="z-btn z-btn-xs ${sub === "matrix" ? "z-btn-primary" : "z-btn-ghost"}" data-gov-sub="matrix" type="button">Effective Access Matrix</button>
+            <button class="z-btn z-btn-xs ${sub === "devices" ? "z-btn-primary" : "z-btn-ghost"}" data-gov-sub="devices" type="button">Devices &amp; Sessions</button>
+            <button class="z-btn z-btn-xs ${sub === "services" ? "z-btn-primary" : "z-btn-ghost"}" data-gov-sub="services" type="button">Machine Identities</button>
+            <button class="z-btn z-btn-xs ${sub === "reviews" ? "z-btn-primary" : "z-btn-ghost"}" data-gov-sub="reviews" type="button">Access Reviews</button>
+            <button class="z-btn z-btn-xs ${sub === "requests" ? "z-btn-primary" : "z-btn-ghost"}" data-gov-sub="requests" type="button">Admin Requests</button>
+            <button class="z-btn z-btn-xs ${sub === "integrity" ? "z-btn-primary" : "z-btn-ghost"}" data-gov-sub="integrity" type="button">Control Status &amp; SoD</button>
           </div>
         </div>
       </div>
@@ -870,39 +870,39 @@ function renderGovSubpanel(sub) {
   switch (sub) {
     case "roles":
       return `
-        <div class="card" style="padding:24px;">
+        <div class="z-card" style="padding:24px;">
           <h2 style="font-size:17px;font-weight:700;margin:0 0 6px;color:var(--ink);">Application Role Governance</h2>
           <p style="font-size:12.5px;color:var(--muted);margin:0 0 16px;">The Zamorin Cafe ERP system enforces exactly 4 canonical RBAC roles.</p>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-            <div class="card" style="padding:16px;background:var(--surface-sunken);border:1px solid var(--line);">
+            <div class="z-card" style="padding:16px;background:var(--surface-sunken);border:1px solid var(--line);">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                 <strong style="font-size:14px;color:var(--ink);">MASTER</strong>
-                <span class="pill pill-mint">PRIMARY MASTER ONLY</span>
+                <span class="z-pill z-pill-mint">PRIMARY MASTER ONLY</span>
               </div>
               <p style="font-size:12px;color:var(--muted);margin:0;">Highest tier administrative role. Primary Master holds complete organisation control and universal enterprise governance authority.</p>
             </div>
 
-            <div class="card" style="padding:16px;background:var(--surface-sunken);border:1px solid var(--line);">
+            <div class="z-card" style="padding:16px;background:var(--surface-sunken);border:1px solid var(--line);">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                 <strong style="font-size:14px;color:var(--ink);">OWNER</strong>
-                <span class="pill pill-dark">STRATEGIC GOVERNANCE</span>
+                <span class="z-pill z-pill-dark">STRATEGIC GOVERNANCE</span>
               </div>
               <p style="font-size:12px;color:var(--muted);margin:0;">Read-oriented executive oversight across portfolio revenues, targets, and commercial performance without operational mutations.</p>
             </div>
 
-            <div class="card" style="padding:16px;background:var(--surface-sunken);border:1px solid var(--line);">
+            <div class="z-card" style="padding:16px;background:var(--surface-sunken);border:1px solid var(--line);">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                 <strong style="font-size:14px;color:var(--ink);">CAFE_ADMIN</strong>
-                <span class="pill pill-dark">DEVICE-BOUND OPERATIONAL</span>
+                <span class="z-pill z-pill-dark">DEVICE-BOUND OPERATIONAL</span>
               </div>
               <p style="font-size:12px;color:var(--muted);margin:0;">Single-café operational management. Requires trusted café-owned device for operational mutations; falls back to self-service on personal devices.</p>
             </div>
 
-            <div class="card" style="padding:16px;background:var(--surface-sunken);border:1px solid var(--line);">
+            <div class="z-card" style="padding:16px;background:var(--surface-sunken);border:1px solid var(--line);">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                 <strong style="font-size:14px;color:var(--ink);">STAFF</strong>
-                <span class="pill pill-dark">SELF-SERVICE ONLY</span>
+                <span class="z-pill z-pill-dark">SELF-SERVICE ONLY</span>
               </div>
               <p style="font-size:12px;color:var(--muted);margin:0;">Self-service portal for shift check-in, personal attendance calendar, and own payslip retrieval.</p>
             </div>
@@ -911,12 +911,12 @@ function renderGovSubpanel(sub) {
       `;
     case "matrix":
       return `
-        <div class="card" style="padding:24px;">
+        <div class="z-card" style="padding:24px;">
           <h2 style="font-size:17px;font-weight:700;margin:0 0 6px;color:var(--ink);">Effective Access Matrix</h2>
           <p style="font-size:12.5px;color:var(--muted);margin:0 0 16px;">Authoritative permission capabilities across all roles and authority tiers.</p>
 
           <div class="table-wrap">
-            <table class="table" style="width:100%;font-size:12px;">
+            <table class="z-data-table" style="width:100%;font-size:12px;">
               <thead>
                 <tr>
                   <th>Capability</th>
@@ -944,47 +944,47 @@ function renderGovSubpanel(sub) {
       `;
     case "policies":
       return `
-        <div class="card" style="padding:24px;">
+        <div class="z-card" style="padding:24px;">
           <h2 style="font-size:17px;font-weight:700;margin:0 0 6px;color:var(--ink);">Enforced Security &amp; Governance Policies</h2>
           <p style="font-size:12.5px;color:var(--muted);margin:0 0 16px;">Deterministic, server-enforced platform controls and authentication invariants.</p>
 
           <div style="display:flex;flex-direction:column;gap:12px;font-size:12.5px;">
-            <div class="card" style="padding:14px;background:var(--surface-sunken);border:1px solid var(--line);">
+            <div class="z-card" style="padding:14px;background:var(--surface-sunken);border:1px solid var(--line);">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <strong style="color:var(--ink);">Password Complexity &amp; Storage</strong>
-                <span class="pill pill-mint">ENFORCED</span>
+                <span class="z-pill z-pill-mint">ENFORCED</span>
               </div>
               <div style="color:var(--muted);">Minimum 8 characters, complexity validation enforced via adaptive bcrypt hashing. Reversible storage strictly prohibited.</div>
             </div>
 
-            <div class="card" style="padding:14px;background:var(--surface-sunken);border:1px solid var(--line);">
+            <div class="z-card" style="padding:14px;background:var(--surface-sunken);border:1px solid var(--line);">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <strong style="color:var(--ink);">Session Governance &amp; Versioning</strong>
-                <span class="pill pill-mint">ACTIVE</span>
+                <span class="z-pill z-pill-mint">ACTIVE</span>
               </div>
               <div style="color:var(--muted);">JWT sessionVersion and permissionsVersion incremented on role change, status update, or deactivation; invalidates stale browser sessions immediately.</div>
             </div>
 
-            <div class="card" style="padding:14px;background:var(--surface-sunken);border:1px solid var(--line);">
+            <div class="z-card" style="padding:14px;background:var(--surface-sunken);border:1px solid var(--line);">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <strong style="color:var(--ink);">Hardware Trust &amp; CAFE_ADMIN Binding</strong>
-                <span class="pill pill-mint">HARDWARE-BOUND</span>
+                <span class="z-pill z-pill-mint">HARDWARE-BOUND</span>
               </div>
               <div style="color:var(--muted);">CAFE_ADMIN operational mutations require registered café-bound POS hardware; personal devices restricted to self-service.</div>
             </div>
 
-            <div class="card" style="padding:14px;background:var(--surface-sunken);border:1px solid var(--line);">
+            <div class="z-card" style="padding:14px;background:var(--surface-sunken);border:1px solid var(--line);">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <strong style="color:var(--ink);">Data Retention &amp; ZURF Proof of Disposition</strong>
-                <span class="pill pill-mint">GOVERNED</span>
+                <span class="z-pill z-pill-mint">GOVERNED</span>
               </div>
               <div style="color:var(--muted);">Permanent purge requires formal disposition review; erases payload snapshots and issues immutable cryptographic ZURF certificates.</div>
             </div>
 
-            <div class="card" style="padding:14px;background:var(--surface-sunken);border:1px solid var(--line);">
+            <div class="z-card" style="padding:14px;background:var(--surface-sunken);border:1px solid var(--line);">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <strong style="color:var(--ink);">Multi-Factor Authentication (TOTP/MFA)</strong>
-                <span class="pill pill-dark">STANDARD CREDENTIALS</span>
+                <span class="z-pill z-pill-dark">STANDARD CREDENTIALS</span>
               </div>
               <div style="color:var(--muted);">Mandatory TOTP removed. Authentication relies on Organisation ID, Email, Password, and Trusted Device tokens.</div>
             </div>
@@ -994,17 +994,17 @@ function renderGovSubpanel(sub) {
     case "devices": {
       const devices = adminState.devices || [];
       return `
-        <div class="card" style="padding:24px;">
+        <div class="z-card" style="padding:24px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
             <div>
               <h2 style="font-size:17px;font-weight:700;margin:0 0 4px;color:var(--ink);">Café Device Registry &amp; Sessions</h2>
               <p style="font-size:12.5px;color:var(--muted);margin:0;">Hardware trust bindings, registered POS terminals, and active user sessions.</p>
             </div>
-            <button class="btn btn-sm btn-primary" id="admin-enrol-device-btn" type="button">+ Enrol Café Device</button>
+            <button class="z-btn z-btn-sm z-btn-primary" id="admin-enrol-device-btn" type="button">+ Enrol Café Device</button>
           </div>
 
           <div class="table-wrap">
-            <table class="table" style="width:100%;font-size:12.5px;">
+            <table class="z-data-table" style="width:100%;font-size:12.5px;">
               <thead>
                 <tr>
                   <th>Device ID</th>
@@ -1027,10 +1027,10 @@ function renderGovSubpanel(sub) {
                     <td style="font-family:var(--font-mono);font-weight:700;color:var(--bronze-600);">${escHtml(d.deviceId || d._id)}</td>
                     <td><strong>${escHtml(d.deviceName || d.label || 'POS Terminal')}</strong></td>
                     <td>${escHtml(d.cafeId || 'GLOBAL')}</td>
-                    <td><span class="pill ${d.trustState === 'TRUSTED' || d.status === 'ACTIVE' ? 'pill-mint' : 'pill-dark'}">${escHtml(d.trustState || d.status || 'UNKNOWN')}</span></td>
+                    <td><span class="z-pill ${d.trustState === 'TRUSTED' || d.status === 'ACTIVE' ? 'z-pill-mint' : 'z-pill-dark'}">${escHtml(d.trustState || d.status || 'UNKNOWN')}</span></td>
                     <td>${d.lastSeenAt ? new Date(d.lastSeenAt).toLocaleDateString('en-IN') : '—'}</td>
                     <td style="text-align:right;">
-                      <button class="btn btn-xs btn-ghost" data-queue-nav="cafe-ops-devices" type="button">Manage</button>
+                      <button class="z-btn z-btn-xs z-btn-ghost" data-queue-nav="cafe-ops-devices" type="button">Manage</button>
                     </td>
                   </tr>
                 `).join('')}
@@ -1043,12 +1043,12 @@ function renderGovSubpanel(sub) {
     case "services": {
       const services = adminState.serviceIdentities || [];
       return `
-        <div class="card" style="padding:24px;">
+        <div class="z-card" style="padding:24px;">
           <h2 style="font-size:17px;font-weight:700;margin:0 0 4px;color:var(--ink);">Machine Identities &amp; Service Integrations</h2>
           <p style="font-size:12.5px;color:var(--muted);margin:0 0 16px;">External system integrations, machine credentials, and programmatic access scopes.</p>
 
           <div class="table-wrap">
-            <table class="table" style="width:100%;font-size:12.5px;">
+            <table class="z-data-table" style="width:100%;font-size:12.5px;">
               <thead>
                 <tr>
                   <th>Service ID</th>
@@ -1070,9 +1070,9 @@ function renderGovSubpanel(sub) {
                   <tr>
                     <td style="font-family:var(--font-mono);font-weight:700;color:var(--bronze-600);">${escHtml(s.serviceId)}</td>
                     <td><strong>${escHtml(s.name)}</strong></td>
-                    <td><span class="pill pill-dark">${escHtml(s.serviceType || 'INTEGRATION')}</span></td>
+                    <td><span class="z-pill z-pill-dark">${escHtml(s.serviceType || 'INTEGRATION')}</span></td>
                     <td>${escHtml((s.scopes || []).join(', ') || 'READ_ONLY')}</td>
-                    <td><span class="pill ${s.status === 'ACTIVE' ? 'pill-mint' : 'pill-dark'}">${escHtml(s.status)}</span></td>
+                    <td><span class="z-pill ${s.status === 'ACTIVE' ? 'z-pill-mint' : 'z-pill-dark'}">${escHtml(s.status)}</span></td>
                     <td style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">${escHtml(s.fingerprint || '—')}</td>
                   </tr>
                 `).join('')}
@@ -1085,12 +1085,12 @@ function renderGovSubpanel(sub) {
     case "reviews": {
       const reviews = adminState.accessReviews || [];
       return `
-        <div class="card" style="padding:24px;">
+        <div class="z-card" style="padding:24px;">
           <h2 style="font-size:17px;font-weight:700;margin:0 0 4px;color:var(--ink);">Periodic Access Certifications &amp; Reviews</h2>
           <p style="font-size:12.5px;color:var(--muted);margin:0 0 16px;">Regular certification of privileged access, user café scopes, and role assignments.</p>
 
           <div class="table-wrap">
-            <table class="table" style="width:100%;font-size:12.5px;">
+            <table class="z-data-table" style="width:100%;font-size:12.5px;">
               <thead>
                 <tr>
                   <th>Review ID</th>
@@ -1112,9 +1112,9 @@ function renderGovSubpanel(sub) {
                   <tr>
                     <td style="font-family:var(--font-mono);font-weight:700;color:var(--bronze-600);">${escHtml(r.reviewId)}</td>
                     <td><strong>${escHtml(r.scope || 'ENTERPRISE')}</strong></td>
-                    <td><span class="pill pill-dark">${escHtml(r.targetRole || 'ALL')}</span></td>
+                    <td><span class="z-pill z-pill-dark">${escHtml(r.targetRole || 'ALL')}</span></td>
                     <td>${escHtml(r.initiatedByUserId || 'MASTER')}</td>
-                    <td><span class="pill ${r.status === 'COMPLETED' ? 'pill-mint' : 'pill-dark'}">${escHtml(r.status)}</span></td>
+                    <td><span class="z-pill ${r.status === 'COMPLETED' ? 'z-pill-mint' : 'z-pill-dark'}">${escHtml(r.status)}</span></td>
                     <td>${r.createdAt ? new Date(r.createdAt).toLocaleDateString('en-IN') : '—'}</td>
                   </tr>
                 `).join('')}
@@ -1128,13 +1128,13 @@ function renderGovSubpanel(sub) {
       const requests = adminState.adminRequests || [];
       const isPrimary = Boolean(state.user?.isPrimaryMaster);
       return `
-        <div class="card" style="padding:24px;">
+        <div class="z-card" style="padding:24px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
             <div>
               <h2 style="font-size:17px;font-weight:700;margin:0 0 4px;color:var(--ink);">Administrative Action Requests</h2>
               <p style="font-size:12.5px;color:var(--muted);margin:0;">Operational submissions for Primary-only governance operations.</p>
             </div>
-            <button class="btn btn-sm btn-primary" id="admin-new-request-btn" type="button">+ Submit Request</button>
+            <button class="z-btn z-btn-sm z-btn-primary" id="admin-new-request-btn" type="button">+ Submit Request</button>
           </div>
 
           <div id="admin-requests-list-mount">
@@ -1144,7 +1144,7 @@ function renderGovSubpanel(sub) {
               </div>
             ` : `
               <div class="table-wrap">
-                <table class="table" style="width:100%;font-size:12.5px;">
+                <table class="z-data-table" style="width:100%;font-size:12.5px;">
                   <thead>
                     <tr>
                       <th>Request ID</th>
@@ -1159,22 +1159,22 @@ function renderGovSubpanel(sub) {
                     ${requests.map((r) => `
                       <tr>
                         <td style="font-family:var(--font-mono);font-weight:700;color:var(--bronze-600);">${escHtml(r.requestId)}</td>
-                        <td><span class="pill pill-dark">${escHtml(r.requestType)}</span></td>
+                        <td><span class="z-pill z-pill-dark">${escHtml(r.requestType)}</span></td>
                         <td>
                           <strong style="color:var(--ink);">${escHtml(r.title)}</strong>
                           <div style="font-size:11px;color:var(--muted);">${escHtml(r.reason || '')}</div>
                         </td>
                         <td>${escHtml(r.requestedByUserId || 'Operator')}</td>
                         <td>
-                          <span class="pill ${r.status === 'APPROVED' ? 'pill-mint' : r.status === 'REJECTED' ? 'pill-coral' : 'pill-amber'}">
+                          <span class="z-pill ${r.status === 'APPROVED' ? 'z-pill-mint' : r.status === 'REJECTED' ? 'z-pill-coral' : 'z-pill-amber'}">
                             ${escHtml(r.status)}
                           </span>
                         </td>
                         <td style="text-align:right;">
                           ${isPrimary && r.status === 'SUBMITTED' ? `
                             <div style="display:inline-flex;gap:6px;">
-                              <button class="btn btn-xs btn-primary" data-decide-request="${escHtml(r.requestId)}" data-decision="APPROVED" type="button">Approve</button>
-                              <button class="btn btn-xs btn-ghost" data-decide-request="${escHtml(r.requestId)}" data-decision="REJECTED" type="button" style="color:var(--danger, #e53e3e);">Reject</button>
+                              <button class="z-btn z-btn-xs z-btn-primary" data-decide-request="${escHtml(r.requestId)}" data-decision="APPROVED" type="button">Approve</button>
+                              <button class="z-btn z-btn-xs z-btn-ghost" data-decide-request="${escHtml(r.requestId)}" data-decision="REJECTED" type="button" style="color:var(--danger, #e53e3e);">Reject</button>
                             </div>
                           ` : `
                             <span style="font-size:11px;color:var(--muted);">${escHtml(r.status)}</span>
@@ -1195,20 +1195,20 @@ function renderGovSubpanel(sub) {
       const passedCount = controls.filter((c) => c.status === 'PASS').length;
       const warningCount = controls.filter((c) => c.status === 'WARNING' || c.status === 'CRITICAL').length;
       return `
-        <div class="card" style="padding:24px;">
+        <div class="z-card" style="padding:24px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
             <div>
               <h2 style="font-size:17px;font-weight:700;margin:0 0 4px;color:var(--ink);">Control Status &amp; Segregation of Duties (SoD)</h2>
               <p style="font-size:12.5px;color:var(--muted);margin:0;">Deterministic platform governance controls and real-time compliance invariants.</p>
             </div>
             <div style="display:flex;gap:8px;">
-              <span class="pill pill-mint">${passedCount} Passing</span>
-              ${warningCount > 0 ? `<span class="pill pill-coral">${warningCount} Attention</span>` : ''}
+              <span class="z-pill z-pill-mint">${passedCount} Passing</span>
+              ${warningCount > 0 ? `<span class="z-pill z-pill-coral">${warningCount} Attention</span>` : ''}
             </div>
           </div>
 
           <div class="table-wrap">
-            <table class="table" style="width:100%;font-size:12.5px;">
+            <table class="z-data-table" style="width:100%;font-size:12.5px;">
               <thead>
                 <tr>
                   <th>Control ID</th>
@@ -1229,7 +1229,7 @@ function renderGovSubpanel(sub) {
                     <td style="font-family:var(--font-mono);font-weight:700;color:var(--bronze-600);">${escHtml(c.id)}</td>
                     <td><strong>${escHtml(c.label)}</strong></td>
                     <td>
-                      <span class="pill ${c.status === 'PASS' ? 'pill-mint' : 'pill-coral'}">
+                      <span class="z-pill ${c.status === 'PASS' ? 'z-pill-mint' : 'z-pill-coral'}">
                         ${escHtml(c.status)}
                       </span>
                     </td>
@@ -1244,10 +1244,10 @@ function renderGovSubpanel(sub) {
     }
     default:
       return `
-        <div class="card" style="padding:24px;">
+        <div class="z-card" style="padding:24px;">
           <h2 style="font-size:17px;font-weight:700;margin:0 0 6px;color:var(--ink);">Governance Integrity &amp; Policies</h2>
           <p style="font-size:12.5px;color:var(--muted);margin:0 0 16px;">Deterministic policy rules and continuous compliance status.</p>
-          <div class="pill pill-mint">Single Primary Master Invariant Verified</div>
+          <div class="z-pill z-pill-mint">Single Primary Master Invariant Verified</div>
         </div>
       `;
   }
@@ -1263,17 +1263,17 @@ function renderConfigurationTab() {
     <div class="configuration-section">
 
       <!-- Subnavigation Toolbar -->
-      <div class="card" style="padding:12px 18px;margin-bottom:16px;">
+      <div class="z-card" style="padding:12px 18px;margin-bottom:16px;">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
           <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--bronze-600);letter-spacing:0.06em;">
             Configuration Modules:
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn btn-xs ${sub === "profile" ? "btn-primary" : "btn-ghost"}" data-cfg-sub="profile" type="button">Org Profile &amp; Branding</button>
-            <button class="btn btn-xs ${sub === "tax" ? "btn-primary" : "btn-ghost"}" data-cfg-sub="tax" type="button">Legal &amp; Tax Registrations</button>
-            <button class="btn btn-xs ${sub === "custom_fields" ? "btn-primary" : "btn-ghost"}" data-cfg-sub="custom_fields" type="button">Custom Fields Schema</button>
-            <button class="btn btn-xs ${sub === "templates" ? "btn-primary" : "btn-ghost"}" data-cfg-sub="templates" type="button">Café Templates</button>
-            <button class="btn btn-xs ${sub === "history" ? "btn-primary" : "btn-ghost"}" data-cfg-sub="history" type="button">Configuration History</button>
+            <button class="z-btn z-btn-xs ${sub === "profile" ? "z-btn-primary" : "z-btn-ghost"}" data-cfg-sub="profile" type="button">Org Profile &amp; Branding</button>
+            <button class="z-btn z-btn-xs ${sub === "tax" ? "z-btn-primary" : "z-btn-ghost"}" data-cfg-sub="tax" type="button">Legal &amp; Tax Registrations</button>
+            <button class="z-btn z-btn-xs ${sub === "custom_fields" ? "z-btn-primary" : "z-btn-ghost"}" data-cfg-sub="custom_fields" type="button">Custom Fields Schema</button>
+            <button class="z-btn z-btn-xs ${sub === "templates" ? "z-btn-primary" : "z-btn-ghost"}" data-cfg-sub="templates" type="button">Café Templates</button>
+            <button class="z-btn z-btn-xs ${sub === "history" ? "z-btn-primary" : "z-btn-ghost"}" data-cfg-sub="history" type="button">Configuration History</button>
           </div>
         </div>
       </div>
@@ -1293,29 +1293,29 @@ function renderConfigSubpanel(sub) {
   switch (sub) {
     case "profile":
       return `
-        <div class="card" style="padding:24px;">
+        <div class="z-card" style="padding:24px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
             <div>
               <h2 style="font-size:17px;font-weight:700;margin:0 0 4px;color:var(--ink);">Organisation Identity Master</h2>
               <p style="font-size:12.5px;color:var(--muted);margin:0;">Legal company credentials, statutory registrations, logo, export branding, GSTIN, FSSAI and banking details. Versioned and audit-locked.</p>
             </div>
-            <button class="btn btn-sm btn-primary" id="admin-go-org-identity-btn" type="button">Open Identity Master →</button>
+            <button class="z-btn z-btn-sm z-btn-primary" id="admin-go-org-identity-btn" type="button">Open Identity Master →</button>
           </div>
           <div class="notice-banner notice-info" style="margin:0 0 12px 0;">
             <span>This is a <strong>restricted record</strong>. Only Primary Master and Owner can unlock and modify. All changes are permanently versioned and audit-logged.</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
-            <div class="card" style="padding:14px;background:var(--surface);">
+            <div class="z-card" style="padding:14px;background:var(--surface);">
               <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:4px;">Legal Name</div>
               <div style="font-size:14px;font-weight:600;color:var(--text-primary);">Zamorin Estate Pvt. Ltd.</div>
             </div>
-            <div class="card" style="padding:14px;background:var(--surface);">
+            <div class="z-card" style="padding:14px;background:var(--surface);">
               <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:4px;">Brand Name</div>
               <div style="font-size:14px;font-weight:600;color:var(--text-primary);">Zamorin Café</div>
             </div>
-            <div class="card" style="padding:14px;background:var(--surface);">
+            <div class="z-card" style="padding:14px;background:var(--surface);">
               <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:4px;">Status</div>
-              <div><span class="badge-tag badge-success">CURRENT · v1</span></div>
+              <div><span class="z-badge z-badge-success">CURRENT · v1</span></div>
             </div>
           </div>
         </div>
@@ -1347,11 +1347,11 @@ function renderConfigSubpanel(sub) {
                   </td>
                   <td style="font-family:var(--font-mono);color:var(--bronze-600);">${escHtml(f.key)}</td>
                   <td>${escHtml(typeLabels[f.fieldType] || f.fieldType || "—")}</td>
-                  <td>${f.isRequired ? '<span class="badge-tag badge-warning">Required</span>' : '<span class="badge-tag">Optional</span>'}</td>
+                  <td>${f.isRequired ? '<span class="z-badge z-badge-warning">Required</span>' : '<span class="z-badge">Optional</span>'}</td>
                   <td>${escHtml(options)}</td>
                   <td>${Number.isFinite(f.displayOrder) ? f.displayOrder : 0}</td>
                   <td style="text-align:right;">
-                    ${canWrite ? `<button class="btn btn-xs btn-ghost" data-archive-custom-field="${escHtml(f.key)}" type="button">Archive</button>` : `<span style="color:var(--muted);font-size:11px;">Read-only</span>`}
+                    ${canWrite ? `<button class="z-btn z-btn-xs z-btn-ghost" data-archive-custom-field="${escHtml(f.key)}" type="button">Archive</button>` : `<span style="color:var(--muted);font-size:11px;">Read-only</span>`}
                   </td>
                 </tr>`;
             })
@@ -1359,17 +1359,17 @@ function renderConfigSubpanel(sub) {
         : `<tr><td colspan="7" style="padding:20px;text-align:center;color:var(--muted);">No custom field definitions yet. Create one to extend User records.</td></tr>`;
 
       return `
-        <div class="card" style="padding:24px;">
+        <div class="z-card" style="padding:24px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px;flex-wrap:wrap;">
             <div>
               <h2 style="font-size:17px;font-weight:700;margin:0 0 4px;color:var(--ink);">Custom Metadata Schema Registry</h2>
               <p style="font-size:12.5px;color:var(--muted);margin:0;">Organisation-scoped custom attributes available on User records. Up to 50 active keys per organisation.</p>
             </div>
-            <button class="btn btn-sm btn-primary" id="admin-create-custom-field-btn" type="button" ${canWrite ? "" : "disabled title=\"Only the Primary Master can define custom fields\""}>+ Create Custom Field</button>
+            <button class="z-btn z-btn-sm z-btn-primary" id="admin-create-custom-field-btn" type="button" ${canWrite ? "" : "disabled title=\"Only the Primary Master can define custom fields\""}>+ Create Custom Field</button>
           </div>
 
           <div class="table-wrap">
-            <table class="table" style="width:100%;font-size:12.5px;">
+            <table class="z-data-table" style="width:100%;font-size:12.5px;">
               <thead>
                 <tr>
                   <th>Field Label</th>
@@ -1389,7 +1389,7 @@ function renderConfigSubpanel(sub) {
     }
     default:
       return `
-        <div class="card" style="padding:24px;">
+        <div class="z-card" style="padding:24px;">
           <h2 style="font-size:17px;font-weight:700;margin:0 0 6px;color:var(--ink);">Configuration Registry</h2>
           <p style="font-size:12.5px;color:var(--muted);margin:0;">Standard templates and change history.</p>
         </div>
@@ -1403,7 +1403,7 @@ function renderAuditTab() {
   const isPrimary = Boolean(state.user?.isPrimaryMaster);
 
   return `
-    <div class="card" style="padding:24px;">
+    <div class="z-card" style="padding:24px;">
 
       <!-- Top Action Bar -->
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:12px;">
@@ -1412,8 +1412,8 @@ function renderAuditTab() {
           <p style="font-size:13px;color:var(--muted);margin:0;">Append-only security log recording administrative mutations, logins, and permission lifecycle events.</p>
         </div>
         <div style="display:flex;gap:10px;">
-          <button class="btn btn-sm btn-ghost" id="admin-export-audit-btn" type="button">📥 Export Log</button>
-          <button class="btn btn-sm btn-ghost" id="admin-refresh-audit-btn" type="button">↻ Refresh</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" id="admin-export-audit-btn" type="button">📥 Export Log</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" id="admin-refresh-audit-btn" type="button">↻ Refresh</button>
         </div>
       </div>
 
@@ -1450,15 +1450,15 @@ function renderAuditTab() {
       <!-- Filters & Search Toolbar -->
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
         <div style="display:flex;gap:10px;flex-wrap:wrap;flex:1;">
-          <input type="text" id="admin-audit-search" class="form-control form-control-sm" placeholder="Search actor, target, event ID..." style="max-width:260px;" />
-          <select id="admin-audit-filter-module" class="form-control form-control-sm" style="width:140px;">
+          <input type="text" id="admin-audit-search" class="z-input z-input-sm" placeholder="Search actor, target, event ID..." style="max-width:260px;" />
+          <select id="admin-audit-filter-module" class="z-input z-input-sm" style="width:140px;">
             <option value="">All Modules</option>
             <option value="AUTH">Authentication</option>
             <option value="USER_ADMIN">User Admin</option>
             <option value="CAFE">Café Lifecycle</option>
             <option value="SECURITY">Security Policy</option>
           </select>
-          <select id="admin-audit-filter-result" class="form-control form-control-sm" style="width:130px;">
+          <select id="admin-audit-filter-result" class="z-input z-input-sm" style="width:130px;">
             <option value="">All Results</option>
             <option value="SUCCESS">Success</option>
             <option value="FAILURE">Failure</option>
@@ -1469,7 +1469,7 @@ function renderAuditTab() {
 
       <!-- Audit Log Table -->
       <div class="table-wrap">
-        <table class="table" style="width:100%;font-size:12px;">
+        <table class="z-data-table" style="width:100%;font-size:12px;">
           <thead>
             <tr>
               <th>Timestamp (IST)</th>
@@ -1579,8 +1579,8 @@ function wireActiveTab(root) {
         wireActiveTab(root);
       }
       root.querySelectorAll("[data-gov-sub]").forEach((b) => {
-        b.classList.toggle("btn-primary", b.dataset.govSub === adminState.governanceSubTab);
-        b.classList.toggle("btn-ghost", b.dataset.govSub !== adminState.governanceSubTab);
+        b.classList.toggle("z-btn-primary", b.dataset.govSub === adminState.governanceSubTab);
+        b.classList.toggle("z-btn-ghost", b.dataset.govSub !== adminState.governanceSubTab);
       });
     });
   });
@@ -1595,8 +1595,8 @@ function wireActiveTab(root) {
         wireActiveTab(root);
       }
       root.querySelectorAll("[data-cfg-sub]").forEach((b) => {
-        b.classList.toggle("btn-primary", b.dataset.cfgSub === adminState.configSubTab);
-        b.classList.toggle("btn-ghost", b.dataset.cfgSub !== adminState.configSubTab);
+        b.classList.toggle("z-btn-primary", b.dataset.cfgSub === adminState.configSubTab);
+        b.classList.toggle("z-btn-ghost", b.dataset.cfgSub !== adminState.configSubTab);
       });
     });
   });
@@ -1781,17 +1781,17 @@ async function openCafeViewModal(root, cafeId) {
 
   mount.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card card" style="width:680px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
+      <div class="modal-card z-card" style="width:680px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px;">
           <div>
-            <span class="badge" style="font-family:var(--font-mono);font-size:11px;">${escHtml(cafe.cafeId)}</span>
+            <span class="z-badge" style="font-family:var(--font-mono);font-size:11px;">${escHtml(cafe.cafeId)}</span>
             <h3 style="margin:4px 0 0;font-size:18px;font-weight:700;color:var(--ink);">${escHtml(cafe.name)}</h3>
           </div>
-          <button class="btn btn-xs btn-ghost" data-close-modal type="button">✕</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" data-close-modal type="button">✕</button>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:13px;margin-bottom:16px;">
           <div><strong style="color:var(--muted);font-size:11px;display:block;">DISPLAY NAME</strong>${escHtml(cafe.displayName || cafe.name)}</div>
-          <div><strong style="color:var(--muted);font-size:11px;display:block;">STATUS</strong><span class="status ${cafe.status === 'ACTIVE' ? 'success' : 'warning'}">${escHtml(cafe.status)}</span></div>
+          <div><strong style="color:var(--muted);font-size:11px;display:block;">STATUS</strong><span class="z-badge ${cafe.status === 'ACTIVE' ? 'success' : 'warning'}">${escHtml(cafe.status)}</span></div>
           <div><strong style="color:var(--muted);font-size:11px;display:block;">CITY</strong>${escHtml(cafe.city || '—')}</div>
           <div><strong style="color:var(--muted);font-size:11px;display:block;">CAFE TYPE</strong>${escHtml(cafe.cafeType || 'STANDARD_CAFE')}</div>
           <div><strong style="color:var(--muted);font-size:11px;display:block;">MANAGER</strong>${escHtml(cafe.managerName || 'Unassigned')}</div>
@@ -1799,9 +1799,9 @@ async function openCafeViewModal(root, cafeId) {
           <div style="grid-column:1 / -1;"><strong style="color:var(--muted);font-size:11px;display:block;">ADDRESS</strong>${escHtml(cafe.address || '—')}</div>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);padding-top:14px;">
-          <button class="btn btn-sm btn-ghost" data-close-modal type="button">Close</button>
-          <button class="btn btn-sm btn-secondary" id="modal-edit-cafe-btn" type="button">Edit Café</button>
-          <button class="btn btn-sm btn-primary" id="modal-access-cafe-btn" type="button">Manage Access</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" data-close-modal type="button">Close</button>
+          <button class="z-btn z-btn-sm z-btn-secondary" id="modal-edit-cafe-btn" type="button">Edit Café</button>
+          <button class="z-btn z-btn-sm z-btn-primary" id="modal-access-cafe-btn" type="button">Manage Access</button>
         </div>
       </div>
     </div>
@@ -1833,57 +1833,57 @@ async function openCafeEditModal(root, cafeId) {
 
   mount.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card card" style="width:720px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
+      <div class="modal-card z-card" style="width:720px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px;">
           <div>
             <h3 style="margin:0;font-size:18px;font-weight:700;color:var(--ink);">Edit Café: ${escHtml(cafe.name)}</h3>
             <p style="margin:4px 0 0;font-size:12px;color:var(--muted);">${escHtml(cafe.cafeId)} · Update operational configuration.</p>
           </div>
-          <button class="btn btn-xs btn-ghost" data-close-modal type="button">✕</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" data-close-modal type="button">✕</button>
         </div>
         <form id="edit-cafe-form">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
-            <div class="form-group">
-              <label class="form-label" style="font-size:12px;font-weight:700;">Café Name*</label>
-              <input type="text" id="edit-cafe-name" class="form-control" value="${escHtml(cafe.name || '')}" required />
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">Café Name*</label>
+              <input type="text" id="edit-cafe-name" class="z-input" value="${escHtml(cafe.name || '')}" required />
             </div>
-            <div class="form-group">
-              <label class="form-label" style="font-size:12px;font-weight:700;">Display Name</label>
-              <input type="text" id="edit-cafe-display" class="form-control" value="${escHtml(cafe.displayName || '')}" />
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">Display Name</label>
+              <input type="text" id="edit-cafe-display" class="z-input" value="${escHtml(cafe.displayName || '')}" />
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
-            <div class="form-group">
-              <label class="form-label" style="font-size:12px;font-weight:700;">Operational Status</label>
-              <select id="edit-cafe-status" class="form-control">
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">Operational Status</label>
+              <select id="edit-cafe-status" class="z-input">
                 <option value="ACTIVE" ${cafe.status === 'ACTIVE' ? 'selected' : ''}>ACTIVE</option>
                 <option value="SETUP" ${cafe.status === 'SETUP' ? 'selected' : ''}>SETUP</option>
                 <option value="TEMPORARILY_CLOSED" ${cafe.status === 'TEMPORARILY_CLOSED' ? 'selected' : ''}>TEMPORARILY_CLOSED</option>
                 <option value="DEACTIVATED" ${cafe.status === 'DEACTIVATED' ? 'selected' : ''}>DEACTIVATED</option>
               </select>
             </div>
-            <div class="form-group">
-              <label class="form-label" style="font-size:12px;font-weight:700;">City</label>
-              <input type="text" id="edit-cafe-city" class="form-control" value="${escHtml(cafe.city || '')}" />
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">City</label>
+              <input type="text" id="edit-cafe-city" class="z-input" value="${escHtml(cafe.city || '')}" />
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
-            <div class="form-group">
-              <label class="form-label" style="font-size:12px;font-weight:700;">Manager Name</label>
-              <input type="text" id="edit-cafe-manager" class="form-control" value="${escHtml(cafe.managerName || '')}" />
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">Manager Name</label>
+              <input type="text" id="edit-cafe-manager" class="z-input" value="${escHtml(cafe.managerName || '')}" />
             </div>
-            <div class="form-group">
-              <label class="form-label" style="font-size:12px;font-weight:700;">Phone</label>
-              <input type="text" id="edit-cafe-phone" class="form-control" value="${escHtml(cafe.phone || '')}" />
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">Phone</label>
+              <input type="text" id="edit-cafe-phone" class="z-input" value="${escHtml(cafe.phone || '')}" />
             </div>
           </div>
-          <div class="form-group" style="margin-bottom:18px;">
-            <label class="form-label" style="font-size:12px;font-weight:700;">Address</label>
-            <input type="text" id="edit-cafe-address" class="form-control" value="${escHtml(cafe.address || '')}" />
+          <div class="z-form-group" style="margin-bottom:18px;">
+            <label class="z-form-label" style="font-size:12px;font-weight:700;">Address</label>
+            <input type="text" id="edit-cafe-address" class="z-input" value="${escHtml(cafe.address || '')}" />
           </div>
           <div style="display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);padding-top:14px;">
-            <button class="btn btn-sm btn-ghost" data-close-modal type="button">Cancel</button>
-            <button class="btn btn-sm btn-primary" type="submit">Save Changes</button>
+            <button class="z-btn z-btn-sm z-btn-ghost" data-close-modal type="button">Cancel</button>
+            <button class="z-btn z-btn-sm z-btn-primary" type="submit">Save Changes</button>
           </div>
         </form>
       </div>
@@ -1921,27 +1921,27 @@ function openCafeActionsMenu(root, cafeId) {
 
   mount.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card card" style="width:480px;max-width:95vw;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
+      <div class="modal-card z-card" style="width:480px;max-width:95vw;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px;">
           <h3 style="margin:0;font-size:16px;font-weight:700;color:var(--ink);">Actions: ${escHtml(name)} (${escHtml(cafeId)})</h3>
-          <button class="btn btn-xs btn-ghost" data-close-modal type="button">✕</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" data-close-modal type="button">✕</button>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <button class="btn btn-sm btn-ghost" id="action-view-cafe" style="justify-content:flex-start;text-align:left;padding:10px;" type="button">
+          <button class="z-btn z-btn-sm z-btn-ghost" id="action-view-cafe" style="justify-content:flex-start;text-align:left;padding:10px;" type="button">
             🏛️ <strong>View Café Topology & Details</strong>
           </button>
-          <button class="btn btn-sm btn-ghost" id="action-edit-cafe" style="justify-content:flex-start;text-align:left;padding:10px;" type="button">
+          <button class="z-btn z-btn-sm z-btn-ghost" id="action-edit-cafe" style="justify-content:flex-start;text-align:left;padding:10px;" type="button">
             ✏️ <strong>Edit Café Configuration</strong>
           </button>
-          <button class="btn btn-sm btn-ghost" id="action-access-cafe" style="justify-content:flex-start;text-align:left;padding:10px;" type="button">
+          <button class="z-btn z-btn-sm z-btn-ghost" id="action-access-cafe" style="justify-content:flex-start;text-align:left;padding:10px;" type="button">
             👥 <strong>Staff & Access Management</strong>
           </button>
-          <button class="btn btn-sm btn-ghost" id="action-devices-cafe" style="justify-content:flex-start;text-align:left;padding:10px;" type="button">
+          <button class="z-btn z-btn-sm z-btn-ghost" id="action-devices-cafe" style="justify-content:flex-start;text-align:left;padding:10px;" type="button">
             📱 <strong>Trusted Devices for Location</strong>
           </button>
         </div>
         <div style="display:flex;justify-content:flex-end;margin-top:16px;border-top:1px solid var(--line);padding-top:12px;">
-          <button class="btn btn-sm btn-ghost" data-close-modal type="button">Close</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" data-close-modal type="button">Close</button>
         </div>
       </div>
     </div>
@@ -1981,26 +1981,26 @@ async function openUserViewModal(root, userId) {
 
   mount.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card card" style="width:680px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
+      <div class="modal-card z-card" style="width:680px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px;">
           <div>
-            <span class="badge" style="font-family:var(--font-mono);font-size:11px;">${escHtml(user.userId)}</span>
+            <span class="z-badge" style="font-family:var(--font-mono);font-size:11px;">${escHtml(user.userId)}</span>
             <h3 style="margin:4px 0 0;font-size:18px;font-weight:700;color:var(--ink);">${escHtml(user.fullName || user.name || user.email)}</h3>
           </div>
-          <button class="btn btn-xs btn-ghost" data-close-modal type="button">✕</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" data-close-modal type="button">✕</button>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:13px;margin-bottom:16px;">
           <div><strong style="color:var(--muted);font-size:11px;display:block;">EMAIL</strong>${escHtml(user.email)}</div>
-          <div><strong style="color:var(--muted);font-size:11px;display:block;">ROLE</strong><span class="badge" style="font-weight:700;">${escHtml(user.role)}</span> ${user.isPrimaryMaster ? '<span class="pill pill-mint">PRIMARY</span>' : ''}</div>
-          <div><strong style="color:var(--muted);font-size:11px;display:block;">ACCOUNT STATUS</strong><span class="status ${user.accountStatus === 'ACTIVE' ? 'success' : 'danger'}">${escHtml(user.accountStatus)}</span></div>
+          <div><strong style="color:var(--muted);font-size:11px;display:block;">ROLE</strong><span class="z-badge" style="font-weight:700;">${escHtml(user.role)}</span> ${user.isPrimaryMaster ? '<span class="z-pill z-pill-mint">PRIMARY</span>' : ''}</div>
+          <div><strong style="color:var(--muted);font-size:11px;display:block;">ACCOUNT STATUS</strong><span class="z-badge ${user.accountStatus === 'ACTIVE' ? 'success' : 'danger'}">${escHtml(user.accountStatus)}</span></div>
           <div><strong style="color:var(--muted);font-size:11px;display:block;">ASSIGNED CAFES</strong>${escHtml((user.assignedCafeIds || []).join(', ') || 'All Locations (Global)')}</div>
           <div><strong style="color:var(--muted);font-size:11px;display:block;">SESSION VERSION</strong>v${user.sessionVersion || 1}</div>
           <div><strong style="color:var(--muted);font-size:11px;display:block;">LAST LOGIN</strong>${user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString() : 'Never'}</div>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);padding-top:14px;">
-          <button class="btn btn-sm btn-ghost" data-close-modal type="button">Close</button>
-          <button class="btn btn-sm btn-secondary" id="modal-role-impact-btn" type="button">Role & Impact</button>
-          <button class="btn btn-sm btn-primary" id="modal-user-manage-btn" type="button">Governance Actions</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" data-close-modal type="button">Close</button>
+          <button class="z-btn z-btn-sm z-btn-secondary" id="modal-role-impact-btn" type="button">Role & Impact</button>
+          <button class="z-btn z-btn-sm z-btn-primary" id="modal-user-manage-btn" type="button">Governance Actions</button>
         </div>
       </div>
     </div>
@@ -2023,23 +2023,23 @@ async function openUserRoleImpactModal(root, userId) {
 
   mount.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card card" style="width:720px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
+      <div class="modal-card z-card" style="width:720px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px;">
           <div>
             <h3 style="margin:0;font-size:18px;font-weight:700;color:var(--ink);">Role Impact Analysis: ${escHtml(user.fullName || user.userId)}</h3>
             <p style="margin:4px 0 0;font-size:12px;color:var(--muted);">Simulate security blast radius, permission deltas, and active session revocation.</p>
           </div>
-          <button class="btn btn-xs btn-ghost" data-close-modal type="button">✕</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" data-close-modal type="button">✕</button>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
-          <div class="card" style="padding:14px;background:var(--surface-sunken);border:1px solid var(--line);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);border:1px solid var(--line);">
             <strong style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">CURRENT ROLE</strong>
-            <span class="badge" style="font-size:13px;font-weight:800;">${escHtml(user.role)}</span>
+            <span class="z-badge" style="font-size:13px;font-weight:800;">${escHtml(user.role)}</span>
             <div style="font-size:11.5px;color:var(--muted);margin-top:6px;">Status: ${escHtml(user.accountStatus || 'ACTIVE')}</div>
           </div>
-          <div class="card" style="padding:14px;background:var(--surface-sunken);border:1px solid var(--line);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);border:1px solid var(--line);">
             <strong style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">SIMULATE NEW ROLE</strong>
-            <select id="sim-proposed-role" class="form-control form-control-sm">
+            <select id="sim-proposed-role" class="z-input z-input-sm">
               <option value="MASTER" ${user.role !== 'MASTER' ? 'selected' : ''}>MASTER</option>
               <option value="OWNER" ${user.role === 'MASTER' ? 'selected' : ''}>OWNER</option>
               <option value="CAFE_ADMIN">CAFE_ADMIN</option>
@@ -2051,8 +2051,8 @@ async function openUserRoleImpactModal(root, userId) {
           <p style="margin:0;color:var(--muted);">Click "Calculate Impact Preview" below to evaluate authority changes and required approvals.</p>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;">
-          <button class="btn btn-sm btn-ghost" data-close-modal type="button">Close</button>
-          <button class="btn btn-sm btn-primary" id="btn-calc-role-impact" type="button">Calculate Impact Preview</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" data-close-modal type="button">Close</button>
+          <button class="z-btn z-btn-sm z-btn-primary" id="btn-calc-role-impact" type="button">Calculate Impact Preview</button>
         </div>
       </div>
     </div>
@@ -2073,7 +2073,7 @@ async function openUserRoleImpactModal(root, userId) {
         <div style="display:flex;flex-direction:column;gap:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <strong>Authority Transition:</strong>
-            <span class="status ${data.authorityTransition === 'PROMOTION' ? 'warning' : 'info'}">${escHtml(data.authorityTransition || 'TRANSITION')}</span>
+            <span class="z-badge ${data.authorityTransition === 'PROMOTION' ? 'warning' : 'info'}">${escHtml(data.authorityTransition || 'TRANSITION')}</span>
           </div>
           <div><strong>Active Sessions to Revoke:</strong> ${data.activeSessionCount ?? 'All existing sessions'}</div>
           <div><strong>Requires Primary Master:</strong> ${data.requiresPrimaryMaster ? 'YES (Strict Governance Gate)' : 'NO'}</div>
@@ -2099,34 +2099,34 @@ function openUserMoreActionsModal(root, userId) {
 
   mount.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card card" style="width:480px;max-width:95vw;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
+      <div class="modal-card z-card" style="width:480px;max-width:95vw;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px;">
           <h3 style="margin:0;font-size:16px;font-weight:700;color:var(--ink);">Manage User: ${escHtml(name)}</h3>
-          <button class="btn btn-xs btn-ghost" data-close-modal type="button">✕</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" data-close-modal type="button">✕</button>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <button class="btn btn-sm btn-ghost" id="action-view-user" style="justify-content:flex-start;text-align:left;padding:10px;" type="button">
+          <button class="z-btn z-btn-sm z-btn-ghost" id="action-view-user" style="justify-content:flex-start;text-align:left;padding:10px;" type="button">
             👤 <strong>View Profile & Session State</strong>
           </button>
-          <button class="btn btn-sm btn-ghost" id="action-impact-user" style="justify-content:flex-start;text-align:left;padding:10px;" type="button">
+          <button class="z-btn z-btn-sm z-btn-ghost" id="action-impact-user" style="justify-content:flex-start;text-align:left;padding:10px;" type="button">
             🛡️ <strong>Role Impact & Reassignment</strong>
           </button>
           ${isPrimaryMaster ? `
-            <button class="btn btn-sm btn-ghost" id="action-custom-fields-user" style="justify-content:flex-start;text-align:left;padding:10px;" type="button">
+            <button class="z-btn z-btn-sm z-btn-ghost" id="action-custom-fields-user" style="justify-content:flex-start;text-align:left;padding:10px;" type="button">
               🏷️ <strong>Custom Fields (Metadata)</strong>
             </button>
           ` : ''}
-          <button class="btn btn-sm btn-ghost" id="action-toggle-status-user" style="justify-content:flex-start;text-align:left;padding:10px;" type="button">
+          <button class="z-btn z-btn-sm z-btn-ghost" id="action-toggle-status-user" style="justify-content:flex-start;text-align:left;padding:10px;" type="button">
             🔄 <strong>Toggle Account Status (Active / Suspended)</strong>
           </button>
           ${!user.isPrimaryMaster ? `
-            <button class="btn btn-sm btn-ghost" id="action-archive-user" style="justify-content:flex-start;text-align:left;padding:10px;color:var(--danger, #e53e3e);" type="button">
+            <button class="z-btn z-btn-sm z-btn-ghost" id="action-archive-user" style="justify-content:flex-start;text-align:left;padding:10px;color:var(--danger, #e53e3e);" type="button">
               🗑️ <strong>Archive User Identity</strong>
             </button>
           ` : ''}
         </div>
         <div style="display:flex;justify-content:flex-end;margin-top:16px;border-top:1px solid var(--line);padding-top:12px;">
-          <button class="btn btn-sm btn-ghost" data-close-modal type="button">Close</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" data-close-modal type="button">Close</button>
         </div>
       </div>
     </div>
@@ -2222,31 +2222,31 @@ async function openUserCustomFieldsModal(root, userId) {
 
     switch (definition.fieldType) {
       case "LONG_TEXT":
-        control = `<textarea class="form-control" rows="2" maxlength="2000" ${dataAttr}>${escHtml(value ?? "")}</textarea>`;
+        control = `<textarea class="z-input" rows="2" maxlength="2000" ${dataAttr}>${escHtml(value ?? "")}</textarea>`;
         break;
       case "NUMBER":
-        control = `<input type="number" class="form-control" step="any" ${dataAttr} value="${escHtml(value ?? "")}" />`;
+        control = `<input type="number" class="z-input" step="any" ${dataAttr} value="${escHtml(value ?? "")}" />`;
         break;
       case "DATE":
-        control = `<input type="date" class="form-control" ${dataAttr} value="${escHtml(typeof value === "string" ? value : "")}" />`;
+        control = `<input type="date" class="z-input" ${dataAttr} value="${escHtml(typeof value === "string" ? value : "")}" />`;
         break;
       case "BOOLEAN":
         control = `<label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;cursor:pointer;padding:6px 0;"><input type="checkbox" ${dataAttr} style="width:16px;height:16px;" ${value === true ? "checked" : ""} /> Yes</label>`;
         break;
       case "SELECT":
-        control = `<select class="form-control" ${dataAttr}><option value="">— Not set —</option>${(definition.allowedValues || [])
+        control = `<select class="z-input" ${dataAttr}><option value="">— Not set —</option>${(definition.allowedValues || [])
           .map((option) => `<option value="${escHtml(option)}" ${String(option) === String(value) ? "selected" : ""}>${escHtml(option)}</option>`)
           .join("")}</select>`;
         break;
       case "TEXT":
       default:
-        control = `<input type="text" class="form-control" maxlength="500" ${dataAttr} value="${escHtml(value ?? "")}" />`;
+        control = `<input type="text" class="z-input" maxlength="500" ${dataAttr} value="${escHtml(value ?? "")}" />`;
         break;
     }
 
     return `
       <div style="margin-bottom:12px;">
-        <label class="form-label" style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">
+        <label class="z-form-label" style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">
           ${escHtml(definition.label || key)}${definition.isRequired ? " *" : ""}
           <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--muted);font-weight:400;"> · ${escHtml(key)} · ${escHtml(typeLabels[definition.fieldType] || definition.fieldType)}</span>
         </label>
@@ -2264,29 +2264,29 @@ async function openUserCustomFieldsModal(root, userId) {
 
   mount.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card card" style="width:620px;max-width:95vw;max-height:88vh;overflow-y:auto;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
+      <div class="modal-card z-card" style="width:620px;max-width:95vw;max-height:88vh;overflow-y:auto;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px;">
           <div>
             <h3 style="margin:0;font-size:17px;font-weight:700;color:var(--ink);">Custom Fields: ${escHtml(name)}</h3>
             <p style="margin:4px 0 0;font-size:12px;color:var(--muted);">${escHtml(userId)} · Organisation-defined user metadata.</p>
           </div>
-          <button class="btn btn-xs btn-ghost" data-close-modal type="button">✕</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" data-close-modal type="button">✕</button>
         </div>
 
         ${fieldsHtml}
 
         ${definitions.length ? `
-          <div class="form-group" style="margin-top:16px;">
-            <label class="form-label" style="font-size:12px;font-weight:700;">Reason for change*</label>
-            <input type="text" id="ucf-reason" class="form-control" maxlength="2000" value="Custom metadata updated via Administration" />
+          <div class="z-form-group" style="margin-top:16px;">
+            <label class="z-form-label" style="font-size:12px;font-weight:700;">Reason for change*</label>
+            <input type="text" id="ucf-reason" class="z-input" maxlength="2000" value="Custom metadata updated via Administration" />
           </div>
           <div style="display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);padding-top:14px;margin-top:14px;">
-            <button class="btn btn-sm btn-ghost" data-close-modal type="button">Cancel</button>
-            <button class="btn btn-sm btn-primary" id="ucf-save-btn" type="button">Save Custom Fields</button>
+            <button class="z-btn z-btn-sm z-btn-ghost" data-close-modal type="button">Cancel</button>
+            <button class="z-btn z-btn-sm z-btn-primary" id="ucf-save-btn" type="button">Save Custom Fields</button>
           </div>
         ` : `
           <div style="display:flex;justify-content:flex-end;border-top:1px solid var(--line);padding-top:14px;margin-top:14px;">
-            <button class="btn btn-sm btn-ghost" data-close-modal type="button">Close</button>
+            <button class="z-btn z-btn-sm z-btn-ghost" data-close-modal type="button">Close</button>
           </div>
         `}
       </div>
@@ -2386,46 +2386,46 @@ function openSecurityPolicyModal(root) {
   if (!mount) return;
   mount.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card card" style="width:640px;max-width:95vw;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
+      <div class="modal-card z-card" style="width:640px;max-width:95vw;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px;">
           <div>
             <h3 style="margin:0;font-size:18px;font-weight:700;color:var(--ink);">Active Security Policies & Governance Rules</h3>
             <p style="margin:4px 0 0;font-size:12px;color:var(--muted);">Live enforced platform security controls and authentication standards.</p>
           </div>
-          <button class="btn btn-xs btn-ghost" data-close-modal type="button">✕</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" data-close-modal type="button">✕</button>
         </div>
         <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:18px;font-size:12.5px;">
-          <div class="card" style="padding:12px;background:var(--surface-sunken);border:1px solid var(--line);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);border:1px solid var(--line);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
               <strong>Password Policy</strong>
-              <span class="status success">ENFORCED</span>
+              <span class="z-badge success">ENFORCED</span>
             </div>
             <div style="color:var(--muted);">Minimum 15 characters, passphrase length-first, offline blocklist filtering via memory-hard scrypt hashing.</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);border:1px solid var(--line);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);border:1px solid var(--line);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
               <strong>Session Invalidation & Versioning</strong>
-              <span class="status success">ACTIVE</span>
+              <span class="z-badge success">ACTIVE</span>
             </div>
             <div style="color:var(--muted);">JWT sessionVersion and permissionsVersion incremented on role or status change, terminating stale tokens.</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);border:1px solid var(--line);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);border:1px solid var(--line);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
               <strong>Device Trust &amp; CAFE_ADMIN Binding</strong>
-              <span class="status success">GOVERNED</span>
+              <span class="z-badge success">GOVERNED</span>
             </div>
             <div style="color:var(--muted);">CAFE_ADMIN operational mutations require registered cafe-bound hardware; personal devices restricted to self-service.</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);border:1px solid var(--line);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);border:1px solid var(--line);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
               <strong>Immutable Audit &amp; Cryptographic Proofs</strong>
-              <span class="status success">TAMPER-EVIDENT</span>
+              <span class="z-badge success">TAMPER-EVIDENT</span>
             </div>
             <div style="color:var(--muted);">All administrative actions and trash purges logged with SHA-256 hash chaining and zero payload leakage.</div>
           </div>
         </div>
         <div style="display:flex;justify-content:flex-end;">
-          <button class="btn btn-sm btn-primary" data-close-modal type="button">Close Inspection</button>
+          <button class="z-btn z-btn-sm z-btn-primary" data-close-modal type="button">Close Inspection</button>
         </div>
       </div>
     </div>
@@ -2510,36 +2510,36 @@ function openAddCafeWizard(root) {
 
   mount.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card card" style="width:800px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:28px;background:var(--surface-raised);border:1px solid var(--line-strong);">
+      <div class="modal-card z-card" style="width:800px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:28px;background:var(--surface-raised);border:1px solid var(--line-strong);">
 
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px;">
           <div>
             <h3 style="margin:0 0 2px;font-size:18px;font-weight:700;color:var(--ink);">+ Add New Café Location</h3>
             <p style="margin:0;font-size:12px;color:var(--muted);">Configure a new branch location, operating contact, and administrator.</p>
           </div>
-          <button class="btn btn-xs btn-ghost" id="admin-close-cafe-wizard-btn" type="button">✕</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" id="admin-close-cafe-wizard-btn" type="button">✕</button>
         </div>
 
         <form id="admin-add-cafe-form">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
-            <div class="form-group">
-              <label class="form-label" style="font-size:12px;font-weight:700;">Café Name*</label>
-              <input type="text" id="cafe-wiz-name" class="form-control" placeholder="e.g. Calicut Roastery Hub" required />
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">Café Name*</label>
+              <input type="text" id="cafe-wiz-name" class="z-input" placeholder="e.g. Calicut Roastery Hub" required />
             </div>
-            <div class="form-group">
-              <label class="form-label" style="font-size:12px;font-weight:700;">Display Name*</label>
-              <input type="text" id="cafe-wiz-display" class="form-control" placeholder="e.g. Whitefield Branch" required />
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">Display Name*</label>
+              <input type="text" id="cafe-wiz-display" class="z-input" placeholder="e.g. Whitefield Branch" required />
             </div>
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
-            <div class="form-group">
-              <label class="form-label" style="font-size:12px;font-weight:700;">City*</label>
-              <input type="text" id="cafe-wiz-city" class="form-control" placeholder="e.g. Bengaluru" required />
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">City*</label>
+              <input type="text" id="cafe-wiz-city" class="z-input" placeholder="e.g. Bengaluru" required />
             </div>
-            <div class="form-group">
-              <label class="form-label" style="font-size:12px;font-weight:700;">Café Type</label>
-              <select id="cafe-wiz-type" class="form-control">
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">Café Type</label>
+              <select id="cafe-wiz-type" class="z-input">
                 <option value="STANDARD_CAFE">Standard Café</option>
                 <option value="KIOSK">Kiosk</option>
                 <option value="CAMPUS_CAFE">Campus / Institutional Café</option>
@@ -2547,19 +2547,19 @@ function openAddCafeWizard(root) {
             </div>
           </div>
 
-          <div class="form-group" style="margin-bottom:14px;">
-            <label class="form-label" style="font-size:12px;font-weight:700;">Address Line 1</label>
-            <input type="text" id="cafe-wiz-addr" class="form-control" placeholder="e.g. ITPL Main Road, Prestige Tech Park" />
+          <div class="z-form-group" style="margin-bottom:14px;">
+            <label class="z-form-label" style="font-size:12px;font-weight:700;">Address Line 1</label>
+            <input type="text" id="cafe-wiz-addr" class="z-input" placeholder="e.g. ITPL Main Road, Prestige Tech Park" />
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;">
-            <div class="form-group">
-              <label class="form-label" style="font-size:12px;font-weight:700;">Operational Phone</label>
-              <input type="text" id="cafe-wiz-phone" class="form-control" placeholder="+91 98450 00000" />
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">Operational Phone</label>
+              <input type="text" id="cafe-wiz-phone" class="z-input" placeholder="+91 98450 00000" />
             </div>
-            <div class="form-group">
-              <label class="form-label" style="font-size:12px;font-weight:700;">Initial Operating Status</label>
-              <select id="cafe-wiz-status" class="form-control">
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">Initial Operating Status</label>
+              <select id="cafe-wiz-status" class="z-input">
                 <option value="ACTIVE">ACTIVE (Operating)</option>
                 <option value="PENDING_OPENING">PENDING OPENING (Setup Mode)</option>
               </select>
@@ -2567,8 +2567,8 @@ function openAddCafeWizard(root) {
           </div>
 
           <div style="display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);padding-top:14px;">
-            <button class="btn btn-sm btn-ghost" id="admin-cancel-cafe-wiz-btn" type="button">Cancel</button>
-            <button class="btn btn-sm btn-primary" type="submit">Create Café</button>
+            <button class="z-btn z-btn-sm z-btn-ghost" id="admin-cancel-cafe-wiz-btn" type="button">Cancel</button>
+            <button class="z-btn z-btn-sm z-btn-primary" type="submit">Create Café</button>
           </div>
         </form>
 
@@ -2619,40 +2619,40 @@ function openAddUserWizard(root) {
 
   mount.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card card" style="width:800px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:28px;background:var(--surface-raised);border:1px solid var(--line-strong);">
+      <div class="modal-card z-card" style="width:800px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:28px;background:var(--surface-raised);border:1px solid var(--line-strong);">
 
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px;">
           <div>
             <h3 style="margin:0 0 2px;font-size:18px;font-weight:700;color:var(--ink);">+ Add New User Identity</h3>
             <p style="margin:0;font-size:12px;color:var(--muted);">Create user login credentials and assign role permissions and café scopes.</p>
           </div>
-          <button class="btn btn-xs btn-ghost" id="admin-close-user-wizard-btn" type="button">✕</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" id="admin-close-user-wizard-btn" type="button">✕</button>
         </div>
 
         <form id="admin-add-user-form">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
-            <div class="form-group">
-              <label class="form-label" style="font-size:12px;font-weight:700;">Full Name*</label>
-              <input type="text" id="user-wiz-name" class="form-control" placeholder="e.g. Full Name" required />
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">Full Name*</label>
+              <input type="text" id="user-wiz-name" class="z-input" placeholder="e.g. Full Name" required />
             </div>
-            <div class="form-group">
-              <label class="form-label" style="font-size:12px;font-weight:700;">Login Email*</label>
-              <input type="email" id="user-wiz-email" class="form-control" placeholder="e.g. ananya@zamorincafe.com" required />
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">Login Email*</label>
+              <input type="email" id="user-wiz-email" class="z-input" placeholder="e.g. ananya@zamorincafe.com" required />
             </div>
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
-            <div class="form-group">
-              <label class="form-label" style="font-size:12px;font-weight:700;">Application Role*</label>
-              <select id="user-wiz-role" class="form-control">
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">Application Role*</label>
+              <select id="user-wiz-role" class="z-input">
                 <option value="OWNER">OWNER (Executive Portal)</option>
                 <option value="CAFE_ADMIN">CAFE_ADMIN (Café Operations)</option>
                 <option value="STAFF">STAFF (Self-Service)</option>
               </select>
             </div>
-            <div class="form-group">
-              <label class="form-label" style="font-size:12px;font-weight:700;">Assigned Café</label>
-              <select id="user-wiz-cafe" class="form-control">
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">Assigned Café</label>
+              <select id="user-wiz-cafe" class="z-input">
                 ${adminState.cafes.length === 0
                   ? `<option value="" disabled selected>No registered cafés found</option>`
                   : adminState.cafes.map((c) => `<option value="${c.cafeId}">${c.cafeId} · ${c.name}</option>`).join("")}
@@ -2660,14 +2660,14 @@ function openAddUserWizard(root) {
             </div>
           </div>
 
-          <div class="form-group" style="margin-bottom:20px;">
-            <label class="form-label" style="font-size:12px;font-weight:700;">Temporary Initial Password*</label>
-            <input type="password" id="user-wiz-password" class="form-control" placeholder="Min 8 characters" required />
+          <div class="z-form-group" style="margin-bottom:20px;">
+            <label class="z-form-label" style="font-size:12px;font-weight:700;">Temporary Initial Password*</label>
+            <input type="password" id="user-wiz-password" class="z-input" placeholder="Min 8 characters" required />
           </div>
 
           <div style="display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);padding-top:14px;">
-            <button class="btn btn-sm btn-ghost" id="admin-cancel-user-wiz-btn" type="button">Cancel</button>
-            <button class="btn btn-sm btn-primary" type="submit">Create User Identity</button>
+            <button class="z-btn z-btn-sm z-btn-ghost" id="admin-cancel-user-wiz-btn" type="button">Cancel</button>
+            <button class="z-btn z-btn-sm z-btn-primary" type="submit">Create User Identity</button>
           </div>
         </form>
 
@@ -2715,30 +2715,30 @@ function openCreateCustomFieldModal(root) {
 
   mount.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card card" style="width:650px;max-width:95vw;max-height:88vh;overflow-y:auto;padding:24px;background:var(--surface-raised);">
+      <div class="modal-card z-card" style="width:650px;max-width:95vw;max-height:88vh;overflow-y:auto;padding:24px;background:var(--surface-raised);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
           <h3 style="margin:0;font-size:17px;font-weight:700;color:var(--ink);">+ Create Custom Metadata Field</h3>
-          <button class="btn btn-xs btn-ghost" id="admin-close-field-modal-btn" type="button">✕</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" id="admin-close-field-modal-btn" type="button">✕</button>
         </div>
         <p style="font-size:12px;color:var(--muted);margin:0 0 14px;">
           Defines a key that may be attached to User records via <code style="font-family:var(--font-mono);">User.customFields</code>.
           Only the Primary Master can create or archive definitions.
         </p>
 
-        <div class="form-group" style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px;font-weight:700;">Field Label*</label>
-          <input type="text" id="cfg-field-label" class="form-control" placeholder="e.g. Uniform Size" maxlength="200" />
+        <div class="z-form-group" style="margin-bottom:12px;">
+          <label class="z-form-label" style="font-size:12px;font-weight:700;">Field Label*</label>
+          <input type="text" id="cfg-field-label" class="z-input" placeholder="e.g. Uniform Size" maxlength="200" />
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
-          <div class="form-group">
-            <label class="form-label" style="font-size:12px;font-weight:700;">Key*</label>
-            <input type="text" id="cfg-field-key" class="form-control" placeholder="uniform_size" maxlength="64" style="font-family:var(--font-mono);" />
+          <div class="z-form-group">
+            <label class="z-form-label" style="font-size:12px;font-weight:700;">Key*</label>
+            <input type="text" id="cfg-field-key" class="z-input" placeholder="uniform_size" maxlength="64" style="font-family:var(--font-mono);" />
             <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">Lowercase letters, digits and underscores only.</div>
           </div>
-          <div class="form-group">
-            <label class="form-label" style="font-size:12px;font-weight:700;">Data Type*</label>
-            <select id="cfg-field-type" class="form-control">
+          <div class="z-form-group">
+            <label class="z-form-label" style="font-size:12px;font-weight:700;">Data Type*</label>
+            <select id="cfg-field-type" class="z-input">
               <option value="TEXT">Short Text</option>
               <option value="LONG_TEXT">Long Text</option>
               <option value="NUMBER">Number</option>
@@ -2749,20 +2749,20 @@ function openCreateCustomFieldModal(root) {
           </div>
         </div>
 
-        <div class="form-group" id="cfg-field-values-group" style="margin-bottom:12px;display:none;">
-          <label class="form-label" style="font-size:12px;font-weight:700;">Allowed Values* (comma separated)</label>
-          <input type="text" id="cfg-field-values" class="form-control" placeholder="S, M, L, XL" />
+        <div class="z-form-group" id="cfg-field-values-group" style="margin-bottom:12px;display:none;">
+          <label class="z-form-label" style="font-size:12px;font-weight:700;">Allowed Values* (comma separated)</label>
+          <input type="text" id="cfg-field-values" class="z-input" placeholder="S, M, L, XL" />
         </div>
 
-        <div class="form-group" style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px;font-weight:700;">Description</label>
-          <textarea id="cfg-field-description" class="form-control" rows="2" maxlength="500" placeholder="Optional help text shown to users filling this field."></textarea>
+        <div class="z-form-group" style="margin-bottom:12px;">
+          <label class="z-form-label" style="font-size:12px;font-weight:700;">Description</label>
+          <textarea id="cfg-field-description" class="z-input" rows="2" maxlength="500" placeholder="Optional help text shown to users filling this field."></textarea>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;align-items:end;">
-          <div class="form-group" style="margin:0;">
-            <label class="form-label" style="font-size:12px;font-weight:700;">Display Order</label>
-            <input type="number" id="cfg-field-order" class="form-control" value="0" min="0" step="1" />
+          <div class="z-form-group" style="margin:0;">
+            <label class="z-form-label" style="font-size:12px;font-weight:700;">Display Order</label>
+            <input type="number" id="cfg-field-order" class="z-input" value="0" min="0" step="1" />
           </div>
           <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;cursor:pointer;padding-bottom:8px;">
             <input type="checkbox" id="cfg-field-required" style="width:16px;height:16px;" />
@@ -2771,8 +2771,8 @@ function openCreateCustomFieldModal(root) {
         </div>
 
         <div style="display:flex;justify-content:flex-end;gap:10px;">
-          <button class="btn btn-sm btn-ghost" id="admin-close-field-modal-btn-2" type="button">Cancel</button>
-          <button class="btn btn-sm btn-primary" id="admin-save-custom-field-btn" type="button">Create Field</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" id="admin-close-field-modal-btn-2" type="button">Cancel</button>
+          <button class="z-btn z-btn-sm z-btn-primary" id="admin-save-custom-field-btn" type="button">Create Field</button>
         </div>
       </div>
     </div>
@@ -2880,18 +2880,18 @@ function openAdminRequestModal(root) {
 
   mount.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card card" style="width:600px;max-width:95vw;padding:24px;background:var(--surface-raised);">
+      <div class="modal-card z-card" style="width:600px;max-width:95vw;padding:24px;background:var(--surface-raised);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
           <h3 style="margin:0;font-size:17px;font-weight:700;color:var(--ink);">Request Primary Master Action</h3>
-          <button class="btn btn-xs btn-ghost" id="admin-close-req-modal-btn" type="button">✕</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" id="admin-close-req-modal-btn" type="button">✕</button>
         </div>
         <p style="font-size:12px;color:var(--muted);margin:0 0 16px;">
           Submit an administrative request to the Primary Master for restricted operations.
         </p>
 
-        <div class="form-group" style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px;font-weight:700;">Request Type*</label>
-          <select id="req-modal-type" class="form-control">
+        <div class="z-form-group" style="margin-bottom:12px;">
+          <label class="z-form-label" style="font-size:12px;font-weight:700;">Request Type*</label>
+          <select id="req-modal-type" class="z-input">
             <option value="CREATE_MASTER_USER">Request Master User Creation</option>
             <option value="ORGANISATION_PROFILE_CHANGE">Request Legal Company Profile Update</option>
             <option value="SERVICE_CREDENTIAL_ROTATION">Request Integration Credential Rotation</option>
@@ -2899,19 +2899,19 @@ function openAdminRequestModal(root) {
           </select>
         </div>
 
-        <div class="form-group" style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px;font-weight:700;">Request Title*</label>
-          <input type="text" id="req-modal-title" class="form-control" placeholder="e.g. New Regional Ops Master Account" required />
+        <div class="z-form-group" style="margin-bottom:12px;">
+          <label class="z-form-label" style="font-size:12px;font-weight:700;">Request Title*</label>
+          <input type="text" id="req-modal-title" class="z-input" placeholder="e.g. New Regional Ops Master Account" required />
         </div>
 
-        <div class="form-group" style="margin-bottom:16px;">
-          <label class="form-label" style="font-size:12px;font-weight:700;">Business Justification &amp; Details*</label>
-          <textarea id="req-modal-reason" class="form-control" rows="3" placeholder="Provide operational reason and context..." required></textarea>
+        <div class="z-form-group" style="margin-bottom:16px;">
+          <label class="z-form-label" style="font-size:12px;font-weight:700;">Business Justification &amp; Details*</label>
+          <textarea id="req-modal-reason" class="z-input" rows="3" placeholder="Provide operational reason and context..." required></textarea>
         </div>
 
         <div style="display:flex;justify-content:flex-end;gap:10px;">
-          <button class="btn btn-sm btn-ghost" id="admin-close-req-modal-btn-2" type="button">Cancel</button>
-          <button class="btn btn-sm btn-primary" id="admin-confirm-req-btn" type="button">Submit to Primary</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" id="admin-close-req-modal-btn-2" type="button">Cancel</button>
+          <button class="z-btn z-btn-sm z-btn-primary" id="admin-confirm-req-btn" type="button">Submit to Primary</button>
         </div>
       </div>
     </div>

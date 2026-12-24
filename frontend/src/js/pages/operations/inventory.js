@@ -90,12 +90,12 @@ export function renderInventory(subroute) {
         <div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <h1 class="page-title" style="font-size:26px; font-weight:700; color:var(--ink); margin:0;">Inventory &amp; Raw Material Stock</h1>
-            <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-011 INV</span>
+            <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-011 INV</span>
           </div>
           <p class="page-subtitle" style="font-size:14px; color:var(--muted); margin:4px 0 0;">Global item catalogue, per-café stock levels, replenishment PAR, batch lot FEFO, transfers, and food recall containment.</p>
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <button id="btn-refresh-inventory" class="btn btn-secondary" style="display:flex; align-items:center; gap:6px; font-weight:600;">
+          <button id="btn-refresh-inventory" class="z-btn z-btn-secondary" style="display:flex; align-items:center; gap:6px; font-weight:600;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             Sync Stock
           </button>
@@ -237,22 +237,22 @@ function renderOverviewContentHtml() {
 
       <!-- Top KPI Grid -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
-        <div class="kpi-card glass" style="padding:14px;">
+        <div class="z-kpi-card" style="padding:14px;">
           <div class="kpi-label" style="font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase;">Portfolio Valuation</div>
           <div class="kpi-value" style="font-size:20px; font-weight:800; color:var(--color-accent-mint-bright); margin:4px 0;">${fmtInr(kpis.totalValuationPaisa)}</div>
           <div style="font-size:11.5px; color:var(--muted);">${kpis.totalActiveSkus || 0} Active Global SKUs</div>
         </div>
-        <div class="kpi-card glass" style="padding:14px;">
+        <div class="z-kpi-card" style="padding:14px;">
           <div class="kpi-label" style="font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase;">Critical Stockouts</div>
           <div class="kpi-value" style="font-size:20px; font-weight:800; color:${kpis.criticalStockCount > 0 ? "var(--danger)" : "var(--ink)"}; margin:4px 0;">${kpis.criticalStockCount || 0}</div>
           <div style="font-size:11.5px; color:var(--muted);">Zero balance items</div>
         </div>
-        <div class="kpi-card glass" style="padding:14px;">
+        <div class="z-kpi-card" style="padding:14px;">
           <div class="kpi-label" style="font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase;">Below Reorder (Low)</div>
           <div class="kpi-value" style="font-size:20px; font-weight:800; color:var(--color-accent-gold-bright); margin:4px 0;">${kpis.lowStockCount || 0}</div>
           <div style="font-size:11.5px; color:var(--muted);">Replenishment required</div>
         </div>
-        <div class="kpi-card glass" style="padding:14px;">
+        <div class="z-kpi-card" style="padding:14px;">
           <div class="kpi-label" style="font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase;">Pending Stocktake</div>
           <div class="kpi-value" style="font-size:20px; font-weight:800; color:var(--ink); margin:4px 0;">${kpis.pendingCountsApproval || 0}</div>
           <div style="font-size:11.5px; color:var(--muted);">Cycle count variances</div>
@@ -261,12 +261,12 @@ function renderOverviewContentHtml() {
 
       <!-- Attention & Recent Strip -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px;">
-        <div class="card card-pad" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md, 12px);">
+        <div class="z-card z-card-pad" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md, 12px);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
             <div style="font-size:14px; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:6px;">
               <span>⚡</span> Needs Attention
             </div>
-            <span class="badge ${kpis.lowStockCount > 0 ? "badge-warning" : "badge-success"}" style="font-size:10.5px;">${kpis.lowStockCount || 0} ITEMS</span>
+            <span class="z-badge ${kpis.lowStockCount > 0 ? "z-badge-warning" : "z-badge-success"}" style="font-size:10.5px;">${kpis.lowStockCount || 0} ITEMS</span>
           </div>
           <div style="font-size:12.5px; color:var(--muted); line-height:1.5;">
             ${kpis.lowStockCount > 0
@@ -274,18 +274,18 @@ function renderOverviewContentHtml() {
               : `All café raw materials and packaging buffers are at optimal stocking levels.`}
           </div>
           <div style="margin-top:12px;">
-            <button class="btn btn-sm btn-ghost" data-goto-tab="replenishment" style="font-size:11.5px; font-weight:700; color:var(--accent); padding:0;">
+            <button class="z-btn z-btn-sm z-btn-ghost" data-goto-tab="replenishment" style="font-size:11.5px; font-weight:700; color:var(--accent); padding:0;">
               Open Replenishment &amp; PAR →
             </button>
           </div>
         </div>
 
-        <div class="card card-pad" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md, 12px);">
+        <div class="z-card z-card-pad" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md, 12px);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
             <div style="font-size:14px; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:6px;">
               <span>📜</span> Recent Inventory Activity
             </div>
-            <span class="badge badge-accent" style="font-size:10.5px;">LEDGER LIVE</span>
+            <span class="z-badge z-badge-accent" style="font-size:10.5px;">LEDGER LIVE</span>
           </div>
           <div style="display:flex; flex-direction:column; gap:8px; font-size:12px;">
             <div style="color:var(--muted); font-size:12px; padding:8px 0; text-align:center;">
@@ -293,7 +293,7 @@ function renderOverviewContentHtml() {
             </div>
           </div>
           <div style="margin-top:12px;">
-            <button class="btn btn-sm btn-ghost" data-goto-tab="movements" style="font-size:11.5px; font-weight:700; color:var(--accent); padding:0;">
+            <button class="z-btn z-btn-sm z-btn-ghost" data-goto-tab="movements" style="font-size:11.5px; font-weight:700; color:var(--accent); padding:0;">
               View Full Stock Ledger →
             </button>
           </div>
@@ -339,7 +339,7 @@ async function renderStockLevelsTab(wrap) {
         icon: "📦",
         backBtnId: "inv-back-to-hub-btn",
         actionsHtml: `
-          <button id="btn-refresh-stock" class="btn btn-secondary btn-sm" style="display:flex; align-items:center; gap:6px;">
+          <button id="btn-refresh-stock" class="z-btn z-btn-secondary z-btn-sm" style="display:flex; align-items:center; gap:6px;">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             Refresh Stock
           </button>
@@ -348,22 +348,22 @@ async function renderStockLevelsTab(wrap) {
 
       <!-- Summary KPI Strip -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
-        <div class="kpi-card glass" style="padding:14px;">
+        <div class="z-kpi-card" style="padding:14px;">
           <div class="kpi-label" style="font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase;">Active SKUs</div>
           <div class="kpi-value" style="font-size:20px; font-weight:800; color:var(--ink); margin:4px 0;">${kpis.totalActiveSkus || 0}</div>
           <div style="font-size:11.5px; color:var(--muted);">Global catalogue items</div>
         </div>
-        <div class="kpi-card glass" style="padding:14px;">
+        <div class="z-kpi-card" style="padding:14px;">
           <div class="kpi-label" style="font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase;">Low Stock</div>
           <div class="kpi-value" style="font-size:20px; font-weight:800; color:var(--color-accent-gold-bright); margin:4px 0;">${kpis.lowStockCount || 0}</div>
           <div style="font-size:11.5px; color:var(--muted);">Below PAR threshold</div>
         </div>
-        <div class="kpi-card glass" style="padding:14px;">
+        <div class="z-kpi-card" style="padding:14px;">
           <div class="kpi-label" style="font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase;">Critical Stockouts</div>
           <div class="kpi-value" style="font-size:20px; font-weight:800; color:${kpis.criticalStockCount > 0 ? "var(--danger)" : "var(--ink)"}; margin:4px 0;">${kpis.criticalStockCount || 0}</div>
           <div style="font-size:11.5px; color:var(--muted);">Zero balance bins</div>
         </div>
-        <div class="kpi-card glass" style="padding:14px;">
+        <div class="z-kpi-card" style="padding:14px;">
           <div class="kpi-label" style="font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase;">Portfolio Stock Value</div>
           <div class="kpi-value" style="font-size:20px; font-weight:800; color:var(--color-accent-mint-bright); margin:4px 0;">${fmtInr(kpis.totalValuationPaisa || 0)}</div>
           <div style="font-size:11.5px; color:var(--muted);">Weighted average cost</div>
@@ -371,29 +371,29 @@ async function renderStockLevelsTab(wrap) {
       </div>
 
       <!-- Filter/Search Toolbar & Content Card -->
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
           <div>
             <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Café Physical Stock Ledger &amp; Levels</h3>
             <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Café: <strong>${cafeId || 'None Selected'}</strong> • Real-time ledger balances. Click row for Item 360.</p>
           </div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <select id="sel-cafe-stock" class="form-input" style="width:170px; padding:5px 8px; font-size:12.5px;">
+            <select id="sel-cafe-stock" class="z-input" style="width:170px; padding:5px 8px; font-size:12.5px;">
               ${getCafeOptionsHtml(cafeId, false)}
             </select>
-            <select id="sel-cat-filter" class="form-input" style="width:160px; padding:5px 8px; font-size:12.5px;">
+            <select id="sel-cat-filter" class="z-input" style="width:160px; padding:5px 8px; font-size:12.5px;">
               <option value="ALL">All Categories</option>
               <option value="COFFEE_BEANS" ${activeCategoryFilter === "COFFEE_BEANS" ? "selected" : ""}>Coffee &amp; Raw Beans</option>
               <option value="DAIRY_FRESH" ${activeCategoryFilter === "DAIRY_FRESH" ? "selected" : ""}>Dairy &amp; Fresh</option>
               <option value="SYRUPS_FLAVOURS" ${activeCategoryFilter === "SYRUPS_FLAVOURS" ? "selected" : ""}>Syrups &amp; Flavours</option>
               <option value="PACKAGING_CONSUMABLES" ${activeCategoryFilter === "PACKAGING_CONSUMABLES" ? "selected" : ""}>Packaging &amp; Consumables</option>
             </select>
-            <input type="text" id="inp-search-stock" class="form-input" placeholder="Search SKU / Name..." value="${searchQuery}" style="width:160px; padding:5px 8px; font-size:12.5px;">
+            <input type="text" id="inp-search-stock" class="z-input" placeholder="Search SKU / Name..." value="${searchQuery}" style="width:160px; padding:5px 8px; font-size:12.5px;">
             <label style="display:flex; align-items:center; gap:4px; font-size:12px; color:var(--ink); cursor:pointer;">
               <input type="checkbox" id="chk-low-stock" ${showLowStockOnly ? "checked" : ""}> Low Stock Only
             </label>
-            <button id="btn-quick-adjust" class="btn btn-sm btn-secondary">+ Record Movement</button>
-            <button id="btn-internal-move" class="btn btn-sm btn-outline">Internal Move / PAR</button>
+            <button id="btn-quick-adjust" class="z-btn z-btn-sm z-btn-secondary">+ Record Movement</button>
+            <button id="btn-internal-move" class="z-btn z-btn-ghost z-btn-xs">Internal Move / PAR</button>
           </div>
         </div>
 
@@ -403,7 +403,7 @@ async function renderStockLevelsTab(wrap) {
       </div>
 
       <!-- Multi-Café Stock Availability Heatmap (Moved from Overview) -->
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="margin-bottom:12px;">
           <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Multi-Café Stock Availability Heatmap</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Unified global catalogue showing per-café physical on-hand quantities across all branches. Click any row for Item 360.</p>
@@ -470,11 +470,11 @@ async function loadStockLevelsData(wrap, cafeId) {
           <span>⚡</span>
           <span><strong>Offline Preview Mode:</strong> Showing verified stock ledger snapshot.</span>
         </div>
-        <button id="btn-sync-live-stock" class="btn btn-ghost btn-xs" style="font-size:11px; font-weight:700; color:var(--bronze-600);">Retry Sync ↻</button>
+        <button id="btn-sync-live-stock" class="z-btn z-btn-ghost z-btn-xs" style="font-size:11px; font-weight:700; color:var(--bronze-600);">Retry Sync ↻</button>
       </div>
     ` : ''}
     <div style="overflow-x:auto;">
-      <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+      <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
         <thead>
           <tr style="text-align:left; border-bottom:1px solid var(--border-color, var(--line));">
             <th style="padding:10px 12px;">SKU / Item</th>
@@ -500,7 +500,7 @@ async function loadStockLevelsData(wrap, cafeId) {
               <td style="padding:10px 12px; text-align:right; font-size:12px; font-family:var(--font-mono); color:var(--muted);">${s.reorderLevel} / ${s.parLevel || '—'} / ${s.maxLevel || '—'}</td>
               <td style="padding:10px 12px; font-size:12px;">${s.primaryLocation}</td>
               <td style="padding:10px 12px; text-align:center;">
-                <span class="badge-tag ${s.status === "LOW" ? "badge-danger" : "badge-success"}" style="font-weight:700;">
+                <span class="z-badge ${s.status === "LOW" ? "z-badge-danger" : "z-badge-success"}" style="font-weight:700;">
                   ${s.status === "LOW" ? "● LOW STOCK" : "● OPTIMAL"}
                 </span>
               </td>
@@ -527,7 +527,7 @@ async function loadStockLevelsData(wrap, cafeId) {
       const cafeCols = heatmap[0]?.cafes || [];
       heatmapWrap.innerHTML = `
         <div style="overflow-x:auto;">
-          <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+          <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
             <thead>
               <tr style="text-align:left; border-bottom:1px solid var(--border-color, var(--line));">
                 <th style="padding:10px 12px;">SKU &amp; Item Name</th>
@@ -552,7 +552,7 @@ async function loadStockLevelsData(wrap, cafeId) {
                       </td>
                     `).join("")}
                     <td style="padding:10px 12px; text-align:center;">
-                      <span class="badge-tag ${anyLow ? "badge-warning" : "badge-success"}" style="font-weight:700;">
+                      <span class="z-badge ${anyLow ? "z-badge-warning" : "z-badge-success"}" style="font-weight:700;">
                         ${anyLow ? "● LOW STOCK" : "● OPTIMAL"}
                       </span>
                     </td>
@@ -581,21 +581,21 @@ async function renderGlobalItemsTab(wrap) {
         icon: "📋",
         backBtnId: "inv-back-to-hub-btn",
         actionsHtml: `
-          <button id="btn-tab-new-item" class="btn btn-primary btn-sm" style="display:flex; align-items:center; gap:6px;">
+          <button id="btn-tab-new-item" class="z-btn z-btn-primary z-btn-sm" style="display:flex; align-items:center; gap:6px;">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
             + Add Global Item
           </button>
         `,
       })}
 
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
           <div>
             <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Global Inventory Item Catalogue</h3>
             <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Unified item master automatically provisioned across all cafés. Click row for Item 360.</p>
           </div>
           <div style="display:flex; gap:8px; align-items:center;">
-            <input type="text" id="inp-search-global" class="form-input" placeholder="Search SKU / Name..." value="${searchQuery}" style="width:180px; padding:5px 8px; font-size:12.5px;">
+            <input type="text" id="inp-search-global" class="z-input" placeholder="Search SKU / Name..." value="${searchQuery}" style="width:180px; padding:5px 8px; font-size:12.5px;">
           </div>
         </div>
 
@@ -638,7 +638,7 @@ async function loadGlobalItemsData(wrap) {
 
   container.innerHTML = `
     <div style="overflow-x:auto;">
-      <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+      <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
         <thead>
           <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
             <th style="padding:8px 10px;">SKU</th>
@@ -659,10 +659,10 @@ async function loadGlobalItemsData(wrap) {
               <td style="padding:8px 10px; font-weight:600; color:var(--ink);">${i.name}</td>
               <td style="padding:8px 10px; font-size:12px; color:var(--muted);">${i.category}</td>
               <td style="padding:8px 10px; text-transform:uppercase; font-size:12px;">${i.baseUnit}</td>
-              <td style="padding:8px 10px;"><span class="badge ${i.criticality === "CRITICAL" ? "badge-danger" : "badge-neutral"}">${i.criticality}</span></td>
+              <td style="padding:8px 10px;"><span class="z-badge ${i.criticality === "CRITICAL" ? "z-badge-danger" : "z-badge-dark"}">${i.criticality}</span></td>
               <td style="padding:8px 10px; font-size:12px; color:var(--muted);">${i.lotControl ? 'Lot Tracked' : 'No Lot'} • ${i.shelfLifeDays}D Shelf</td>
               <td style="padding:8px 10px; font-weight:700;">${fmtInr(i.unitCostPaisa)}</td>
-              <td style="padding:8px 10px;"><span class="badge ${i.status === "ACTIVE" ? "badge-success" : "badge-warning"}">${i.status}</span></td>
+              <td style="padding:8px 10px;"><span class="z-badge ${i.status === "ACTIVE" ? "z-badge-success" : "z-badge-warning"}">${i.status}</span></td>
             </tr>
           `).join("")}
         </tbody>
@@ -688,35 +688,35 @@ async function renderReplenishmentTab(wrap) {
         backBtnId: "inv-back-to-hub-btn",
         actionsHtml: `
           <div style="display:flex; align-items:center; gap:8px;">
-            <button id="btn-refresh-replenishment" class="btn btn-secondary btn-sm" style="display:flex; align-items:center; gap:6px;">
+            <button id="btn-refresh-replenishment" class="z-btn z-btn-secondary z-btn-sm" style="display:flex; align-items:center; gap:6px;">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
               Refresh
             </button>
             ${canEvaluate ? `
-              <button id="btn-run-replenishment-sweep" class="btn btn-primary btn-sm" style="display:flex; align-items:center; gap:6px; font-weight:700;">
+              <button id="btn-run-replenishment-sweep" class="z-btn z-btn-primary z-btn-sm" style="display:flex; align-items:center; gap:6px; font-weight:700;">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                 Evaluate Replenishment
               </button>
             ` : `
-              <span class="badge-tag" style="background:var(--surface-muted); color:var(--muted); font-size:11px;">Owner Strategic View (Read-Only)</span>
+              <span class="z-badge" style="background:var(--surface-muted); color:var(--muted); font-size:11px;">Owner Strategic View (Read-Only)</span>
             `}
           </div>
         `,
       })}
 
       <!-- FILTER & SEARCH STRIP -->
-      <div class="glass-card" style="padding:14px 18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
+      <div class="z-card" style="padding:14px 18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
         <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
           <div style="display:flex; align-items:center; gap:6px;">
             <label style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Café:</label>
-            <select id="filter-replenishment-cafe" class="input input-sm" style="min-width:160px; font-weight:600;">
+            <select id="filter-replenishment-cafe" class="z-input input-sm" style="min-width:160px; font-weight:600;">
               ${getCafeOptionsHtml(selectedCafeFilter, true, "All Authorised Cafés")}
             </select>
           </div>
 
           <div style="display:flex; align-items:center; gap:6px;">
             <label style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Status:</label>
-            <select id="filter-replenishment-status" class="input input-sm" style="min-width:180px; font-weight:600;">
+            <select id="filter-replenishment-status" class="z-input input-sm" style="min-width:180px; font-weight:600;">
               <option value="ACTIVE_ALL" selected>Active Needs (All)</option>
               <option value="ACTIVE_REVIEW">Ready for Review (P07)</option>
               <option value="BLOCKED_DATA_QUALITY">Blocked: Data Quality</option>
@@ -727,7 +727,7 @@ async function renderReplenishmentTab(wrap) {
         </div>
 
         <div style="display:flex; align-items:center; gap:8px;">
-          <input type="text" id="input-replenishment-search" class="input input-sm" placeholder="Filter by SKU or item..." style="width:200px;" />
+          <input type="text" id="input-replenishment-search" class="z-input input-sm" placeholder="Filter by SKU or item..." style="width:200px;" />
         </div>
       </div>
 
@@ -735,7 +735,7 @@ async function renderReplenishmentTab(wrap) {
       <div id="replenishment-kpi-container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px;"></div>
 
       <!-- RECOMMENDATIONS TABLE CONTAINER -->
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
           <div>
             <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Active Purchase Proposals</h3>
@@ -838,19 +838,19 @@ async function loadReplenishmentData(wrap) {
     const blockedConstraints = loadedRecommendationsCache.filter((r) => r.status === "BLOCKED_CONSTRAINT").length;
 
     kpiContainer.innerHTML = `
-      <div class="card" style="padding:12px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px);">
+      <div class="z-card" style="padding:12px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px);">
         <div style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase;">Active Purchase Needs</div>
         <div style="font-size:20px; font-weight:800; color:var(--ink); margin-top:2px;">${totalActive}</div>
       </div>
-      <div class="card" style="padding:12px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px);">
+      <div class="z-card" style="padding:12px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px);">
         <div style="font-size:11px; font-weight:700; color:#059669; text-transform:uppercase;">Ready for Review (P07)</div>
         <div style="font-size:20px; font-weight:800; color:#059669; margin-top:2px;">${readyForReview}</div>
       </div>
-      <div class="card" style="padding:12px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px);">
+      <div class="z-card" style="padding:12px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px);">
         <div style="font-size:11px; font-weight:700; color:var(--warning, #d97706); text-transform:uppercase;">Blocked: Data Quality</div>
         <div style="font-size:20px; font-weight:800; color:var(--warning, #d97706); margin-top:2px;">${blockedDataQuality}</div>
       </div>
-      <div class="card" style="padding:12px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px);">
+      <div class="z-card" style="padding:12px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px);">
         <div style="font-size:11px; font-weight:700; color:var(--danger, #dc2626); text-transform:uppercase;">Blocked: Constraints</div>
         <div style="font-size:20px; font-weight:800; color:var(--danger, #dc2626); margin-top:2px;">${blockedConstraints}</div>
       </div>
@@ -871,7 +871,7 @@ async function loadReplenishmentData(wrap) {
 
   container.innerHTML = `
     <div style="overflow-x:auto;">
-      <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+      <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
         <thead>
           <tr style="text-align:left; border-bottom:1px solid var(--border-color, var(--line));">
             <th style="padding:10px 12px;">Item &amp; SKU</th>
@@ -899,13 +899,13 @@ async function loadReplenishmentData(wrap) {
             const purchaseUom = r.calculation?.purchaseUnit || r.supplierCandidate?.uom || baseUnit;
             const vendorName = r.supplierCandidate?.vendorName || r.suggestedSource || 'Pending Vendor';
 
-            let statusBadge = `<span class="badge-tag" style="background:#059669; color:#fff; font-weight:700;">ACTIVE REVIEW</span>`;
+            let statusBadge = `<span class="z-badge" style="background:#059669; color:#fff; font-weight:700;">ACTIVE REVIEW</span>`;
             if (r.status === "BLOCKED_DATA_QUALITY") {
-              statusBadge = `<span class="badge-tag" style="background:#d97706; color:#fff; font-weight:700;">DATA QUALITY BLOCKED</span>`;
+              statusBadge = `<span class="z-badge" style="background:#d97706; color:#fff; font-weight:700;">DATA QUALITY BLOCKED</span>`;
             } else if (r.status === "BLOCKED_CONSTRAINT") {
-              statusBadge = `<span class="badge-tag" style="background:#dc2626; color:#fff; font-weight:700;">CONSTRAINT BLOCKED</span>`;
+              statusBadge = `<span class="z-badge" style="background:#dc2626; color:#fff; font-weight:700;">CONSTRAINT BLOCKED</span>`;
             } else if (r.status === "RESOLVED") {
-              statusBadge = `<span class="badge-tag" style="background:var(--surface-muted); color:var(--muted); font-weight:600;">RESOLVED</span>`;
+              statusBadge = `<span class="z-badge" style="background:var(--surface-muted); color:var(--muted); font-weight:600;">RESOLVED</span>`;
             }
 
             return `
@@ -936,7 +936,7 @@ async function loadReplenishmentData(wrap) {
                   ${statusBadge}
                 </td>
                 <td style="padding:10px 12px; text-align:center;">
-                  <button class="btn btn-secondary btn-xs btn-view-explanation" data-rec-id="${r.recommendationId || r._id}">
+                  <button class="z-btn z-btn-secondary z-btn-xs btn-view-explanation" data-rec-id="${r.recommendationId || r._id}">
                     Why?
                   </button>
                 </td>
@@ -1041,7 +1041,7 @@ function showReplenishmentExplanationModal(rec) {
   openModal({
     title: `Replenishment Calculation: ${rec.itemSnapshot?.name || rec.itemId}`,
     contentHtml,
-    actionsHtml: `<button class="btn btn-secondary btn-sm" onclick="document.querySelector('#global-modal')?.close()">Close</button>`,
+    actionsHtml: `<button class="z-btn z-btn-secondary z-btn-sm" onclick="document.querySelector('#global-modal')?.close()">Close</button>`,
   });
 }
 
@@ -1063,19 +1063,19 @@ async function renderReceiptsTab(wrap) {
 
       <!-- STAT STRIP -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Today's Received Qty</div>
           <div style="font-size:22px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-top:4px;">0 <span style="font-size:13px; font-weight:600; color:var(--muted);">Units</span></div>
           <div style="font-size:11.5px; color:#059669; font-weight:600; margin-top:2px;">● 0 Purchase Orders Cleared</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Storage Bin Utilization</div>
           <div style="font-size:22px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-top:4px;">0.0% <span style="font-size:13px; font-weight:600; color:var(--muted);">Capacity</span></div>
           <div style="font-size:11.5px; color:var(--bronze-600); font-weight:600; margin-top:2px;">Main Store • Cold Store • Bar Counter</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">FEFO Lot Traceability</div>
           <div style="font-size:22px; font-weight:800; color:#059669; font-family:var(--font-heading); margin-top:4px;">100% <span style="font-size:13px; font-weight:600; color:var(--muted);">Tagged</span></div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Zero untagged intake batches</div>
@@ -1086,7 +1086,7 @@ async function renderReceiptsTab(wrap) {
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:18px; align-items:start;">
         
         <!-- LEFT COLUMN: INTAKE FORM -->
-        <div class="card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:20px; box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:20px; box-shadow:var(--shadow-xs);">
           <div style="margin-bottom:16px; border-bottom:1px solid var(--line); padding-bottom:12px;">
             <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink); font-family:var(--font-heading);">Goods Receiving &amp; Put-Away Intake</h3>
             <p style="font-size:12.5px; color:var(--muted); margin:4px 0 0;">Intake delivery from Purchase Orders with batch lot tagging and shelf-life verification.</p>
@@ -1095,36 +1095,36 @@ async function renderReceiptsTab(wrap) {
           <form id="form-receive-goods" style="display:flex; flex-direction:column; gap:14px;">
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
               <div>
-                <label class="form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Café Destination</label>
-                <select name="cafeId" class="form-input" style="width:100%;" required>
+                <label class="z-form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Café Destination</label>
+                <select name="cafeId" class="z-input" style="width:100%;" required>
                   ${getCafeOptionsHtml(state.user?.primaryCafeId, false)}
                 </select>
               </div>
               <div>
-                <label class="form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Item SKU / Code</label>
-                <input type="text" id="inp-receipt-item" name="itemId" class="form-input" placeholder="e.g. ITEM-1001" required style="width:100%; font-family:var(--font-mono); font-weight:600;">
+                <label class="z-form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Item SKU / Code</label>
+                <input type="text" id="inp-receipt-item" name="itemId" class="z-input" placeholder="e.g. ITEM-1001" required style="width:100%; font-family:var(--font-mono); font-weight:600;">
               </div>
             </div>
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
               <div>
-                <label class="form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Received Quantity</label>
-                <input type="number" name="quantity" class="form-input" placeholder="Qty" required min="0.1" step="any" style="width:100%; font-family:var(--font-mono); font-weight:700;">
+                <label class="z-form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Received Quantity</label>
+                <input type="number" name="quantity" class="z-input" placeholder="Qty" required min="0.1" step="any" style="width:100%; font-family:var(--font-mono); font-weight:700;">
               </div>
               <div>
-                <label class="form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Supplier Lot Number</label>
-                <input type="text" id="inp-receipt-lot" name="supplierLot" class="form-input" placeholder="e.g. LOT-BT-991" required style="width:100%; font-family:var(--font-mono);">
+                <label class="z-form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Supplier Lot Number</label>
+                <input type="text" id="inp-receipt-lot" name="supplierLot" class="z-input" placeholder="e.g. LOT-BT-991" required style="width:100%; font-family:var(--font-mono);">
               </div>
             </div>
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
               <div>
-                <label class="form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Expiry Date</label>
-                <input type="date" name="expiryDate" class="form-input" required value="${new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10)}" style="width:100%;">
+                <label class="z-form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Expiry Date</label>
+                <input type="date" name="expiryDate" class="z-input" required value="${new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10)}" style="width:100%;">
               </div>
               <div>
-                <label class="form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Storage Location / Bin</label>
-                <select name="storageLocation" class="form-input" style="width:100%;">
+                <label class="z-form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Storage Location / Bin</label>
+                <select name="storageLocation" class="z-input" style="width:100%;">
                   <option value="Main Store">Main Store (Dry Room)</option>
                   <option value="Cold Store">Cold Store (Walk-In Chiller)</option>
                   <option value="Bar Counter">Bar Counter (Front Bar Bin)</option>
@@ -1133,7 +1133,7 @@ async function renderReceiptsTab(wrap) {
               </div>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="margin-top:6px; width:100%; padding:10px 16px; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px;">
+            <button type="submit" class="z-btn z-btn-primary" style="margin-top:6px; width:100%; padding:10px 16px; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px;">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
               Confirm Goods Receipt &amp; Put-Away
             </button>
@@ -1141,17 +1141,17 @@ async function renderReceiptsTab(wrap) {
         </div>
 
         <!-- RIGHT COLUMN: RECENT RECEIPTS LOG -->
-        <div class="card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:20px; box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:20px; box-shadow:var(--shadow-xs);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid var(--line); padding-bottom:12px; flex-wrap:wrap; gap:8px;">
             <div>
               <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink); font-family:var(--font-heading);">Recent Goods Receipts Log</h3>
               <p style="font-size:12.5px; color:var(--muted); margin:4px 0 0;">Recent goods receipt notes (GRNs) and storage bin put-away postings.</p>
             </div>
-            <span class="badge-tag badge-success" style="font-weight:700;">● LIVE AUDIT SYNC</span>
+            <span class="z-badge z-badge-success" style="font-weight:700;">● LIVE AUDIT SYNC</span>
           </div>
 
           <div style="overflow-x:auto;">
-            <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+            <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
               <thead>
                 <tr style="text-align:left; border-bottom:1px solid var(--line);">
                   <th style="padding:10px 12px;">GRN / Lot ID</th>
@@ -1181,7 +1181,7 @@ async function renderReceiptsTab(wrap) {
                     <td style="padding:10px 12px; font-size:12px; color:var(--muted);">${r.storageLocation}</td>
                     <td style="padding:10px 12px; text-align:right; font-weight:700; font-family:var(--font-mono); color:#059669;">+${r.quantity} ${r.baseUnit}</td>
                     <td style="padding:10px 12px; text-align:center;">
-                      <span class="badge-tag badge-success" style="font-size:11px; font-weight:700;">✓ VERIFIED</span>
+                      <span class="z-badge z-badge-success" style="font-size:11px; font-weight:700;">✓ VERIFIED</span>
                     </td>
                   </tr>
                 `).join("")}
@@ -1252,7 +1252,7 @@ async function renderReceiptsTab(wrap) {
           <td style="padding:10px 12px; font-size:12px; color:var(--muted);">${storageLocation}</td>
           <td style="padding:10px 12px; text-align:right; font-weight:700; font-family:var(--font-mono); color:#059669;">+${quantity} Units</td>
           <td style="padding:10px 12px; text-align:center;">
-            <span class="badge-tag badge-success" style="font-size:11px; font-weight:700;">✓ VERIFIED</span>
+            <span class="z-badge z-badge-success" style="font-size:11px; font-weight:700;">✓ VERIFIED</span>
           </td>
         `;
         tbody.prepend(newRow);
@@ -1281,34 +1281,34 @@ async function renderMovementsTab(wrap) {
         backBtnId: "inv-back-to-hub-btn",
         actionsHtml: `
           <span style="display:inline-flex; gap:8px;">
-            <button id="btn-export-movements-xlsx" class="btn btn-secondary btn-sm" type="button">Export Ledger (XLSX)</button>
-            <button id="btn-export-movements-pdf" class="btn btn-secondary btn-sm" type="button">PDF</button>
+            <button id="btn-export-movements-xlsx" class="z-btn z-btn-secondary z-btn-sm" type="button">Export Ledger (XLSX)</button>
+            <button id="btn-export-movements-pdf" class="z-btn z-btn-secondary z-btn-sm" type="button">PDF</button>
           </span>
         `,
       })}
 
       <!-- STAT STRIP -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Today's Transactions</div>
           <div style="font-size:22px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-top:4px;">0 <span style="font-size:13px; font-weight:600; color:var(--muted);">Events</span></div>
           <div style="font-size:11.5px; color:#059669; font-weight:600; margin-top:2px;">● 0 Inbound • 0 Outbound</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Net Inflow Movement</div>
           <div style="font-size:22px; font-weight:800; color:#059669; font-family:var(--font-heading); margin-top:4px;">0 <span style="font-size:13px; font-weight:600; color:var(--muted);">Units</span></div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Net stock movement balance</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Ledger Invariance Integrity</div>
           <div style="font-size:22px; font-weight:800; color:#059669; font-family:var(--font-heading); margin-top:4px;">100% <span style="font-size:13px; font-weight:600; color:var(--muted);">Audited</span></div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Zero negative drift violations</div>
         </div>
       </div>
 
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <!-- TOOLBAR & FILTERS -->
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:12px;">
           <div>
@@ -1318,12 +1318,12 @@ async function renderMovementsTab(wrap) {
 
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
             <!-- Café Filter -->
-            <select id="sel-mov-cafe" class="form-input" style="padding:5px 8px; font-size:12.5px;">
+            <select id="sel-mov-cafe" class="z-input" style="padding:5px 8px; font-size:12.5px;">
               ${getCafeOptionsHtml(movementCafeFilter, true, "All Cafés")}
             </select>
 
             <!-- Type Filter -->
-            <select id="sel-mov-type" class="form-input" style="padding:5px 8px; font-size:12.5px;">
+            <select id="sel-mov-type" class="z-input" style="padding:5px 8px; font-size:12.5px;">
               <option value="ALL" ${movementTypeFilter === "ALL" ? "selected" : ""}>All Transaction Types</option>
               <option value="PO_RECEIPT" ${movementTypeFilter === "PO_RECEIPT" ? "selected" : ""}>Purchase Receipts (+)</option>
               <option value="POS_CONSUMPTION" ${movementTypeFilter === "POS_CONSUMPTION" ? "selected" : ""}>POS Consumption (-)</option>
@@ -1333,7 +1333,7 @@ async function renderMovementsTab(wrap) {
             </select>
 
             <!-- Search -->
-            <input type="text" id="inp-search-mov" class="form-input" placeholder="Search ID, item, notes..." value="${movementSearchQuery}" style="width:180px; padding:5px 8px; font-size:12.5px;">
+            <input type="text" id="inp-search-mov" class="z-input" placeholder="Search ID, item, notes..." value="${movementSearchQuery}" style="width:180px; padding:5px 8px; font-size:12.5px;">
           </div>
         </div>
 
@@ -1397,7 +1397,7 @@ async function loadMovementsData(wrap) {
 
   container.innerHTML = `
     <div style="overflow-x:auto;">
-      <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+      <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
         <thead>
           <tr style="text-align:left; border-bottom:1px solid var(--border-color, var(--line));">
             <th style="padding:10px 12px;">Movement ID</th>
@@ -1423,11 +1423,11 @@ async function loadMovementsData(wrap) {
                 <span style="font-size:11.5px; font-family:var(--font-mono); color:var(--muted);">${m.itemId}</span>
               </td>
               <td style="padding:10px 12px; text-align:center;">
-                <span class="badge-tag ${
-                  m.movementType === "PO_RECEIPT" ? "badge-success" :
-                  m.movementType === "POS_CONSUMPTION" ? "badge-neutral" :
-                  m.movementType === "INTERNAL_TRANSFER" ? "badge-accent" :
-                  m.movementType === "WASTAGE_EXPIRED" ? "badge-danger" : "badge-warning"
+                <span class="z-badge ${
+                  m.movementType === "PO_RECEIPT" ? "z-badge-success" :
+                  m.movementType === "POS_CONSUMPTION" ? "z-badge-neutral" :
+                  m.movementType === "INTERNAL_TRANSFER" ? "z-badge-accent" :
+                  m.movementType === "WASTAGE_EXPIRED" ? "z-badge-danger" : "z-badge-warning"
                 }" style="font-weight:700;">
                   ${m.movementType}
                 </span>
@@ -1478,26 +1478,26 @@ async function renderLotsExpiryTab(wrap) {
 
       <!-- STAT STRIP -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Active Monitored Lots</div>
           <div style="font-size:22px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-top:4px;">0 <span style="font-size:13px; font-weight:600; color:var(--muted);">Batch Lots</span></div>
           <div style="font-size:11.5px; color:#059669; font-weight:600; margin-top:2px;">● Full Supplier Traceability</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Near Expiry Alert (&lt; 7 Days)</div>
           <div style="font-size:22px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-top:4px;">0 <span style="font-size:13px; font-weight:600; color:var(--muted);">Batch Lots</span></div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Zero near-expiry exposure risks</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">FEFO Routing Status</div>
           <div style="font-size:22px; font-weight:800; color:#059669; font-family:var(--font-heading); margin-top:4px;">ACTIVE</div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Oldest lots depleted first at POS</div>
         </div>
       </div>
 
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:12px;">
           <div>
             <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink); font-family:var(--font-heading);">Batch Lots &amp; FEFO Expiry Tracking</h3>
@@ -1505,11 +1505,11 @@ async function renderLotsExpiryTab(wrap) {
           </div>
 
           <div style="display:flex; gap:8px; align-items:center;">
-            <select id="sel-lots-cafe" class="form-input" style="padding:5px 8px; font-size:12.5px;">
+            <select id="sel-lots-cafe" class="z-input" style="padding:5px 8px; font-size:12.5px;">
               ${getCafeOptionsHtml(lotsCafeFilter, true, "All Locations")}
             </select>
 
-            <select id="sel-lots-status" class="form-input" style="padding:5px 8px; font-size:12.5px;">
+            <select id="sel-lots-status" class="z-input" style="padding:5px 8px; font-size:12.5px;">
               <option value="ALL" ${lotsStatusFilter === "ALL" ? "selected" : ""}>All Statuses</option>
               <option value="AVAILABLE" ${lotsStatusFilter === "AVAILABLE" ? "selected" : ""}>Available</option>
               <option value="NEAR_EXPIRY" ${lotsStatusFilter === "NEAR_EXPIRY" ? "selected" : ""}>Near Expiry (&lt; 7 Days)</option>
@@ -1563,7 +1563,7 @@ async function loadLotsData(wrap) {
 
   container.innerHTML = `
     <div style="overflow-x:auto;">
-      <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+      <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
         <thead>
           <tr style="text-align:left; border-bottom:1px solid var(--border-color, var(--line));">
             <th style="padding:10px 12px;">Zamorin Lot ID</th>
@@ -1587,7 +1587,7 @@ async function loadLotsData(wrap) {
               <td style="padding:10px 12px; font-weight:600; color:var(--ink);">${l.expiryDate}</td>
               <td style="padding:10px 12px; text-align:right; font-weight:700; font-family:var(--font-mono); color:#059669;">${l.quantityBase} ${l.unit || ''}</td>
               <td style="padding:10px 12px; text-align:center;">
-                <span class="badge-tag ${l.status === "AVAILABLE" ? "badge-success" : l.status === "RECALL_HOLD" ? "badge-danger" : "badge-warning"}" style="font-weight:700;">
+                <span class="z-badge ${l.status === "AVAILABLE" ? "z-badge-success" : l.status === "RECALL_HOLD" ? "z-badge-danger" : "z-badge-warning"}" style="font-weight:700;">
                   ${l.status}
                 </span>
               </td>
@@ -1615,7 +1615,7 @@ async function renderTransfersTab(wrap) {
         icon: "🚚",
         backBtnId: "inv-back-to-hub-btn",
         actionsHtml: `
-          <button id="btn-new-transfer" class="btn btn-primary btn-sm" style="display:flex; align-items:center; gap:6px;">
+          <button id="btn-new-transfer" class="z-btn z-btn-primary z-btn-sm" style="display:flex; align-items:center; gap:6px;">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
             + Request Transfer
           </button>
@@ -1624,26 +1624,26 @@ async function renderTransfersTab(wrap) {
 
       <!-- STAT STRIP -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Active In-Transit Stock</div>
           <div style="font-size:22px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-top:4px;">0 <span style="font-size:13px; font-weight:600; color:var(--muted);">Units In-Transit</span></div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">No active transit transfers</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Pending Dispatch Requests</div>
           <div style="font-size:22px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-top:4px;">0 <span style="font-size:13px; font-weight:600; color:var(--muted);">Orders</span></div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">No dispatch orders pending</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Transfer Invariance Audit</div>
           <div style="font-size:22px; font-weight:800; color:#059669; font-family:var(--font-heading); margin-top:4px;">100% <span style="font-size:13px; font-weight:600; color:var(--muted);">Reconciled</span></div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Zero lost or orphan transit shipments</div>
         </div>
       </div>
 
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:12px;">
           <div>
             <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink); font-family:var(--font-heading);">Inter-Café Stock Transfers</h3>
@@ -1651,7 +1651,7 @@ async function renderTransfersTab(wrap) {
           </div>
 
           <div style="display:flex; gap:8px; align-items:center;">
-            <select id="sel-trf-status" class="form-input" style="padding:5px 8px; font-size:12.5px;">
+            <select id="sel-trf-status" class="z-input" style="padding:5px 8px; font-size:12.5px;">
               <option value="ALL" ${transferStatusFilter === "ALL" ? "selected" : ""}>All Transfers</option>
               <option value="REQUESTED" ${transferStatusFilter === "REQUESTED" ? "selected" : ""}>Requested</option>
               <option value="IN_TRANSIT" ${transferStatusFilter === "IN_TRANSIT" ? "selected" : ""}>In-Transit</option>
@@ -1698,7 +1698,7 @@ async function loadTransfersData(wrap) {
 
   container.innerHTML = `
     <div style="overflow-x:auto;">
-      <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+      <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
         <thead>
           <tr style="text-align:left; border-bottom:1px solid var(--border-color, var(--line));">
             <th style="padding:10px 12px;">Transfer ID</th>
@@ -1723,13 +1723,13 @@ async function loadTransfersData(wrap) {
               <td style="padding:10px 12px; text-align:right; font-family:var(--font-mono);">${t.requestedQty} ${t.unit || ''}</td>
               <td style="padding:10px 12px; text-align:right; font-weight:700; font-family:var(--font-mono); color:var(--ink);">${t.dispatchedQty ? `${t.dispatchedQty} ${t.unit || ''}` : '—'}</td>
               <td style="padding:10px 12px; text-align:center;">
-                <span class="badge-tag ${t.status === "COMPLETED" ? "badge-success" : t.status === "IN_TRANSIT" ? "badge-accent" : "badge-warning"}" style="font-weight:700;">
+                <span class="z-badge ${t.status === "COMPLETED" ? "z-badge-success" : t.status === "IN_TRANSIT" ? "z-badge-accent" : "z-badge-warning"}" style="font-weight:700;">
                   ${t.status}
                 </span>
               </td>
               <td style="padding:10px 12px; text-align:right;">
-                ${t.status === "REQUESTED" ? `<button class="btn btn-sm btn-primary btn-dispatch-trf" data-id="${t.transferId}">Dispatch</button>` : ''}
-                ${t.status === "IN_TRANSIT" ? `<button class="btn btn-sm btn-success btn-receive-trf" data-id="${t.transferId}">Receive</button>` : ''}
+                ${t.status === "REQUESTED" ? `<button class="z-btn z-btn-sm z-btn-primary btn-dispatch-trf" data-id="${t.transferId}">Dispatch</button>` : ''}
+                ${t.status === "IN_TRANSIT" ? `<button class="z-btn z-btn-sm z-btn-success btn-receive-trf" data-id="${t.transferId}">Receive</button>` : ''}
                 ${t.status === "COMPLETED" ? `<span style="font-size:12px; color:var(--muted); font-weight:600;">✓ Received</span>` : ''}
               </td>
             </tr>
@@ -1789,7 +1789,7 @@ async function renderReservationsTab(wrap) {
         icon: "🔒",
         backBtnId: "inv-back-to-hub-btn",
         actionsHtml: `
-          <button id="btn-create-reservation" class="btn btn-primary btn-sm" style="display:flex; align-items:center; gap:6px;">
+          <button id="btn-create-reservation" class="z-btn z-btn-primary z-btn-sm" style="display:flex; align-items:center; gap:6px;">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
             + Reserve Stock
           </button>
@@ -1798,26 +1798,26 @@ async function renderReservationsTab(wrap) {
 
       <!-- STAT STRIP -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Active Demand Allocations</div>
           <div style="font-size:22px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-top:4px;">3 <span style="font-size:13px; font-weight:600; color:var(--muted);">Reservations</span></div>
           <div style="font-size:11.5px; color:#059669; font-weight:600; margin-top:2px;">● Catering &amp; Institutional Events</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Total Earmarked Stock</div>
           <div style="font-size:22px; font-weight:800; color:var(--bronze-600); font-family:var(--font-heading); margin-top:4px;">23 <span style="font-size:13px; font-weight:600; color:var(--muted);">Units Locked</span></div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Protected from POS recipe depletion</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Auto-Expiry Guard</div>
           <div style="font-size:22px; font-weight:800; color:#059669; font-family:var(--font-heading); margin-top:4px;">ENABLED</div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Unclaimed holds auto-release at 48h</div>
         </div>
       </div>
 
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="margin-bottom:14px;">
           <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink); font-family:var(--font-heading);">Inventory Demand Reservations</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:4px 0 0;">Dedicated stock reservations for Department Orders &amp; Catering (reduces Available stock without altering On Hand).</p>
@@ -1851,7 +1851,7 @@ async function loadReservationsData(wrap) {
 
   container.innerHTML = `
     <div style="overflow-x:auto;">
-      <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+      <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
         <thead>
           <tr style="text-align:left; border-bottom:1px solid var(--border-color, var(--line));">
             <th style="padding:10px 12px;">Reservation ID</th>
@@ -1872,12 +1872,12 @@ async function loadReservationsData(wrap) {
                 <strong style="color:var(--ink);">${r.itemName || r.itemId}</strong><br>
                 <span style="font-size:11.5px; color:var(--muted); font-weight:600;">${r.cafeId}</span>
               </td>
-              <td style="padding:10px 12px; text-align:center;"><span class="badge-tag badge-neutral" style="font-weight:700;">${r.reservationType}</span> ${r.demandReferenceId ? `<br><small style="color:var(--muted); font-family:var(--font-mono);">${r.demandReferenceId}</small>` : ''}</td>
+              <td style="padding:10px 12px; text-align:center;"><span class="z-badge z-badge-neutral" style="font-weight:700;">${r.reservationType}</span> ${r.demandReferenceId ? `<br><small style="color:var(--muted); font-family:var(--font-mono);">${r.demandReferenceId}</small>` : ''}</td>
               <td style="padding:10px 12px; text-align:right; font-weight:700; font-family:var(--font-mono); color:#059669;">${r.reservedQty} ${r.unit || ''}</td>
               <td style="padding:10px 12px; font-size:12px; color:var(--muted);">${new Date(r.expiresAt).toLocaleDateString()}</td>
-              <td style="padding:10px 12px; text-align:center;"><span class="badge-tag ${r.status === "ACTIVE" ? "badge-success" : "badge-neutral"}" style="font-weight:700;">${r.status}</span></td>
+              <td style="padding:10px 12px; text-align:center;"><span class="z-badge ${r.status === "ACTIVE" ? "z-badge-success" : "z-badge-neutral"}" style="font-weight:700;">${r.status}</span></td>
               <td style="padding:10px 12px; text-align:right;">
-                ${r.status === "ACTIVE" ? `<button class="btn btn-sm btn-secondary btn-release-rsv" data-id="${r.reservationId}">Release</button>` : ''}
+                ${r.status === "ACTIVE" ? `<button class="z-btn z-btn-sm z-btn-secondary btn-release-rsv" data-id="${r.reservationId}">Release</button>` : ''}
               </td>
             </tr>
           `).join("")}
@@ -1918,7 +1918,7 @@ async function renderCountsTab(wrap) {
         icon: "📋",
         backBtnId: "inv-back-to-hub-btn",
         actionsHtml: `
-          <button id="btn-new-count" class="btn btn-primary btn-sm" style="display:flex; align-items:center; gap:6px;">
+          <button id="btn-new-count" class="z-btn z-btn-primary z-btn-sm" style="display:flex; align-items:center; gap:6px;">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
             + Start Cycle Count
           </button>
@@ -1927,32 +1927,32 @@ async function renderCountsTab(wrap) {
 
       <!-- STAT STRIP -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Counts Pending Approval</div>
           <div style="font-size:22px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-top:4px;">0 <span style="font-size:13px; font-weight:600; color:var(--muted);">Batches</span></div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">No unreviewed stocktake batches</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Items Audited (Current Period)</div>
           <div style="font-size:22px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-top:4px;">0 <span style="font-size:13px; font-weight:600; color:var(--muted);">SKUs</span></div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Awaiting cycle count execution</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Average Variance Rate</div>
           <div style="font-size:22px; font-weight:800; color:#059669; font-family:var(--font-heading); margin-top:4px;">0.0% <span style="font-size:13px; font-weight:600; color:var(--muted);">Shrinkage</span></div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Well within statutory tolerance</div>
         </div>
       </div>
 
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:12px;">
           <div>
             <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink); font-family:var(--font-heading);">Cycle Counts &amp; Stocktakes</h3>
             <p style="font-size:12.5px; color:var(--muted); margin:4px 0 0;">Review blind counted batches and post audited variance adjustments to general ledger.</p>
           </div>
-          <button id="btn-new-count" class="btn btn-primary btn-sm" style="font-weight:700;" type="button">+ Record Stocktake</button>
+          <button id="btn-new-count" class="z-btn z-btn-primary z-btn-sm" style="font-weight:700;" type="button">+ Record Stocktake</button>
         </div>
 
         <div id="counts-table-container">
@@ -1983,7 +1983,7 @@ async function loadCountsData(wrap) {
 
   container.innerHTML = `
     <div style="overflow-x:auto;">
-      <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+      <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
         <thead>
           <tr style="text-align:left; border-bottom:1px solid var(--border-color, var(--line));">
             <th style="padding:10px 12px;">Count ID</th>
@@ -2000,15 +2000,15 @@ async function loadCountsData(wrap) {
             <tr style="border-bottom:1px solid var(--line);">
               <td style="padding:10px 12px; font-family:var(--font-mono); font-weight:700; color:var(--bronze-600);">${c.countId}</td>
               <td style="padding:10px 12px; font-size:12px; color:var(--muted);">${new Date(c.createdAt).toLocaleDateString()} (${c.cafeId})</td>
-              <td style="padding:10px 12px; text-align:center;"><span class="badge-tag badge-neutral" style="font-weight:700;">${c.countType}</span></td>
+              <td style="padding:10px 12px; text-align:center;"><span class="z-badge z-badge-neutral" style="font-weight:700;">${c.countType}</span></td>
               <td style="padding:10px 12px; font-weight:600;">${c.itemsAudited || c.items?.length || 0} items audited</td>
               <td style="padding:10px 12px; text-align:center;">
-                <span class="badge-tag ${c.status === "POSTED" ? "badge-success" : c.status === "RECOUNT_REQUIRED" ? "badge-danger" : "badge-warning"}" style="font-weight:700;">
+                <span class="z-badge ${c.status === "POSTED" ? "z-badge-success" : c.status === "RECOUNT_REQUIRED" ? "z-badge-danger" : "z-badge-warning"}" style="font-weight:700;">
                   ${c.status}
                 </span>
               </td>
               <td style="padding:10px 12px; text-align:right;">
-                ${c.status !== "POSTED" ? `<button class="btn btn-sm btn-primary btn-approve-count" data-id="${c.countId}">Approve &amp; Post</button>` : `<span style="font-size:12px; color:var(--muted); font-weight:600;">✓ Posted</span>`}
+                ${c.status !== "POSTED" ? `<button class="z-btn z-btn-sm z-btn-primary btn-approve-count" data-id="${c.countId}">Approve &amp; Post</button>` : `<span style="font-size:12px; color:var(--muted); font-weight:600;">✓ Posted</span>`}
               </td>
             </tr>
           `).join("")}
@@ -2053,19 +2053,19 @@ async function renderWastageTab(wrap) {
 
       <!-- STAT STRIP -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Current Spoilage Rate</div>
           <div style="font-size:22px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-top:4px;">0.00% <span style="font-size:13px; font-weight:600; color:var(--muted);">of Sales</span></div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">● Target &lt; 1.5%</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Primary Reason Code</div>
           <div style="font-size:20px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-top:4px;">None Logged</div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">0 recorded incidents</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Double-Entry Ledger Status</div>
           <div style="font-size:22px; font-weight:800; color:#059669; font-family:var(--font-heading); margin-top:4px;">BALANCED</div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Atomic COGS adjustments synced</div>
@@ -2076,7 +2076,7 @@ async function renderWastageTab(wrap) {
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:18px; align-items:start;">
         
         <!-- LEFT COLUMN: WRITE OFF FORM -->
-        <div class="card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:20px; box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:20px; box-shadow:var(--shadow-xs);">
           <div style="margin-bottom:16px; border-bottom:1px solid var(--line); padding-bottom:12px;">
             <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink); font-family:var(--font-heading);">Log Inventory Wastage &amp; Spillage</h3>
             <p style="font-size:12.5px; color:var(--muted); margin:4px 0 0;">Reason-coded stock write-offs with atomic ledger deduction.</p>
@@ -2086,37 +2086,37 @@ async function renderWastageTab(wrap) {
           <div style="margin-bottom:14px;">
             <label style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; display:block; margin-bottom:6px;">Quick Reason Presets</label>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
-              <button type="button" class="badge-tag badge-neutral btn-quick-reason" data-reason="SPILLED" style="cursor:pointer; border:1px solid var(--line);">☕ Spilled / Drop</button>
-              <button type="button" class="badge-tag badge-neutral btn-quick-reason" data-reason="BURNT_BATCH" style="cursor:pointer; border:1px solid var(--line);">🔥 Burnt Batch</button>
-              <button type="button" class="badge-tag badge-neutral btn-quick-reason" data-reason="QUALITY_REJECT" style="cursor:pointer; border:1px solid var(--line);">🚫 Quality Reject</button>
-              <button type="button" class="badge-tag badge-neutral btn-quick-reason" data-reason="EXPIRED" style="cursor:pointer; border:1px solid var(--line);">⏳ Expired on Shelf</button>
-              <button type="button" class="badge-tag badge-neutral btn-quick-reason" data-reason="DAMAGED_PACKAGING" style="cursor:pointer; border:1px solid var(--line);">📦 Damaged Packaging</button>
-              <button type="button" class="badge-tag badge-neutral btn-quick-reason" data-reason="PREPARATION_LOSS" style="cursor:pointer; border:1px solid var(--line);">🍳 Prep Waste</button>
+              <button type="button" class="z-badge z-badge-neutral btn-quick-reason" data-reason="SPILLED" style="cursor:pointer; border:1px solid var(--line);">☕ Spilled / Drop</button>
+              <button type="button" class="z-badge z-badge-neutral btn-quick-reason" data-reason="BURNT_BATCH" style="cursor:pointer; border:1px solid var(--line);">🔥 Burnt Batch</button>
+              <button type="button" class="z-badge z-badge-neutral btn-quick-reason" data-reason="QUALITY_REJECT" style="cursor:pointer; border:1px solid var(--line);">🚫 Quality Reject</button>
+              <button type="button" class="z-badge z-badge-neutral btn-quick-reason" data-reason="EXPIRED" style="cursor:pointer; border:1px solid var(--line);">⏳ Expired on Shelf</button>
+              <button type="button" class="z-badge z-badge-neutral btn-quick-reason" data-reason="DAMAGED_PACKAGING" style="cursor:pointer; border:1px solid var(--line);">📦 Damaged Packaging</button>
+              <button type="button" class="z-badge z-badge-neutral btn-quick-reason" data-reason="PREPARATION_LOSS" style="cursor:pointer; border:1px solid var(--line);">🍳 Prep Waste</button>
             </div>
           </div>
 
           <form id="form-log-wastage" style="display:flex; flex-direction:column; gap:14px;">
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
               <div>
-                <label class="form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Café Location</label>
-                <select name="cafeId" class="form-input" style="width:100%;" required>
+                <label class="z-form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Café Location</label>
+                <select name="cafeId" class="z-input" style="width:100%;" required>
                   ${getCafeOptionsHtml(state.user?.primaryCafeId, false)}
                 </select>
               </div>
               <div>
-                <label class="form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Item SKU / Code</label>
-                <input type="text" name="itemId" class="form-input" placeholder="e.g. ITEM-1001" required style="width:100%; font-family:var(--font-mono); font-weight:600;">
+                <label class="z-form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Item SKU / Code</label>
+                <input type="text" name="itemId" class="z-input" placeholder="e.g. ITEM-1001" required style="width:100%; font-family:var(--font-mono); font-weight:600;">
               </div>
             </div>
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
               <div>
-                <label class="form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Wasted Quantity</label>
-                <input type="number" name="quantity" class="form-input" placeholder="Qty" required min="0.1" step="any" style="width:100%; font-family:var(--font-mono); font-weight:700;">
+                <label class="z-form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Wasted Quantity</label>
+                <input type="number" name="quantity" class="z-input" placeholder="Qty" required min="0.1" step="any" style="width:100%; font-family:var(--font-mono); font-weight:700;">
               </div>
               <div>
-                <label class="form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Reason Code</label>
-                <select id="sel-waste-reason" name="reasonCode" class="form-input" style="width:100%;" required>
+                <label class="z-form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Reason Code</label>
+                <select id="sel-waste-reason" name="reasonCode" class="z-input" style="width:100%;" required>
                   <option value="SPILLED">Spilled / Barista Accident</option>
                   <option value="BURNT_BATCH">Burnt Batch / Kitchen Error</option>
                   <option value="QUALITY_REJECT">Quality Rejection / Spoiled</option>
@@ -2129,11 +2129,11 @@ async function renderWastageTab(wrap) {
             </div>
 
             <div>
-              <label class="form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Notes &amp; Incident Circumstances</label>
-              <input type="text" name="notes" class="form-input" placeholder="e.g. Dropped milk crate during morning shift" style="width:100%;">
+              <label class="z-form-label" style="font-size:12px; font-weight:700; color:var(--ink);">Notes &amp; Incident Circumstances</label>
+              <input type="text" name="notes" class="z-input" placeholder="e.g. Dropped milk crate during morning shift" style="width:100%;">
             </div>
 
-            <button type="submit" class="btn btn-danger" style="margin-top:6px; width:100%; padding:10px 16px; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px;">
+            <button type="submit" class="z-btn z-btn-danger" style="margin-top:6px; width:100%; padding:10px 16px; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px;">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
               Log Wastage &amp; Deduct Stock
             </button>
@@ -2141,17 +2141,17 @@ async function renderWastageTab(wrap) {
         </div>
 
         <!-- RIGHT COLUMN: RECENT WRITE-OFFS LOG -->
-        <div class="card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:20px; box-shadow:var(--shadow-xs);">
+        <div class="z-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:20px; box-shadow:var(--shadow-xs);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid var(--line); padding-bottom:12px; flex-wrap:wrap; gap:8px;">
             <div>
               <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink); font-family:var(--font-heading);">Recent Spoilage &amp; Wastage Log</h3>
               <p style="font-size:12.5px; color:var(--muted); margin:4px 0 0;">Audit log of written-off stock and scrap write-downs.</p>
             </div>
-            <span class="badge-tag badge-danger" style="font-weight:700;">● SCRAP LEDGER</span>
+            <span class="z-badge z-badge-danger" style="font-weight:700;">● SCRAP LEDGER</span>
           </div>
 
           <div style="overflow-x:auto;">
-            <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+            <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
               <thead>
                 <tr style="text-align:left; border-bottom:1px solid var(--line);">
                   <th style="padding:10px 12px;">Write-Off ID</th>
@@ -2173,11 +2173,11 @@ async function renderWastageTab(wrap) {
                       <span style="font-size:11.5px; color:var(--muted); font-weight:600;">${w.cafeId}</span>
                     </td>
                     <td style="padding:10px 12px; text-align:center;">
-                      <span class="badge-tag badge-warning" style="font-size:11px; font-weight:700;">${w.reasonCode}</span>
+                      <span class="z-badge z-badge-warning" style="font-size:11px; font-weight:700;">${w.reasonCode}</span>
                     </td>
                     <td style="padding:10px 12px; text-align:right; font-weight:700; font-family:var(--font-mono); color:var(--danger);">${w.quantity} ${w.baseUnit}</td>
                     <td style="padding:10px 12px; text-align:center;">
-                      <span class="badge-tag badge-neutral" style="font-size:11px; font-weight:700;">DEDUCTED</span>
+                      <span class="z-badge z-badge-neutral" style="font-size:11px; font-weight:700;">DEDUCTED</span>
                     </td>
                   </tr>
                 `).join("")}
@@ -2241,11 +2241,11 @@ async function renderWastageTab(wrap) {
             <span style="font-size:11.5px; color:var(--muted); font-weight:600;">${cafeId}</span>
           </td>
           <td style="padding:10px 12px; text-align:center;">
-            <span class="badge-tag badge-warning" style="font-size:11px; font-weight:700;">${reasonCode}</span>
+            <span class="z-badge z-badge-warning" style="font-size:11px; font-weight:700;">${reasonCode}</span>
           </td>
           <td style="padding:10px 12px; text-align:right; font-weight:700; font-family:var(--font-mono); color:var(--danger);">${quantity} Units</td>
           <td style="padding:10px 12px; text-align:center;">
-            <span class="badge-tag badge-neutral" style="font-size:11px; font-weight:700;">DEDUCTED</span>
+            <span class="z-badge z-badge-neutral" style="font-size:11px; font-weight:700;">DEDUCTED</span>
           </td>
         `;
         tbody.prepend(newRow);
@@ -2267,7 +2267,7 @@ async function renderConsumptionVarianceTab(wrap) {
         backBtnId: "inv-back-to-hub-btn",
       })}
 
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="margin-bottom:14px;">
           <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Theoretical vs Actual Recipe Consumption</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Comparison of POS sale recipe standard usage against physical count-based actual usage.</p>
@@ -2301,7 +2301,7 @@ async function loadVarianceData(wrap) {
 
   container.innerHTML = `
     <div style="overflow-x:auto;">
-      <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+      <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
         <thead>
           <tr style="text-align:left; border-bottom:1px solid var(--border-color, var(--line));">
             <th style="padding:10px 12px;">Item &amp; SKU</th>
@@ -2329,7 +2329,7 @@ async function loadVarianceData(wrap) {
                 ${r.variancePercent > 0 ? "+" : ""}${r.variancePercent}%
               </td>
               <td style="padding:10px 12px; text-align:center;">
-                <span class="badge-tag ${r.status === "NORMAL" ? "badge-success" : "badge-warning"}" style="font-weight:700;">
+                <span class="z-badge ${r.status === "NORMAL" ? "z-badge-success" : "z-badge-warning"}" style="font-weight:700;">
                   ${r.status}
                 </span>
               </td>
@@ -2354,13 +2354,13 @@ async function renderValuationTab(wrap) {
         backBtnId: "inv-back-to-hub-btn",
         actionsHtml: `
           <span style="display:inline-flex; gap:8px;">
-            <button id="btn-export-valuation-xlsx" class="btn btn-secondary btn-sm" type="button">Export Valuation (XLSX)</button>
-            <button id="btn-export-valuation-pdf" class="btn btn-secondary btn-sm" type="button">PDF</button>
+            <button id="btn-export-valuation-xlsx" class="z-btn z-btn-secondary z-btn-sm" type="button">Export Valuation (XLSX)</button>
+            <button id="btn-export-valuation-pdf" class="z-btn z-btn-secondary z-btn-sm" type="button">PDF</button>
           </span>
         `,
       })}
 
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="margin-bottom:14px;">
           <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Operational Inventory Valuation &amp; Stock Reports</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Weighted average cost valuations across all branch storage locations.</p>
@@ -2394,7 +2394,7 @@ async function loadValuationData(wrap) {
 
   container.innerHTML = `
     <div style="overflow-x:auto;">
-      <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+      <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
         <thead>
           <tr style="text-align:left; border-bottom:1px solid var(--border-color, var(--line));">
             <th style="padding:10px 12px;">Café &amp; SKU</th>
@@ -2449,14 +2449,14 @@ async function renderRecallsTab(wrap) {
         icon: "🛡️",
         backBtnId: "inv-back-to-hub-btn",
         actionsHtml: `
-          <button id="btn-create-recall" class="btn btn-danger btn-sm" style="display:flex; align-items:center; gap:6px;">
+          <button id="btn-create-recall" class="z-btn z-btn-danger z-btn-sm" style="display:flex; align-items:center; gap:6px;">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
             + Initiate Food Recall
           </button>
         `,
       })}
 
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="margin-bottom:14px;">
           <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Food Safety Recall &amp; Traceability Containment</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Broadcast recall notices, locate contaminated lots across all cafés, and lock stock into quarantine.</p>
@@ -2492,7 +2492,7 @@ async function loadRecallsData(wrap) {
 
   container.innerHTML = `
     <div style="overflow-x:auto;">
-      <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+      <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
         <thead>
           <tr style="text-align:left; border-bottom:1px solid var(--border-color, var(--line));">
             <th style="padding:10px 12px;">Recall ID</th>
@@ -2510,7 +2510,7 @@ async function loadRecallsData(wrap) {
               <td style="padding:10px 12px;"><strong style="color:var(--ink);">${r.itemId}</strong><br><span style="font-size:11.5px; color:var(--muted);">${r.supplierLot || 'All Lots'}</span></td>
               <td style="padding:10px 12px; font-size:13px;">${r.reason}</td>
               <td style="padding:10px 12px; font-size:12px; color:var(--muted);">${r.affectedCafes?.map((c) => `${c.cafeId}: ${c.quarantinedQty} locked`).join(", ") || 'All Locations'}</td>
-              <td style="padding:10px 12px; text-align:center;"><span class="badge-tag ${r.status === "ACTIVE" ? "badge-danger" : "badge-success"}" style="font-weight:700;">${r.status}</span></td>
+              <td style="padding:10px 12px; text-align:center;"><span class="z-badge ${r.status === "ACTIVE" ? "z-badge-danger" : "z-badge-success"}" style="font-weight:700;">${r.status}</span></td>
             </tr>
           `).join("")}
         </tbody>
@@ -2531,14 +2531,14 @@ async function renderIntegrityTab(wrap) {
         icon: "🔒",
         backBtnId: "inv-back-to-hub-btn",
         actionsHtml: `
-          <button id="btn-run-integrity" class="btn btn-secondary btn-sm" style="display:flex; align-items:center; gap:6px;">
+          <button id="btn-run-integrity" class="z-btn z-btn-secondary z-btn-sm" style="display:flex; align-items:center; gap:6px;">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             Re-run Audit Checks
           </button>
         `,
       })}
 
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="margin-bottom:14px;">
           <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Inventory Integrity &amp; Sanity Audit</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">16-point automated verification for negative stock, orphan profiles, transfer leaks, and expired availability.</p>
@@ -2578,19 +2578,19 @@ async function loadIntegrityData(wrap) {
 
   container.innerHTML = `
     <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-      <span class="badge-tag ${res?.status === "HEALTHY" ? "badge-success" : res?.status === "CRITICAL" ? "badge-danger" : "badge-warning"}" style="font-size:12px; font-weight:700; padding:4px 10px;">
+      <span class="z-badge ${res?.status === "HEALTHY" ? "z-badge-success" : res?.status === "CRITICAL" ? "z-badge-danger" : "z-badge-warning"}" style="font-size:12px; font-weight:700; padding:4px 10px;">
         SYSTEM STATUS: ${res?.status || "HEALTHY"}
       </span>
       <span style="font-size:12.5px; color:var(--muted);">${res?.checksEvaluated || 16} checks evaluated • ${res?.issuesFound || 0} issues flagged</span>
     </div>
 
     <div style="display:flex; flex-direction:column; gap:8px;">
-      ${issues.length === 0 ? `<div class="card" style="padding:16px; background:var(--surface); border:1px solid var(--line); border-left:4px solid #059669; color:#059669; font-weight:600; font-size:13px;">✓ All 16 inventory integrity checks passed with zero discrepancies. Zero negative balances.</div>` : ''}
+      ${issues.length === 0 ? `<div class="z-card" style="padding:16px; background:var(--surface); border:1px solid var(--line); border-left:4px solid #059669; color:#059669; font-weight:600; font-size:13px;">✓ All 16 inventory integrity checks passed with zero discrepancies. Zero negative balances.</div>` : ''}
       ${issues.map((i) => `
-        <div class="card" style="padding:12px 16px; background:var(--surface); border:1px solid var(--line); border-left:4px solid ${i.severity === "CRITICAL" ? "var(--danger)" : "var(--bronze-500)"};">
+        <div class="z-card" style="padding:12px 16px; background:var(--surface); border:1px solid var(--line); border-left:4px solid ${i.severity === "CRITICAL" ? "var(--danger)" : "var(--bronze-500)"};">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
             <strong style="font-size:13px; color:var(--ink); font-family:var(--font-mono);">${i.check}</strong>
-            <span class="badge-tag ${i.severity === "CRITICAL" ? "badge-danger" : "badge-warning"}" style="font-weight:700;">${i.severity}</span>
+            <span class="z-badge ${i.severity === "CRITICAL" ? "z-badge-danger" : "z-badge-warning"}" style="font-weight:700;">${i.severity}</span>
           </div>
           <div style="font-size:12.5px; color:var(--muted);">${i.description}</div>
         </div>
@@ -2622,28 +2622,28 @@ async function openItem360Modal(itemId) {
           <div>
             <div style="display:flex; align-items:center; gap:8px;">
               <h2 style="font-size:20px; font-weight:800; color:var(--ink); margin:0;">${itm.name}</h2>
-              <span class="badge badge-accent" style="font-size:11px; font-family:monospace;">${itm.sku}</span>
+              <span class="z-badge z-badge-accent" style="font-size:11px; font-family:monospace;">${itm.sku}</span>
             </div>
             <p style="font-size:13px; color:var(--muted); margin:4px 0 0;">Category: <strong>${itm.category}</strong> • Base UOM: <strong>${itm.baseUnit}</strong> • Criticality: <strong>${itm.criticality}</strong></p>
           </div>
-          <button class="btn btn-sm btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">✕ Close</button>
+          <button class="z-btn z-btn-sm z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">✕ Close</button>
         </div>
 
         <!-- Summary KPI Row -->
         <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-bottom:16px;">
-          <div class="glass" style="padding:10px; text-align:center;">
+          <div class="z-card" style="padding:10px; text-align:center;">
             <div style="font-size:11px; color:var(--muted); text-transform:uppercase;">Portfolio On Hand</div>
             <div style="font-size:18px; font-weight:800; color:var(--ink);">${s.portfolioOnHand} ${itm.baseUnit}</div>
           </div>
-          <div class="glass" style="padding:10px; text-align:center;">
+          <div class="z-card" style="padding:10px; text-align:center;">
             <div style="font-size:11px; color:var(--muted); text-transform:uppercase;">Available to Use</div>
             <div style="font-size:18px; font-weight:800; color:var(--color-accent-mint-bright);">${s.portfolioAvailable} ${itm.baseUnit}</div>
           </div>
-          <div class="glass" style="padding:10px; text-align:center;">
+          <div class="z-card" style="padding:10px; text-align:center;">
             <div style="font-size:11px; color:var(--muted); text-transform:uppercase;">Stock Valuation</div>
             <div style="font-size:18px; font-weight:800; color:var(--color-accent-gold-bright);">${fmtInr(s.portfolioValuePaisa)}</div>
           </div>
-          <div class="glass" style="padding:10px; text-align:center;">
+          <div class="z-card" style="padding:10px; text-align:center;">
             <div style="font-size:11px; color:var(--muted); text-transform:uppercase;">Active Lots</div>
             <div style="font-size:18px; font-weight:800; color:var(--ink);">${s.activeLotsCount}</div>
           </div>
@@ -2652,7 +2652,7 @@ async function openItem360Modal(itemId) {
         <!-- Café Availability Breakdown Table -->
         <div style="margin-bottom:16px;">
           <h4 style="font-size:14px; font-weight:700; color:var(--ink); margin:0 0 8px;">Café Stocking Breakdown</h4>
-          <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:12.5px;">
+          <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:12.5px;">
             <thead>
               <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
                 <th style="padding:6px 8px;">Café</th>
@@ -2681,7 +2681,7 @@ async function openItem360Modal(itemId) {
         <!-- Recent Stock Movements -->
         <div>
           <h4 style="font-size:14px; font-weight:700; color:var(--ink); margin:0 0 8px;">Recent Stock Ledger Movements</h4>
-          <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:12px;">
+          <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
             <thead>
               <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
                 <th style="padding:6px 8px;">Date</th>
@@ -2696,7 +2696,7 @@ async function openItem360Modal(itemId) {
               ${(data.recentMovements || []).slice(0, 8).map((m) => `
                 <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
                   <td style="padding:6px 8px;">${new Date(m.performedAt).toLocaleDateString()}</td>
-                  <td style="padding:6px 8px;"><span class="badge badge-neutral" style="font-size:10.5px;">${m.movementType}</span></td>
+                  <td style="padding:6px 8px;"><span class="z-badge z-badge-dark" style="font-size:10.5px;">${m.movementType}</span></td>
                   <td style="padding:6px 8px;">${m.cafeId}</td>
                   <td style="padding:6px 8px; text-align:right; font-weight:700; color:${m.quantityBase > 0 ? "var(--color-accent-mint-bright)" : "var(--danger)"};">
                     ${m.quantityBase > 0 ? "+" : ""}${m.quantityBase}
@@ -2726,19 +2726,19 @@ function openAddGlobalItemModal(wrap) {
       <form id="form-new-global-item">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">SKU Code (Unique)</label>
-            <input type="text" name="sku" class="form-input" placeholder="e.g. CB-ARA-01" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">SKU Code (Unique)</label>
+            <input type="text" name="sku" class="z-input" placeholder="e.g. CB-ARA-01" required>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Item Name</label>
-            <input type="text" name="name" class="form-input" placeholder="e.g. Arabica Whole Beans" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Item Name</label>
+            <input type="text" name="name" class="z-input" placeholder="e.g. Arabica Whole Beans" required>
           </div>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Category</label>
-            <select name="category" class="form-input" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Category</label>
+            <select name="category" class="z-input" required>
               <option value="COFFEE_BEANS">Coffee &amp; Raw Beans</option>
               <option value="DAIRY_FRESH">Dairy &amp; Fresh</option>
               <option value="SYRUPS_FLAVOURS">Syrups &amp; Flavours</option>
@@ -2748,19 +2748,19 @@ function openAddGlobalItemModal(wrap) {
             </select>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Base Unit of Measure</label>
-            <input type="text" name="baseUnit" class="form-input" placeholder="e.g. kg, litre, bottle" required value="kg">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Base Unit of Measure</label>
+            <input type="text" name="baseUnit" class="z-input" placeholder="e.g. kg, litre, bottle" required value="kg">
           </div>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Unit Cost (₹)</label>
-            <input type="number" name="unitCost" class="form-input" placeholder="₹" value="850" min="0">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Unit Cost (₹)</label>
+            <input type="number" name="unitCost" class="z-input" placeholder="₹" value="850" min="0">
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Shelf Life (Days)</label>
-            <input type="number" name="shelfLifeDays" class="form-input" value="30" min="1">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Shelf Life (Days)</label>
+            <input type="number" name="shelfLifeDays" class="z-input" value="30" min="1">
           </div>
         </div>
 
@@ -2769,8 +2769,8 @@ function openAddGlobalItemModal(wrap) {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
-          <button type="submit" class="btn btn-primary">Create Global Item</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Create Global Item</button>
         </div>
       </form>
     </div>
@@ -2812,21 +2812,21 @@ function openRecordMovementModal(wrap, defaultCafeId) {
       <form id="form-record-movement">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Café</label>
-            <select name="cafeId" class="form-input" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Café</label>
+            <select name="cafeId" class="z-input" required>
               ${getCafeOptionsHtml(effectiveCafe, false)}
             </select>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Item SKU / Code</label>
-            <input type="text" name="itemId" class="form-input" placeholder="e.g. ITEM-1001" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Item SKU / Code</label>
+            <input type="text" name="itemId" class="z-input" placeholder="e.g. ITEM-1001" required>
           </div>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Movement Type</label>
-            <select name="movementType" class="form-input" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Movement Type</label>
+            <select name="movementType" class="z-input" required>
               <option value="MANUAL_RECEIPT">Manual Receipt (+)</option>
               <option value="COUNT_ADJUSTMENT">Count Adjustment (+/-)</option>
               <option value="CONSUMPTION">Internal Consumption (-)</option>
@@ -2834,19 +2834,19 @@ function openRecordMovementModal(wrap, defaultCafeId) {
             </select>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Quantity Change (+/-)</label>
-            <input type="number" name="quantity" class="form-input" placeholder="e.g. 5 or -2" required step="0.1">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Quantity Change (+/-)</label>
+            <input type="number" name="quantity" class="z-input" placeholder="e.g. 5 or -2" required step="0.1">
           </div>
         </div>
 
         <div style="margin-bottom:16px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Reason / Reference</label>
-          <input type="text" name="reason" class="form-input" placeholder="e.g. Corrected count from morning shift" required>
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Reason / Reference</label>
+          <input type="text" name="reason" class="z-input" placeholder="e.g. Corrected count from morning shift" required>
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
-          <button type="submit" class="btn btn-primary">Post Stock Movement</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Post Stock Movement</button>
         </div>
       </form>
     </div>
@@ -2886,28 +2886,28 @@ function openInternalLocationMoveModal(wrap, defaultCafeId) {
       <form id="form-internal-move">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Café</label>
-            <select name="cafeId" class="form-input" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Café</label>
+            <select name="cafeId" class="z-input" required>
               ${getCafeOptionsHtml(effectiveCafe, false)}
             </select>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Item SKU / Code</label>
-            <input type="text" name="itemId" class="form-input" placeholder="e.g. ITEM-1001" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Item SKU / Code</label>
+            <input type="text" name="itemId" class="z-input" placeholder="e.g. ITEM-1001" required>
           </div>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">From Location</label>
-            <select name="fromLocation" class="form-input">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">From Location</label>
+            <select name="fromLocation" class="z-input">
               <option value="Main Store">Main Store</option>
               <option value="Cold Store">Cold Store</option>
             </select>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">To Location</label>
-            <select name="toLocation" class="form-input">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">To Location</label>
+            <select name="toLocation" class="z-input">
               <option value="Bar Counter">Bar Counter</option>
               <option value="Cold Store">Cold Store</option>
               <option value="Main Store">Main Store</option>
@@ -2917,12 +2917,12 @@ function openInternalLocationMoveModal(wrap, defaultCafeId) {
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Quantity</label>
-            <input type="number" name="quantity" class="form-input" value="5" min="1" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Quantity</label>
+            <input type="number" name="quantity" class="z-input" value="5" min="1" required>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Reason</label>
-            <input type="text" name="reason" class="form-input" value="Morning shift PAR replenishment">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Reason</label>
+            <input type="text" name="reason" class="z-input" value="Morning shift PAR replenishment">
           </div>
         </div>
 
@@ -2931,8 +2931,8 @@ function openInternalLocationMoveModal(wrap, defaultCafeId) {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
-          <button type="submit" class="btn btn-primary">Move Stock</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Move Stock</button>
         </div>
       </form>
     </div>
@@ -2973,25 +2973,25 @@ function openCreateReservationModal(wrap) {
       <form id="form-create-reservation">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Café</label>
-            <select name="cafeId" class="form-input" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Café</label>
+            <select name="cafeId" class="z-input" required>
               ${getCafeOptionsHtml(effectiveCafe, false)}
             </select>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Item SKU / Code</label>
-            <input type="text" name="itemId" class="form-input" placeholder="e.g. ITEM-1001" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Item SKU / Code</label>
+            <input type="text" name="itemId" class="z-input" placeholder="e.g. ITEM-1001" required>
           </div>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Reserved Quantity</label>
-            <input type="number" name="reservedQty" class="form-input" placeholder="Qty" required min="1">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Reserved Quantity</label>
+            <input type="number" name="reservedQty" class="z-input" placeholder="Qty" required min="1">
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Demand Type</label>
-            <select name="reservationType" class="form-input">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Demand Type</label>
+            <select name="reservationType" class="z-input">
               <option value="DEPARTMENT_ORDER">Department Order</option>
               <option value="CATERING">Catering Event</option>
               <option value="INSTITUTIONAL">Institutional Client</option>
@@ -3001,13 +3001,13 @@ function openCreateReservationModal(wrap) {
         </div>
 
         <div style="margin-bottom:16px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Reference / Order ID</label>
-          <input type="text" name="demandReferenceId" class="form-input" placeholder="e.g. DO-2026-0001">
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Reference / Order ID</label>
+          <input type="text" name="demandReferenceId" class="z-input" placeholder="e.g. DO-2026-0001">
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
-          <button type="submit" class="btn btn-primary">Confirm Reservation</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Confirm Reservation</button>
         </div>
       </form>
     </div>
@@ -3046,14 +3046,14 @@ function openNewTransferModal(wrap) {
       <form id="form-new-transfer">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Source Café (Origin)</label>
-            <select name="sourceCafeId" class="form-input" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Source Café (Origin)</label>
+            <select name="sourceCafeId" class="z-input" required>
               ${getCafeOptionsHtml("", false)}
             </select>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Destination Café</label>
-            <select name="destCafeId" class="form-input" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Destination Café</label>
+            <select name="destCafeId" class="z-input" required>
               ${getCafeOptionsHtml("", false)}
             </select>
           </div>
@@ -3061,23 +3061,23 @@ function openNewTransferModal(wrap) {
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Item SKU / Code</label>
-            <input type="text" name="itemId" class="form-input" placeholder="e.g. ITEM-1001" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Item SKU / Code</label>
+            <input type="text" name="itemId" class="z-input" placeholder="e.g. ITEM-1001" required>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Transfer Quantity</label>
-            <input type="number" name="requestedQty" class="form-input" placeholder="Qty" required min="1">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Transfer Quantity</label>
+            <input type="number" name="requestedQty" class="z-input" placeholder="Qty" required min="1">
           </div>
         </div>
 
         <div style="margin-bottom:16px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Reason for Transfer</label>
-          <input type="text" name="reason" class="form-input" placeholder="e.g. Weekend surge stock rebalance" required>
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Reason for Transfer</label>
+          <input type="text" name="reason" class="z-input" placeholder="e.g. Weekend surge stock rebalance" required>
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
-          <button type="submit" class="btn btn-primary">Submit Transfer Request</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Submit Transfer Request</button>
         </div>
       </form>
     </div>
@@ -3117,14 +3117,14 @@ function openSubmitCountModal(wrap) {
       <form id="form-submit-count">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Café</label>
-            <select name="cafeId" class="form-input" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Café</label>
+            <select name="cafeId" class="z-input" required>
               ${getCafeOptionsHtml(effectiveCafe, false)}
             </select>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Count Type</label>
-            <select name="countType" class="form-input">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Count Type</label>
+            <select name="countType" class="z-input">
               <option value="CYCLE_COUNT">Cycle Count</option>
               <option value="PAR_COUNT">PAR Count</option>
               <option value="PHYSICAL_INVENTORY">Full Physical Stocktake</option>
@@ -3142,8 +3142,8 @@ function openSubmitCountModal(wrap) {
         <div style="border-top:1px solid var(--border-color); padding-top:10px; margin-bottom:12px;">
           <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Audited Item</div>
           <div id="count-input-row" style="display:grid; grid-template-columns:2fr 1fr; gap:8px;">
-            <input type="text" name="itemId" class="form-input" placeholder="Item Code / SKU" required>
-            <input type="number" name="countedQty" class="form-input" placeholder="Physical Counted Qty" required min="0" step="any">
+            <input type="text" name="itemId" class="z-input" placeholder="Item Code / SKU" required>
+            <input type="number" name="countedQty" class="z-input" placeholder="Physical Counted Qty" required min="0" step="any">
             <input type="hidden" name="systemQty" id="input-system-qty" value="0">
           </div>
           <div id="blind-note" style="font-size:11px; color:var(--muted); margin-top:4px; font-style:italic;">
@@ -3152,8 +3152,8 @@ function openSubmitCountModal(wrap) {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
-          <button type="button" class="btn btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
-          <button type="submit" class="btn btn-primary" style="font-weight:700;">Submit Count for Supervisor Approval</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary" style="font-weight:700;">Submit Count for Supervisor Approval</button>
         </div>
       </form>
     </div>
@@ -3215,24 +3215,24 @@ function openCreateRecallModal(wrap) {
       <h3 style="font-size:18px; font-weight:800; margin:0 0 16px; color:var(--danger);">Initiate Food Safety Recall &amp; Quarantine</h3>
       <form id="form-create-recall">
         <div style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Item Code / SKU</label>
-          <input type="text" name="itemId" class="form-input" placeholder="e.g. ITEM-1001" required value="ITEM-1001">
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Item Code / SKU</label>
+          <input type="text" name="itemId" class="z-input" placeholder="e.g. ITEM-1001" required value="ITEM-1001">
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Supplier Batch / Lot</label>
-            <input type="text" name="supplierLot" class="form-input" placeholder="e.g. BATCH-9921">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Supplier Batch / Lot</label>
+            <input type="text" name="supplierLot" class="z-input" placeholder="e.g. BATCH-9921">
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Zamorin Lot ID</label>
-            <input type="text" name="zamorinLot" class="form-input" placeholder="e.g. LOT-4821">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Zamorin Lot ID</label>
+            <input type="text" name="zamorinLot" class="z-input" placeholder="e.g. LOT-4821">
           </div>
         </div>
 
         <div style="margin-bottom:16px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Mandatory Recall Reason</label>
-          <input type="text" name="reason" class="form-input" placeholder="e.g. Supplier allergen mislabel notification" required>
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Mandatory Recall Reason</label>
+          <input type="text" name="reason" class="z-input" placeholder="e.g. Supplier allergen mislabel notification" required>
         </div>
 
         <div style="font-size:12px; color:var(--danger); margin-bottom:16px;">
@@ -3240,8 +3240,8 @@ function openCreateRecallModal(wrap) {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
-          <button type="submit" class="btn btn-danger">Broadcast Recall Lockdown</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
+          <button type="submit" class="z-btn z-btn-danger">Broadcast Recall Lockdown</button>
         </div>
       </form>
     </div>
@@ -3285,22 +3285,22 @@ async function renderDataQualityTab(wrap) {
         icon: "🛡️",
         backBtnId: "inv-back-to-hub-btn",
         actionsHtml: `
-          <button id="btn-run-dq-audit" class="btn btn-primary btn-sm" style="display:flex; align-items:center; gap:6px;">
+          <button id="btn-run-dq-audit" class="z-btn z-btn-primary z-btn-sm" style="display:flex; align-items:center; gap:6px;">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             Run Data Quality Audit
           </button>
         `,
       })}
 
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
           <div>
             <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Stock Policy &amp; Supplier Mapping Gating</h3>
             <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Automatic replenishment and purchasing are strictly locked until unit conversions and vendor mappings pass verification.</p>
           </div>
           <div style="display:flex; gap:8px; align-items:center;">
-            <label class="form-label" style="font-size:12px; font-weight:600; margin:0;">Café Scope:</label>
-            <select id="sel-dq-cafe" class="form-input" style="padding:4px 8px; font-size:12px;">
+            <label class="z-form-label" style="font-size:12px; font-weight:600; margin:0;">Café Scope:</label>
+            <select id="sel-dq-cafe" class="z-input" style="padding:4px 8px; font-size:12px;">
               ${getCafeOptionsHtml(cafeId, true)}
             </select>
           </div>
@@ -3360,7 +3360,7 @@ async function loadDataQualityData(wrap, cafeId) {
     </div>
 
     <div style="overflow-x:auto;">
-      <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+      <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
         <thead>
           <tr style="text-align:left; border-bottom:1px solid var(--border-color, var(--line));">
             <th style="padding:10px 12px;">Item &amp; SKU</th>
@@ -3381,17 +3381,17 @@ async function loadDataQualityData(wrap, cafeId) {
               </td>
               <td style="padding:10px 12px; font-weight:600;">${i.cafeId}</td>
               <td style="padding:10px 12px; text-align:center;">
-                <span class="badge-tag ${i.vendorMapped ? "badge-success" : "badge-danger"}" style="font-weight:700;">
+                <span class="z-badge ${i.vendorMapped ? "z-badge-success" : "z-badge-danger"}" style="font-weight:700;">
                   ${i.vendorMapped ? "YES" : "MISSING"}
                 </span>
               </td>
               <td style="padding:10px 12px; text-align:center;">
-                <span class="badge-tag ${i.dataQualityStatus === "VALID" ? "badge-success" : "badge-danger"}" style="font-weight:700;">
+                <span class="z-badge ${i.dataQualityStatus === "VALID" ? "z-badge-success" : "z-badge-danger"}" style="font-weight:700;">
                   ${i.dataQualityStatus}
                 </span>
               </td>
               <td style="padding:10px 12px; text-align:center;">
-                <span class="badge-tag ${i.isAutomaticPurchasingEligible ? "badge-success" : "badge-warning"}" style="font-weight:700;">
+                <span class="z-badge ${i.isAutomaticPurchasingEligible ? "z-badge-success" : "z-badge-warning"}" style="font-weight:700;">
                   ${i.isAutomaticPurchasingEligible ? "● ELIGIBLE" : "● BLOCKED"}
                 </span>
               </td>

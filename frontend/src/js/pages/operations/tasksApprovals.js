@@ -248,26 +248,26 @@ export function renderTasks({ title } = {}) {
         <div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <h1 class="page-title" style="font-size:26px; font-weight:700; margin:0; color:var(--ink);">${escapeHtml(pageTitle)}</h1>
-            <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-002 TASKS</span>
+            <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-002 TASKS</span>
           </div>
           <p class="page-subtitle" style="font-size:14px; color:var(--muted); margin:4px 0 0;">
             Cross-café oversight of operational tasks, compliance obligations, recurring controls, verification and escalations.
           </p>
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <button class="btn btn-primary" id="add-task-btn" type="button" style="font-weight:700;" aria-label="Assign New Management Task">
+          <button class="z-btn z-btn-primary" id="add-task-btn" type="button" style="font-weight:700;" aria-label="Assign New Management Task">
             + Assign Management Task
           </button>
-          <button class="btn btn-secondary" id="run-scheduler-btn" type="button" style="font-weight:600; display:flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-secondary" id="run-scheduler-btn" type="button" style="font-weight:600; display:flex; align-items:center; gap:6px;">
             ⚡ Run Recurring Tasks
           </button>
-          <button class="btn btn-secondary" id="compliance-report-btn" type="button" style="font-weight:600; display:flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-secondary" id="compliance-report-btn" type="button" style="font-weight:600; display:flex; align-items:center; gap:6px;">
             📊 Compliance Report
           </button>
-          <button class="btn btn-secondary" id="shift-checklist-btn" type="button" style="font-weight:600; display:flex; align-items:center; gap:6px;" title="Shift Opening & Closing SOP Checklist (F326-F333)">
+          <button class="z-btn z-btn-secondary" id="shift-checklist-btn" type="button" style="font-weight:600; display:flex; align-items:center; gap:6px;" title="Shift Opening & Closing SOP Checklist (F326-F333)">
             📋 Shift SOP Checklist (F326–F333)
           </button>
-          <button class="btn btn-secondary" id="refresh-tasks-btn" type="button" title="Refresh task queue" aria-label="Refresh Tasks" style="font-weight:600; display:flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-secondary" id="refresh-tasks-btn" type="button" title="Refresh task queue" aria-label="Refresh Tasks" style="font-weight:600; display:flex; align-items:center; gap:6px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             Refresh Tasks
           </button>
@@ -299,7 +299,7 @@ export function renderTasks({ title } = {}) {
       </div>
 
       <!-- Filter Bar & Tabs -->
-      <div class="card" style="padding:14px 18px;margin-bottom:20px;background:var(--surface);border:1px solid var(--line);">
+      <div class="z-card" style="padding:14px 18px;margin-bottom:20px;background:var(--surface);border:1px solid var(--line);">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
           <!-- Primary Tabs Strip -->
           <div class="oto-tabs-strip" role="tablist" aria-label="Task Queues">
@@ -322,7 +322,7 @@ export function renderTasks({ title } = {}) {
 
           <!-- Secondary Filters Dropdowns & Search -->
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <select id="filter-task-cafe" class="select select-sm" aria-label="Filter by Café Location" style="background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:12px;">
+            <select id="filter-task-cafe" class="z-input z-select select-sm" aria-label="Filter by Café Location" style="background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:12px;">
               <option value="ALL" ${selectedCafeFilter === "ALL" ? "selected" : ""}>All Authorized Cafés</option>
               ${availableCafes.map(c => `
                 <option value="${c.code || c.id || c._id || c.cafeId}" ${selectedCafeFilter === (c.code || c.id || c._id || c.cafeId) ? "selected" : ""}>
@@ -331,7 +331,7 @@ export function renderTasks({ title } = {}) {
               `).join('')}
             </select>
 
-            <select id="filter-task-category" class="select select-sm" aria-label="Filter by Category" style="background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:12px;">
+            <select id="filter-task-category" class="z-input z-select select-sm" aria-label="Filter by Category" style="background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:12px;">
               <option value="ALL" ${selectedCategoryFilter === "ALL" ? "selected" : ""}>All Categories</option>
               <option value="EQUIPMENT_MAINTENANCE" ${selectedCategoryFilter === "EQUIPMENT_MAINTENANCE" ? "selected" : ""}>Equipment Care</option>
               <option value="SAFETY_COMPLIANCE" ${selectedCategoryFilter === "SAFETY_COMPLIANCE" ? "selected" : ""}>Safety & Compliance</option>
@@ -342,7 +342,7 @@ export function renderTasks({ title } = {}) {
               <option value="GENERAL_OPERATIONS" ${selectedCategoryFilter === "GENERAL_OPERATIONS" ? "selected" : ""}>General Operations</option>
             </select>
 
-            <select id="filter-task-sort" class="select select-sm" aria-label="Sort Task Queue" style="background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:12px;">
+            <select id="filter-task-sort" class="z-input z-select select-sm" aria-label="Sort Task Queue" style="background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:12px;">
               <option value="CRITICAL_OVERDUE" ${selectedSortBy === "CRITICAL_OVERDUE" ? "selected" : ""}>Sort: Critical & Overdue First</option>
               <option value="DUE_DATE" ${selectedSortBy === "DUE_DATE" ? "selected" : ""}>Sort: Due Date (Earliest)</option>
               <option value="PRIORITY" ${selectedSortBy === "PRIORITY" ? "selected" : ""}>Sort: Priority (Highest)</option>
@@ -351,7 +351,7 @@ export function renderTasks({ title } = {}) {
             </select>
 
             <div style="position:relative;">
-              <input type="text" id="task-search-input" class="input input-sm" placeholder="Search tasks, ID, staff..." value="${escapeHtml(searchQuery)}" aria-label="Search Tasks" style="background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:12px;width:170px;padding-left:26px;" />
+              <input type="text" id="task-search-input" class="z-input input-sm" placeholder="Search tasks, ID, staff..." value="${escapeHtml(searchQuery)}" aria-label="Search Tasks" style="background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:12px;width:170px;padding-left:26px;" />
               <span style="position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--muted);" aria-hidden="true">🔍</span>
             </div>
           </div>
@@ -375,7 +375,7 @@ export function renderTasks({ title } = {}) {
       </div>
 
       <!-- Main Governed Task Queue Table -->
-      <div class="card" style="padding:20px;background:var(--surface);border:1px solid var(--line);margin-bottom:20px;">
+      <div class="z-card" style="padding:20px;background:var(--surface);border:1px solid var(--line);margin-bottom:20px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
           <div>
             <h2 style="font-size:16px;font-weight:700;margin:0 0 2px;color:var(--ink);">
@@ -386,12 +386,12 @@ export function renderTasks({ title } = {}) {
             </p>
           </div>
           ${(filteredTasks.length !== allTasks.length || searchQuery || criticalOnlyFilter || blockedOnlyFilter || recurringOnlyFilter || selectedCafeFilter !== "ALL" || selectedCategoryFilter !== "ALL") ? `
-            <button class="btn btn-xs btn-ghost" id="clear-filters-btn" type="button" style="color:var(--bronze-600);font-weight:600;">Clear Filters</button>
+            <button class="z-btn z-btn-xs z-btn-ghost" id="clear-filters-btn" type="button" style="color:var(--bronze-600);font-weight:600;">Clear Filters</button>
           ` : ""}
         </div>
 
         <div class="table-wrap" style="overflow-x:auto;">
-          <table class="table" style="width:100%;border-collapse:collapse;">
+          <table class="z-data-table" style="width:100%;border-collapse:collapse;">
             <thead>
               <tr style="border-bottom:1px solid var(--line);text-align:left;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;background:var(--surface-sunken);">
                 <th style="padding:10px 12px;">Task Details</th>
@@ -425,9 +425,9 @@ export function renderTasks({ title } = {}) {
                         const cafeName = getCafeName(t.cafeId);
                         const riskBadge =
                           t.risk === "CRITICAL" || t.isCriticalControl
-                            ? `<span class="oto-badge badge-critical">CRITICAL CONTROL</span>`
+                            ? `<span class="oto-badge z-badge-critical">CRITICAL CONTROL</span>`
                             : t.priority === "HIGH" || t.priority === "URGENT"
-                            ? `<span class="oto-badge badge-overdue">HIGH PRIORITY</span>`
+                            ? `<span class="oto-badge z-badge-overdue">HIGH PRIORITY</span>`
                             : `<span class="oto-badge" style="background:var(--surface-sunken);color:var(--muted);border:1px solid var(--line);">NORMAL</span>`;
 
                         let statusBadge = `<span class="oto-badge" style="background:var(--surface-sunken);color:var(--muted);border:1px solid var(--line);">${t.status}</span>`;
@@ -440,7 +440,7 @@ export function renderTasks({ title } = {}) {
                         } else if (t.status === "BLOCKED") {
                           statusBadge = `<span class="oto-badge badge-blocked">⛔ BLOCKED</span>`;
                         } else if (overdue) {
-                          statusBadge = `<span class="oto-badge badge-overdue">⚠️ OVERDUE</span>`;
+                          statusBadge = `<span class="oto-badge z-badge-overdue">⚠️ OVERDUE</span>`;
                         }
 
                         return `
@@ -470,13 +470,13 @@ export function renderTasks({ title } = {}) {
                             </td>
                             <td style="padding:12px;text-align:right;">
                               <div style="display:flex;gap:6px;justify-content:flex-end;">
-                                <button class="btn btn-xs btn-ghost" data-view-task="${t.taskId}" type="button" style="color:var(--info);">
+                                <button class="z-btn z-btn-xs z-btn-ghost" data-view-task="${t.taskId}" type="button" style="color:var(--info);">
                                   View Details
                                 </button>
                                 ${
                                   t.status === "AWAITING_VERIFICATION" && (isOwner || state.role === ROLES.MASTER)
                                     ? `
-                                    <button class="btn btn-xs btn-primary" data-verify-task="${t.taskId}" type="button">
+                                    <button class="z-btn z-btn-xs z-btn-primary" data-verify-task="${t.taskId}" type="button">
                                       Verify
                                     </button>
                                   `
@@ -502,11 +502,11 @@ export function renderTasks({ title } = {}) {
               Showing <strong style="color:var(--ink);">${startIndex + 1}</strong>–<strong style="color:var(--ink);">${endIndex}</strong> of <strong style="color:var(--ink);">${filteredTasks.length}</strong> tasks
             </div>
             <div style="display:flex;gap:8px;align-items:center;">
-              <button class="btn btn-xs btn-secondary" id="task-prev-page-btn" type="button" ${currentPage <= 1 ? "disabled" : ""}>
+              <button class="z-btn z-btn-xs z-btn-secondary" id="task-prev-page-btn" type="button" ${currentPage <= 1 ? "disabled" : ""}>
                 ← Previous
               </button>
               <span style="font-weight:600;color:var(--ink);padding:0 4px;">Page ${currentPage} of ${totalPages}</span>
-              <button class="btn btn-xs btn-secondary" id="task-next-page-btn" type="button" ${currentPage >= totalPages ? "disabled" : ""}>
+              <button class="z-btn z-btn-xs z-btn-secondary" id="task-next-page-btn" type="button" ${currentPage >= totalPages ? "disabled" : ""}>
                 Next →
               </button>
             </div>
@@ -519,7 +519,7 @@ export function renderTasks({ title } = {}) {
       <!-- Portfolio Category Compliance & Upcoming Critical Obligations -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:20px;">
         <!-- Category Compliance Card (Authoritative Live Data) -->
-        <div class="card" style="padding:18px;background:var(--surface);border:1px solid var(--line);">
+        <div class="z-card" style="padding:18px;background:var(--surface);border:1px solid var(--line);">
           <h3 style="font-size:14px;font-weight:700;margin:0 0 12px;color:var(--ink);display:flex;align-items:center;gap:6px;">
             <span>🛡️</span> Operating Control Category Compliance
           </h3>
@@ -543,7 +543,7 @@ export function renderTasks({ title } = {}) {
         </div>
 
         <!-- Upcoming Critical Obligations Card (Authoritative 7-Day Lookout) -->
-        <div class="card" style="padding:18px;background:var(--surface);border:1px solid var(--line);">
+        <div class="z-card" style="padding:18px;background:var(--surface);border:1px solid var(--line);">
           <h3 style="font-size:14px;font-weight:700;margin:0 0 12px;color:var(--ink);display:flex;align-items:center;gap:6px;">
             <span>📅</span> Upcoming Critical Obligations (7-Day Lookout)
           </h3>
@@ -562,7 +562,7 @@ export function renderTasks({ title } = {}) {
                     <div style="font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.title)}</div>
                     <div style="font-size:11px;color:var(--muted);">${getCafeName(t.cafeId)} · ${escapeHtml(t.assignedUserId || t.assignedRole || "Staff")}</div>
                   </div>
-                  <span class="badge" style="background:rgba(245,158,11,0.15);color:#d97706;font-size:11px;font-weight:700;flex-shrink:0;">
+                  <span class="z-badge" style="background:rgba(245,158,11,0.15);color:#d97706;font-size:11px;font-weight:700;flex-shrink:0;">
                     ${t.dueDate || "Upcoming"}
                   </span>
                 </div>
@@ -901,7 +901,7 @@ async function openTaskDetailModal(taskId, root) {
               </div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              ${task.isCriticalControl ? `<span class="oto-badge badge-critical">CRITICAL CONTROL</span>` : ""}
+              ${task.isCriticalControl ? `<span class="oto-badge z-badge-critical">CRITICAL CONTROL</span>` : ""}
               <span class="oto-badge" style="background:var(--surface-sunken);border:1px solid var(--line);">${task.status}</span>
             </div>
           </div>
@@ -1105,7 +1105,7 @@ async function openTaskDetailModal(taskId, root) {
           ${
             ["PENDING", "IN_PROGRESS", "RETURNED_FOR_CORRECTION"].includes(task.status)
               ? `
-              <button class="btn btn-sm btn-primary" id="modal-submit-evidence-btn" type="button">
+              <button class="z-btn z-btn-sm z-btn-primary" id="modal-submit-evidence-btn" type="button">
                 📸 Submit Checklist &amp; GPS Proof
               </button>
             `
@@ -1114,13 +1114,13 @@ async function openTaskDetailModal(taskId, root) {
           ${
             task.status === "AWAITING_VERIFICATION" && isOwner
               ? `
-              <button class="btn btn-sm btn-ghost" id="modal-return-task-btn" type="button" style="color:var(--danger);border:1px solid var(--danger);">
+              <button class="z-btn z-btn-sm z-btn-ghost" id="modal-return-task-btn" type="button" style="color:var(--danger);border:1px solid var(--danger);">
                 ↩ Return for Correction
               </button>
               ${
                 !selfVerificationBlocked
                   ? `
-                  <button class="btn btn-sm btn-primary" id="modal-verify-task-btn" type="button">
+                  <button class="z-btn z-btn-sm z-btn-primary" id="modal-verify-task-btn" type="button">
                     ✓ Verify &amp; Sign Off
                   </button>
                 `
@@ -1132,7 +1132,7 @@ async function openTaskDetailModal(taskId, root) {
           ${
             task.status === "COMPLETED" && isOwner
               ? `
-              <button class="btn btn-sm btn-ghost" id="modal-reopen-task-btn" type="button" style="color:var(--warning);border:1px solid var(--warning);">
+              <button class="z-btn z-btn-sm z-btn-ghost" id="modal-reopen-task-btn" type="button" style="color:var(--warning);border:1px solid var(--warning);">
                 ↻ Reopen Task
               </button>
             `
@@ -1141,13 +1141,13 @@ async function openTaskDetailModal(taskId, root) {
           ${
             task.status !== "COMPLETED" && task.status !== "CANCELLED" && isOwner
               ? `
-              <button class="btn btn-sm btn-secondary" id="modal-reassign-task-btn" type="button">
+              <button class="z-btn z-btn-sm z-btn-secondary" id="modal-reassign-task-btn" type="button">
                 👥 Reassign Task
               </button>
-              <button class="btn btn-sm btn-ghost" id="modal-block-task-btn" type="button" style="color:#fbbf24;border:1px solid rgba(245,158,11,0.3);">
+              <button class="z-btn z-btn-sm z-btn-ghost" id="modal-block-task-btn" type="button" style="color:#fbbf24;border:1px solid rgba(245,158,11,0.3);">
                 ⛔ Block Task
               </button>
-              <button class="btn btn-sm btn-ghost" id="modal-cancel-task-btn" type="button" style="color:#94a3b8;">
+              <button class="z-btn z-btn-sm z-btn-ghost" id="modal-cancel-task-btn" type="button" style="color:#94a3b8;">
                 Cancel Task
               </button>
             `
@@ -1238,8 +1238,8 @@ function openReturnTaskModal(taskId, root) {
     maxWidth: "480px",
     body: `
       <div>
-        <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:6px;display:block;">Mandatory Return Reason *</label>
-        <textarea id="return-task-reason" class="input" rows="3" placeholder="Specify why the submission was rejected (e.g. missing pressure calibration sticker, incomplete backflush)..." required style="width:100%;box-sizing:border-box;"></textarea>
+        <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:6px;display:block;">Mandatory Return Reason *</label>
+        <textarea id="return-task-reason" class="z-input" rows="3" placeholder="Specify why the submission was rejected (e.g. missing pressure calibration sticker, incomplete backflush)..." required style="width:100%;box-sizing:border-box;"></textarea>
       </div>
     `,
     saveLabel: "Return for Correction",
@@ -1269,8 +1269,8 @@ function openReopenTaskModal(taskId, root) {
     maxWidth: "480px",
     body: `
       <div>
-        <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:6px;display:block;">Reopen Justification *</label>
-        <textarea id="reopen-task-reason" class="input" rows="3" placeholder="State reason for reopening completed task..." required style="width:100%;box-sizing:border-box;"></textarea>
+        <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:6px;display:block;">Reopen Justification *</label>
+        <textarea id="reopen-task-reason" class="z-input" rows="3" placeholder="State reason for reopening completed task..." required style="width:100%;box-sizing:border-box;"></textarea>
       </div>
     `,
     saveLabel: "Reopen Task",
@@ -1300,8 +1300,8 @@ function openBlockTaskModal(taskId, root) {
     maxWidth: "480px",
     body: `
       <div>
-        <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:6px;display:block;">Block Reason &amp; Root Cause Category *</label>
-        <select id="block-task-category" class="select" style="margin-bottom:10px;width:100%;box-sizing:border-box;">
+        <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:6px;display:block;">Block Reason &amp; Root Cause Category *</label>
+        <select id="block-task-category" class="z-input z-select" style="margin-bottom:10px;width:100%;box-sizing:border-box;">
           <option value="EQUIPMENT_UNAVAILABLE">Equipment / Asset Unavailable</option>
           <option value="SPARE_PART_UNAVAILABLE">Spare Part / Material Missing</option>
           <option value="VENDOR_DEPENDENCY">Vendor / Contractor Dependency</option>
@@ -1309,7 +1309,7 @@ function openBlockTaskModal(taskId, root) {
           <option value="ACCESS_RESTRICTION">Facility Access Restriction</option>
           <option value="OTHER">Other Operational Impasse</option>
         </select>
-        <textarea id="block-task-reason" class="input" rows="3" placeholder="State specific impediment..." required style="width:100%;box-sizing:border-box;"></textarea>
+        <textarea id="block-task-reason" class="z-input" rows="3" placeholder="State specific impediment..." required style="width:100%;box-sizing:border-box;"></textarea>
       </div>
     `,
     saveLabel: "Mark as Blocked",
@@ -1341,8 +1341,8 @@ function openCancelTaskModal(taskId, root) {
     maxWidth: "480px",
     body: `
       <div>
-        <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:6px;display:block;">Mandatory Cancellation Reason *</label>
-        <textarea id="cancel-task-reason" class="input" rows="3" placeholder="Specify why this task is being cancelled..." required style="width:100%;box-sizing:border-box;"></textarea>
+        <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:6px;display:block;">Mandatory Cancellation Reason *</label>
+        <textarea id="cancel-task-reason" class="z-input" rows="3" placeholder="Specify why this task is being cancelled..." required style="width:100%;box-sizing:border-box;"></textarea>
       </div>
     `,
     saveLabel: "Cancel Task",
@@ -1373,16 +1373,16 @@ function openReassignTaskModal(task, root) {
     body: `
       <div style="display:flex;flex-direction:column;gap:12px;">
         <div>
-          <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Assignee User ID *</label>
-          <input type="text" id="reassign-user" class="input" value="${escapeHtml(task.assignedUserId || '')}" placeholder="e.g. USR-BARISTA-02" required style="width:100%;box-sizing:border-box;" />
+          <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Assignee User ID *</label>
+          <input type="text" id="reassign-user" class="z-input" value="${escapeHtml(task.assignedUserId || '')}" placeholder="e.g. USR-BARISTA-02" required style="width:100%;box-sizing:border-box;" />
         </div>
         <div>
-          <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Accountable Supervisor / Manager</label>
-          <input type="text" id="reassign-responsible" class="input" value="${escapeHtml(task.responsibleUserId || '')}" placeholder="e.g. USR-ADMIN-01" style="width:100%;box-sizing:border-box;" />
+          <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Accountable Supervisor / Manager</label>
+          <input type="text" id="reassign-responsible" class="z-input" value="${escapeHtml(task.responsibleUserId || '')}" placeholder="e.g. USR-ADMIN-01" style="width:100%;box-sizing:border-box;" />
         </div>
         <div>
-          <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Target Role</label>
-          <select id="reassign-role" class="select" style="width:100%;box-sizing:border-box;">
+          <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Target Role</label>
+          <select id="reassign-role" class="z-input z-select" style="width:100%;box-sizing:border-box;">
             <option value="STAFF" ${task.assignedRole === "STAFF" ? "selected" : ""}>Staff Performer</option>
             <option value="CAFE_ADMIN" ${task.assignedRole === "CAFE_ADMIN" ? "selected" : ""}>Café Admin / Supervisor</option>
             <option value="OWNER" ${task.assignedRole === "OWNER" ? "selected" : ""}>Owner</option>
@@ -1427,18 +1427,18 @@ function openAssignTaskModal(root) {
     body: `
       <form id="new-task-form" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;box-sizing:border-box;">
         <div style="grid-column:1/-1;">
-          <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Task Title *</label>
-          <input type="text" id="assign-title" class="input" placeholder="e.g. Espresso Machine Chemical Backflush & Pressure Tag" required style="width:100%;box-sizing:border-box;" />
+          <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Task Title *</label>
+          <input type="text" id="assign-title" class="z-input" placeholder="e.g. Espresso Machine Chemical Backflush & Pressure Tag" required style="width:100%;box-sizing:border-box;" />
         </div>
 
         <div style="grid-column:1/-1;">
-          <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Description / SOP Details</label>
-          <textarea id="assign-desc" class="input" rows="2" placeholder="Specify step-by-step procedure or expectations..." style="width:100%;box-sizing:border-box;"></textarea>
+          <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Description / SOP Details</label>
+          <textarea id="assign-desc" class="z-input" rows="2" placeholder="Specify step-by-step procedure or expectations..." style="width:100%;box-sizing:border-box;"></textarea>
         </div>
 
         <div>
-          <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Authorized Café *</label>
-          <select id="assign-cafe" class="select" required style="width:100%;box-sizing:border-box;">
+          <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Authorized Café *</label>
+          <select id="assign-cafe" class="z-input z-select" required style="width:100%;box-sizing:border-box;">
             ${availableCafes.map(c => `
               <option value="${c.code || c.id || c._id || c.cafeId}">
                 ${c.code || c.cafeId ? (c.code || c.cafeId) + " · " : ""}${c.name}
@@ -1448,8 +1448,8 @@ function openAssignTaskModal(root) {
         </div>
 
         <div>
-          <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Category *</label>
-          <select id="assign-category" class="select" style="width:100%;box-sizing:border-box;">
+          <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Category *</label>
+          <select id="assign-category" class="z-input z-select" style="width:100%;box-sizing:border-box;">
             <option value="EQUIPMENT_MAINTENANCE">Equipment Maintenance</option>
             <option value="SAFETY_COMPLIANCE">Safety & Compliance</option>
             <option value="INVENTORY_RECEIVING">Inventory Receiving</option>
@@ -1461,18 +1461,18 @@ function openAssignTaskModal(root) {
         </div>
 
         <div>
-          <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Assignee (Performer) *</label>
-          <input type="text" id="assign-user" class="input" placeholder="e.g. USR-BARISTA-01" required style="width:100%;box-sizing:border-box;" />
+          <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Assignee (Performer) *</label>
+          <input type="text" id="assign-user" class="z-input" placeholder="e.g. USR-BARISTA-01" required style="width:100%;box-sizing:border-box;" />
         </div>
 
         <div>
-          <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Accountable Manager</label>
-          <input type="text" id="assign-responsible" class="input" placeholder="e.g. USR-ADMIN-01" style="width:100%;box-sizing:border-box;" />
+          <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Accountable Manager</label>
+          <input type="text" id="assign-responsible" class="z-input" placeholder="e.g. USR-ADMIN-01" style="width:100%;box-sizing:border-box;" />
         </div>
 
         <div>
-          <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Priority</label>
-          <select id="assign-priority" class="select" style="width:100%;box-sizing:border-box;">
+          <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Priority</label>
+          <select id="assign-priority" class="z-input z-select" style="width:100%;box-sizing:border-box;">
             <option value="NORMAL">Normal Priority</option>
             <option value="HIGH">High Priority</option>
             <option value="URGENT">Urgent (Immediate Attention)</option>
@@ -1481,8 +1481,8 @@ function openAssignTaskModal(root) {
         </div>
 
         <div>
-          <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Risk Level</label>
-          <select id="assign-risk" class="select" style="width:100%;box-sizing:border-box;">
+          <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Risk Level</label>
+          <select id="assign-risk" class="z-input z-select" style="width:100%;box-sizing:border-box;">
             <option value="LOW">Low Exposure</option>
             <option value="MEDIUM">Medium Exposure</option>
             <option value="HIGH">High Risk</option>
@@ -1491,18 +1491,18 @@ function openAssignTaskModal(root) {
         </div>
 
         <div>
-          <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Due Date *</label>
-          <input type="date" id="assign-duedate" class="input" value="${getIstDateString()}" required style="width:100%;box-sizing:border-box;" />
+          <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Due Date *</label>
+          <input type="date" id="assign-duedate" class="z-input" value="${getIstDateString()}" required style="width:100%;box-sizing:border-box;" />
         </div>
 
         <div>
-          <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Due Time</label>
-          <input type="time" id="assign-duetime" class="input" value="22:00" style="width:100%;box-sizing:border-box;" />
+          <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Due Time</label>
+          <input type="time" id="assign-duetime" class="z-input" value="22:00" style="width:100%;box-sizing:border-box;" />
         </div>
 
         <div>
-          <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Recurrence</label>
-          <select id="assign-recurrence" class="select" style="width:100%;box-sizing:border-box;">
+          <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Recurrence</label>
+          <select id="assign-recurrence" class="z-input z-select" style="width:100%;box-sizing:border-box;">
             <option value="NONE">One-Time Task</option>
             <option value="DAILY">Daily Recurring</option>
             <option value="WEEKLY">Weekly Recurring</option>
@@ -1511,8 +1511,8 @@ function openAssignTaskModal(root) {
         </div>
 
         <div>
-          <label class="label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">SOP Code / Procedure</label>
-          <input type="text" id="assign-sop" class="input" placeholder="e.g. SOP-EQ-004 v2.1" style="width:100%;box-sizing:border-box;" />
+          <label class="z-form-label" style="color:var(--ink, #18181b);font-weight:700;font-size:12px;margin-bottom:4px;display:block;">SOP Code / Procedure</label>
+          <input type="text" id="assign-sop" class="z-input" placeholder="e.g. SOP-EQ-004 v2.1" style="width:100%;box-sizing:border-box;" />
         </div>
 
         <div style="grid-column:1/-1;display:flex;gap:20px;margin-top:4px;flex-wrap:wrap;">
@@ -1684,31 +1684,31 @@ function openSubmitEvidenceModal(task, root) {
         ` : ''}
 
         <div>
-          <label class="label" style="font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Photo Proof (Filename / URL)</label>
-          <input type="text" id="ev-photo-url" class="input" placeholder="e.g. https://storage.local/evidence/opening-sanitisation.jpg" value="evidence-photo-${task.taskId}.jpg" style="width:100%;box-sizing:border-box;" />
+          <label class="z-form-label" style="font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Photo Proof (Filename / URL)</label>
+          <input type="text" id="ev-photo-url" class="z-input" placeholder="e.g. https://storage.local/evidence/opening-sanitisation.jpg" value="evidence-photo-${task.taskId}.jpg" style="width:100%;box-sizing:border-box;" />
         </div>
 
         <div style="background:var(--surface-sunken);padding:10px 12px;border-radius:6px;border:1px solid var(--line);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
             <span style="font-size:12px;font-weight:700;color:var(--ink);">GPS Geofence Location Proof</span>
-            <button class="btn btn-sm btn-secondary" type="button" id="ev-capture-gps-btn" style="font-size:11px;">📍 Capture GPS Location</button>
+            <button class="z-btn z-btn-sm z-btn-secondary" type="button" id="ev-capture-gps-btn" style="font-size:11px;">📍 Capture GPS Location</button>
           </div>
           <div style="grid-template-columns:1fr 1fr;gap:8px;display:grid;">
             <div>
               <label style="font-size:11px;color:var(--muted);display:block;">Latitude</label>
-              <input type="number" step="any" id="ev-lat" class="input input-sm" placeholder="11.2588" value="11.2588" style="width:100%;box-sizing:border-box;" />
+              <input type="number" step="any" id="ev-lat" class="z-input input-sm" placeholder="11.2588" value="11.2588" style="width:100%;box-sizing:border-box;" />
             </div>
             <div>
               <label style="font-size:11px;color:var(--muted);display:block;">Longitude</label>
-              <input type="number" step="any" id="ev-lng" class="input input-sm" placeholder="75.7804" value="75.7804" style="width:100%;box-sizing:border-box;" />
+              <input type="number" step="any" id="ev-lng" class="z-input input-sm" placeholder="75.7804" value="75.7804" style="width:100%;box-sizing:border-box;" />
             </div>
           </div>
           <div id="ev-gps-status" style="font-size:11px;color:var(--muted);margin-top:4px;">Coordinates captured for site geofence validation.</div>
         </div>
 
         <div>
-          <label class="label" style="font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Completion Notes &amp; Observations</label>
-          <textarea id="ev-notes" class="input" rows="2" placeholder="Describe any observations or anomalies noticed during checklist execution..." style="width:100%;box-sizing:border-box;"></textarea>
+          <label class="z-form-label" style="font-weight:700;font-size:12px;margin-bottom:4px;display:block;">Completion Notes &amp; Observations</label>
+          <textarea id="ev-notes" class="z-input" rows="2" placeholder="Describe any observations or anomalies noticed during checklist execution..." style="width:100%;box-sizing:border-box;"></textarea>
         </div>
       </form>
     `,
@@ -1802,10 +1802,10 @@ function openShiftSopChecklistModal(root) {
         <div>
           <label style="font-weight:700; display:block; margin-bottom:6px;">Select Shift Lifecycle Phase *</label>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <button class="btn btn-sm btn-primary shift-type-pill" id="shift-type-opening-btn" data-type="OPENING" type="button" style="font-weight:700;">
+            <button class="z-btn z-btn-sm z-btn-primary shift-type-pill" id="shift-type-opening-btn" data-type="OPENING" type="button" style="font-weight:700;">
               ☀️ Morning Shift Opening
             </button>
-            <button class="btn btn-sm btn-ghost shift-type-pill" id="shift-type-closing-btn" data-type="CLOSING" type="button" style="font-weight:700;">
+            <button class="z-btn z-btn-sm z-btn-ghost shift-type-pill" id="shift-type-closing-btn" data-type="CLOSING" type="button" style="font-weight:700;">
               🌙 Night Shift Closing
             </button>
           </div>
@@ -1819,7 +1819,7 @@ function openShiftSopChecklistModal(root) {
 
         <div>
           <label style="font-weight:700; display:block; margin-bottom:4px;">Supervisor Notes & Observations (Optional)</label>
-          <textarea id="shift-supervisor-notes" class="input" rows="2" placeholder="e.g. Grinder burrs adjusted for high ambient humidity, all checks verified." style="width:100%; box-sizing:border-box; font-size:12px;"></textarea>
+          <textarea id="shift-supervisor-notes" class="z-input" rows="2" placeholder="e.g. Grinder burrs adjusted for high ambient humidity, all checks verified." style="width:100%; box-sizing:border-box; font-size:12px;"></textarea>
         </div>
       </div>
     `,
@@ -1876,7 +1876,7 @@ function openShiftSopChecklistModal(root) {
           <strong style="color:var(--ink); font-size:12px; display:block;">${idx + 1}. ${escapeHtml(it.label)}</strong>
           <span style="font-size:10px; color:var(--muted); font-family:var(--font-mono);">${it.code}</span>
         </div>
-        <span class="badge" style="font-size:9.5px; background:rgba(16,185,129,0.15); color:#059669; font-weight:700;">PASS</span>
+        <span class="z-badge" style="font-size:9.5px; background:rgba(16,185,129,0.15); color:#059669; font-weight:700;">PASS</span>
       </label>
     `).join("");
   };
@@ -1886,15 +1886,15 @@ function openShiftSopChecklistModal(root) {
 
     document.getElementById("shift-type-opening-btn")?.addEventListener("click", () => {
       activeShiftType = "OPENING";
-      document.getElementById("shift-type-opening-btn").className = "btn btn-sm btn-primary shift-type-pill";
-      document.getElementById("shift-type-closing-btn").className = "btn btn-sm btn-ghost shift-type-pill";
+      document.getElementById("shift-type-opening-btn").className = "z-btn z-btn-sm z-btn-primary shift-type-pill";
+      document.getElementById("shift-type-closing-btn").className = "z-btn z-btn-sm z-btn-ghost shift-type-pill";
       updateItems();
     });
 
     document.getElementById("shift-type-closing-btn")?.addEventListener("click", () => {
       activeShiftType = "CLOSING";
-      document.getElementById("shift-type-opening-btn").className = "btn btn-sm btn-ghost shift-type-pill";
-      document.getElementById("shift-type-closing-btn").className = "btn btn-sm btn-primary shift-type-pill";
+      document.getElementById("shift-type-opening-btn").className = "z-btn z-btn-sm z-btn-ghost shift-type-pill";
+      document.getElementById("shift-type-closing-btn").className = "z-btn z-btn-sm z-btn-primary shift-type-pill";
       updateItems();
     });
   }, 50);

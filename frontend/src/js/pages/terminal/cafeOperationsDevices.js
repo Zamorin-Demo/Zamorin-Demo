@@ -58,7 +58,7 @@ export function renderCafeOperationsDevices(subroute) {
       <div class="page-header" style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:24px; flex-wrap:wrap; gap:16px;">
         <div>
           <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-            <span class="status info" style="font-weight:700; font-size:11px;">TRUSTED FLEET &amp; OPERATOR GOVERNANCE</span>
+            <span class="z-badge info" style="font-weight:700; font-size:11px;">TRUSTED FLEET &amp; OPERATOR GOVERNANCE</span>
             <span style="color:var(--muted); font-size:12px;">· Cafe Operations</span>
           </div>
           <h1 style="font-size:24px; font-weight:800; color:var(--ink); margin:0 0 6px;">Devices &amp; Operator Sessions</h1>
@@ -68,15 +68,15 @@ export function renderCafeOperationsDevices(subroute) {
         </div>
 
         <div style="display:flex; gap:10px; align-items:center;">
-          <button class="btn btn-secondary" id="btn-run-diagnostic" type="button" title="Run Terminal Diagnostic" style="display:flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-secondary" id="btn-run-diagnostic" type="button" title="Run Terminal Diagnostic" style="display:flex; align-items:center; gap:6px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             Run Diagnostic
           </button>
-          <button class="btn btn-secondary" id="btn-refresh-data" type="button" title="Refresh Fleet &amp; Session Data" style="display:flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-secondary" id="btn-refresh-data" type="button" title="Refresh Fleet &amp; Session Data" style="display:flex; align-items:center; gap:6px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             Refresh Fleet
           </button>
-          <button class="btn btn-primary" id="btn-prep-label-studio" type="button" title="Thermal Prep Sticky Label Studio (F178-F184)" style="display:flex; align-items:center; gap:6px; font-weight:700;">
+          <button class="z-btn z-btn-primary" id="btn-prep-label-studio" type="button" title="Thermal Prep Sticky Label Studio (F178-F184)" style="display:flex; align-items:center; gap:6px; font-weight:700;">
             🏷️ Sticky Label Studio (F178–F184)
           </button>
         </div>
@@ -84,17 +84,17 @@ export function renderCafeOperationsDevices(subroute) {
 
       <!-- Quick KPI Strip -->
       <div class="kpi-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-bottom:24px;">
-        <div class="card" style="padding:16px;">
+        <div class="z-card" style="padding:16px;">
           <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Enrolled Devices</div>
           <div style="font-size:24px; font-weight:800; color:var(--ink); margin:4px 0;" id="kpi-device-count">--</div>
           <div style="font-size:12px; color:var(--muted);" id="kpi-device-status-sub">Assigned cafe terminals</div>
         </div>
-        <div class="card" style="padding:16px;">
+        <div class="z-card" style="padding:16px;">
           <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Active Operator Sessions</div>
           <div style="font-size:24px; font-weight:800; color:var(--ink); margin:4px 0;" id="kpi-active-sessions">--</div>
           <div style="font-size:12px; color:var(--muted);">Live across registered terminals</div>
         </div>
-        <div class="card" style="padding:16px;">
+        <div class="z-card" style="padding:16px;">
           <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Device Trust Health</div>
           <div style="font-size:24px; font-weight:800; color:var(--ink); margin:4px 0;" id="kpi-trust-health">--</div>
           <div style="font-size:12px; color:var(--muted);" id="kpi-trust-sub">Hardware posture monitoring</div>
@@ -162,22 +162,22 @@ function openPrepLabelStudioModal() {
           <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:12px;">
             <div>
               <label style="font-weight:700; display:block; margin-bottom:3px;">Item / Preparation Name *</label>
-              <input type="text" id="label-item-name" class="input" value="Cold Brew Concentrate (Single Origin)" style="width:100%; box-sizing:border-box; font-size:12.5px; font-weight:700;" />
+              <input type="text" id="label-item-name" class="z-input" value="Cold Brew Concentrate (Single Origin)" style="width:100%; box-sizing:border-box; font-size:12.5px; font-weight:700;" />
             </div>
             <div>
               <label style="font-weight:700; display:block; margin-bottom:3px;">Batch Number *</label>
-              <input type="text" id="label-batch-num" class="input" value="BATCH-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-01" style="width:100%; box-sizing:border-box; font-size:12.5px; font-family:var(--font-mono);" />
+              <input type="text" id="label-batch-num" class="z-input" value="BATCH-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-01" style="width:100%; box-sizing:border-box; font-size:12.5px; font-family:var(--font-mono);" />
             </div>
           </div>
 
           <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
             <div>
               <label style="font-weight:700; display:block; margin-bottom:3px;">Shelf Life (Hours)</label>
-              <input type="number" id="label-shelf-life" class="input" value="72" min="1" max="720" style="width:100%; box-sizing:border-box; font-size:12px; font-weight:700;" />
+              <input type="number" id="label-shelf-life" class="z-input" value="72" min="1" max="720" style="width:100%; box-sizing:border-box; font-size:12px; font-weight:700;" />
             </div>
             <div>
               <label style="font-weight:700; display:block; margin-bottom:3px;">Storage Condition</label>
-              <select id="label-storage-cond" class="select" style="width:100%; font-size:12px;">
+              <select id="label-storage-cond" class="z-input z-select" style="width:100%; font-size:12px;">
                 <option value="REFRIGERATED (2°C - 4°C)" selected>Refrigerated (2°C - 4°C)</option>
                 <option value="FROZEN (-18°C)">Frozen (-18°C)</option>
                 <option value="AMBIENT DRY (< 25°C)">Ambient Dry (< 25°C)</option>
@@ -186,18 +186,18 @@ function openPrepLabelStudioModal() {
             </div>
             <div>
               <label style="font-weight:700; display:block; margin-bottom:3px;">Net Weight / Vol</label>
-              <input type="text" id="label-net-wt" class="input" value="500 ml" style="width:100%; box-sizing:border-box; font-size:12px;" />
+              <input type="text" id="label-net-wt" class="z-input" value="500 ml" style="width:100%; box-sizing:border-box; font-size:12px;" />
             </div>
           </div>
 
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
             <div>
               <label style="font-weight:700; display:block; margin-bottom:3px;">Retail MRP (₹)</label>
-              <input type="number" id="label-mrp" class="input" value="380" min="0" style="width:100%; box-sizing:border-box; font-size:12px; font-weight:700;" />
+              <input type="number" id="label-mrp" class="z-input" value="380" min="0" style="width:100%; box-sizing:border-box; font-size:12px; font-weight:700;" />
             </div>
             <div>
               <label style="font-weight:700; display:block; margin-bottom:3px;">Prepared By Station / Person</label>
-              <input type="text" id="label-prep-by" class="input" value="Artisanal Roastery Lab" style="width:100%; box-sizing:border-box; font-size:12px;" />
+              <input type="text" id="label-prep-by" class="z-input" value="Artisanal Roastery Lab" style="width:100%; box-sizing:border-box; font-size:12px;" />
             </div>
           </div>
 
@@ -207,14 +207,14 @@ function openPrepLabelStudioModal() {
             <div id="label-custom-fields-container" style="display:grid; gap:8px; background:var(--surface-sunken); padding:10px 12px; border-radius:6px; border:1px solid var(--line);">
               ${customFields.map((f) => {
                 const inputHtml = f.fieldType === 'SELECT'
-                  ? `<select id="label-cf-${f.key}" class="input select" style="width:100%; font-size:12px;">
+                  ? `<select id="label-cf-${f.key}" class="z-input z-select" style="width:100%; font-size:12px;">
                       ${f.allowedValues.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('')}
                     </select>`
                   : f.fieldType === 'DATE'
-                  ? `<input type="date" id="label-cf-${f.key}" class="input" style="width:100%; font-size:12px;" />`
+                  ? `<input type="date" id="label-cf-${f.key}" class="z-input" style="width:100%; font-size:12px;" />`
                   : f.fieldType === 'NUMBER'
-                  ? `<input type="number" id="label-cf-${f.key}" class="input" style="width:100%; font-size:12px;" />`
-                  : `<input type="text" id="label-cf-${f.key}" class="input" style="width:100%; font-size:12px;" />`;
+                  ? `<input type="number" id="label-cf-${f.key}" class="z-input" style="width:100%; font-size:12px;" />`
+                  : `<input type="text" id="label-cf-${f.key}" class="z-input" style="width:100%; font-size:12px;" />`;
                 return `
                   <div style="display:flex; flex-direction:column; gap:3px;">
                     <label style="font-weight:600; font-size:12px; color:var(--ink);">${escapeHtml(f.label)}</label>
@@ -238,7 +238,7 @@ function openPrepLabelStudioModal() {
             </div>
           </div>
 
-          <button class="btn btn-secondary" id="btn-generate-prep-label" type="button" style="padding:8px 14px; font-weight:700; font-size:12px; align-self:flex-start;">
+          <button class="z-btn z-btn-secondary" id="btn-generate-prep-label" type="button" style="padding:8px 14px; font-weight:700; font-size:12px; align-self:flex-start;">
             👁️ Preview Label (ESC/POS & ZPL)
           </button>
 
@@ -375,13 +375,13 @@ async function openDiagnosticModal() {
     <div style="padding:4px;">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
         <h3 style="margin:0; font-size:18px; font-weight:700; color:var(--ink);">Terminal &amp; Network Diagnostic</h3>
-        <span class="status info" style="font-weight:700; font-size:11px;">RUNNING CHECKS...</span>
+        <span class="z-badge info" style="font-weight:700; font-size:11px;">RUNNING CHECKS...</span>
       </div>
       <div id="diagnostic-results" aria-live="polite" style="display:flex; flex-direction:column; gap:12px; margin-bottom:20px;">
         ${skeleton("180px")}
       </div>
       <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid var(--border-subtle); padding-top:14px;">
-        <button class="btn btn-secondary" id="diag-btn-close" type="button">Close</button>
+        <button class="z-btn z-btn-secondary" id="diag-btn-close" type="button">Close</button>
       </div>
     </div>
   `;
@@ -413,36 +413,36 @@ async function openDiagnosticModal() {
   const resultsEl = modalEl?.querySelector("#diagnostic-results");
   if (resultsEl) {
     resultsEl.innerHTML = `
-      <div class="card" style="padding:14px; display:flex; justify-content:space-between; align-items:center;">
+      <div class="z-card" style="padding:14px; display:flex; justify-content:space-between; align-items:center;">
         <div>
           <div style="font-weight:700; font-size:13px; color:var(--ink);">Backend API Reachability</div>
           <div style="font-size:12px; color:var(--muted);">Round-trip latency: \${latencyMs}ms</div>
         </div>
-        <span class="status \${healthOk ? "success" : "danger"}">\${healthOk ? "CONNECTED" : "UNREACHABLE"}</span>
+        <span class="z-badge \${healthOk ? "success" : "danger"}">\${healthOk ? "CONNECTED" : "UNREACHABLE"}</span>
       </div>
 
-      <div class="card" style="padding:14px; display:flex; justify-content:space-between; align-items:center;">
+      <div class="z-card" style="padding:14px; display:flex; justify-content:space-between; align-items:center;">
         <div>
           <div style="font-weight:700; font-size:13px; color:var(--ink);">Database Readiness</div>
           <div style="font-size:12px; color:var(--muted);">Primary database connectivity</div>
         </div>
-        <span class="status \${readinessOk ? "success" : "warning"}">\${readinessOk ? "READY" : "DEGRADED"}</span>
+        <span class="z-badge \${readinessOk ? "success" : "warning"}">\${readinessOk ? "READY" : "DEGRADED"}</span>
       </div>
 
-      <div class="card" style="padding:14px; display:flex; justify-content:space-between; align-items:center;">
+      <div class="z-card" style="padding:14px; display:flex; justify-content:space-between; align-items:center;">
         <div>
           <div style="font-weight:700; font-size:13px; color:var(--ink);">Terminal Hardware State</div>
           <div style="font-size:12px; color:var(--muted);">Bound café: \${escapeHtml(cafeId)}</div>
         </div>
-        <span class="status success">REGISTERED</span>
+        <span class="z-badge success">REGISTERED</span>
       </div>
 
-      <div class="card" style="padding:14px; display:flex; justify-content:space-between; align-items:center;">
+      <div class="z-card" style="padding:14px; display:flex; justify-content:space-between; align-items:center;">
         <div>
           <div style="font-weight:700; font-size:13px; color:var(--ink);">Active Operator</div>
           <div style="font-size:12px; color:var(--muted);">\${escapeHtml(operatorName)}</div>
         </div>
-        <span class="status info">SESSION ACTIVE</span>
+        <span class="z-badge info">SESSION ACTIVE</span>
       </div>
     `;
   }
@@ -536,25 +536,25 @@ function renderActiveTabContent(root) {
       title: "Registered Fleet Devices",
       icon: "📱",
       desc: "Multi-café hardware fleet, health status and device certificates.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-enroll-device" type="button">+ Enroll Device</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-enroll-device" type="button">+ Enroll Device</button>`
     },
     peripherals: {
       title: "Hardware Peripherals & POS Devices",
       icon: "🖨️",
       desc: "Receipt printers, cash drawers, barcode/QR scanners, weighing scales, and payment terminals.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-add-peripheral" type="button">+ Add Hardware Device</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-add-peripheral" type="button">+ Add Hardware Device</button>`
     },
     sessions: {
       title: "Operator Sessions & Handover Logs",
       icon: "📜",
       desc: "Live terminal operators, shifts, tills and handover status.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-refresh-sessions" type="button">Refresh Sessions</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-refresh-sessions" type="button">Refresh Sessions</button>`
     },
     pins: {
       title: "Operator PIN Management & Policies",
       icon: "🔐",
       desc: "Operator fast-login PINs, manager overrides and complexity rules.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-setup-pin" type="button">+ Set Operator PIN</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-setup-pin" type="button">+ Set Operator PIN</button>`
     },
   };
 
@@ -573,11 +573,11 @@ function renderActiveTabContent(root) {
 
   container.innerHTML = `
     <div style="display:flex; flex-direction:column; gap:16px;">
-      <div class="card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+      <div class="z-card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
           <div>
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; font-size:12.5px; color:var(--muted);">
-              <button id="devices-back-to-hub-btn" data-back-to-hub="true" data-devices-back-to-hub="true" class="btn-link" style="color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:4px; font-weight:600; cursor:pointer; background:none; border:none; padding:0;">
+              <button id="devices-back-to-hub-btn" data-back-to-hub="true" data-devices-back-to-hub="true" class="z-btn-link" style="color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:4px; font-weight:600; cursor:pointer; background:none; border:none; padding:0;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
                 Devices
               </button>
@@ -626,7 +626,7 @@ function renderActiveTabContent(root) {
 
 function renderDevicesTable() {
   if (!cachedDevices.length) {
-    return `<div class="card" style="padding:40px; text-align:center; color:var(--muted);">No registered devices found.</div>`;
+    return `<div class="z-card" style="padding:40px; text-align:center; color:var(--muted);">No registered devices found.</div>`;
   }
 
   const rows = cachedDevices
@@ -647,14 +647,14 @@ function renderDevicesTable() {
             📍 ${escapeHtml(dev.assignedCafeId || "Unassigned")}
           </td>
           <td style="padding:14px 16px;">
-            <span class="status ${statusClass}" style="font-weight:700; font-size:11px;">${escapeHtml(dev.status)}</span>
+            <span class="z-badge ${statusClass}" style="font-weight:700; font-size:11px;">${escapeHtml(dev.status)}</span>
           </td>
           <td style="padding:14px 16px; font-size:12px; color:var(--muted);">
             ${escapeHtml(lastSeenStr)}
           </td>
           <td style="padding:14px 16px; text-align:right;">
             <div style="display:inline-flex; gap:6px;">
-              <button class="btn btn-sm btn-ghost" data-action="manage-device" data-id="${escapeHtml(dev.deviceId)}" title="Device Actions">Manage</button>
+              <button class="z-btn z-btn-sm z-btn-ghost" data-action="manage-device" data-id="${escapeHtml(dev.deviceId)}" title="Device Actions">Manage</button>
             </div>
           </td>
         </tr>
@@ -663,7 +663,7 @@ function renderDevicesTable() {
     .join("");
 
   return `
-    <div class="card" style="padding:0; overflow:hidden;">
+    <div class="z-card" style="padding:0; overflow:hidden;">
       <table style="width:100%; border-collapse:collapse; text-align:left; font-size:13px;">
         <thead>
           <tr style="background:var(--bg-surface-2); border-bottom:1px solid var(--border-subtle); font-size:11.5px; text-transform:uppercase; color:var(--muted); letter-spacing:0.04em;">
@@ -706,19 +706,19 @@ function openDeviceActionModal(device, root) {
       </div>
 
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <button class="btn btn-secondary" id="dev-btn-lost" type="button" style="text-align:left; justify-content:flex-start;">
+        <button class="z-btn z-btn-secondary" id="dev-btn-lost" type="button" style="text-align:left; justify-content:flex-start;">
           ⚠️ Mark Device as Lost (Terminates All Sessions)
         </button>
-        <button class="btn btn-secondary" id="dev-btn-retire" type="button" style="text-align:left; justify-content:flex-start;">
+        <button class="z-btn z-btn-secondary" id="dev-btn-retire" type="button" style="text-align:left; justify-content:flex-start;">
           📦 Retire Hardware (Decommission)
         </button>
-        <button class="btn btn-danger" id="dev-btn-revoke" type="button" style="text-align:left; justify-content:flex-start;">
+        <button class="z-btn z-btn-danger" id="dev-btn-revoke" type="button" style="text-align:left; justify-content:flex-start;">
           🚫 Emergency Revocation (Master Security Lock)
         </button>
       </div>
 
       <div style="display:flex; justify-content:flex-end; margin-top:20px; border-top:1px solid var(--border-subtle); padding-top:14px;">
-        <button class="btn btn-ghost" id="dev-btn-close" type="button">Close</button>
+        <button class="z-btn z-btn-ghost" id="dev-btn-close" type="button">Close</button>
       </div>
     </div>
   `;
@@ -775,7 +775,7 @@ function openDeviceRevocationModal(device, root) {
   const content = `
     <div style="max-width:520px; margin:0 auto; padding:8px 0;">
       <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-        <span class="status danger" style="font-weight:800; font-size:11px;">SECURITY ACTION</span>
+        <span class="z-badge danger" style="font-weight:800; font-size:11px;">SECURITY ACTION</span>
         <span style="font-size:12px; color:var(--muted);">· Device Trust Management</span>
       </div>
       <h3 style="font-size:18px; font-weight:800; margin:0 0 4px; color:var(--danger, #dc2626);">
@@ -790,7 +790,7 @@ function openDeviceRevocationModal(device, root) {
           <div><span style="color:var(--muted);">Device ID:</span> <strong style="font-family:var(--font-mono);">${escapeHtml(device.deviceId)}</strong></div>
           <div><span style="color:var(--muted);">Name:</span> <strong>${escapeHtml(device.deviceName)}</strong></div>
           <div><span style="color:var(--muted);">Assigned Café:</span> <strong>${escapeHtml(device.assignedCafeId || "Unassigned")}</strong></div>
-          <div><span style="color:var(--muted);">Current Status:</span> <span class="status ${device.status === 'ACTIVE' ? 'success' : 'danger'}" style="font-size:10px; font-weight:700;">${escapeHtml(device.status)}</span></div>
+          <div><span style="color:var(--muted);">Current Status:</span> <span class="z-badge ${device.status === 'ACTIVE' ? 'success' : 'danger'}" style="font-size:10px; font-weight:700;">${escapeHtml(device.status)}</span></div>
         </div>
       </div>
 
@@ -811,7 +811,7 @@ function openDeviceRevocationModal(device, root) {
           <label for="revoke-reason-input" style="font-size:12px; font-weight:700; color:var(--ink); display:block; margin-bottom:4px;">
             Revocation Reason (Mandatory) <span style="color:var(--danger);">*</span>
           </label>
-          <textarea id="revoke-reason-input" class="textarea input-sm" rows="3" placeholder="State operational or security reason (e.g., Device compromised, stolen, replaced, or operator security policy violation)" required style="width:100%; min-height:68px; font-size:12.5px;"></textarea>
+          <textarea id="revoke-reason-input" class="z-input z-textarea input-sm" rows="3" placeholder="State operational or security reason (e.g., Device compromised, stolen, replaced, or operator security policy violation)" required style="width:100%; min-height:68px; font-size:12.5px;"></textarea>
         </div>
 
         <div style="display:flex; align-items:flex-start; gap:8px; margin-top:2px;">
@@ -822,8 +822,8 @@ function openDeviceRevocationModal(device, root) {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px; border-top:1px solid var(--border-subtle); padding-top:12px;">
-          <button type="button" class="btn btn-secondary" id="revoke-btn-cancel">Cancel</button>
-          <button type="submit" class="btn btn-danger" id="revoke-btn-submit" style="font-weight:700;">
+          <button type="button" class="z-btn z-btn-secondary" id="revoke-btn-cancel">Cancel</button>
+          <button type="submit" class="z-btn z-btn-danger" id="revoke-btn-submit" style="font-weight:700;">
             🚫 Confirm Emergency Revocation
           </button>
         </div>
@@ -877,7 +877,7 @@ function openDeviceRevocationModal(device, root) {
 function renderSessionsTable() {
   if (!cachedSessions.length) {
     return `
-      <div class="card" style="padding:40px; text-align:center; color:var(--muted);">
+      <div class="z-card" style="padding:40px; text-align:center; color:var(--muted);">
         <div style="font-size:24px; margin-bottom:8px;">📜</div>
         <div style="font-weight:700; color:var(--ink); margin-bottom:4px;">No Operator Sessions Recorded</div>
         <div style="font-size:12.5px;">Operator sessions will appear here as shift operators authenticate and switch.</div>
@@ -904,7 +904,7 @@ function renderSessionsTable() {
             📍 ${escapeHtml(s.cafeId)} · <span style="font-family:var(--font-mono); font-size:11px;">${escapeHtml(s.deviceId)}</span>
           </td>
           <td style="padding:14px 16px;">
-            <span class="status ${statusClass}" style="font-weight:700; font-size:11px;">${escapeHtml(s.status)}</span>
+            <span class="z-badge ${statusClass}" style="font-weight:700; font-size:11px;">${escapeHtml(s.status)}</span>
           </td>
           <td style="padding:14px 16px; font-size:12px; color:var(--muted);">
             <div>${escapeHtml(startedStr)}</div>
@@ -923,7 +923,7 @@ function renderSessionsTable() {
     .join("");
 
   return `
-    <div class="card" style="padding:0; overflow:hidden;">
+    <div class="z-card" style="padding:0; overflow:hidden;">
       <table style="width:100%; border-collapse:collapse; text-align:left; font-size:13px;">
         <thead>
           <tr style="background:var(--bg-surface-2); border-bottom:1px solid var(--border-subtle); font-size:11.5px; text-transform:uppercase; color:var(--muted); letter-spacing:0.04em;">
@@ -951,23 +951,23 @@ function renderPinSetupView() {
   const user = state.auth?.user || state.user || {};
   return `
     <div style="max-width:560px; margin:0 auto;">
-      <div class="card" style="padding:24px;">
+      <div class="z-card" style="padding:24px;">
         <h3 style="font-size:17px; font-weight:800; margin:0 0 6px; color:var(--ink);">Operator 6-Digit PIN Configuration</h3>
         <p style="font-size:12.5px; color:var(--muted); margin:0 0 20px;">
           Your Operator PIN is used to quickly sign in, lock, and unlock Zamorin Cafe Operations terminals.
         </p>
 
         <form id="pin-setup-form">
-          <div class="form-group" style="margin-bottom:16px;">
-            <label class="label" style="font-weight:700;">Target Operator User ID</label>
-            <input type="text" id="pin-target-user" class="input" value="${user.userId || "AD-0001"}" ${state.role !== "master" ? "readonly" : ""} required />
+          <div class="z-form-group" style="margin-bottom:16px;">
+            <label class="z-form-label" style="font-weight:700;">Target Operator User ID</label>
+            <input type="text" id="pin-target-user" class="z-input" value="${user.userId || "AD-0001"}" ${state.role !== "master" ? "readonly" : ""} required />
             <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">Only active CAFE_ADMIN and MASTER accounts are eligible.</div>
           </div>
 
-          <div class="form-group" style="margin-bottom:16px;">
-            <label class="label" style="font-weight:700;">New 6-Digit PIN*</label>
+          <div class="z-form-group" style="margin-bottom:16px;">
+            <label class="z-form-label" style="font-weight:700;">New 6-Digit PIN*</label>
             <div style="position:relative; display:flex; align-items:center;">
-              <input type="password" id="pin-new-code" class="input" placeholder="••••••" maxlength="6" inputmode="numeric" style="width:100%; font-size:20px; letter-spacing:6px; font-family:var(--font-mono); padding-right:42px; box-sizing:border-box;" required />
+              <input type="password" id="pin-new-code" class="z-input" placeholder="••••••" maxlength="6" inputmode="numeric" style="width:100%; font-size:20px; letter-spacing:6px; font-family:var(--font-mono); padding-right:42px; box-sizing:border-box;" required />
               <button type="button" class="pin-visibility-toggle" data-toggle-visibility="pin-new-code" title="Show PIN" aria-label="Show PIN">
                 ${icon("eye", 16)}
               </button>
@@ -975,10 +975,10 @@ function renderPinSetupView() {
             <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">Avoid simple numbers like 123456 or 000000.</div>
           </div>
 
-          <div class="form-group" style="margin-bottom:24px;">
-            <label class="label" style="font-weight:700;">Confirm 6-Digit PIN*</label>
+          <div class="z-form-group" style="margin-bottom:24px;">
+            <label class="z-form-label" style="font-weight:700;">Confirm 6-Digit PIN*</label>
             <div style="position:relative; display:flex; align-items:center;">
-              <input type="password" id="pin-confirm-code" class="input" placeholder="••••••" maxlength="6" inputmode="numeric" style="width:100%; font-size:20px; letter-spacing:6px; font-family:var(--font-mono); padding-right:42px; box-sizing:border-box;" required />
+              <input type="password" id="pin-confirm-code" class="z-input" placeholder="••••••" maxlength="6" inputmode="numeric" style="width:100%; font-size:20px; letter-spacing:6px; font-family:var(--font-mono); padding-right:42px; box-sizing:border-box;" required />
               <button type="button" class="pin-visibility-toggle" data-toggle-visibility="pin-confirm-code" title="Show PIN" aria-label="Show PIN">
                 ${icon("eye", 16)}
               </button>
@@ -986,7 +986,7 @@ function renderPinSetupView() {
           </div>
 
           <div style="display:flex; justify-content:flex-end;">
-            <button class="btn btn-primary" type="submit" style="font-weight:700;">Save &amp; Activate PIN</button>
+            <button class="z-btn z-btn-primary" type="submit" style="font-weight:700;">Save &amp; Activate PIN</button>
           </div>
         </form>
       </div>
@@ -1054,26 +1054,26 @@ async function openEnrollDeviceModal(root) {
       <h3 style="font-size:17px; font-weight:800; margin:0 0 6px; color:var(--ink);">Enroll Trusted Terminal Hardware</h3>
       <p style="font-size:12.5px; color:var(--muted); margin:0 0 16px;">Enroll a cafe-owned tablet or POS register into the Zamorin fleet.</p>
 
-      <div class="form-group" style="margin-bottom:14px;">
-        <label class="label">Hardware Device ID*</label>
-        <input type="text" id="enr-device-id" class="input" placeholder="e.g. ZC-DEV-0003" required />
+      <div class="z-form-group" style="margin-bottom:14px;">
+        <label class="z-form-label">Hardware Device ID*</label>
+        <input type="text" id="enr-device-id" class="z-input" placeholder="e.g. ZC-DEV-0003" required />
       </div>
 
-      <div class="form-group" style="margin-bottom:14px;">
-        <label class="label">Device Friendly Name*</label>
-        <input type="text" id="enr-device-name" class="input" placeholder="e.g. Calicut Beach Main POS" required />
+      <div class="z-form-group" style="margin-bottom:14px;">
+        <label class="z-form-label">Device Friendly Name*</label>
+        <input type="text" id="enr-device-name" class="z-input" placeholder="e.g. Calicut Beach Main POS" required />
       </div>
 
-      <div class="form-group" style="margin-bottom:14px;">
-        <label class="label">Assigned Cafe Location*</label>
-        <select id="enr-cafe-id" class="input">
+      <div class="z-form-group" style="margin-bottom:14px;">
+        <label class="z-form-label">Assigned Cafe Location*</label>
+        <select id="enr-cafe-id" class="z-input">
           ${cafeOpts}
         </select>
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; border-top:1px solid var(--border-subtle); padding-top:14px;">
-        <button class="btn btn-ghost" id="enr-btn-cancel" type="button">Cancel</button>
-        <button class="btn btn-primary" id="enr-btn-submit" type="button">Enroll &amp; Approve</button>
+        <button class="z-btn z-btn-ghost" id="enr-btn-cancel" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="enr-btn-submit" type="button">Enroll &amp; Approve</button>
       </div>
     </div>
   `;
@@ -1126,7 +1126,7 @@ function renderPeripheralsView() {
 
   const alertBanner = cachedUnassignedAlert?.hasAlert
     ? `
-      <div class="card" style="padding:14px 18px; margin-bottom:16px; background:#fffbeb; border:1px solid #fef3c7; border-left:4px solid #f59e0b; border-radius:var(--radius-md);">
+      <div class="z-card" style="padding:14px 18px; margin-bottom:16px; background:#fffbeb; border:1px solid #fef3c7; border-left:4px solid #f59e0b; border-radius:var(--radius-md);">
         <div style="display:flex; align-items:center; gap:10px;">
           <span style="font-size:18px;">⚠️</span>
           <div>
@@ -1141,11 +1141,11 @@ function renderPeripheralsView() {
   if (!cachedPeripherals.length) {
     return `
       ${alertBanner}
-      <div class="card" style="padding:40px; text-align:center; color:var(--muted);">
+      <div class="z-card" style="padding:40px; text-align:center; color:var(--muted);">
         <div style="font-size:32px; margin-bottom:12px;">🖨️</div>
         <div style="font-weight:700; font-size:15px; color:var(--ink); margin-bottom:4px;">No Peripheral Devices Registered</div>
         <p style="font-size:13px; margin:0 0 16px;">Configure printers, cash drawers, weighing scales, and payment terminals for ${escapeHtml(cafeId)}.</p>
-        <button class="btn btn-primary btn-sm" id="empty-add-peripheral-btn">+ Add First Hardware Device</button>
+        <button class="z-btn z-btn-primary z-btn-sm" id="empty-add-peripheral-btn">+ Add First Hardware Device</button>
       </div>
     `;
   }
@@ -1162,12 +1162,12 @@ function renderPeripheralsView() {
     else if (dev.deviceType === "CALLER_ID_MODEM") typeIcon = "📞";
 
     const statusBadge = dev.healthStatus === "ONLINE"
-      ? '<span class="status success">ONLINE</span>'
+      ? '<span class="z-badge success">ONLINE</span>'
       : dev.healthStatus === "SIMULATED"
-      ? '<span class="status info">SIMULATED</span>'
+      ? '<span class="z-badge info">SIMULATED</span>'
       : dev.healthStatus === "ERROR"
-      ? '<span class="status danger">ERROR</span>'
-      : '<span class="status warning">UNCONFIGURED</span>';
+      ? '<span class="z-badge danger">ERROR</span>'
+      : '<span class="z-badge warning">UNCONFIGURED</span>';
 
     let configSummary = dev.connectionMode;
     if (dev.deviceType === "RECEIPT_PRINTER") {
@@ -1180,21 +1180,21 @@ function renderPeripheralsView() {
 
     let actionButton = "";
     if (dev.deviceType === "RECEIPT_PRINTER") {
-      actionButton = `<button class="btn btn-sm btn-secondary" data-peripheral-action="test-print" data-id="${escapeHtml(dev.deviceId)}">Test Print</button>`;
+      actionButton = `<button class="z-btn z-btn-sm z-btn-secondary" data-peripheral-action="test-print" data-id="${escapeHtml(dev.deviceId)}">Test Print</button>`;
     } else if (dev.deviceType === "CASH_DRAWER") {
-      actionButton = `<button class="btn btn-sm btn-secondary" data-peripheral-action="kick-drawer" data-id="${escapeHtml(dev.deviceId)}">Kick Drawer</button>`;
+      actionButton = `<button class="z-btn z-btn-sm z-btn-secondary" data-peripheral-action="kick-drawer" data-id="${escapeHtml(dev.deviceId)}">Kick Drawer</button>`;
     } else if (dev.deviceType === "WEIGHING_SCALE") {
-      actionButton = `<button class="btn btn-sm btn-secondary" data-peripheral-action="test-scale" data-id="${escapeHtml(dev.deviceId)}">Read Scale</button>`;
+      actionButton = `<button class="z-btn z-btn-sm z-btn-secondary" data-peripheral-action="test-scale" data-id="${escapeHtml(dev.deviceId)}">Read Scale</button>`;
     } else if (dev.deviceType === "BARCODE_SCANNER") {
-      actionButton = `<button class="btn btn-sm btn-secondary" data-peripheral-action="test-scan" data-id="${escapeHtml(dev.deviceId)}">Test Scan</button>`;
+      actionButton = `<button class="z-btn z-btn-sm z-btn-secondary" data-peripheral-action="test-scan" data-id="${escapeHtml(dev.deviceId)}">Test Scan</button>`;
     } else if (dev.deviceType === "PAYMENT_TERMINAL") {
-      actionButton = `<button class="btn btn-sm btn-secondary" data-peripheral-action="push-edc" data-id="${escapeHtml(dev.deviceId)}">Push ₹10</button>`;
+      actionButton = `<button class="z-btn z-btn-sm z-btn-secondary" data-peripheral-action="push-edc" data-id="${escapeHtml(dev.deviceId)}">Push ₹10</button>`;
     } else if (dev.deviceType === "BIOMETRIC_SCANNER") {
-      actionButton = `<button class="btn btn-sm btn-secondary" data-peripheral-action="test-biometric" data-id="${escapeHtml(dev.deviceId)}">Test Scanner</button>`;
+      actionButton = `<button class="z-btn z-btn-sm z-btn-secondary" data-peripheral-action="test-biometric" data-id="${escapeHtml(dev.deviceId)}">Test Scanner</button>`;
     } else if (dev.deviceType === "SOUNDBOX") {
-      actionButton = `<button class="btn btn-sm btn-secondary" data-peripheral-action="test-soundbox" data-id="${escapeHtml(dev.deviceId)}">Test Audio</button>`;
+      actionButton = `<button class="z-btn z-btn-sm z-btn-secondary" data-peripheral-action="test-soundbox" data-id="${escapeHtml(dev.deviceId)}">Test Audio</button>`;
     } else if (dev.deviceType === "CALLER_ID_MODEM") {
-      actionButton = `<button class="btn btn-sm btn-secondary" data-peripheral-action="test-caller-id" data-id="${escapeHtml(dev.deviceId)}">Simulate Call</button>`;
+      actionButton = `<button class="z-btn z-btn-sm z-btn-secondary" data-peripheral-action="test-caller-id" data-id="${escapeHtml(dev.deviceId)}">Simulate Call</button>`;
     }
 
 
@@ -1221,7 +1221,7 @@ function renderPeripheralsView() {
         <td style="padding:14px 16px; text-align:right;">
           <div style="display:inline-flex; gap:6px;">
             ${actionButton}
-            <button class="btn btn-sm btn-ghost" data-peripheral-action="diagnostic" data-id="${escapeHtml(dev.deviceId)}">Self-Test</button>
+            <button class="z-btn z-btn-sm z-btn-ghost" data-peripheral-action="diagnostic" data-id="${escapeHtml(dev.deviceId)}">Self-Test</button>
           </div>
         </td>
       </tr>
@@ -1230,7 +1230,7 @@ function renderPeripheralsView() {
 
   return `
     ${alertBanner}
-    <div class="card" style="padding:0; overflow:hidden;">
+    <div class="z-card" style="padding:0; overflow:hidden;">
       <table style="width:100%; border-collapse:collapse; text-align:left; font-size:13px;">
         <thead>
           <tr style="background:var(--bg-surface-2); border-bottom:1px solid var(--border-subtle); font-size:11.5px; text-transform:uppercase; color:var(--muted); letter-spacing:0.04em;">
@@ -1346,19 +1346,19 @@ function openAddPeripheralModal(root) {
       <h3 style="font-size:18px; font-weight:800; margin:0 0 6px; color:var(--ink);">Add Hardware Peripheral Device</h3>
       <p style="font-size:12.5px; color:var(--muted); margin:0 0 16px;">Configure printers, drawers, scanners, scales, and POS peripherals.</p>
 
-      <div class="form-group" style="margin-bottom:12px;">
-        <label class="label">Device Identifier*</label>
-        <input type="text" id="periph-id" class="input" placeholder="e.g. PRN-COUNTER-01" required />
+      <div class="z-form-group" style="margin-bottom:12px;">
+        <label class="z-form-label">Device Identifier*</label>
+        <input type="text" id="periph-id" class="z-input" placeholder="e.g. PRN-COUNTER-01" required />
       </div>
 
-      <div class="form-group" style="margin-bottom:12px;">
-        <label class="label">Device Name*</label>
-        <input type="text" id="periph-name" class="input" placeholder="e.g. Billing Counter Thermal Printer" required />
+      <div class="z-form-group" style="margin-bottom:12px;">
+        <label class="z-form-label">Device Name*</label>
+        <input type="text" id="periph-name" class="z-input" placeholder="e.g. Billing Counter Thermal Printer" required />
       </div>
 
-      <div class="form-group" style="margin-bottom:12px;">
-        <label class="label">Device Type*</label>
-        <select id="periph-type" class="input">
+      <div class="z-form-group" style="margin-bottom:12px;">
+        <label class="z-form-label">Device Type*</label>
+        <select id="periph-type" class="z-input">
           <option value="RECEIPT_PRINTER">Receipt Printer (ESC/POS)</option>
           <option value="CASH_DRAWER">Cash Drawer (Kick Pulse)</option>
           <option value="BARCODE_SCANNER">Barcode / QR Scanner</option>
@@ -1373,9 +1373,9 @@ function openAddPeripheralModal(root) {
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
-        <div class="form-group">
-          <label class="label">Connection Mode</label>
-          <select id="periph-mode" class="input">
+        <div class="z-form-group">
+          <label class="z-form-label">Connection Mode</label>
+          <select id="periph-mode" class="z-input">
             <option value="LAN_ETHERNET">LAN / Network (TCP)</option>
             <option value="USB">Direct USB</option>
             <option value="SERIAL_COM">Serial COM Port</option>
@@ -1383,9 +1383,9 @@ function openAddPeripheralModal(root) {
             <option value="VIRTUAL_SIMULATION">Virtual Simulation</option>
           </select>
         </div>
-        <div class="form-group">
-          <label class="label">Station Assignment</label>
-          <select id="periph-station" class="input">
+        <div class="z-form-group">
+          <label class="z-form-label">Station Assignment</label>
+          <select id="periph-station" class="z-input">
             <option value="BILLING">Billing Counter</option>
             <option value="DISPATCH">Dispatch Counter</option>
             <option value="BARISTA">Barista Station</option>
@@ -1397,8 +1397,8 @@ function openAddPeripheralModal(root) {
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; border-top:1px solid var(--border-subtle); padding-top:14px;">
-        <button class="btn btn-ghost" id="periph-btn-cancel" type="button">Cancel</button>
-        <button class="btn btn-primary" id="periph-btn-submit" type="button">Save Device</button>
+        <button class="z-btn z-btn-ghost" id="periph-btn-cancel" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="periph-btn-submit" type="button">Save Device</button>
       </div>
     </div>
   `;

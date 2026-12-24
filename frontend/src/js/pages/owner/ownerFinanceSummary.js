@@ -183,8 +183,8 @@ function renderOwnerFinanceSummaryInner() {
         <div>
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
             <h1 class="page-title" style="font-size:24px; font-weight:800; margin:0; color:var(--ink); letter-spacing:-0.3px;">Owner Finance Summary</h1>
-            <span class="status info" style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">OWN-SCR-004</span>
-            <span class="status success" style="font-size:10px; font-weight:700;">EXECUTIVE FINANCIAL GOVERNANCE</span>
+            <span class="z-badge info" style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">OWN-SCR-004</span>
+            <span class="z-badge success" style="font-size:10px; font-weight:700;">EXECUTIVE FINANCIAL GOVERNANCE</span>
           </div>
           <p style="font-size:13px; color:var(--muted); margin:0;">
             Executive Financial Control Centre · Revenue vs Cost Intelligence, Cash Control, Personal Ledger Snapshot &amp; Multi-Café Analytics
@@ -195,24 +195,24 @@ function renderOwnerFinanceSummaryInner() {
           <div style="font-size:11.5px; color:var(--muted);">
             Data Through <strong style="color:var(--ink);">${selectedBusinessDate} · ${getIstTimeString(lastRefreshedTime)} IST</strong>
           </div>
-          <button class="btn btn-ghost" id="refresh-finance-btn" type="button" style="font-size:12.5px; padding:6px 14px;">
+          <button class="z-btn z-btn-ghost" id="refresh-finance-btn" type="button" style="font-size:12.5px; padding:6px 14px;">
             ↻ Refresh Financials
           </button>
-          <button class="btn btn-secondary" id="btn-data-coverage" type="button" style="font-size:12.5px; padding:6px 14px;">
+          <button class="z-btn z-btn-secondary" id="btn-data-coverage" type="button" style="font-size:12.5px; padding:6px 14px;">
             📋 Data Coverage
           </button>
-          <button class="btn btn-primary" id="btn-export-pack" type="button" style="font-size:12.5px; padding:6px 16px; font-weight:600;">
+          <button class="z-btn z-btn-primary" id="btn-export-pack" type="button" style="font-size:12.5px; padding:6px 16px; font-weight:600;">
             📄 Export Report Pack
           </button>
         </div>
       </div>
 
       <!-- Scope, Period & Comparison Selector Bar -->
-      <div class="card" style="padding:12px 18px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div class="z-card" style="padding:12px 18px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
         <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
           <div style="display:flex; align-items:center; gap:6px;">
             <label style="font-size:12px; color:var(--muted); font-weight:600;">Café Scope:</label>
-            <select id="finance-cafe-scope" class="select select-sm" style="font-size:12px;">
+            <select id="finance-cafe-scope" class="z-input z-select select-sm" style="font-size:12px;">
               <option value="ALL" ${selectedCafeFilter === "ALL" ? "selected" : ""}>All Authorized Cafés (${data.cafes.length})</option>
               ${data.cafes.map((c) => `<option value="${c.cafeId}" ${selectedCafeFilter === c.cafeId ? "selected" : ""}>${c.cafeId} · ${c.cafeName || c.name || 'Outlet'}</option>`).join('')}
             </select>
@@ -220,7 +220,7 @@ function renderOwnerFinanceSummaryInner() {
 
           <div style="display:flex; align-items:center; gap:6px;">
             <label style="font-size:12px; color:var(--muted); font-weight:600;">Period:</label>
-            <select id="finance-period-selector" class="select select-sm" style="font-size:12px;">
+            <select id="finance-period-selector" class="z-input z-select select-sm" style="font-size:12px;">
               <option value="THIS_MONTH" ${selectedPeriod === "THIS_MONTH" ? "selected" : ""}>This Month (MTD)</option>
               <option value="TODAY" ${selectedPeriod === "TODAY" ? "selected" : ""}>Today</option>
               <option value="YESTERDAY" ${selectedPeriod === "YESTERDAY" ? "selected" : ""}>Yesterday</option>
@@ -234,7 +234,7 @@ function renderOwnerFinanceSummaryInner() {
 
           <div style="display:flex; align-items:center; gap:6px;">
             <label style="font-size:12px; color:var(--muted); font-weight:600;">Compare:</label>
-            <select id="finance-compare-selector" class="select select-sm" style="font-size:12px;">
+            <select id="finance-compare-selector" class="z-input z-select select-sm" style="font-size:12px;">
               <option value="VS_PREV_MONTH" ${selectedComparison === "VS_PREV_MONTH" ? "selected" : ""}>vs Previous Month</option>
               <option value="VS_PREV_PERIOD" ${selectedComparison === "VS_PREV_PERIOD" ? "selected" : ""}>vs Previous Period</option>
               <option value="VS_PREV_WEEK" ${selectedComparison === "VS_PREV_WEEK" ? "selected" : ""}>vs Previous Week</option>
@@ -318,7 +318,7 @@ function renderOverviewTab(data, totalNetSales, totalGrossSales, totalExpenses, 
     <!-- Layer 3: What Changed Financially & Financial Attention Required -->
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px; margin-bottom:24px;">
       <!-- What Changed Financially -->
-      <div class="card" style="padding:18px 20px;">
+      <div class="z-card" style="padding:18px 20px;">
         <h4 style="font-size:13.5px; font-weight:700; margin:0 0 10px; color:var(--ink); display:flex; justify-content:space-between;">
           <span>📈 What Changed Financially</span>
           <span style="font-size:11.5px; font-weight:500; color:var(--muted);">Factual Performance Digest</span>
@@ -348,33 +348,33 @@ function renderOverviewTab(data, totalNetSales, totalGrossSales, totalExpenses, 
       </div>
 
       <!-- Financial Attention Required -->
-      <div class="card" style="padding:18px 20px;">
+      <div class="z-card" style="padding:18px 20px;">
         <h4 style="font-size:13.5px; font-weight:700; margin:0 0 10px; color:var(--ink); display:flex; justify-content:space-between;">
           <span>🛡️ Financial Control Scorecard</span>
-          <span class="status ${totalExceptions === 0 && totalVariance === 0 ? "success" : "warning"}" style="font-size:10.5px; font-weight:700;">
+          <span class="z-badge ${totalExceptions === 0 && totalVariance === 0 ? "success" : "warning"}" style="font-size:10.5px; font-weight:700;">
             ${totalExceptions === 0 && totalVariance === 0 ? "CONTROL INTEGRITY VERIFIED" : "ATTENTION REQUIRED"}
           </span>
         </h4>
         <div style="display:flex; flex-direction:column; gap:8px; font-size:12.5px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span>Tender Reconciliation:</span>
-            <span class="status ${totalVariance === 0 ? "success" : "danger"}" style="font-size:10.5px;">
+            <span class="z-badge ${totalVariance === 0 ? "success" : "danger"}" style="font-size:10.5px;">
               ${totalVariance === 0 ? "✓ MATCHED (₹0 VARIANCE)" : `⚠️ VARIANCE ${fmtInr(totalVariance)}`}
             </span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span>Cash Drawer Sessions:</span>
-            <span class="status ${totalExceptions === 0 ? "success" : "warning"}" style="font-size:10.5px;">
+            <span class="z-badge ${totalExceptions === 0 ? "success" : "warning"}" style="font-size:10.5px;">
               ${totalExceptions === 0 ? "✓ SESSIONS RECONCILED" : `⚠️ ${totalExceptions} UNRECONCILED`}
             </span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span>GST Output Recorded:</span>
-            <span class="status success" style="font-size:10.5px;">✓ ${fmtInr(data.kpis?.taxCollected || 0)} (5% COMPOSITE)</span>
+            <span class="z-badge success" style="font-size:10.5px;">✓ ${fmtInr(data.kpis?.taxCollected || 0)} (5% COMPOSITE)</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span>Overdue Receivables:</span>
-            <span class="status ${overdueReceivables === 0 ? "success" : "danger"}" style="font-size:10.5px;">
+            <span class="z-badge ${overdueReceivables === 0 ? "success" : "danger"}" style="font-size:10.5px;">
               ${overdueReceivables === 0 ? "✓ ₹0 OVERDUE BALANCE" : `⚠️ ${fmtInr(overdueReceivables)} OVERDUE`}
             </span>
           </div>
@@ -387,7 +387,7 @@ function renderOverviewTab(data, totalNetSales, totalGrossSales, totalExpenses, 
     </div>
 
     <!-- Revenue vs Cost Trend & Unit Economics -->
-    <div class="card" style="padding:20px; margin-bottom:24px;">
+    <div class="z-card" style="padding:20px; margin-bottom:24px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
         <div>
           <h3 style="font-size:15px; font-weight:700; margin:0 0 2px; color:var(--ink);">📊 Revenue Structure vs Cost Dynamics</h3>
@@ -427,7 +427,7 @@ function renderOverviewTab(data, totalNetSales, totalGrossSales, totalExpenses, 
 function renderDailyPayoutWidget(payouts) {
   if (!payouts) {
     return `
-      <div class="card" style="padding:14px 18px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; background:linear-gradient(135deg, rgba(37,99,235,0.06), rgba(16,185,129,0.06)); border:1px solid var(--border-subtle);">
+      <div class="z-card" style="padding:14px 18px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; background:linear-gradient(135deg, rgba(37,99,235,0.06), rgba(16,185,129,0.06)); border:1px solid var(--border-subtle);">
         <div style="display:flex; align-items:center; gap:10px;">
           <span style="font-size:20px;">💳</span>
           <div>
@@ -435,7 +435,7 @@ function renderDailyPayoutWidget(payouts) {
             <div style="font-size:11.5px; color:var(--muted);">Consolidates daily platform sales, commissions, EDC card batches, and estimated bank deposits.</div>
           </div>
         </div>
-        <span class="status info" style="font-size:11px; font-weight:700;">ACTIVE GATEWAY</span>
+        <span class="z-badge info" style="font-size:11px; font-weight:700;">ACTIVE GATEWAY</span>
       </div>
     `;
   }
@@ -448,14 +448,14 @@ function renderDailyPayoutWidget(payouts) {
   const status = payouts.bankSettlement?.status || "PENDING_RECONCILIATION";
 
   return `
-    <div class="card" style="padding:16px 20px; margin-bottom:20px; border-left:4px solid #2563EB;">
+    <div class="z-card" style="padding:16px 20px; margin-bottom:20px; border-left:4px solid #2563EB;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
         <div style="display:flex; align-items:center; gap:8px;">
           <span style="background:#2563EB; color:#FFF; font-size:10px; font-weight:800; padding:2px 6px; border-radius:4px;">A001 GATEWAY</span>
           <h4 style="font-size:14px; font-weight:800; margin:0; color:var(--ink);">Daily Financial Activity &amp; Bank Payout Summary</h4>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
-          <span class="status ${status === 'RECONCILED' ? 'success' : 'info'}" style="font-size:10.5px; font-weight:700;">${status}</span>
+          <span class="z-badge ${status === 'RECONCILED' ? 'success' : 'info'}" style="font-size:10.5px; font-weight:700;">${status}</span>
           <span style="font-size:11px; color:var(--muted);">Business Date: <strong>${payouts.businessDate || selectedBusinessDate}</strong></span>
         </div>
       </div>
@@ -503,13 +503,13 @@ function renderDailyPayoutsTab(payouts) {
   const total = fmtInr((p.bankSettlement?.estimatedTotalBankDepositPaisa || 0) / 100);
 
   return `
-    <div class="card" style="padding:22px; margin-bottom:24px;">
+    <div class="z-card" style="padding:22px; margin-bottom:24px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
         <div>
           <h3 style="font-size:16px; font-weight:800; margin:0 0 4px; color:var(--ink);">Daily Financial Activity, Payouts &amp; Bank Remittances (A001)</h3>
           <p style="font-size:12px; color:var(--muted); margin:0;">Authoritative consolidation of aggregator payouts, commission deductions, card terminals and bank accounts.</p>
         </div>
-        <span class="status info" style="font-size:11px; font-weight:700;">AUDIT COMPLIANT (F001–F351)</span>
+        <span class="z-badge info" style="font-size:11px; font-weight:700;">AUDIT COMPLIANT (F001–F351)</span>
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-bottom:20px;">
@@ -551,7 +551,7 @@ function renderMatrixTab(filteredCafes) {
   const lowestOpexStr = lowestOpex ? `${lowestOpex.cafeName} (${(lowestOpex.expenseRatio || 0).toFixed(1)}%)` : "—";
 
   return `
-    <div class="card" style="padding:20px; margin-bottom:24px;">
+    <div class="z-card" style="padding:20px; margin-bottom:24px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
         <div>
           <h3 style="font-size:15px; font-weight:700; margin:0 0 2px; color:var(--ink);">🏬 Multi-Café Financial Performance Matrix</h3>
@@ -564,7 +564,7 @@ function renderMatrixTab(filteredCafes) {
       </div>
 
       <div class="table-wrap">
-        <table class="table" style="width:100%;">
+        <table class="z-data-table" style="width:100%;">
           <thead>
             <tr>
               <th>Café Location</th>
@@ -605,20 +605,20 @@ function renderMatrixTab(filteredCafes) {
                   ${fmtInr(c.wastageValue)}
                 </td>
                 <td>
-                  ${(c.drawerVariance || 0) === 0 ? '<span class="status success" style="font-size:10.5px;">✓ MATCHED</span>' : `<span class="status danger" style="font-size:10.5px;">⚠️ ${fmtInr(c.drawerVariance)}</span>`}
+                  ${(c.drawerVariance || 0) === 0 ? '<span class="z-badge success" style="font-size:10.5px;">✓ MATCHED</span>' : `<span class="z-badge danger" style="font-size:10.5px;">⚠️ ${fmtInr(c.drawerVariance)}</span>`}
                 </td>
                 <td>
                   <div style="display:flex; align-items:center; gap:6px;">
-                    <span class="status ${c.drawerStatus === "RECONCILED" ? "success" : "info"}" style="font-size:10px;">
+                    <span class="z-badge ${c.drawerStatus === "RECONCILED" ? "success" : "info"}" style="font-size:10px;">
                       ${c.drawerStatus}
                     </span>
-                    <a href="#cash-drawers" class="btn btn-xs btn-ghost" style="font-size:10.5px; padding:2px 4px; color:var(--color-accent-amber);">
+                    <a href="#cash-drawers" class="z-btn z-btn-xs z-btn-ghost" style="font-size:10.5px; padding:2px 4px; color:var(--color-accent-amber);">
                       Drawer →
                     </a>
                   </div>
                 </td>
                 <td>
-                  <button class="btn btn-xs btn-outline btn-health-audit" data-cafeid="${c.cafeId}" style="font-size:11px; font-weight:700; color:${c.health === 'HEALTHY' ? 'var(--color-success)' : 'var(--color-warning)'}; border-color:${c.health === 'HEALTHY' ? 'rgba(16,185,129,0.3)' : 'rgba(245,158,11,0.3)'};">
+                  <button class="z-btn z-btn-xs z-btn-outline btn-health-audit" data-cafeid="${c.cafeId}" style="font-size:11px; font-weight:700; color:${c.health === 'HEALTHY' ? 'var(--color-success)' : 'var(--color-warning)'}; border-color:${c.health === 'HEALTHY' ? 'rgba(16,185,129,0.3)' : 'rgba(245,158,11,0.3)'};">
                     ● ${c.health} ℹ
                   </button>
                 </td>
@@ -644,7 +644,7 @@ function renderRevenueBridgeTab(data, totalNetSales, totalGrossSales, totalDisco
   return `
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(440px, 1fr)); gap:20px; margin-bottom:24px;">
       <!-- Gross to Net Revenue Bridge -->
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink);">🌉 Gross-to-Net Revenue Bridge</h3>
         <p style="font-size:12px; color:var(--muted); margin:0 0 16px;">Canonical reconciliation from Gross Billing to Net Realized Revenue (SCR-005 match)</p>
 
@@ -669,7 +669,7 @@ function renderRevenueBridgeTab(data, totalNetSales, totalGrossSales, totalDisco
       </div>
 
       <!-- GST & Tax Summary -->
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink);">🏛️ GST Output &amp; Tax Compliance</h3>
         <p style="font-size:12px; color:var(--muted); margin:0 0 16px;">Dual-state composite GST (5% composite: CGST 2.5% + SGST 2.5%)</p>
 
@@ -705,7 +705,7 @@ function renderCostLeakageTab(data, totalNetSales, totalExpenses, totalPayroll, 
   return `
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(440px, 1fr)); gap:20px; margin-bottom:24px;">
       <!-- Cost Structure Breakdown -->
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink);">📦 Cost Structure &amp; Committed Spend</h3>
         <p style="font-size:12px; color:var(--muted); margin:0 0 14px;">Mutual non-overlapping cost categories across the business</p>
 
@@ -738,7 +738,7 @@ function renderCostLeakageTab(data, totalNetSales, totalExpenses, totalPayroll, 
       </div>
 
       <!-- Leakage & Spoilage Analysis -->
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink);">🔎 Leakage &amp; Spoilage Containment</h3>
         <p style="font-size:12px; color:var(--muted); margin:0 0 14px;">Monitoring inventory loss, barista training waste, and variance trends</p>
 
@@ -766,10 +766,10 @@ function renderCashDrawersTab(data, filteredCafes, totalVariance) {
   return `
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(440px, 1fr)); gap:20px; margin-bottom:24px;">
       <!-- Cash Drawer Governance -->
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
           <h3 style="font-size:15px; font-weight:700; margin:0; color:var(--ink);">💵 Physical Cash &amp; Drawer Governance</h3>
-          <a href="#cash-drawers" class="btn btn-xs btn-ghost" style="color:var(--color-accent-amber); font-size:11.5px;">
+          <a href="#cash-drawers" class="z-btn z-btn-xs z-btn-ghost" style="color:var(--color-accent-amber); font-size:11.5px;">
             Manage Drawers →
           </a>
         </div>
@@ -794,7 +794,7 @@ function renderCashDrawersTab(data, filteredCafes, totalVariance) {
       </div>
 
       <!-- Till Sessions Status Matrix -->
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink);">🏪 Register Sessions Summary</h3>
         <p style="font-size:12px; color:var(--muted); margin:0 0 14px;">Operational till sessions across authorized branches</p>
 
@@ -808,7 +808,7 @@ function renderCashDrawersTab(data, filteredCafes, totalVariance) {
                 <div style="font-size:11px; color:var(--muted);">${c.cafeId}</div>
               </div>
               <div style="text-align:right;">
-                <span class="status ${c.drawerStatus === "RECONCILED" ? "success" : "info"}" style="font-size:10px;">
+                <span class="z-badge ${c.drawerStatus === "RECONCILED" ? "success" : "info"}" style="font-size:10px;">
                   ${c.drawerStatus}
                 </span>
                 <div style="font-size:11px; color:var(--muted);">Variance: ${fmtInr(c.drawerVariance || 0)}</div>
@@ -843,7 +843,7 @@ function renderPayablesReceivablesTab(data, totalNetSales, totalExpenses, totalP
   return `
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(440px, 1fr)); gap:20px; margin-bottom:24px;">
       <!-- Department Order Receivables & Vendor Payables -->
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink);">🏛️ Receivables &amp; Accounts Payable</h3>
         <p style="font-size:12px; color:var(--muted); margin:0 0 16px;">Institutional customer credit and vendor supplier commitments</p>
 
@@ -883,7 +883,7 @@ function renderPayablesReceivablesTab(data, totalNetSales, totalExpenses, totalP
       </div>
 
       <!-- Budget vs Actuals & Targets -->
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink);">🎯 Budget vs Actuals &amp; Targets</h3>
         <p style="font-size:12px; color:var(--muted); margin:0 0 16px;">Tracking actual performance against board-approved operating allocations</p>
 
@@ -927,18 +927,18 @@ function renderPayablesReceivablesTab(data, totalNetSales, totalExpenses, totalP
 function renderPersonalLedgerAndReportsTab(data) {
   return `
     <!-- Personal Ledger Snapshot (Strictly Separate Accounting Context) -->
-    <div class="card" style="padding:20px; border-left:4px solid var(--color-accent-amber); margin-bottom:24px;">
+    <div class="z-card" style="padding:20px; border-left:4px solid var(--color-accent-amber); margin-bottom:24px;">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
         <div>
           <div style="display:flex; align-items:center; gap:8px;">
             <h3 style="font-size:15px; font-weight:700; margin:0; color:var(--ink);">👤 My Personal Ledger Snapshot</h3>
-            <span class="status info" style="font-size:10.5px; font-weight:700;">PERSONAL / NON-PORTFOLIO CONTEXT</span>
+            <span class="z-badge info" style="font-size:10.5px; font-weight:700;">PERSONAL / NON-PORTFOLIO CONTEXT</span>
           </div>
           <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">
             ℹ️ Personal partner equity, capital contributions, and personal drawings are strictly isolated from café operational revenue and expenses.
           </p>
         </div>
-        <a href="#ledger" class="btn btn-sm btn-primary" style="font-size:12px; padding:6px 14px; text-decoration:none;">
+        <a href="#ledger" class="z-btn z-btn-sm z-btn-primary" style="font-size:12px; padding:6px 14px; text-decoration:none;">
           View Full Personal Ledger →
         </a>
       </div>
@@ -964,32 +964,32 @@ function renderPersonalLedgerAndReportsTab(data) {
     </div>
 
     <!-- Strategic Reports & Drill-down Hub -->
-    <div class="card" style="padding:20px;">
+    <div class="z-card" style="padding:20px;">
       <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink);">🚀 Strategic Financial Navigation &amp; Drill-downs</h3>
       <p style="font-size:12px; color:var(--muted); margin:0 0 16px;">Direct shortcuts to canonical transaction hubs with preserved filter context</p>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
-        <a href="#bills" class="btn btn-ghost" style="display:flex; align-items:center; justify-content:space-between; padding:12px 14px; text-decoration:none; font-size:12.5px; border:1px solid var(--border-subtle); border-radius:6px; color:var(--ink);">
+        <a href="#bills" class="z-btn z-btn-ghost" style="display:flex; align-items:center; justify-content:space-between; padding:12px 14px; text-decoration:none; font-size:12.5px; border:1px solid var(--border-subtle); border-radius:6px; color:var(--ink);">
           <span>🧾 Bills &amp; Receipts</span>
           <span style="color:var(--color-accent-amber);">→</span>
         </a>
-        <a href="#ledger" class="btn btn-ghost" style="display:flex; align-items:center; justify-content:space-between; padding:12px 14px; text-decoration:none; font-size:12.5px; border:1px solid var(--border-subtle); border-radius:6px; color:var(--ink);">
+        <a href="#ledger" class="z-btn z-btn-ghost" style="display:flex; align-items:center; justify-content:space-between; padding:12px 14px; text-decoration:none; font-size:12.5px; border:1px solid var(--border-subtle); border-radius:6px; color:var(--ink);">
           <span>📑 Personal Ledger</span>
           <span style="color:var(--color-accent-amber);">→</span>
         </a>
-        <a href="#cash-drawers" class="btn btn-ghost" style="display:flex; align-items:center; justify-content:space-between; padding:12px 14px; text-decoration:none; font-size:12.5px; border:1px solid var(--border-subtle); border-radius:6px; color:var(--ink);">
+        <a href="#cash-drawers" class="z-btn z-btn-ghost" style="display:flex; align-items:center; justify-content:space-between; padding:12px 14px; text-decoration:none; font-size:12.5px; border:1px solid var(--border-subtle); border-radius:6px; color:var(--ink);">
           <span>💵 Cash Drawers</span>
           <span style="color:var(--color-accent-amber);">→</span>
         </a>
-        <a href="#performance" class="btn btn-ghost" style="display:flex; align-items:center; justify-content:space-between; padding:12px 14px; text-decoration:none; font-size:12.5px; border:1px solid var(--border-subtle); border-radius:6px; color:var(--ink);">
+        <a href="#performance" class="z-btn z-btn-ghost" style="display:flex; align-items:center; justify-content:space-between; padding:12px 14px; text-decoration:none; font-size:12.5px; border:1px solid var(--border-subtle); border-radius:6px; color:var(--ink);">
           <span>📈 Café Performance</span>
           <span style="color:var(--color-accent-amber);">→</span>
         </a>
-        <a href="#expenses" class="btn btn-ghost" style="display:flex; align-items:center; justify-content:space-between; padding:12px 14px; text-decoration:none; font-size:12.5px; border:1px solid var(--border-subtle); border-radius:6px; color:var(--ink);">
+        <a href="#expenses" class="z-btn z-btn-ghost" style="display:flex; align-items:center; justify-content:space-between; padding:12px 14px; text-decoration:none; font-size:12.5px; border:1px solid var(--border-subtle); border-radius:6px; color:var(--ink);">
           <span>💸 Expense Summary</span>
           <span style="color:var(--color-accent-amber);">→</span>
         </a>
-        <a href="#reports" class="btn btn-ghost" style="display:flex; align-items:center; justify-content:space-between; padding:12px 14px; text-decoration:none; font-size:12.5px; border:1px solid var(--border-subtle); border-radius:6px; color:var(--ink);">
+        <a href="#reports" class="z-btn z-btn-ghost" style="display:flex; align-items:center; justify-content:space-between; padding:12px 14px; text-decoration:none; font-size:12.5px; border:1px solid var(--border-subtle); border-radius:6px; color:var(--ink);">
           <span>📄 Export Report Pack</span>
           <span style="color:var(--color-accent-amber);">→</span>
         </a>
@@ -1000,7 +1000,7 @@ function renderPersonalLedgerAndReportsTab(data) {
 
 function kpiBox(title, val, sub, color, tooltip = "") {
   return `
-    <div class="card" style="padding:14px 16px; position:relative;" title="${tooltip}">
+    <div class="z-card" style="padding:14px 16px; position:relative;" title="${tooltip}">
       <div style="font-size:11.5px; color:var(--muted); font-weight:600; margin-bottom:4px;">${title}</div>
       <div style="font-size:20px; font-weight:800; color:${color}; font-family:var(--font-mono); line-height:1.2; margin-bottom:2px;">${val}</div>
       <div style="font-size:11px; color:var(--muted);">${sub}</div>
@@ -1161,23 +1161,23 @@ function openDataCoverageModal() {
         <div style="display:flex; flex-direction:column; gap:10px;">
           <div style="display:flex; justify-content:space-between; padding:8px 12px; background:var(--bg-subtle, rgba(0,0,0,0.02)); border-radius:6px;">
             <span><strong>Sales Bills &amp; Tax Receipts:</strong> Live POS Till Feeds</span>
-            <span class="status success" style="font-size:11px;">100% COMPLETE</span>
+            <span class="z-badge success" style="font-size:11px;">100% COMPLETE</span>
           </div>
           <div style="display:flex; justify-content:space-between; padding:8px 12px; background:var(--bg-subtle, rgba(0,0,0,0.02)); border-radius:6px;">
             <span><strong>Operating Expenses:</strong> Vouchers &amp; Journals</span>
-            <span class="status success" style="font-size:11px;">100% COMPLETE</span>
+            <span class="z-badge success" style="font-size:11px;">100% COMPLETE</span>
           </div>
           <div style="display:flex; justify-content:space-between; padding:8px 12px; background:var(--bg-subtle, rgba(0,0,0,0.02)); border-radius:6px;">
             <span><strong>Workforce Payroll:</strong> Approved Wage Runs</span>
-            <span class="status success" style="font-size:11px;">100% COMPLETE</span>
+            <span class="z-badge success" style="font-size:11px;">100% COMPLETE</span>
           </div>
           <div style="display:flex; justify-content:space-between; padding:8px 12px; background:var(--bg-subtle, rgba(0,0,0,0.02)); border-radius:6px;">
             <span><strong>Inventory &amp; Wastage:</strong> Stock Count Valuations</span>
-            <span class="status success" style="font-size:11px;">100% COMPLETE</span>
+            <span class="z-badge success" style="font-size:11px;">100% COMPLETE</span>
           </div>
           <div style="display:flex; justify-content:space-between; padding:8px 12px; background:var(--bg-subtle, rgba(0,0,0,0.02)); border-radius:6px;">
             <span><strong>Cash Drawers:</strong> End-of-Day Register Sessions</span>
-            <span class="status success" style="font-size:11px;">100% RECONCILED</span>
+            <span class="z-badge success" style="font-size:11px;">100% RECONCILED</span>
           </div>
         </div>
       </div>
@@ -1193,7 +1193,7 @@ function openHealthAuditModal(cafe) {
     body: `
       <div style="font-size:13px; line-height:1.6;">
         <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
-          <span class="status ${cafe.health === "HEALTHY" ? "success" : "warning"}" style="font-size:12px; font-weight:700;">● ${cafe.health}</span>
+          <span class="z-badge ${cafe.health === "HEALTHY" ? "success" : "warning"}" style="font-size:12px; font-weight:700;">● ${cafe.health}</span>
           <span style="color:var(--muted);">Location ID: ${cafe.cafeId}</span>
         </div>
         <p style="margin-bottom:12px;"><strong>Diagnostic Rationale:</strong><br>${reason}</p>

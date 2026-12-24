@@ -33,10 +33,10 @@ export function renderOwnerGovernanceDelegation() {
         </div>
 
         <div style="display:flex;gap:10px;align-items:center;">
-          <button id="ogd-btn-delegation" class="btn btn-secondary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(99,102,241,0.2);color:#a5b4fc;border:1px solid rgba(99,102,241,0.4);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
+          <button id="ogd-btn-delegation" class="z-btn z-btn-secondary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(99,102,241,0.2);color:var(--info);border:1px solid rgba(99,102,241,0.4);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
             ${icon('users')} Grant Delegation
           </button>
-          <button id="ogd-btn-meeting" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
+          <button id="ogd-btn-meeting" class="z-btn z-btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
             ${icon('calendar')} Schedule Meeting
           </button>
         </div>
@@ -207,8 +207,8 @@ function openDelegationModal() {
         <input type="text" id="del-rsn" placeholder="e.g. Leave coverage for Store Manager" required style="width:100%;padding:8px;border-radius:6px;border:1px solid var(--border-color,#334155);background:var(--surface-color,#1e293b);color:#fff;" />
       </div>
       <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
-        <button type="button" id="del-cancel" class="btn btn-secondary" style="padding:8px 14px;background:transparent;border:1px solid var(--border-color,#334155);color:var(--text-muted,#94a3b8);border-radius:6px;">Cancel</button>
-        <button type="submit" class="btn btn-primary" style="padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">Grant Delegation</button>
+        <button type="button" id="del-cancel" class="z-btn z-btn-secondary" style="padding:8px 14px;background:transparent;border:1px solid var(--border-color,#334155);color:var(--text-muted,#94a3b8);border-radius:6px;">Cancel</button>
+        <button type="submit" class="z-btn z-btn-primary" style="padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">Grant Delegation</button>
       </div>
     </form>
   `);
@@ -259,8 +259,8 @@ function openMeetingModal() {
         </select>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
-        <button type="button" id="mtg-cancel" class="btn btn-secondary" style="padding:8px 14px;background:transparent;border:1px solid var(--border-color,#334155);color:var(--text-muted,#94a3b8);border-radius:6px;">Cancel</button>
-        <button type="submit" class="btn btn-primary" style="padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">Schedule Meeting</button>
+        <button type="button" id="mtg-cancel" class="z-btn z-btn-secondary" style="padding:8px 14px;background:transparent;border:1px solid var(--border-color,#334155);color:var(--text-muted,#94a3b8);border-radius:6px;">Cancel</button>
+        <button type="submit" class="z-btn z-btn-primary" style="padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">Schedule Meeting</button>
       </div>
     </form>
   `);

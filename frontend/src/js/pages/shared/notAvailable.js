@@ -8,7 +8,7 @@
 
 export function renderNotAvailable() {
   return `
-    <div class="glass not-available">
+    <div class="z-card not-available">
       <div style="font-size:34px;">🔒</div>
       <div style="font-weight:700; font-size:17px;">This isn't available for your account</div>
       <div class="muted-white" style="font-size:13px; max-width:360px;">
@@ -20,7 +20,7 @@ export function renderNotAvailable() {
 
 export function renderNotBuiltYet(moduleName = "This module") {
   return `
-    <div class="glass not-available">
+    <div class="z-card not-available">
       <div style="font-size:34px;">🧱</div>
       <div style="font-weight:700; font-size:17px;">${moduleName} — coming in the next build pass</div>
       <div class="muted-white" style="font-size:13px; max-width:420px;">

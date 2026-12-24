@@ -109,7 +109,7 @@ export function getInitialStaffData() {
 export function renderStaffHome() {
   const currentData = (activeStaffEmployeeId && STAFF_DIRECTORY.find((s) => s.employee.id === activeStaffEmployeeId)) || getInitialStaffData();
   return `
-    <div class="page-enter staff-dashboard-root" id="staff-dashboard-container" style="max-width:1240px; margin:0 auto; padding:12px 16px 40px 16px;">
+    <div class="page-enter staff-dashboard-root" id="staff-dashboard-container" style="padding-bottom:40px;">
       <!-- Dynamic Dashboard Mount -->
       <div id="staff-dashboard-content">
         ${renderDashboardBody(currentData)}
@@ -121,17 +121,17 @@ export function renderStaffHome() {
 function renderLoadingSkeleton() {
   return `
     <div style="display:flex; flex-direction:column; gap:20px;">
-      <div class="card card-skeleton" style="height:76px; border-radius:var(--radius-lg);"></div>
-      <div class="card card-skeleton" style="height:180px; border-radius:var(--radius-lg);"></div>
+      <div class="z-card card-skeleton" style="height:76px; border-radius:var(--radius-lg);"></div>
+      <div class="z-card card-skeleton" style="height:180px; border-radius:var(--radius-lg);"></div>
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px;">
-        <div class="card card-skeleton" style="height:140px;"></div>
-        <div class="card card-skeleton" style="height:140px;"></div>
+        <div class="z-card card-skeleton" style="height:140px;"></div>
+        <div class="z-card card-skeleton" style="height:140px;"></div>
       </div>
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px;">
-        <div class="card card-skeleton" style="height:120px;"></div>
-        <div class="card card-skeleton" style="height:120px;"></div>
-        <div class="card card-skeleton" style="height:120px;"></div>
-        <div class="card card-skeleton" style="height:120px;"></div>
+        <div class="z-card card-skeleton" style="height:120px;"></div>
+        <div class="z-card card-skeleton" style="height:120px;"></div>
+        <div class="z-card card-skeleton" style="height:120px;"></div>
+        <div class="z-card card-skeleton" style="height:120px;"></div>
       </div>
     </div>
   `;
@@ -157,7 +157,7 @@ function renderDashboardBody(data) {
       <div>
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <h1 style="font-size:24px; font-weight:700; margin:0; color:var(--ink);">Hi, ${emp.preferredName || emp.name || state.user?.name || "Staff Member"} 👋</h1>
-          <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">${emp.badgeId || emp.userId || state.user?.userId || "STAFF"}</span>
+          <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">${emp.badgeId || emp.userId || state.user?.userId || "STAFF"}</span>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin-top:4px;">
           <span>📍 ${emp.cafeName || state.user?.primaryCafeName || "Assigned Outlet"}</span>
@@ -175,7 +175,7 @@ function renderDashboardBody(data) {
           <label for="staff-employee-switcher" style="font-size:11.5px; font-weight:700; color:var(--brand-gold, #c89d5c); display:flex; align-items:center; gap:4px; margin:0; white-space:nowrap;">
             <span>👤</span> Viewing Staff:
           </label>
-          <select id="staff-employee-switcher" class="select" style="font-size:12px; font-weight:700; padding:2px 8px; height:30px; border:none; background:transparent; color:var(--ink); cursor:pointer;">
+          <select id="staff-employee-switcher" class="z-input z-select" style="font-size:12px; font-weight:700; padding:2px 8px; height:30px; border:none; background:transparent; color:var(--ink); cursor:pointer;">
             ${STAFF_DIRECTORY.map(
               (s) => `
               <option value="${s.employee.id}" ${s.employee.id === emp.id ? "selected" : ""}>
@@ -187,10 +187,10 @@ function renderDashboardBody(data) {
         </div>
         ` : ""}
 
-        <button class="btn btn-secondary" id="btn-open-schedule-request" type="button" style="font-size:12px; padding:6px 12px;">
+        <button class="z-btn z-btn-secondary" id="btn-open-schedule-request" type="button" style="font-size:12px; padding:6px 12px;">
           🗓️ Schedule Request
         </button>
-        <button class="btn btn-secondary" id="toggle-privacy-btn" type="button" style="font-size:12px; padding:6px 12px;">
+        <button class="z-btn z-btn-secondary" id="toggle-privacy-btn" type="button" style="font-size:12px; padding:6px 12px;">
           ${privacyActive ? "👁️ Reveal Figures" : "🔒 Mask Figures"}
         </button>
       </div>
@@ -203,39 +203,39 @@ function renderDashboardBody(data) {
   let statusBadgeHtml = "";
 
   if (attState === "CHECKED_IN") {
-    statusBadgeHtml = `<span class="badge badge-mint" style="font-size:12px; padding:4px 10px; font-weight:700;">🟢 Checked In</span>`;
+    statusBadgeHtml = `<span class="z-badge z-badge-mint" style="font-size:12px; padding:4px 10px; font-weight:700;">🟢 Checked In</span>`;
     ctaHtml = `
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
         <div style="font-size:13px; color:var(--muted);">
           Checked in at <strong style="color:var(--ink);">${todayShift.checkInTime ? formatTimeOnly(todayShift.checkInTime) : "—"}</strong> · <strong style="color:var(--ink);">${todayShift.elapsedMinutes ?? 0} mins</strong> worked today
         </div>
-        <button class="btn btn-secondary" id="btn-staff-checkout" type="button" style="min-width:130px; font-weight:700;">
+        <button class="z-btn z-btn-secondary" id="btn-staff-checkout" type="button" style="min-width:130px; font-weight:700;">
           ${icon("attendance", 16)} Check Out
         </button>
       </div>
     `;
   } else if (attState === "CHECKED_OUT" || attState === "COMPLETED") {
-    statusBadgeHtml = `<span class="badge badge-dark" style="font-size:12px; padding:4px 10px; background:var(--surface-sunken); color:var(--ink); font-weight:700;">✓ Shift Completed</span>`;
+    statusBadgeHtml = `<span class="z-badge z-badge-dark" style="font-size:12px; padding:4px 10px; background:var(--surface-sunken); color:var(--ink); font-weight:700;">✓ Shift Completed</span>`;
     ctaHtml = `
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13px; color:var(--muted);">
         <span>Attendance recorded for today. Great work!</span>
-        <button class="btn btn-sm btn-ghost" data-nav-target="staff-attendance">View Timesheet →</button>
+        <button class="z-btn z-btn-sm z-btn-ghost" data-nav-target="staff-attendance">View Timesheet →</button>
       </div>
     `;
   } else if (attState === "ON_LEAVE") {
-    statusBadgeHtml = `<span class="badge badge-coral" style="font-size:12px; padding:4px 10px; font-weight:700;">On Approved Leave</span>`;
+    statusBadgeHtml = `<span class="z-badge z-badge-coral" style="font-size:12px; padding:4px 10px; font-weight:700;">On Approved Leave</span>`;
     ctaHtml = `<div style="font-size:13px; color:var(--muted);">You are on approved leave today. Enjoy your day off!</div>`;
   } else if (attState === "WEEKLY_OFF") {
-    statusBadgeHtml = `<span class="badge badge-subtle" style="font-size:12px; padding:4px 10px; font-weight:700;">Weekly Off</span>`;
+    statusBadgeHtml = `<span class="z-badge z-badge-subtle" style="font-size:12px; padding:4px 10px; font-weight:700;">Weekly Off</span>`;
     ctaHtml = `<div style="font-size:13px; color:var(--muted);">Scheduled weekly rest day. Next shift tomorrow.</div>`;
   } else {
-    statusBadgeHtml = `<span class="badge-tag" style="background:rgba(217,119,6,0.12); color:#d97706; font-size:11.5px; font-weight:700; padding:3px 8px; border-radius:6px;">Shift Ready</span>`;
+    statusBadgeHtml = `<span class="z-badge" style="background:rgba(217,119,6,0.12); color:var(--ink); font-size:11.5px; font-weight:700; padding:3px 8px; border-radius:6px;">Shift Ready</span>`;
     ctaHtml = `
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
         <div style="font-size:13px; color:var(--muted);">
           Scheduled: <strong style="color:var(--ink);">${todayShift.startTime && todayShift.endTime && todayShift.startTime !== "—" ? `${todayShift.startTime} – ${todayShift.endTime}` : (todayShift.name || "No Scheduled Shift")}</strong>
         </div>
-        <button class="btn btn-primary" id="btn-staff-checkin" type="button" style="min-width:150px; font-weight:700;">
+        <button class="z-btn z-btn-primary" id="btn-staff-checkin" type="button" style="min-width:150px; font-weight:700;">
           ${icon("attendance", 16)} Check In Now
         </button>
       </div>
@@ -243,7 +243,7 @@ function renderDashboardBody(data) {
   }
 
   const todayCardHtml = `
-    <div class="card" style="padding:20px; margin-bottom:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+    <div class="z-card" style="padding:20px; margin-bottom:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <div style="font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:0.04em; text-transform:uppercase;">
           TODAY'S SHIFT &amp; ATTENDANCE
@@ -273,7 +273,7 @@ function renderDashboardBody(data) {
           <div style="font-size:13px; font-weight:700; color:var(--ink);">${item.title}</div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${item.description}</div>
         </div>
-        <button class="btn btn-xs btn-secondary" data-nav-target="${item.actionRoute || "staff-attendance"}" style="white-space:nowrap;">
+        <button class="z-btn z-btn-xs z-btn-secondary" data-nav-target="${item.actionRoute || "staff-attendance"}" style="white-space:nowrap;">
           ${item.actionLabel || "Resolve"}
         </button>
       </div>
@@ -290,25 +290,25 @@ function renderDashboardBody(data) {
   const priorityRowHtml = `
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-bottom:20px;">
       <!-- Action Required Card -->
-      <div class="card" style="padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+      <div class="z-card" style="padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:6px;">
             <span>⚡</span>
             <span>ACTION REQUIRED</span>
           </div>
-          ${actionItems.length > 0 ? `<span class="badge badge-coral">${actionItems.length} Pending</span>` : ""}
+          ${actionItems.length > 0 ? `<span class="z-badge z-badge-coral">${actionItems.length} Pending</span>` : ""}
         </div>
         <div>${actionContentHtml}</div>
       </div>
 
       <!-- Next Shift Card -->
-      <div class="card" style="padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+      <div class="z-card" style="padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:6px;">
             <span>🗓️</span>
             <span>MY NEXT SHIFT</span>
           </div>
-          <span class="badge-tag" style="background:var(--surface-sunken); color:var(--ink); font-size:11px; font-weight:600; padding:2px 8px; border-radius:6px;">${nextShift.day || "None"}</span>
+          <span class="z-badge" style="background:var(--surface-sunken); color:var(--ink); font-size:11px; font-weight:600; padding:2px 8px; border-radius:6px;">${nextShift.day || "None"}</span>
         </div>
         <div style="font-size:20px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-bottom:2px;">
           ${nextShift.startTime && nextShift.endTime && nextShift.startTime !== "—" ? `${nextShift.startTime} – ${nextShift.endTime}` : (nextShift.name || "No Upcoming Shift")}
@@ -316,7 +316,7 @@ function renderDashboardBody(data) {
         <div style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">
           ${nextShift.dutyDesignation || "Duty Shift"} · ${nextShift.date || "Unscheduled"}
         </div>
-        <button class="btn btn-sm btn-ghost btn-block" data-scroll-target="roster-section" style="justify-content:center;">
+        <button class="z-btn z-btn-sm z-btn-ghost z-btn-block" data-scroll-target="roster-section" style="justify-content:center;">
           View Full Weekly Schedule ↓
         </button>
       </div>
@@ -403,27 +403,27 @@ function renderDashboardBody(data) {
 
   // ── 5. Quick Actions Bar ──────────────────────────────────────────────────
   const quickActionsHtml = `
-    <div class="card" style="padding:20px; margin-bottom:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+    <div class="z-card" style="padding:20px; margin-bottom:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
       <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:14px;">
         QUICK ACTIONS &amp; SELF-SERVICE TOOLS
       </div>
       <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-        <button class="btn btn-secondary" data-nav-target="staff-leave" type="button" style="font-size:12.5px; font-weight:600; padding:8px 14px; border-radius:8px;">
+        <button class="z-btn z-btn-secondary" data-nav-target="staff-leave" type="button" style="font-size:12.5px; font-weight:600; padding:8px 14px; border-radius:8px;">
           ${icon("calendar", 14)} Apply Leave
         </button>
-        <button class="btn btn-secondary" data-nav-target="staff-attendance" type="button" style="font-size:12.5px; font-weight:600; padding:8px 14px; border-radius:8px;">
+        <button class="z-btn z-btn-secondary" data-nav-target="staff-attendance" type="button" style="font-size:12.5px; font-weight:600; padding:8px 14px; border-radius:8px;">
           ${icon("attendance", 14)} Regularize Punch
         </button>
-        <button class="btn btn-secondary" id="btn-review-timecard" type="button" style="font-size:12.5px; font-weight:600; padding:8px 14px; border-radius:8px;">
+        <button class="z-btn z-btn-secondary" id="btn-review-timecard" type="button" style="font-size:12.5px; font-weight:600; padding:8px 14px; border-radius:8px;">
           📋 Review Timecard
         </button>
-        <button class="btn btn-secondary" data-settings-section="employment" type="button" style="font-size:12.5px; font-weight:600; padding:8px 14px; border-radius:8px;">
+        <button class="z-btn z-btn-secondary" data-settings-section="employment" type="button" style="font-size:12.5px; font-weight:600; padding:8px 14px; border-radius:8px;">
           ${icon("payslip", 14)} My Payslips
         </button>
-        <button class="btn btn-secondary" id="btn-request-advance" type="button" style="font-size:12.5px; font-weight:600; padding:8px 14px; border-radius:8px;">
+        <button class="z-btn z-btn-secondary" id="btn-request-advance" type="button" style="font-size:12.5px; font-weight:600; padding:8px 14px; border-radius:8px;">
           ${icon("finance", 14)} Request Advance
         </button>
-        <button class="btn btn-secondary" id="btn-upload-document" type="button" style="font-size:12.5px; font-weight:600; padding:8px 14px; border-radius:8px;">
+        <button class="z-btn z-btn-secondary" id="btn-upload-document" type="button" style="font-size:12.5px; font-weight:600; padding:8px 14px; border-radius:8px;">
           📤 Upload Document
         </button>
       </div>
@@ -446,7 +446,7 @@ function renderDashboardBody(data) {
   const announcementsListHtml = announcements.slice(0, 2).map((a) => `
     <div style="padding:12px 0; border-bottom:1px solid var(--line);">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <span class="badge ${a.priority === "HIGH" ? "badge-coral" : "badge-subtle"}" style="font-size:10px; font-weight:700;">${a.category || "NOTICE"}</span>
+        <span class="z-badge ${a.priority === "HIGH" ? "z-badge-coral" : "z-badge-subtle"}" style="font-size:10px; font-weight:700;">${a.category || "NOTICE"}</span>
         <span style="font-size:11px; color:var(--muted);">${formatDateOnly(a.createdAt)}</span>
       </div>
       <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-top:6px;">${a.title}</div>
@@ -457,29 +457,29 @@ function renderDashboardBody(data) {
   const lowerGridHtml = `
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-bottom:20px;" id="roster-section">
       <!-- 7-Day Schedule -->
-      <div class="card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+      <div class="z-card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em;">
             THIS WEEK'S SCHEDULE
           </div>
-          <button class="btn btn-xs btn-secondary" data-nav-target="staff-attendance?tab=weekly-roster" style="font-weight:600;">Full Roster →</button>
+          <button class="z-btn z-btn-xs z-btn-secondary" data-nav-target="staff-attendance?tab=weekly-roster" style="font-weight:600;">Full Roster →</button>
         </div>
         <div style="display:flex; flex-direction:column; gap:12px; padding:4px 0 10px 0;">
           ${weekDayCardsHtml}
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted);">
           <span>Upcoming: <strong style="color:var(--ink);">Sunday — Weekly Off</strong></span>
-          <button class="btn btn-xs btn-secondary" id="btn-inline-schedule-request" type="button" style="font-size:11.5px; padding:4px 10px;">Change Shift Request →</button>
+          <button class="z-btn z-btn-xs z-btn-secondary" id="btn-inline-schedule-request" type="button" style="font-size:11.5px; padding:4px 10px;">Change Shift Request →</button>
         </div>
       </div>
 
       <!-- Announcements -->
-      <div class="card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+      <div class="z-card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em;">
             ANNOUNCEMENTS
           </div>
-          <button class="btn btn-xs btn-ghost" data-nav-target="announcements">View All (${announcements.length}) →</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" data-nav-target="announcements">View All (${announcements.length}) →</button>
         </div>
         <div>
           ${announcementsListHtml || `<div style="font-size:12.5px; color:var(--muted); padding:10px 0;">No announcements posted today.</div>`}
@@ -707,10 +707,10 @@ function openReportProblemModal(emp) {
   modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:1000; padding:16px;";
 
   modal.innerHTML = `
-    <div class="card" style="width:100%; max-width:480px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
+    <div class="z-card" style="width:100%; max-width:480px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
       <div class="flex items-center justify-between" style="margin-bottom:16px;">
         <div id="problem-modal-title" style="font-size:16px; font-weight:700; color:var(--text-primary);">❓ Report a Problem / Request Support</div>
-        <button class="btn btn-sm btn-ghost" id="modal-close-btn" style="padding:4px 8px;" aria-label="Close problem modal">✕</button>
+        <button class="z-btn z-btn-sm z-btn-ghost" id="modal-close-btn" style="padding:4px 8px;" aria-label="Close problem modal">✕</button>
       </div>
 
       <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:16px;">
@@ -720,7 +720,7 @@ function openReportProblemModal(emp) {
       <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:20px;">
         <div>
           <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:4px;">Category</label>
-          <select id="problem-category" class="input" style="width:100%;">
+          <select id="problem-category" class="z-input" style="width:100%;">
             <option value="ATTENDANCE">Attendance &amp; Clock-in Issue</option>
             <option value="SCHEDULE">Shift / Schedule Discrepancy</option>
             <option value="LEAVE">Leave Balance Inquiry</option>
@@ -732,7 +732,7 @@ function openReportProblemModal(emp) {
 
         <div>
           <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:4px;">Description</label>
-          <textarea id="problem-description" class="input" rows="4" placeholder="Describe the issue in detail..." style="width:100%; resize:none;"></textarea>
+          <textarea id="problem-description" class="z-input" rows="4" placeholder="Describe the issue in detail..." style="width:100%; resize:none;"></textarea>
         </div>
 
         <div style="font-size:11.5px; color:var(--text-muted); background:var(--bg-surface-2); padding:8px 12px; border-radius:var(--radius-md);">
@@ -741,8 +741,8 @@ function openReportProblemModal(emp) {
       </div>
 
       <div class="flex justify-end gap-sm">
-        <button class="btn btn-secondary" id="modal-cancel-btn">Cancel</button>
-        <button class="btn btn-primary" id="modal-submit-btn">Submit Ticket</button>
+        <button class="z-btn z-btn-secondary" id="modal-cancel-btn">Cancel</button>
+        <button class="z-btn z-btn-primary" id="modal-submit-btn">Submit Ticket</button>
       </div>
     </div>
   `;
@@ -804,10 +804,10 @@ function openScheduleRequestModal(emp) {
   modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:1000; padding:16px;";
 
   modal.innerHTML = `
-    <div class="card" style="width:100%; max-width:480px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
+    <div class="z-card" style="width:100%; max-width:480px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
       <div class="flex items-center justify-between" style="margin-bottom:16px;">
         <div id="sched-modal-title" style="font-size:16px; font-weight:700; color:var(--text-primary);">🗓️ Submit Schedule / Availability Request</div>
-        <button class="btn btn-sm btn-ghost" id="sched-close-btn" style="padding:4px 8px;" aria-label="Close schedule request modal">✕</button>
+        <button class="z-btn z-btn-sm z-btn-ghost" id="sched-close-btn" style="padding:4px 8px;" aria-label="Close schedule request modal">✕</button>
       </div>
 
       <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:16px;">
@@ -817,7 +817,7 @@ function openScheduleRequestModal(emp) {
       <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:20px;">
         <div>
           <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:4px;">Request Type</label>
-          <select id="sched-req-type" class="input" style="width:100%;">
+          <select id="sched-req-type" class="z-input" style="width:100%;">
             <option value="CANNOT_ATTEND">Cannot Attend Assigned Shift</option>
             <option value="SHIFT_TIMING">Request Different Shift Timing</option>
             <option value="WEEKLY_OFF_CHANGE">Swap Weekly Off Day</option>
@@ -828,11 +828,11 @@ function openScheduleRequestModal(emp) {
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
           <div>
             <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:4px;">Date</label>
-            <input type="date" id="sched-req-date" class="input" style="width:100%;" value="${new Date(Date.now() + 86400000).toISOString().slice(0, 10)}" />
+            <input type="date" id="sched-req-date" class="z-input" style="width:100%;" value="${new Date(Date.now() + 86400000).toISOString().slice(0, 10)}" />
           </div>
           <div>
             <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:4px;">Preferred Timing</label>
-            <select id="sched-pref-time" class="input" style="width:100%;">
+            <select id="sched-pref-time" class="z-input" style="width:100%;">
               <option value="MORNING">Morning (9:00 AM – 5:00 PM)</option>
               <option value="EVENING">Evening (1:00 PM – 9:00 PM)</option>
               <option value="OFF">Full Day Rest</option>
@@ -842,13 +842,13 @@ function openScheduleRequestModal(emp) {
 
         <div>
           <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:4px;">Reason / Comments</label>
-          <textarea id="sched-req-reason" class="input" rows="3" placeholder="Provide reason for this request..." style="width:100%; resize:none;"></textarea>
+          <textarea id="sched-req-reason" class="z-input" rows="3" placeholder="Provide reason for this request..." style="width:100%; resize:none;"></textarea>
         </div>
       </div>
 
       <div class="flex justify-end gap-sm">
-        <button class="btn btn-secondary" id="sched-cancel-btn">Cancel</button>
-        <button class="btn btn-primary" id="sched-submit-btn">Submit Request</button>
+        <button class="z-btn z-btn-secondary" id="sched-cancel-btn">Cancel</button>
+        <button class="z-btn z-btn-primary" id="sched-submit-btn">Submit Request</button>
       </div>
     </div>
   `;
@@ -906,10 +906,10 @@ function openTimecardReviewModal(emp, attSummary) {
   const currentMonthName = new Date().toLocaleDateString("en-IN", { month: "long", year: "numeric" });
 
   modal.innerHTML = `
-    <div class="card" style="width:100%; max-width:540px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); max-height:90vh; overflow-y:auto;">
+    <div class="z-card" style="width:100%; max-width:540px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); max-height:90vh; overflow-y:auto;">
       <div class="flex items-center justify-between" style="margin-bottom:16px;">
         <div id="tc-modal-title" style="font-size:16px; font-weight:700; color:var(--text-primary);">📋 Monthly Timecard Review &amp; Attestation — ${currentMonthName}</div>
-        <button class="btn btn-sm btn-ghost" id="tc-close-btn" style="padding:4px 8px;" aria-label="Close timecard modal">✕</button>
+        <button class="z-btn z-btn-sm z-btn-ghost" id="tc-close-btn" style="padding:4px 8px;" aria-label="Close timecard modal">✕</button>
       </div>
 
       <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:16px;">
@@ -933,16 +933,16 @@ function openTimecardReviewModal(emp, attSummary) {
 
       <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px;">
         <label style="font-size:12px; font-weight:600; color:var(--text-secondary);">Discrepancy Notes (Optional)</label>
-        <textarea id="tc-discrepancy-notes" class="input" rows="3" placeholder="If any punch was missed or incorrectly logged, mention it here..." style="width:100%; resize:none;"></textarea>
+        <textarea id="tc-discrepancy-notes" class="z-input" rows="3" placeholder="If any punch was missed or incorrectly logged, mention it here..." style="width:100%; resize:none;"></textarea>
       </div>
 
       <div class="flex justify-between items-center gap-sm flex-wrap">
-        <button class="btn btn-ghost" id="tc-report-discrepancy-btn" style="color:var(--color-accent-coral);">
+        <button class="z-btn z-btn-ghost" id="tc-report-discrepancy-btn" style="color:var(--color-accent-coral);">
           ⚠️ Report Discrepancy
         </button>
         <div class="flex gap-sm">
-          <button class="btn btn-secondary" id="tc-cancel-btn">Close</button>
-          <button class="btn btn-primary" id="tc-acknowledge-btn">Acknowledge Timecard ✓</button>
+          <button class="z-btn z-btn-secondary" id="tc-cancel-btn">Close</button>
+          <button class="z-btn z-btn-primary" id="tc-acknowledge-btn">Acknowledge Timecard ✓</button>
         </div>
       </div>
     </div>
@@ -1015,10 +1015,10 @@ function openSalaryAdvanceModal(emp) {
   modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:1000; padding:16px;";
 
   modal.innerHTML = `
-    <div class="card" style="width:100%; max-width:480px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
+    <div class="z-card" style="width:100%; max-width:480px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
       <div class="flex items-center justify-between" style="margin-bottom:16px;">
         <div id="adv-modal-title" style="font-size:16px; font-weight:700; color:var(--text-primary);">💰 Request Salary Advance / Loan</div>
-        <button class="btn btn-sm btn-ghost" id="adv-close-btn" style="padding:4px 8px;" aria-label="Close advance modal">✕</button>
+        <button class="z-btn z-btn-sm z-btn-ghost" id="adv-close-btn" style="padding:4px 8px;" aria-label="Close advance modal">✕</button>
       </div>
 
       <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:16px;">
@@ -1028,7 +1028,7 @@ function openSalaryAdvanceModal(emp) {
       <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:20px;">
         <div>
           <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:4px;">Request Type</label>
-          <select id="adv-type" class="input" style="width:100%;">
+          <select id="adv-type" class="z-input" style="width:100%;">
             <option value="SALARY_ADVANCE">Emergency Salary Advance (1 Month Max)</option>
             <option value="STAFF_LOAN">Staff Welfare Loan (Multi-Instalment)</option>
           </select>
@@ -1036,12 +1036,12 @@ function openSalaryAdvanceModal(emp) {
 
         <div>
           <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:4px;">Requested Amount (₹)</label>
-          <input type="number" id="adv-amount" class="input" placeholder="e.g. 10000" min="1000" max="50000" step="500" style="width:100%;" />
+          <input type="number" id="adv-amount" class="z-input" placeholder="e.g. 10000" min="1000" max="50000" step="500" style="width:100%;" />
         </div>
 
         <div>
           <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:4px;">Repayment Instalments</label>
-          <select id="adv-instalments" class="input" style="width:100%;">
+          <select id="adv-instalments" class="z-input" style="width:100%;">
             <option value="1">1 Month (Deducted from next payroll)</option>
             <option value="2">2 Monthly Instalments</option>
             <option value="3">3 Monthly Instalments</option>
@@ -1050,13 +1050,13 @@ function openSalaryAdvanceModal(emp) {
 
         <div>
           <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:4px;">Reason for Request</label>
-          <textarea id="adv-reason" class="input" rows="3" placeholder="Brief reason for the emergency request..." style="width:100%; resize:none;"></textarea>
+          <textarea id="adv-reason" class="z-input" rows="3" placeholder="Brief reason for the emergency request..." style="width:100%; resize:none;"></textarea>
         </div>
       </div>
 
       <div class="flex justify-end gap-sm">
-        <button class="btn btn-secondary" id="adv-cancel-btn">Cancel</button>
-        <button class="btn btn-primary" id="adv-submit-btn">Submit Request</button>
+        <button class="z-btn z-btn-secondary" id="adv-cancel-btn">Cancel</button>
+        <button class="z-btn z-btn-primary" id="adv-submit-btn">Submit Request</button>
       </div>
     </div>
   `;
@@ -1124,10 +1124,10 @@ function openDocumentUploadModal(emp) {
   modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:1000; padding:16px;";
 
   modal.innerHTML = `
-    <div class="card" style="width:100%; max-width:480px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
+    <div class="z-card" style="width:100%; max-width:480px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
       <div class="flex items-center justify-between" style="margin-bottom:16px;">
         <div id="doc-modal-title" style="font-size:16px; font-weight:700; color:var(--text-primary);">📤 Upload Employee Document / KYC</div>
-        <button class="btn btn-sm btn-ghost" id="doc-close-btn" style="padding:4px 8px;" aria-label="Close document modal">✕</button>
+        <button class="z-btn z-btn-sm z-btn-ghost" id="doc-close-btn" style="padding:4px 8px;" aria-label="Close document modal">✕</button>
       </div>
 
       <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:16px;">
@@ -1137,7 +1137,7 @@ function openDocumentUploadModal(emp) {
       <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:20px;">
         <div>
           <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:4px;">Document Category</label>
-          <select id="doc-category" class="input" style="width:100%;">
+          <select id="doc-category" class="z-input" style="width:100%;">
             <option value="IDENTITY">Identity Proof (Aadhaar / PAN / Passport)</option>
             <option value="FSSAI">FSSAI Food Safety Training Certificate</option>
             <option value="MEDICAL">Medical Fitness Certificate</option>
@@ -1148,18 +1148,18 @@ function openDocumentUploadModal(emp) {
 
         <div>
           <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:4px;">Select File</label>
-          <input type="file" id="doc-file" class="input" accept=".pdf,.jpg,.jpeg,.png" style="width:100%; padding:8px;" />
+          <input type="file" id="doc-file" class="z-input" accept=".pdf,.jpg,.jpeg,.png" style="width:100%; padding:8px;" />
         </div>
 
         <div>
           <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:4px;">Document Expiry Date (if applicable)</label>
-          <input type="date" id="doc-expiry" class="input" style="width:100%;" />
+          <input type="date" id="doc-expiry" class="z-input" style="width:100%;" />
         </div>
       </div>
 
       <div class="flex justify-end gap-sm">
-        <button class="btn btn-secondary" id="doc-cancel-btn">Cancel</button>
-        <button class="btn btn-primary" id="doc-upload-btn">Upload Document</button>
+        <button class="z-btn z-btn-secondary" id="doc-cancel-btn">Cancel</button>
+        <button class="z-btn z-btn-primary" id="doc-upload-btn">Upload Document</button>
       </div>
     </div>
   `;

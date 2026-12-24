@@ -23,14 +23,14 @@ const DOMAIN_SEED_ANNOUNCEMENTS = [];
 
 export function renderAnnouncements() {
   return `
-    <div class="page-enter announcements-root" id="announcements-page-container" style="max-width:1120px; margin:0 auto; padding:12px 16px 60px 16px;">
+    <div class="page-enter announcements-root" id="announcements-page-container" style="padding-bottom:60px;">
       <!-- Top Header & Summary -->
       <div id="announcements-header-mount">
         ${renderHeader()}
       </div>
 
       <!-- Search & Filters Bar -->
-      <div class="card" style="padding:16px; margin-bottom:20px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm);">
+      <div class="z-card" style="padding:16px; margin-bottom:20px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm);">
         ${renderSearchAndFilters()}
       </div>
 
@@ -48,16 +48,16 @@ function renderHeader() {
       <div>
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <h1 style="font-size:24px; font-weight:700; margin:0; color:var(--ink);">Announcements &amp; Notices</h1>
-          <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px; white-space:nowrap;">EMP-SCR-002</span>
+          <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px; white-space:nowrap;">EMP-SCR-002</span>
         </div>
         <p style="font-size:13px; color:var(--muted); margin:4px 0 0;">Official Company Communications, Operating Instructions &amp; Policy Updates</p>
       </div>
 
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <button class="btn btn-secondary" id="btn-mark-all-read" type="button" style="font-size:12px; padding:6px 12px;">
+        <button class="z-btn z-btn-secondary" id="btn-mark-all-read" type="button" style="font-size:12px; padding:6px 12px;">
           ${icon("check", 14)} Mark All Read
         </button>
-        <button class="btn btn-secondary" id="btn-refresh-announcements" type="button" style="font-size:12px; padding:6px 12px;">
+        <button class="z-btn z-btn-secondary" id="btn-refresh-announcements" type="button" style="font-size:12px; padding:6px 12px;">
           ${icon("refresh", 14)} Refresh
         </button>
       </div>
@@ -71,7 +71,7 @@ function renderSearchAndFilters() {
       <!-- Search Input -->
       <div class="global-search-wrap" style="width:100%; max-width:100%;">
         <span class="search-icon">${icon("search", 16)}</span>
-        <input type="text" id="announcements-search-input" class="input" placeholder="Search announcements by title, topic, policy... (Press Enter or Type)" value="${escapeHtml(currentSearchQuery)}" style="width:100%; padding-left:36px; height:38px; font-size:13px;" />
+        <input type="text" id="announcements-search-input" class="z-input" placeholder="Search announcements by title, topic, policy... (Press Enter or Type)" value="${escapeHtml(currentSearchQuery)}" style="width:100%; padding-left:36px; height:38px; font-size:13px;" />
         ${currentSearchQuery ? `<button id="btn-clear-search" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:14px;">✕</button>` : ""}
       </div>
 
@@ -89,7 +89,7 @@ function renderSearchAndFilters() {
 
         <!-- Category Dropdown -->
         <div style="min-width:160px;">
-          <select id="announcements-category-select" class="input" style="height:32px; font-size:12px; padding:2px 8px;">
+          <select id="announcements-category-select" class="z-input" style="height:32px; font-size:12px; padding:2px 8px;">
             <option value="ALL" ${currentCategory === "ALL" ? "selected" : ""}>All Categories</option>
             <option value="COMPLIANCE" ${currentCategory === "COMPLIANCE" ? "selected" : ""}>Compliance &amp; FSSAI</option>
             <option value="OPERATIONS" ${currentCategory === "OPERATIONS" ? "selected" : ""}>Operations &amp; Recipes</option>
@@ -106,7 +106,7 @@ function renderSearchAndFilters() {
 function renderTabChip(tabId, label) {
   const isActive = currentFilterTab === tabId;
   return `
-    <button class="btn btn-xs ${isActive ? "btn-primary" : "btn-ghost"}" data-filter-tab="${tabId}" type="button" style="border-radius:var(--radius-md); font-weight:${isActive ? "700" : "500"}; font-size:12px; padding:4px 10px;">
+    <button class="z-btn z-btn-xs ${isActive ? "z-btn-primary" : "z-btn-ghost"}" data-filter-tab="${tabId}" type="button" style="border-radius:var(--radius-md); font-weight:${isActive ? "700" : "500"}; font-size:12px; padding:4px 10px;">
       ${label}
     </button>
   `;
@@ -115,9 +115,9 @@ function renderTabChip(tabId, label) {
 function renderLoadingSkeleton() {
   return `
     <div style="display:flex; flex-direction:column; gap:16px;">
-      <div class="card card-skeleton" style="height:140px; border-radius:var(--radius-lg);"></div>
-      <div class="card card-skeleton" style="height:120px; border-radius:var(--radius-lg);"></div>
-      <div class="card card-skeleton" style="height:120px; border-radius:var(--radius-lg);"></div>
+      <div class="z-card card-skeleton" style="height:140px; border-radius:var(--radius-lg);"></div>
+      <div class="z-card card-skeleton" style="height:120px; border-radius:var(--radius-lg);"></div>
+      <div class="z-card card-skeleton" style="height:120px; border-radius:var(--radius-lg);"></div>
     </div>
   `;
 }
@@ -126,16 +126,16 @@ function renderFeedContent(list) {
   if (!list || list.length === 0) {
     if (currentSearchQuery || currentFilterTab !== "ALL" || currentCategory !== "ALL") {
       return `
-        <div class="card" style="padding:40px 20px; text-align:center; background:var(--bg-surface-1); border-radius:var(--radius-lg);">
+        <div class="z-card" style="padding:40px 20px; text-align:center; background:var(--bg-surface-1); border-radius:var(--radius-lg);">
           <div style="font-size:32px; margin-bottom:10px;">🔍</div>
           <div style="font-size:16px; font-weight:700; color:var(--text-primary); margin-bottom:4px;">No matching announcements found</div>
           <div style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Try changing your search keywords or active filters.</div>
-          <button class="btn btn-sm btn-secondary" id="btn-reset-filters" type="button">Clear All Filters</button>
+          <button class="z-btn z-btn-sm z-btn-secondary" id="btn-reset-filters" type="button">Clear All Filters</button>
         </div>
       `;
     }
     return `
-      <div class="card" style="padding:40px 20px; text-align:center; background:var(--bg-surface-1); border-radius:var(--radius-lg);">
+      <div class="z-card" style="padding:40px 20px; text-align:center; background:var(--bg-surface-1); border-radius:var(--radius-lg);">
         <div style="font-size:32px; margin-bottom:10px;">✨</div>
         <div style="font-size:16px; font-weight:700; color:var(--text-primary); margin-bottom:4px;">You're all caught up!</div>
         <div style="font-size:13px; color:var(--text-muted);">No new announcements posted for your café at this time.</div>
@@ -205,22 +205,22 @@ function renderAnnouncementCard(a, isUrgent = false) {
   // Status & Priority Pills
   let priorityBadge = "";
   if (a.priority === "CRITICAL") {
-    priorityBadge = `<span class="badge badge-coral" style="font-size:10.5px; font-weight:700;">URGENT</span>`;
+    priorityBadge = `<span class="z-badge z-badge-coral" style="font-size:10.5px; font-weight:700;">URGENT</span>`;
   } else if (a.priority === "HIGH") {
-    priorityBadge = `<span class="badge badge-gold" style="font-size:10.5px;">IMPORTANT</span>`;
+    priorityBadge = `<span class="z-badge z-badge-gold" style="font-size:10.5px;">IMPORTANT</span>`;
   }
 
-  const categoryBadge = `<span class="badge badge-subtle" style="font-size:10.5px; text-transform:uppercase;">${a.category || "GENERAL"}</span>`;
+  const categoryBadge = `<span class="z-badge z-badge-subtle" style="font-size:10.5px; text-transform:uppercase;">${a.category || "GENERAL"}</span>`;
 
   let ackStatusBadge = "";
   if (isAckRequired) {
     if (isAcked) {
-      ackStatusBadge = `<span class="badge badge-mint" style="font-size:11px;">✓ Acknowledged</span>`;
+      ackStatusBadge = `<span class="z-badge z-badge-mint" style="font-size:11px;">✓ Acknowledged</span>`;
     } else {
-      ackStatusBadge = `<span class="badge badge-coral" style="font-size:11px;">⚡ Acknowledge Required</span>`;
+      ackStatusBadge = `<span class="z-badge z-badge-coral" style="font-size:11px;">⚡ Acknowledge Required</span>`;
     }
   } else if (!isRead) {
-    ackStatusBadge = `<span class="badge badge-gold" style="font-size:10.5px;">NEW</span>`;
+    ackStatusBadge = `<span class="z-badge z-badge-gold" style="font-size:10.5px;">NEW</span>`;
   }
 
   // Deadline calculation
@@ -246,13 +246,13 @@ function renderAnnouncementCard(a, isUrgent = false) {
   }
 
   return `
-    <div class="card announcement-card ${!isRead ? "unread-card" : ""}" data-announcement-id="${a.notificationId}" tabindex="0" role="button" aria-label="View announcement: ${escapeHtml(a.title)}" style="padding:18px 20px; background:var(--bg-surface-1); border-left:${isUrgent ? "4px solid var(--color-accent-coral)" : (a.isPinned ? "4px solid var(--brand-gold)" : "1px solid var(--border-subtle)")}; border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); cursor:pointer; transition:transform 140ms ease, box-shadow 140ms ease, background 140ms ease;">
+    <div class="z-card announcement-card ${!isRead ? "unread-card" : ""}" data-announcement-id="${a.notificationId}" tabindex="0" role="button" aria-label="View announcement: ${escapeHtml(a.title)}" style="padding:18px 20px; background:var(--bg-surface-1); border-left:${isUrgent ? "4px solid var(--color-accent-coral)" : (a.isPinned ? "4px solid var(--brand-gold)" : "1px solid var(--border-subtle)")}; border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); cursor:pointer; transition:transform 140ms ease, box-shadow 140ms ease, background 140ms ease;">
       <!-- Header row -->
       <div class="flex items-center justify-between flex-wrap gap-xs" style="margin-bottom:8px;">
         <div class="flex items-center gap-xs flex-wrap">
           ${priorityBadge}
           ${categoryBadge}
-          ${a.version && a.version > 1 ? `<span class="badge badge-subtle" style="font-size:10px;">v${a.version} UPDATED</span>` : ""}
+          ${a.version && a.version > 1 ? `<span class="z-badge z-badge-subtle" style="font-size:10px;">v${a.version} UPDATED</span>` : ""}
         </div>
         <div class="flex items-center gap-xs">
           ${ackStatusBadge}
@@ -279,10 +279,10 @@ function renderAnnouncementCard(a, isUrgent = false) {
 
         <div class="flex items-center gap-xs">
           ${isAckRequired && !isAcked
-            ? `<button class="btn btn-xs btn-primary btn-ack-inline" data-ack-id="${a.notificationId}" style="font-weight:700; font-size:11.5px;">
+            ? `<button class="z-btn z-btn-xs z-btn-primary btn-ack-inline" data-ack-id="${a.notificationId}" style="font-weight:700; font-size:11.5px;">
                 ${icon("check", 12)} Acknowledge Now
                </button>`
-            : `<span class="btn btn-xs btn-ghost" style="font-size:11.5px; color:var(--brand-gold);">
+            : `<span class="z-btn z-btn-xs z-btn-ghost" style="font-size:11.5px; color:var(--brand-gold);">
                 Read Notice →
                </span>`
           }
@@ -393,11 +393,11 @@ export function wireAnnouncements(root) {
     } catch (err) {
       if (feedContainer) {
         feedContainer.innerHTML = `
-          <div class="card" style="padding:24px; text-align:center; background:var(--bg-surface-1);">
+          <div class="z-card" style="padding:24px; text-align:center; background:var(--bg-surface-1);">
             <div style="font-size:24px; margin-bottom:8px;">⚠️</div>
             <div style="font-size:15px; font-weight:700; color:var(--text-primary); margin-bottom:4px;">Unable to load announcements</div>
             <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:16px;">${err.message || "Network connection error. Please retry."}</div>
-            <button class="btn btn-sm btn-primary" id="btn-announcements-retry">Retry Loading</button>
+            <button class="z-btn z-btn-sm z-btn-primary" id="btn-announcements-retry">Retry Loading</button>
           </div>
         `;
         feedContainer.querySelector("#btn-announcements-retry")?.addEventListener("click", loadAnnouncements);
@@ -475,7 +475,7 @@ export function wireAnnouncements(root) {
       const catSelect = root.querySelector("#announcements-category-select");
       if (catSelect) catSelect.value = "ALL";
       root.querySelectorAll("[data-filter-tab]").forEach((btn) => {
-        btn.className = `btn btn-xs ${btn.dataset.filterTab === "ALL" ? "btn-primary" : "btn-ghost"}`;
+        btn.className = `z-btn z-btn-xs ${btn.dataset.filterTab === "ALL" ? "z-btn-primary" : "z-btn-ghost"}`;
       });
       loadAnnouncements();
     });
@@ -506,7 +506,7 @@ export function wireAnnouncements(root) {
     tabBtn.addEventListener("click", () => {
       currentFilterTab = tabBtn.dataset.filterTab;
       root.querySelectorAll("[data-filter-tab]").forEach((b) => {
-        b.className = `btn btn-xs ${b.dataset.filterTab === currentFilterTab ? "btn-primary" : "btn-ghost"}`;
+        b.className = `z-btn z-btn-xs ${b.dataset.filterTab === currentFilterTab ? "z-btn-primary" : "z-btn-ghost"}`;
       });
       loadAnnouncements();
     });
@@ -547,9 +547,9 @@ function openAnnouncementDetailModal(a, onRefreshCallback) {
 
   let priorityBadge = "";
   if (a.priority === "CRITICAL") {
-    priorityBadge = `<span class="badge badge-coral" style="font-size:11px; font-weight:700;">URGENT NOTICE</span>`;
+    priorityBadge = `<span class="z-badge z-badge-coral" style="font-size:11px; font-weight:700;">URGENT NOTICE</span>`;
   } else if (a.priority === "HIGH") {
-    priorityBadge = `<span class="badge badge-gold" style="font-size:11px;">IMPORTANT</span>`;
+    priorityBadge = `<span class="z-badge z-badge-gold" style="font-size:11px;">IMPORTANT</span>`;
   }
 
   // Attachments section
@@ -571,8 +571,8 @@ function openAnnouncementDetailModal(a, onRefreshCallback) {
                 </div>
               </div>
               ${att.url
-                ? `<a class="btn btn-xs btn-secondary" href="${escapeHtml(att.url)}" target="_blank" rel="noopener noreferrer" type="button">Download / View</a>`
-                : `<span class="badge badge-subtle" style="font-size:11px; padding:3px 8px; color:var(--text-muted); background:var(--bg-surface-2); border:1px solid var(--border-subtle); border-radius:4px;">Archived on Record</span>`
+                ? `<a class="z-btn z-btn-xs z-btn-secondary" href="${escapeHtml(att.url)}" target="_blank" rel="noopener noreferrer" type="button">Download / View</a>`
+                : `<span class="z-badge z-badge-subtle" style="font-size:11px; padding:3px 8px; color:var(--text-muted); background:var(--bg-surface-2); border:1px solid var(--border-subtle); border-radius:4px;">Archived on Record</span>`
               }
             </div>
           `).join("")}
@@ -589,7 +589,7 @@ function openAnnouncementDetailModal(a, onRefreshCallback) {
         <div style="font-size:12.5px; color:var(--text-primary);">
           Related Action: <strong>${escapeHtml(a.deepLinkLabel || "Open Related Workspace")}</strong>
         </div>
-        <button class="btn btn-xs btn-primary" id="modal-deeplink-btn" style="white-space:nowrap;">
+        <button class="z-btn z-btn-xs z-btn-primary" id="modal-deeplink-btn" style="white-space:nowrap;">
           Open Workspace →
         </button>
       </div>
@@ -627,7 +627,7 @@ function openAnnouncementDetailModal(a, onRefreshCallback) {
               I confirm that I have reviewed this operating procedure.
             </label>
           </div>
-          <button class="btn btn-sm btn-primary" id="modal-ack-submit-btn" style="width:100%; font-weight:700; padding:9px;">
+          <button class="z-btn z-btn-sm z-btn-primary" id="modal-ack-submit-btn" style="width:100%; font-weight:700; padding:9px;">
             ✓ Submit Formal Acknowledgement
           </button>
         </div>
@@ -636,15 +636,15 @@ function openAnnouncementDetailModal(a, onRefreshCallback) {
   }
 
   modal.innerHTML = `
-    <div class="card" style="width:100%; max-width:620px; max-height:90vh; overflow-y:auto; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
+    <div class="z-card" style="width:100%; max-width:620px; max-height:90vh; overflow-y:auto; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
       <!-- Header -->
       <div class="flex items-center justify-between flex-wrap gap-xs" style="margin-bottom:14px;">
         <div class="flex items-center gap-xs flex-wrap">
           ${priorityBadge}
-          <span class="badge badge-subtle" style="font-size:10.5px; text-transform:uppercase;">${a.category || "GENERAL"}</span>
+          <span class="z-badge z-badge-subtle" style="font-size:10.5px; text-transform:uppercase;">${a.category || "GENERAL"}</span>
           <span style="font-size:11px; color:var(--text-muted);">Ref: ${a.notificationId}</span>
         </div>
-        <button class="btn btn-sm btn-ghost" id="modal-close-btn" style="padding:4px 8px; font-size:16px;">✕</button>
+        <button class="z-btn z-btn-sm z-btn-ghost" id="modal-close-btn" style="padding:4px 8px; font-size:16px;">✕</button>
       </div>
 
       <!-- Title & Issuer -->
@@ -676,7 +676,7 @@ function openAnnouncementDetailModal(a, onRefreshCallback) {
 
       <!-- Close Button -->
       <div class="flex justify-end gap-sm" style="margin-top:20px; padding-top:14px; border-top:1px solid var(--border-subtle);">
-        <button class="btn btn-secondary" id="modal-done-btn">Close Notice</button>
+        <button class="z-btn z-btn-secondary" id="modal-done-btn">Close Notice</button>
       </div>
     </div>
   `;

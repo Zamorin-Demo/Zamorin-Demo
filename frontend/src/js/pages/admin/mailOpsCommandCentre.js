@@ -26,18 +26,18 @@ export function renderMailOpsCommandCentre() {
         <div>
           <div style="display:flex; align-items:center; gap:10px;">
             <h1 class="page-title" style="font-size:24px; font-weight:800; color:var(--ink); margin:0;">MailOps Command Centre</h1>
-            <span class="badge badge-accent" style="font-size:11px; padding:2px 8px; font-weight:700;">SCR-012 COMMUNICATIONS</span>
+            <span class="z-badge z-badge-accent" style="font-size:11px; padding:2px 8px; font-weight:700;">SCR-012 COMMUNICATIONS</span>
           </div>
           <p class="page-subtitle" style="font-size:13.5px; color:var(--muted); margin:4px 0 0;">
             Operations Nerve Centre &bull; <strong style="color:var(--color-accent-gold-bright);">zamorinestatepvtltd.erp@gmail.com</strong>
           </p>
         </div>
         <div style="display:flex; gap:10px; align-items:center;">
-          <button id="btn-refresh-telemetry" class="btn btn-secondary" style="display:flex; align-items:center; gap:6px;">
+          <button id="btn-refresh-telemetry" class="z-btn z-btn-secondary" style="display:flex; align-items:center; gap:6px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             Refresh Telemetry
           </button>
-          <button id="btn-compose-mailops" class="btn btn-primary" style="display:flex; align-items:center; gap:6px;">
+          <button id="btn-compose-mailops" class="z-btn z-btn-primary" style="display:flex; align-items:center; gap:6px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
             Compose Email
           </button>
@@ -107,13 +107,13 @@ async function loadMailOpsStatus(wrap) {
     renderCurrentWorkspace(wrap);
   } catch (err) {
     wrap.innerHTML = `
-      <div class="glass-card" style="padding:32px; text-align:center; max-width:600px; margin:40px auto;">
+      <div class="z-card" style="padding:32px; text-align:center; max-width:600px; margin:40px auto;">
         <div style="width:48px; height:48px; border-radius:50%; background:rgba(239, 68, 68, 0.15); color:var(--danger); display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         </div>
         <h3 style="font-size:18px; font-weight:700; color:var(--ink); margin:0 0 8px;">MailOps Telemetry Unavailable</h3>
         <p style="font-size:13.5px; color:var(--muted); margin:0 0 20px; line-height:1.5;">Could not connect to operations email service (${err.message}). Zeroes are suppressed to prevent false assumptions.</p>
-        <button id="btn-retry-mailops" class="btn btn-primary">Retry Connection</button>
+        <button id="btn-retry-mailops" class="z-btn z-btn-primary">Retry Connection</button>
       </div>
     `;
     const retryBtn = wrap.querySelector("#btn-retry-mailops");
@@ -179,13 +179,13 @@ function renderOverviewTab(wrap) {
   wrap.innerHTML = `
     <!-- Top Telemetry Banner -->
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:16px;">
-      <div class="kpi-card glass" style="padding:14px;">
+      <div class="z-kpi-card z-card" style="padding:14px;">
         <div class="kpi-label" style="font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase;">Provider Health</div>
         <div class="kpi-value" style="font-size:20px; font-weight:800; color:var(--color-accent-mint-bright); margin:4px 0;">${health}</div>
         <div style="font-size:11.5px; color:var(--muted);">${provider} &bull; OAuth: ${oauthStatus}</div>
       </div>
 
-      <div class="kpi-card glass" style="padding:14px;">
+      <div class="z-kpi-card z-card" style="padding:14px;">
         <div class="kpi-label" style="font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase;">Zamorin Daily Send Budget</div>
         <div class="kpi-value" style="font-size:20px; font-weight:800; color:var(--color-accent-gold-bright); margin:4px 0;">
           ${kpis.sentToday || 0} / ${kpis.dailySendBudgetLimit || 500}
@@ -193,7 +193,7 @@ function renderOverviewTab(wrap) {
         <div style="font-size:11.5px; color:var(--muted);">${kpis.remainingBudget || 500} remaining today</div>
       </div>
 
-      <div class="kpi-card glass" style="padding:14px;">
+      <div class="z-kpi-card z-card" style="padding:14px;">
         <div class="kpi-label" style="font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase;">Outbound Outbox</div>
         <div class="kpi-value" style="font-size:20px; font-weight:800; color:var(--ink); margin:4px 0;">
           ${kpis.outboundQueued || 0} Queued &bull; ${kpis.outboundFailed || 0} Failed
@@ -201,7 +201,7 @@ function renderOverviewTab(wrap) {
         <div style="font-size:11.5px; color:var(--muted);">${kpis.outboundRetrying || 0} Retrying &bull; ${kpis.outboundDeadLetter || 0} DLQ</div>
       </div>
 
-      <div class="kpi-card glass" style="padding:14px;">
+      <div class="z-kpi-card z-card" style="padding:14px;">
         <div class="kpi-label" style="font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase;">Inbound Review &amp; Quarantine</div>
         <div class="kpi-value" style="font-size:20px; font-weight:800; color:${kpis.inboundQuarantined > 0 ? "var(--danger)" : "var(--color-accent-mint-bright)"}; margin:4px 0;">
           ${kpis.inboundPending || 0} Pending &bull; ${kpis.inboundQuarantined || 0} Locked
@@ -211,7 +211,7 @@ function renderOverviewTab(wrap) {
     </div>
 
     <!-- Actionable Attention Strip -->
-    <div class="glass-card" style="padding:16px; margin-bottom:16px; border-left:4px solid var(--color-accent-mint-bright);">
+    <div class="z-card" style="padding:16px; margin-bottom:16px; border-left:4px solid var(--color-accent-mint-bright);">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
           <strong style="font-size:14px; color:var(--ink);">MailOps Operational Continuity</strong>
@@ -222,8 +222,8 @@ function renderOverviewTab(wrap) {
           </p>
         </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn btn-sm btn-secondary" onclick="document.querySelector('[data-tab=inbox]').click()">Triage Inbox</button>
-          <button class="btn btn-sm btn-primary" onclick="document.querySelector('[data-tab=outbox]').click()">Inspect Outbox</button>
+          <button class="z-btn z-btn-sm z-btn-secondary" onclick="document.querySelector('[data-tab=inbox]').click()">Triage Inbox</button>
+          <button class="z-btn z-btn-sm z-btn-primary" onclick="document.querySelector('[data-tab=outbox]').click()">Inspect Outbox</button>
         </div>
       </div>
     </div>
@@ -238,14 +238,14 @@ async function renderInboxTab(wrap) {
     const messages = res.messages || [];
 
     wrap.innerHTML = `
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
           <div>
             <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Operational Inbound Queue</h3>
             <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Classified operational messages. Click any message to open Message 360.</p>
           </div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <select id="sel-inbox-queue" class="form-input" style="width:150px; padding:5px 8px; font-size:12.5px;">
+            <select id="sel-inbox-queue" class="z-input" style="width:150px; padding:5px 8px; font-size:12.5px;">
               <option value="ALL" ${selectedQueue === "ALL" ? "selected" : ""}>All Queues</option>
               <option value="NEW" ${selectedQueue === "NEW" ? "selected" : ""}>New (${messages.filter(m=>m.queueStatus==='NEW').length})</option>
               <option value="REQUIRES_ACTION" ${selectedQueue === "REQUIRES_ACTION" ? "selected" : ""}>Requires Action</option>
@@ -254,12 +254,12 @@ async function renderInboxTab(wrap) {
               <option value="QUARANTINE" ${selectedQueue === "QUARANTINE" ? "selected" : ""}>Quarantine</option>
               <option value="RESOLVED" ${selectedQueue === "RESOLVED" ? "selected" : ""}>Resolved</option>
             </select>
-            <input type="text" id="inp-inbox-search" class="form-input" placeholder="Search subject / sender..." value="${searchQuery}" style="width:180px; padding:5px 8px; font-size:12.5px;">
+            <input type="text" id="inp-inbox-search" class="z-input" placeholder="Search subject / sender..." value="${searchQuery}" style="width:180px; padding:5px 8px; font-size:12.5px;">
           </div>
         </div>
 
         <div style="overflow-x:auto;">
-          <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+          <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
             <thead>
               <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
                 <th style="padding:8px 10px;">Sender</th>
@@ -280,15 +280,15 @@ async function renderInboxTab(wrap) {
                   </td>
                   <td style="padding:8px 10px;">
                     <strong style="color:var(--ink);">${m.subject}</strong><br>
-                    ${m.linkedEntityType ? `<span class="badge badge-accent" style="font-size:10.5px;">${m.linkedEntityType}: ${m.linkedEntityId}</span>` : '<span style="font-size:11.5px; color:var(--muted);">Unlinked</span>'}
+                    ${m.linkedEntityType ? `<span class="z-badge z-badge-accent" style="font-size:10.5px;">${m.linkedEntityType}: ${m.linkedEntityId}</span>` : '<span style="font-size:11.5px; color:var(--muted);">Unlinked</span>'}
                   </td>
-                  <td style="padding:8px 10px;"><span class="badge badge-neutral">${m.classification}</span></td>
+                  <td style="padding:8px 10px;"><span class="z-badge z-badge-neutral">${m.classification}</span></td>
                   <td style="padding:8px 10px;">
-                    ${m.isBecSuspected ? `<span class="badge badge-danger">CRITICAL BEC</span>` : `<span class="badge badge-success">${m.riskScore}</span>`}
+                    ${m.isBecSuspected ? `<span class="z-badge z-badge-danger">CRITICAL BEC</span>` : `<span class="z-badge z-badge-success">${m.riskScore}</span>`}
                   </td>
                   <td style="padding:8px 10px; font-size:12px; color:var(--muted);">${new Date(m.receivedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</td>
                   <td style="padding:8px 10px;">
-                    <span class="badge ${m.queueStatus === "QUARANTINE" ? "badge-danger" : m.queueStatus === "SECURITY_REVIEW" ? "badge-warning" : "badge-neutral"}">
+                    <span class="z-badge ${m.queueStatus === "QUARANTINE" ? "z-badge-danger" : m.queueStatus === "SECURITY_REVIEW" ? "z-badge-warning" : "z-badge-neutral"}">
                       ${m.queueStatus}
                     </span>
                   </td>
@@ -328,7 +328,7 @@ async function renderInboxTab(wrap) {
       row.addEventListener("click", () => openMessage360Modal(row.dataset.id));
     });
   } catch (err) {
-    wrap.innerHTML = `<div class="glass-card" style="padding:20px; color:var(--danger);">Error loading inbound inbox: ${err.message}</div>`;
+    wrap.innerHTML = `<div class="z-card" style="padding:20px; color:var(--danger);">Error loading inbound inbox: ${err.message}</div>`;
   }
 }
 
@@ -340,17 +340,17 @@ async function renderOutboxTab(wrap) {
     const items = res.outbox || [];
 
     wrap.innerHTML = `
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
           <div>
             <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Outbound Delivery Outbox &amp; Queue</h3>
             <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Persistent delivery queue with retry scheduling, dead-letter holding, and duplicate prevention.</p>
           </div>
-          <button id="btn-compose-outbox" class="btn btn-sm btn-primary">+ Compose Email</button>
+          <button id="btn-compose-outbox" class="z-btn z-btn-sm z-btn-primary">+ Compose Email</button>
         </div>
 
         <div style="overflow-x:auto;">
-          <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+          <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
             <thead>
               <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
                 <th style="padding:8px 10px;">Outbox ID</th>
@@ -369,14 +369,14 @@ async function renderOutboxTab(wrap) {
                   <td style="padding:8px 10px;"><strong>${o.recipientEmail}</strong></td>
                   <td style="padding:8px 10px; color:var(--ink);">${o.subject || o.renderedSubject}</td>
                   <td style="padding:8px 10px;">
-                    <span class="badge ${o.status === "PROVIDER_ACCEPTED" || o.status === "SENT" ? "badge-success" : o.status === "FAILED" || o.status === "DEAD_LETTER" ? "badge-danger" : "badge-neutral"}">
+                    <span class="z-badge ${o.status === "PROVIDER_ACCEPTED" || o.status === "SENT" ? "z-badge-success" : o.status === "FAILED" || o.status === "DEAD_LETTER" ? "z-badge-danger" : "z-badge-neutral"}">
                       ${o.status}
                     </span>
                   </td>
                   <td style="padding:8px 10px; text-align:center;">${o.retryCount || 0}</td>
                   <td style="padding:8px 10px; text-align:right;">
-                    ${o.status === "FAILED" || o.status === "DEAD_LETTER" ? `<button class="btn btn-sm btn-secondary btn-retry-outbox" data-id="${o.outboxId}">Retry</button>` : ''}
-                    ${o.status === "QUEUED" ? `<button class="btn btn-sm btn-outline btn-cancel-outbox" data-id="${o.outboxId}">Cancel</button>` : ''}
+                    ${o.status === "FAILED" || o.status === "DEAD_LETTER" ? `<button class="z-btn z-btn-sm z-btn-secondary btn-retry-outbox" data-id="${o.outboxId}">Retry</button>` : ''}
+                    ${o.status === "QUEUED" ? `<button class="z-btn z-btn-sm z-btn-outline btn-cancel-outbox" data-id="${o.outboxId}">Cancel</button>` : ''}
                   </td>
                 </tr>
               `).join("")}
@@ -413,7 +413,7 @@ async function renderOutboxTab(wrap) {
       });
     });
   } catch (err) {
-    wrap.innerHTML = `<div class="glass-card" style="padding:20px; color:var(--danger);">Error loading outbox: ${err.message}</div>`;
+    wrap.innerHTML = `<div class="z-card" style="padding:20px; color:var(--danger);">Error loading outbox: ${err.message}</div>`;
   }
 }
 
@@ -425,14 +425,14 @@ async function renderThreadsTab(wrap) {
     const threads = res.threads || [];
 
     wrap.innerHTML = `
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="margin-bottom:14px;">
           <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Conversation Threads</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Gmail-linked conversation context with participant tracking and ERP linkages.</p>
         </div>
 
         <div style="overflow-x:auto;">
-          <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+          <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
             <thead>
               <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
                 <th style="padding:8px 10px;">Subject &amp; Thread ID</th>
@@ -453,7 +453,7 @@ async function renderThreadsTab(wrap) {
                   <td style="padding:8px 10px; font-size:12px; color:var(--muted);">${t.participants?.map((p) => p.email).join(", ") || '—'}</td>
                   <td style="padding:8px 10px; text-align:center; font-weight:700;">${t.messageCount}</td>
                   <td style="padding:8px 10px; font-size:12px; color:var(--muted);">${new Date(t.lastMessageAt).toLocaleDateString()}</td>
-                  <td style="padding:8px 10px;"><span class="badge badge-neutral">${t.status}</span></td>
+                  <td style="padding:8px 10px;"><span class="z-badge z-badge-neutral">${t.status}</span></td>
                 </tr>
               `).join("")}
             </tbody>
@@ -462,7 +462,7 @@ async function renderThreadsTab(wrap) {
       </div>
     `;
   } catch (err) {
-    wrap.innerHTML = `<div class="glass-card" style="padding:20px; color:var(--danger);">Error loading threads: ${err.message}</div>`;
+    wrap.innerHTML = `<div class="z-card" style="padding:20px; color:var(--danger);">Error loading threads: ${err.message}</div>`;
   }
 }
 
@@ -474,17 +474,17 @@ async function renderDraftsTab(wrap) {
     const drafts = res.drafts || [];
 
     wrap.innerHTML = `
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
           <div>
             <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Operational Drafts</h3>
             <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Versioned drafts with approval gates and optimistic concurrency control.</p>
           </div>
-          <button id="btn-new-draft" class="btn btn-sm btn-primary">+ New Draft</button>
+          <button id="btn-new-draft" class="z-btn z-btn-sm z-btn-primary">+ New Draft</button>
         </div>
 
         <div style="overflow-x:auto;">
-          <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+          <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
             <thead>
               <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
                 <th style="padding:8px 10px;">Draft ID</th>
@@ -501,9 +501,9 @@ async function renderDraftsTab(wrap) {
                   <td style="padding:8px 10px; font-family:monospace; font-weight:700; color:var(--color-accent-gold-bright);">${d.draftId}</td>
                   <td style="padding:8px 10px;"><strong>${d.subject}</strong></td>
                   <td style="padding:8px 10px; font-size:12px; color:var(--muted);">${d.to?.map((t) => t.email).join(", ") || '—'}</td>
-                  <td style="padding:8px 10px; text-align:center;"><span class="badge badge-accent">V${d.version}</span></td>
+                  <td style="padding:8px 10px; text-align:center;"><span class="z-badge z-badge-accent">V${d.version}</span></td>
                   <td style="padding:8px 10px; text-align:right;">
-                    <button class="btn btn-sm btn-danger btn-del-draft" data-id="${d.draftId}">Discard</button>
+                    <button class="z-btn z-btn-sm z-btn-danger btn-del-draft" data-id="${d.draftId}">Discard</button>
                   </td>
                 </tr>
               `).join("")}
@@ -528,7 +528,7 @@ async function renderDraftsTab(wrap) {
       });
     });
   } catch (err) {
-    wrap.innerHTML = `<div class="glass-card" style="padding:20px; color:var(--danger);">Error loading drafts: ${err.message}</div>`;
+    wrap.innerHTML = `<div class="z-card" style="padding:20px; color:var(--danger);">Error loading drafts: ${err.message}</div>`;
   }
 }
 
@@ -540,17 +540,17 @@ async function renderCasesTab(wrap) {
     const cases = res.cases || [];
 
     wrap.innerHTML = `
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
           <div>
             <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">MailOps Business Cases</h3>
             <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Group multi-thread communications into single ERP operational matters (e.g. PO dispute, Vendor clarification).</p>
           </div>
-          <button id="btn-create-case" class="btn btn-sm btn-primary">+ Create Case</button>
+          <button id="btn-create-case" class="z-btn z-btn-sm z-btn-primary">+ Create Case</button>
         </div>
 
         <div style="overflow-x:auto;">
-          <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+          <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
             <thead>
               <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
                 <th style="padding:8px 10px;">Case ID</th>
@@ -566,9 +566,9 @@ async function renderCasesTab(wrap) {
                 <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
                   <td style="padding:8px 10px; font-family:monospace; font-weight:700; color:var(--color-accent-gold-bright);">${c.caseId}</td>
                   <td style="padding:8px 10px;"><strong>${c.title}</strong></td>
-                  <td style="padding:8px 10px;"><span class="badge badge-accent">${c.entityType}: ${c.entityId}</span></td>
-                  <td style="padding:8px 10px;"><span class="badge ${c.priority === "CRITICAL" ? "badge-danger" : "badge-neutral"}">${c.priority}</span></td>
-                  <td style="padding:8px 10px;"><span class="badge badge-success">${c.status}</span></td>
+                  <td style="padding:8px 10px;"><span class="z-badge z-badge-accent">${c.entityType}: ${c.entityId}</span></td>
+                  <td style="padding:8px 10px;"><span class="z-badge ${c.priority === "CRITICAL" ? "z-badge-danger" : "z-badge-neutral"}">${c.priority}</span></td>
+                  <td style="padding:8px 10px;"><span class="z-badge z-badge-success">${c.status}</span></td>
                 </tr>
               `).join("")}
             </tbody>
@@ -580,7 +580,7 @@ async function renderCasesTab(wrap) {
     const createBtn = wrap.querySelector("#btn-create-case");
     if (createBtn) createBtn.addEventListener("click", () => openCreateCaseModal(wrap));
   } catch (err) {
-    wrap.innerHTML = `<div class="glass-card" style="padding:20px; color:var(--danger);">Error loading cases: ${err.message}</div>`;
+    wrap.innerHTML = `<div class="z-card" style="padding:20px; color:var(--danger);">Error loading cases: ${err.message}</div>`;
   }
 }
 
@@ -592,14 +592,14 @@ async function renderSecurityTab(wrap) {
     const flagged = res.flaggedMessages || [];
 
     wrap.innerHTML = `
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="margin-bottom:14px;">
           <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Security Review &amp; Business Email Compromise (BEC) Defense</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Factual security flags for lookalike domains, bank detail changes, and quarantined executable attachments.</p>
         </div>
 
         <div style="overflow-x:auto;">
-          <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+          <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
             <thead>
               <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
                 <th style="padding:8px 10px;">Sender</th>
@@ -619,12 +619,12 @@ async function renderSecurityTab(wrap) {
                     <div style="color:var(--danger); font-size:12px; font-weight:600;">${f.becReason || f.quarantineReason || 'Suspicious signals detected'}</div>
                   </td>
                   <td style="padding:8px 10px;">
-                    <span class="badge ${f.isQuarantined ? "badge-danger" : "badge-warning"}">
+                    <span class="z-badge ${f.isQuarantined ? "z-badge-danger" : "z-badge-warning"}">
                       ${f.isQuarantined ? "QUARANTINED" : "REVIEW"}
                     </span>
                   </td>
                   <td style="padding:8px 10px; text-align:right;">
-                    ${f.isQuarantined ? `<button class="btn btn-sm btn-primary btn-release-quar" data-id="${f.inboundId}">Release (Primary Only)</button>` : `<button class="btn btn-sm btn-danger btn-lock-quar" data-id="${f.inboundId}">Quarantine</button>`}
+                    ${f.isQuarantined ? `<button class="z-btn z-btn-sm z-btn-primary btn-release-quar" data-id="${f.inboundId}">Release (Primary Only)</button>` : `<button class="z-btn z-btn-sm z-btn-danger btn-lock-quar" data-id="${f.inboundId}">Quarantine</button>`}
                   </td>
                 </tr>
               `).join("")}
@@ -658,7 +658,7 @@ async function renderSecurityTab(wrap) {
       });
     });
   } catch (err) {
-    wrap.innerHTML = `<div class="glass-card" style="padding:20px; color:var(--danger);">Error loading security review: ${err.message}</div>`;
+    wrap.innerHTML = `<div class="z-card" style="padding:20px; color:var(--danger);">Error loading security review: ${err.message}</div>`;
   }
 }
 
@@ -670,17 +670,17 @@ async function renderTemplatesTab(wrap) {
     const templates = res.templates || [];
 
     wrap.innerHTML = `
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
           <div>
             <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Operational Email Templates</h3>
             <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Version-controlled templates with structured variable placeholders (e.g. {{vendor.name}}).</p>
           </div>
-          <button id="btn-create-template" class="btn btn-sm btn-primary">+ Add Template</button>
+          <button id="btn-create-template" class="z-btn z-btn-sm z-btn-primary">+ Add Template</button>
         </div>
 
         <div style="overflow-x:auto;">
-          <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+          <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
             <thead>
               <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
                 <th style="padding:8px 10px;">Template ID &amp; Name</th>
@@ -698,10 +698,10 @@ async function renderTemplatesTab(wrap) {
                     <strong style="color:var(--ink);">${t.name}</strong><br>
                     <span style="font-size:11.5px; font-family:monospace; color:var(--color-accent-gold-bright);">${t.templateId}</span>
                   </td>
-                  <td style="padding:8px 10px;"><span class="badge badge-neutral">${t.category}</span></td>
+                  <td style="padding:8px 10px;"><span class="z-badge z-badge-neutral">${t.category}</span></td>
                   <td style="padding:8px 10px; font-size:12px; color:var(--muted);">${t.subjectTemplate}</td>
-                  <td style="padding:8px 10px; text-align:center;"><span class="badge badge-accent">V${t.version}</span></td>
-                  <td style="padding:8px 10px;"><span class="badge badge-success">${t.status}</span></td>
+                  <td style="padding:8px 10px; text-align:center;"><span class="z-badge z-badge-accent">V${t.version}</span></td>
+                  <td style="padding:8px 10px;"><span class="z-badge z-badge-success">${t.status}</span></td>
                 </tr>
               `).join("")}
             </tbody>
@@ -713,7 +713,7 @@ async function renderTemplatesTab(wrap) {
     const createTplBtn = wrap.querySelector("#btn-create-template");
     if (createTplBtn) createTplBtn.addEventListener("click", () => openCreateTemplateModal(wrap));
   } catch (err) {
-    wrap.innerHTML = `<div class="glass-card" style="padding:20px; color:var(--danger);">Error loading templates: ${err.message}</div>`;
+    wrap.innerHTML = `<div class="z-card" style="padding:20px; color:var(--danger);">Error loading templates: ${err.message}</div>`;
   }
 }
 
@@ -725,17 +725,17 @@ async function renderAutomationTab(wrap) {
     const rules = res.rules || [];
 
     wrap.innerHTML = `
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
           <div>
             <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Communication Automation Rules</h3>
             <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Inbound classification and routing rules with safe dry-run simulation.</p>
           </div>
-          <button id="btn-create-rule" class="btn btn-sm btn-primary">+ Add Automation Rule</button>
+          <button id="btn-create-rule" class="z-btn z-btn-sm z-btn-primary">+ Add Automation Rule</button>
         </div>
 
         <div style="overflow-x:auto;">
-          <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+          <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
             <thead>
               <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
                 <th style="padding:8px 10px;">Rule Name &amp; ID</th>
@@ -753,11 +753,11 @@ async function renderAutomationTab(wrap) {
                     <strong style="color:var(--ink);">${r.name}</strong><br>
                     <span style="font-size:11.5px; font-family:monospace; color:var(--color-accent-gold-bright);">${r.ruleId}</span>
                   </td>
-                  <td style="padding:8px 10px;"><span class="badge badge-accent">${r.triggerType}</span></td>
+                  <td style="padding:8px 10px;"><span class="z-badge z-badge-accent">${r.triggerType}</span></td>
                   <td style="padding:8px 10px; font-size:12px; color:var(--muted);">${r.conditions?.senderPattern ? `Sender: ${r.conditions.senderPattern}` : 'Any Sender'}</td>
                   <td style="padding:8px 10px; font-size:12px; color:var(--muted);">${r.actions?.routeToModule ? `Route to: ${r.actions.routeToModule}` : 'Auto-classify'}</td>
                   <td style="padding:8px 10px; text-align:right;">
-                    <button class="btn btn-sm btn-secondary btn-dry-run-rule" data-id="${r.ruleId}">Run Test</button>
+                    <button class="z-btn z-btn-sm z-btn-secondary btn-dry-run-rule" data-id="${r.ruleId}">Run Test</button>
                   </td>
                 </tr>
               `).join("")}
@@ -781,7 +781,7 @@ async function renderAutomationTab(wrap) {
       });
     });
   } catch (err) {
-    wrap.innerHTML = `<div class="glass-card" style="padding:20px; color:var(--danger);">Error loading automation rules: ${err.message}</div>`;
+    wrap.innerHTML = `<div class="z-card" style="padding:20px; color:var(--danger);">Error loading automation rules: ${err.message}</div>`;
   }
 }
 
@@ -793,17 +793,17 @@ async function renderIdentitiesTab(wrap) {
     const identities = res.identities || [];
 
     wrap.innerHTML = `
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
           <div>
             <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Verified Sender Identities</h3>
             <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Authorized send-as aliases mapped to ERP modules (Finance, Procurement, etc.).</p>
           </div>
-          <button id="btn-create-identity" class="btn btn-sm btn-primary">+ Add Identity (Primary Only)</button>
+          <button id="btn-create-identity" class="z-btn z-btn-sm z-btn-primary">+ Add Identity (Primary Only)</button>
         </div>
 
         <div style="overflow-x:auto;">
-          <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+          <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
             <thead>
               <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
                 <th style="padding:8px 10px;">Display Name &amp; Email</th>
@@ -822,9 +822,9 @@ async function renderIdentitiesTab(wrap) {
                     <span style="font-size:11.5px; font-family:monospace; color:var(--color-accent-gold-bright);">${i.email}</span>
                   </td>
                   <td style="padding:8px 10px; font-size:12px; color:var(--muted);">${i.replyTo || 'Default'}</td>
-                  <td style="padding:8px 10px;"><span class="badge badge-neutral">${i.enabledModules?.join(", ") || 'ALL'}</span></td>
-                  <td style="padding:8px 10px;"><span class="badge badge-success">${i.verificationStatus}</span></td>
-                  <td style="padding:8px 10px;"><span class="badge badge-accent">${i.status}</span></td>
+                  <td style="padding:8px 10px;"><span class="z-badge z-badge-neutral">${i.enabledModules?.join(", ") || 'ALL'}</span></td>
+                  <td style="padding:8px 10px;"><span class="z-badge z-badge-success">${i.verificationStatus}</span></td>
+                  <td style="padding:8px 10px;"><span class="z-badge z-badge-accent">${i.status}</span></td>
                 </tr>
               `).join("")}
             </tbody>
@@ -836,7 +836,7 @@ async function renderIdentitiesTab(wrap) {
     const createIdBtn = wrap.querySelector("#btn-create-identity");
     if (createIdBtn) createIdBtn.addEventListener("click", () => openCreateIdentityModal(wrap));
   } catch (err) {
-    wrap.innerHTML = `<div class="glass-card" style="padding:20px; color:var(--danger);">Error loading sender identities: ${err.message}</div>`;
+    wrap.innerHTML = `<div class="z-card" style="padding:20px; color:var(--danger);">Error loading sender identities: ${err.message}</div>`;
   }
 }
 
@@ -844,30 +844,30 @@ async function renderIdentitiesTab(wrap) {
 function renderProviderHealthTab(wrap) {
   const settings = liveStatus || {};
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:18px;">
+    <div class="z-card" style="padding:18px;">
       <div style="margin-bottom:14px;">
         <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Gmail Provider &amp; Pub/Sub Sync Health</h3>
         <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">OAuth 2.0 connection state, Gmail Push Watch expiration, and sync cursor telemetry.</p>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
-        <div class="glass" style="padding:16px; border-radius:8px;">
+        <div class="z-card" style="padding:16px; border-radius:8px;">
           <h4 style="font-size:13.5px; font-weight:700; color:var(--ink); margin:0 0 10px;">OAuth Capability Inventory</h4>
           <div style="display:flex; flex-direction:column; gap:6px; font-size:12.5px;">
-            <div style="display:flex; justify-content:space-between;"><span>Read Mail (Metadata / Full):</span> <span class="badge badge-success">GRANTED</span></div>
-            <div style="display:flex; justify-content:space-between;"><span>Send Mail:</span> <span class="badge badge-success">GRANTED</span></div>
-            <div style="display:flex; justify-content:space-between;"><span>Modify Labels:</span> <span class="badge badge-success">GRANTED</span></div>
-            <div style="display:flex; justify-content:space-between;"><span>Send-As Settings:</span> <span class="badge badge-neutral">NOT REQUIRED</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Read Mail (Metadata / Full):</span> <span class="z-badge z-badge-success">GRANTED</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Send Mail:</span> <span class="z-badge z-badge-success">GRANTED</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Modify Labels:</span> <span class="z-badge z-badge-success">GRANTED</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Send-As Settings:</span> <span class="z-badge z-badge-neutral">NOT REQUIRED</span></div>
           </div>
         </div>
 
-        <div class="glass" style="padding:16px; border-radius:8px;">
+        <div class="z-card" style="padding:16px; border-radius:8px;">
           <h4 style="font-size:13.5px; font-weight:700; color:var(--ink); margin:0 0 10px;">Gmail Push Watch Status</h4>
           <div style="display:flex; flex-direction:column; gap:6px; font-size:12.5px;">
-            <div style="display:flex; justify-content:space-between;"><span>Watch State:</span> <span class="badge badge-success">ACTIVE</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Watch State:</span> <span class="z-badge z-badge-success">ACTIVE</span></div>
             <div style="display:flex; justify-content:space-between;"><span>Expiration:</span> <span style="color:var(--ink); font-weight:600;">${new Date(settings.watch?.watchExpiration || Date.now()).toLocaleDateString()}</span></div>
             <div style="display:flex; justify-content:space-between;"><span>Last Successful Sync:</span> <span style="color:var(--muted);">${new Date(settings.watch?.lastSuccessfulSyncAt || Date.now()).toLocaleTimeString()}</span></div>
-            <div style="display:flex; justify-content:space-between;"><span>Renewal Policy:</span> <span class="badge badge-accent">AUTOMATIC (7-DAY)</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Renewal Policy:</span> <span class="z-badge z-badge-accent">AUTOMATIC (7-DAY)</span></div>
           </div>
         </div>
       </div>
@@ -883,26 +883,26 @@ async function renderIntegrityTab(wrap) {
     const issues = res.issues || [];
 
     wrap.innerHTML = `
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="margin-bottom:14px;">
           <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">MailOps Integrity &amp; Sanity Engine</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">18-point automated sanity check for duplicate sends, broken links, stale cursors, and expired watches.</p>
         </div>
 
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-          <span class="badge ${res.status === "HEALTHY" ? "badge-success" : res.status === "CRITICAL" ? "badge-danger" : "badge-warning"}" style="font-size:13px; padding:4px 12px;">
+          <span class="z-badge ${res.status === "HEALTHY" ? "z-badge-success" : res.status === "CRITICAL" ? "z-badge-danger" : "z-badge-warning"}" style="font-size:13px; padding:4px 12px;">
             SYSTEM INTEGRITY: ${res.status}
           </span>
           <span style="font-size:12.5px; color:var(--muted);">${res.checksEvaluated} checks evaluated &bull; ${res.issuesFound} issues detected</span>
         </div>
 
         <div style="display:flex; flex-direction:column; gap:8px;">
-          ${issues.length === 0 ? `<div class="glass" style="padding:14px; color:var(--color-accent-mint-bright); font-weight:600;">All 18 MailOps integrity checks passed with zero exceptions.</div>` : ''}
+          ${issues.length === 0 ? `<div class="z-card" style="padding:14px; color:var(--color-accent-mint-bright); font-weight:600;">All 18 MailOps integrity checks passed with zero exceptions.</div>` : ''}
           ${issues.map((i) => `
-            <div class="glass" style="padding:10px 14px; border-left:4px solid ${i.severity === "CRITICAL" ? "var(--danger)" : "var(--color-accent-gold-bright)"};">
+            <div class="z-card" style="padding:10px 14px; border-left:4px solid ${i.severity === "CRITICAL" ? "var(--danger)" : "var(--color-accent-gold-bright)"};">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
                 <strong style="font-size:13px; color:var(--ink); font-family:monospace;">${i.check}</strong>
-                <span class="badge ${i.severity === "CRITICAL" ? "badge-danger" : "badge-warning"}">${i.severity}</span>
+                <span class="z-badge ${i.severity === "CRITICAL" ? "z-badge-danger" : "z-badge-warning"}">${i.severity}</span>
               </div>
               <div style="font-size:12.5px; color:var(--muted);">${i.description}</div>
             </div>
@@ -911,7 +911,7 @@ async function renderIntegrityTab(wrap) {
       </div>
     `;
   } catch (err) {
-    wrap.innerHTML = `<div class="glass-card" style="padding:20px; color:var(--danger);">Error loading integrity audit: ${err.message}</div>`;
+    wrap.innerHTML = `<div class="z-card" style="padding:20px; color:var(--danger);">Error loading integrity audit: ${err.message}</div>`;
   }
 }
 
@@ -923,29 +923,29 @@ async function renderReportsTab(wrap) {
     const summary = res.summary || {};
 
     wrap.innerHTML = `
-      <div class="glass-card" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
           <div>
             <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">MailOps Communication Registers &amp; Reports</h3>
             <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Historical delivery register, inbound audit, and exportable operational logs.</p>
           </div>
-          <button id="btn-export-mailops-csv" class="btn btn-sm btn-secondary">Export Communication Register (XLSX)</button>
+          <button id="btn-export-mailops-csv" class="z-btn z-btn-sm z-btn-secondary">Export Communication Register (XLSX)</button>
         </div>
 
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
-          <div class="glass" style="padding:14px; text-align:center;">
+          <div class="z-card" style="padding:14px; text-align:center;">
             <div style="font-size:11px; color:var(--muted); text-transform:uppercase;">Total Outbound</div>
             <div style="font-size:20px; font-weight:800; color:var(--ink);">${summary.outboxTotal || 0}</div>
           </div>
-          <div class="glass" style="padding:14px; text-align:center;">
+          <div class="z-card" style="padding:14px; text-align:center;">
             <div style="font-size:11px; color:var(--muted); text-transform:uppercase;">Delivery Success Rate</div>
             <div style="font-size:20px; font-weight:800; color:var(--color-accent-mint-bright);">${summary.deliverySuccessRate || 100}%</div>
           </div>
-          <div class="glass" style="padding:14px; text-align:center;">
+          <div class="z-card" style="padding:14px; text-align:center;">
             <div style="font-size:11px; color:var(--muted); text-transform:uppercase;">Total Inbound</div>
             <div style="font-size:20px; font-weight:800; color:var(--ink);">${summary.inboundTotal || 0}</div>
           </div>
-          <div class="glass" style="padding:14px; text-align:center;">
+          <div class="z-card" style="padding:14px; text-align:center;">
             <div style="font-size:11px; color:var(--muted); text-transform:uppercase;">Quarantined Inbound</div>
             <div style="font-size:20px; font-weight:800; color:var(--danger);">${summary.inboundQuarantined || 0}</div>
           </div>
@@ -965,7 +965,7 @@ async function renderReportsTab(wrap) {
       });
     }
   } catch (err) {
-    wrap.innerHTML = `<div class="glass-card" style="padding:20px; color:var(--danger);">Error loading reports: ${err.message}</div>`;
+    wrap.innerHTML = `<div class="z-card" style="padding:20px; color:var(--danger);">Error loading reports: ${err.message}</div>`;
   }
 }
 
@@ -983,25 +983,25 @@ async function openMessage360Modal(inboundId) {
           <div>
             <div style="display:flex; align-items:center; gap:8px;">
               <h2 style="font-size:18px; font-weight:800; color:var(--ink); margin:0;">${m.subject}</h2>
-              <span class="badge badge-accent" style="font-size:11px;">${m.inboundId}</span>
+              <span class="z-badge z-badge-accent" style="font-size:11px;">${m.inboundId}</span>
             </div>
             <p style="font-size:12.5px; color:var(--muted); margin:4px 0 0;">
               From: <strong>${m.senderName || m.senderEmail}</strong> (${m.senderEmail}) &bull; Received: ${new Date(m.receivedAt).toLocaleString()}
             </p>
           </div>
-          <button class="btn btn-sm btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">✕ Close</button>
+          <button class="z-btn z-btn-sm z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">✕ Close</button>
         </div>
 
         <!-- Security / BEC Alert Banner if flagged -->
         ${m.isBecSuspected ? `
-          <div class="glass" style="padding:12px; border-left:4px solid var(--danger); margin-bottom:14px; background:rgba(239,68,68,0.1);">
+          <div class="z-card" style="padding:12px; border-left:4px solid var(--danger); margin-bottom:14px; background:rgba(239,68,68,0.1);">
             <strong style="color:var(--danger); font-size:13px;">FINANCIAL DETAIL CHANGE — VERIFY OUTSIDE EMAIL</strong>
             <p style="font-size:12px; color:var(--ink); margin:2px 0 0;">${m.becReason}</p>
           </div>
         ` : ''}
 
         <!-- Message Body Container -->
-        <div class="glass" style="padding:16px; border-radius:8px; margin-bottom:16px; background:rgba(255,255,255,0.03);">
+        <div class="z-card" style="padding:16px; border-radius:8px; margin-bottom:16px; background:rgba(255,255,255,0.03);">
           <div style="font-size:13px; line-height:1.6; color:var(--ink);">
             ${m.bodyHtml ? m.bodyHtml : `<pre style="font-family:inherit; white-space:pre-wrap; margin:0;">${m.bodyText}</pre>`}
           </div>
@@ -1013,7 +1013,7 @@ async function openMessage360Modal(inboundId) {
             <h4 style="font-size:13.5px; font-weight:700; color:var(--ink); margin:0 0 8px;">Thread History (${thread.length} Messages)</h4>
             <div style="display:flex; flex-direction:column; gap:8px;">
               ${thread.map((t) => `
-                <div class="glass" style="padding:10px; font-size:12px;">
+                <div class="z-card" style="padding:10px; font-size:12px;">
                   <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
                     <strong>${t.senderEmail}</strong>
                     <span style="color:var(--muted);">${new Date(t.receivedAt).toLocaleTimeString()}</span>
@@ -1028,10 +1028,10 @@ async function openMessage360Modal(inboundId) {
         <!-- Action / Internal Notes Section -->
         <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-color); padding-top:12px;">
           <div style="font-size:12px; color:var(--muted);">
-            Queue: <span class="badge badge-neutral">${m.queueStatus}</span> &bull; Classification: <span class="badge badge-neutral">${m.classification}</span>
+            Queue: <span class="z-badge z-badge-neutral">${m.queueStatus}</span> &bull; Classification: <span class="z-badge z-badge-neutral">${m.classification}</span>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-sm btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Done</button>
+            <button class="z-btn z-btn-sm z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Done</button>
           </div>
         </div>
       </div>
@@ -1058,18 +1058,18 @@ async function openComposeModal(wrap) {
       <h3 style="font-size:18px; font-weight:800; margin:0 0 16px; color:var(--ink);">Compose Operational Email</h3>
       <form id="form-compose-operational">
         <div style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Recipient Email (To)</label>
-          <input type="email" name="to" class="form-input" placeholder="e.g. supplier@domain.com" required>
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Recipient Email (To)</label>
+          <input type="email" name="to" class="z-input" placeholder="e.g. supplier@domain.com" required>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Subject</label>
-            <input type="text" name="subject" class="form-input" placeholder="Operational Subject" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Subject</label>
+            <input type="text" name="subject" class="z-input" placeholder="Operational Subject" required>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Café Context (Optional)</label>
-            <select name="cafeId" class="form-input">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Café Context (Optional)</label>
+            <select name="cafeId" class="z-input">
               <option value="">Global / Non-Café</option>
               ${cafeOptions}
             </select>
@@ -1077,8 +1077,8 @@ async function openComposeModal(wrap) {
         </div>
 
         <div style="margin-bottom:14px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Message Body</label>
-          <textarea name="bodyPlain" class="form-input" rows="6" placeholder="Type operational communication..." required style="resize:vertical;"></textarea>
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Message Body</label>
+          <textarea name="bodyPlain" class="z-input" rows="6" placeholder="Type operational communication..." required style="resize:vertical;"></textarea>
         </div>
 
         <div style="font-size:12px; color:var(--muted); margin-bottom:16px;">
@@ -1086,9 +1086,9 @@ async function openComposeModal(wrap) {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
-          <button type="button" id="btn-save-as-draft" class="btn btn-outline">Save Draft</button>
-          <button type="submit" class="btn btn-primary">Queue for Send</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
+          <button type="button" id="btn-save-as-draft" class="z-btn z-btn-outline">Save Draft</button>
+          <button type="submit" class="z-btn z-btn-primary">Queue for Send</button>
         </div>
       </form>
     </div>
@@ -1146,14 +1146,14 @@ function openCreateCaseModal(wrap) {
       <h3 style="font-size:18px; font-weight:800; margin:0 0 16px; color:var(--ink);">Create MailOps Case</h3>
       <form id="form-create-case">
         <div style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Case Matter Title</label>
-          <input type="text" name="title" class="form-input" placeholder="e.g. Milk delivery invoice discrepancy" required>
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Case Matter Title</label>
+          <input type="text" name="title" class="z-input" placeholder="e.g. Milk delivery invoice discrepancy" required>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Entity Type</label>
-            <select name="entityType" class="form-input" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Entity Type</label>
+            <select name="entityType" class="z-input" required>
               <option value="VENDOR">Vendor</option>
               <option value="PURCHASE_ORDER">Purchase Order</option>
               <option value="EXPENSE">Expense</option>
@@ -1161,14 +1161,14 @@ function openCreateCaseModal(wrap) {
             </select>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Entity Reference ID</label>
-            <input type="text" name="entityId" class="form-input" placeholder="e.g. VEND-001 or PO-2026-0001" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Entity Reference ID</label>
+            <input type="text" name="entityId" class="z-input" placeholder="e.g. VEND-001 or PO-2026-0001" required>
           </div>
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
-          <button type="submit" class="btn btn-primary">Create Case</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Create Case</button>
         </div>
       </form>
     </div>
@@ -1205,12 +1205,12 @@ function openCreateTemplateModal(wrap) {
       <form id="form-create-tpl">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Template Name</label>
-            <input type="text" name="name" class="form-input" placeholder="e.g. Purchase Order Dispatch" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Template Name</label>
+            <input type="text" name="name" class="z-input" placeholder="e.g. Purchase Order Dispatch" required>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Category</label>
-            <select name="category" class="form-input">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Category</label>
+            <select name="category" class="z-input">
               <option value="PURCHASE_ORDER">Purchase Order</option>
               <option value="RFQ">RFQ</option>
               <option value="VENDOR_CLARIFICATION">Vendor Clarification</option>
@@ -1221,18 +1221,18 @@ function openCreateTemplateModal(wrap) {
         </div>
 
         <div style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Subject Template</label>
-          <input type="text" name="subjectTemplate" class="form-input" placeholder="e.g. Purchase Order {{po.number}} from Zamorin" required>
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Subject Template</label>
+          <input type="text" name="subjectTemplate" class="z-input" placeholder="e.g. Purchase Order {{po.number}} from Zamorin" required>
         </div>
 
         <div style="margin-bottom:16px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">HTML Body Template</label>
-          <textarea name="bodyTemplateHtml" class="form-input" rows="5" placeholder="<p>Dear {{vendor.name}}, please find attached...</p>" required></textarea>
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">HTML Body Template</label>
+          <textarea name="bodyTemplateHtml" class="z-input" rows="5" placeholder="<p>Dear {{vendor.name}}, please find attached...</p>" required></textarea>
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
-          <button type="submit" class="btn btn-primary">Create Template</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Create Template</button>
         </div>
       </form>
     </div>
@@ -1270,12 +1270,12 @@ function openCreateRuleModal(wrap) {
       <form id="form-create-rule">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Rule Name</label>
-            <input type="text" name="name" class="form-input" placeholder="e.g. Route Dairy Invoices to Finance" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Rule Name</label>
+            <input type="text" name="name" class="z-input" placeholder="e.g. Route Dairy Invoices to Finance" required>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Trigger Type</label>
-            <select name="triggerType" class="form-input">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Trigger Type</label>
+            <select name="triggerType" class="z-input">
               <option value="INBOUND_RECEIVED">Inbound Received</option>
               <option value="SECURITY_FLAGGED">Security Flagged</option>
             </select>
@@ -1284,12 +1284,12 @@ function openCreateRuleModal(wrap) {
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Sender Pattern Match</label>
-            <input type="text" name="senderPattern" class="form-input" placeholder="e.g. @nandinidairy.com">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Sender Pattern Match</label>
+            <input type="text" name="senderPattern" class="z-input" placeholder="e.g. @nandinidairy.com">
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Route to Module</label>
-            <select name="routeToModule" class="form-input">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Route to Module</label>
+            <select name="routeToModule" class="z-input">
               <option value="FINANCE">Finance</option>
               <option value="PROCUREMENT">Procurement</option>
               <option value="QUALITY">Quality</option>
@@ -1298,8 +1298,8 @@ function openCreateRuleModal(wrap) {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
-          <button type="submit" class="btn btn-primary">Create Rule</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Create Rule</button>
         </div>
       </form>
     </div>
@@ -1337,23 +1337,23 @@ function openCreateIdentityModal(wrap) {
       <form id="form-create-ident">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Sender Email Address</label>
-            <input type="email" name="email" class="form-input" placeholder="e.g. finance@zamorin.com" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Sender Email Address</label>
+            <input type="email" name="email" class="z-input" placeholder="e.g. finance@zamorin.com" required>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Display Name</label>
-            <input type="text" name="displayName" class="form-input" placeholder="e.g. Zamorin Finance Operations" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Display Name</label>
+            <input type="text" name="displayName" class="z-input" placeholder="e.g. Zamorin Finance Operations" required>
           </div>
         </div>
 
         <div style="margin-bottom:16px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Reply-To Email (Optional)</label>
-          <input type="email" name="replyTo" class="form-input" placeholder="e.g. accounts@zamorin.com">
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Reply-To Email (Optional)</label>
+          <input type="email" name="replyTo" class="z-input" placeholder="e.g. accounts@zamorin.com">
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
-          <button type="submit" class="btn btn-primary">Create Identity</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Create Identity</button>
         </div>
       </form>
     </div>

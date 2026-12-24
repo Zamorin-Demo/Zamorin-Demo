@@ -35,7 +35,7 @@ export function renderOwnerComplaints() {
         </div>
 
         <div style="display:flex;gap:10px;align-items:center;">
-          <button id="oc-btn-new" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
+          <button id="oc-btn-new" class="z-btn z-btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
             ${icon('plus')} Log New Complaint
           </button>
         </div>
@@ -280,8 +280,8 @@ function openNewComplaintModal() {
         <textarea id="cmp-desc" rows="3" placeholder="Accurate factual details of customer issue" required style="width:100%;padding:8px;border-radius:6px;border:1px solid var(--border-color,#334155);background:var(--surface-color,#1e293b);color:#fff;"></textarea>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
-        <button type="button" id="cmp-cancel" class="btn btn-secondary" style="padding:8px 14px;background:transparent;border:1px solid var(--border-color,#334155);color:var(--text-muted,#94a3b8);border-radius:6px;">Cancel</button>
-        <button type="submit" class="btn btn-primary" style="padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">Submit Complaint</button>
+        <button type="button" id="cmp-cancel" class="z-btn z-btn-secondary" style="padding:8px 14px;background:transparent;border:1px solid var(--border-color,#334155);color:var(--text-muted,#94a3b8);border-radius:6px;">Cancel</button>
+        <button type="submit" class="z-btn z-btn-primary" style="padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">Submit Complaint</button>
       </div>
     </form>
   `);

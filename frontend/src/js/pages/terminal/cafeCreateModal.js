@@ -94,7 +94,7 @@ function renderMultiStepWizard(container, opts) {
   function render() {
     container.innerHTML = `
       <div class="modal-backdrop" id="cafe-create-backdrop" style="position:fixed;inset:0;background:rgba(18,17,16,0.85);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px);">
-        <div class="modal-card card" style="width:880px;max-width:96vw;max-height:92vh;overflow-y:auto;padding:26px;background:var(--surface-raised, #242220);border:1px solid var(--line-strong, #3d3935);box-shadow:var(--shadow-2xl);border-radius:12px;">
+        <div class="modal-card z-card" style="width:880px;max-width:96vw;max-height:92vh;overflow-y:auto;padding:26px;background:var(--surface-raised, #242220);border:1px solid var(--line-strong, #3d3935);box-shadow:var(--shadow-2xl);border-radius:12px;">
 
           <!-- Top Bar -->
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid var(--line, #33302c);padding-bottom:12px;">
@@ -104,7 +104,7 @@ function renderMultiStepWizard(container, opts) {
               </div>
               <h2 style="margin:2px 0 0;font-size:19px;font-weight:800;color:var(--ink, #ede8e1);">New Establishment Registration</h2>
             </div>
-            <button class="btn btn-xs btn-ghost" id="wiz-close-x-btn" type="button" style="font-size:16px;line-height:1;padding:4px 8px;cursor:pointer;">✕</button>
+            <button class="z-btn z-btn-xs z-btn-ghost" id="wiz-close-x-btn" type="button" style="font-size:16px;line-height:1;padding:4px 8px;cursor:pointer;">✕</button>
           </div>
 
           <!-- Wizard Step Indicator Progress -->
@@ -144,22 +144,22 @@ function renderMultiStepWizard(container, opts) {
             <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line, #33302c);padding-top:16px;margin-top:20px;">
               <div>
                 ${currentStep > 1 ? `
-                  <button type="button" class="btn btn-sm btn-secondary" id="wiz-prev-btn">
+                  <button type="button" class="z-btn z-btn-sm z-btn-secondary" id="wiz-prev-btn">
                     ← Back to Step ${currentStep - 1}
                   </button>
                 ` : `
-                  <button type="button" class="btn btn-sm btn-ghost" id="wiz-cancel-btn">Cancel</button>
+                  <button type="button" class="z-btn z-btn-sm z-btn-ghost" id="wiz-cancel-btn">Cancel</button>
                 `}
               </div>
 
               <div style="display:flex;gap:10px;align-items:center;">
                 <span style="font-size:11.5px;color:var(--muted);">Step ${currentStep} of ${totalSteps}</span>
                 ${currentStep < totalSteps ? `
-                  <button type="button" class="btn btn-sm btn-primary" id="wiz-next-btn" style="font-weight:700;">
+                  <button type="button" class="z-btn z-btn-sm z-btn-primary" id="wiz-next-btn" style="font-weight:700;">
                     Next Step →
                   </button>
                 ` : `
-                  <button type="submit" class="btn btn-sm btn-primary" id="wiz-submit-btn" style="font-weight:700;background:var(--bronze-500);border-color:var(--bronze-400);">
+                  <button type="submit" class="z-btn z-btn-sm z-btn-primary" id="wiz-submit-btn" style="font-weight:700;background:var(--bronze-500);border-color:var(--bronze-400);">
                     + Complete Registration &amp; Provision Access
                   </button>
                 `}
@@ -183,24 +183,24 @@ function renderMultiStepWizard(container, opts) {
               Establishment Identity &amp; Classification
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Café / Outlet Trade Name *</label>
-                <input type="text" id="wiz-f-name" class="form-control" value="${escHtml(data.name)}" placeholder="e.g. Calicut Beach Roastery" required style="width:100%;" />
+                <input type="text" id="wiz-f-name" class="z-input" value="${escHtml(data.name)}" placeholder="e.g. Calicut Beach Roastery" required style="width:100%;" />
               </div>
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Branch Name *</label>
-                <input type="text" id="wiz-f-display" class="form-control" value="${escHtml(data.displayName)}" placeholder="e.g. Beach Road Flagship" required style="width:100%;" />
+                <input type="text" id="wiz-f-display" class="z-input" value="${escHtml(data.displayName)}" placeholder="e.g. Beach Road Flagship" required style="width:100%;" />
               </div>
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Legal Business Name</label>
-                <input type="text" id="wiz-f-legal" class="form-control" value="${escHtml(data.legalName)}" placeholder="e.g. Zamorin Estate Private Limited" style="width:100%;" />
+                <input type="text" id="wiz-f-legal" class="z-input" value="${escHtml(data.legalName)}" placeholder="e.g. Zamorin Estate Private Limited" style="width:100%;" />
               </div>
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Establishment Category</label>
-                <select id="wiz-f-type" class="form-control" style="width:100%;">
+                <select id="wiz-f-type" class="z-input" style="width:100%;">
                   <option value="CAFE" ${data.cafeType === 'CAFE' ? 'selected' : ''}>Café</option>
                   <option value="RESTAURANT" ${data.cafeType === 'RESTAURANT' ? 'selected' : ''}>Restaurant</option>
                   <option value="CAFE_AND_RESTAURANT" ${data.cafeType === 'CAFE_AND_RESTAURANT' ? 'selected' : ''}>Café &amp; Restaurant</option>
@@ -216,20 +216,20 @@ function renderMultiStepWizard(container, opts) {
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Dietary Classification</label>
-                <select id="wiz-f-diet" class="form-control" style="width:100%;">
+                <select id="wiz-f-diet" class="z-input" style="width:100%;">
                   <option value="MIXED" ${data.dietaryType === 'MIXED' ? 'selected' : ''}>Mixed (Veg &amp; Non-Veg)</option>
                   <option value="PURE_VEG" ${data.dietaryType === 'PURE_VEG' ? 'selected' : ''}>Pure Vegetarian</option>
                 </select>
               </div>
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Opening / Effective Date</label>
-                <input type="date" id="wiz-f-date" class="form-control" value="${data.openingDate}" style="width:100%;" />
+                <input type="date" id="wiz-f-date" class="z-input" value="${data.openingDate}" style="width:100%;" />
               </div>
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Initial Readiness State</label>
-                <select id="wiz-f-status" class="form-control" style="width:100%;">
+                <select id="wiz-f-status" class="z-input" style="width:100%;">
                   <option value="ACTIVE" ${data.initialStatus === 'ACTIVE' ? 'selected' : ''}>ACTIVE (Live Operations)</option>
                   <option value="CONFIGURING" ${data.initialStatus === 'CONFIGURING' ? 'selected' : ''}>CONFIGURING (Setup Phase)</option>
                   <option value="DRAFT" ${data.initialStatus === 'DRAFT' ? 'selected' : ''}>DRAFT (Planning)</option>
@@ -246,9 +246,9 @@ function renderMultiStepWizard(container, opts) {
               Legal Constitution &amp; Ownership
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Legal Constitution</label>
-                <select id="wiz-f-const" class="form-control" style="width:100%;">
+                <select id="wiz-f-const" class="z-input" style="width:100%;">
                   <option value="PRIVATE_LIMITED" ${data.constitution === 'PRIVATE_LIMITED' ? 'selected' : ''}>Private Limited Company</option>
                   <option value="PROPRIETORSHIP" ${data.constitution === 'PROPRIETORSHIP' ? 'selected' : ''}>Sole Proprietorship</option>
                   <option value="PARTNERSHIP" ${data.constitution === 'PARTNERSHIP' ? 'selected' : ''}>Partnership Firm</option>
@@ -257,20 +257,20 @@ function renderMultiStepWizard(container, opts) {
                   <option value="TRUST_SOCIETY" ${data.constitution === 'TRUST_SOCIETY' ? 'selected' : ''}>Trust / Society / Cooperative</option>
                 </select>
               </div>
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Entity PAN (Permanent Account Number)</label>
-                <input type="text" id="wiz-f-pan" class="form-control" value="${escHtml(data.pan)}" placeholder="e.g. AABCZ1234M" maxlength="10" style="width:100%;text-transform:uppercase;" />
+                <input type="text" id="wiz-f-pan" class="z-input" value="${escHtml(data.pan)}" placeholder="e.g. AABCZ1234M" maxlength="10" style="width:100%;text-transform:uppercase;" />
               </div>
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Corporate Identification Number (CIN / LLPIN)</label>
-                <input type="text" id="wiz-f-cin" class="form-control" value="${escHtml(data.cin)}" placeholder="e.g. U55101KA2024PTC189201" style="width:100%;text-transform:uppercase;" />
+                <input type="text" id="wiz-f-cin" class="z-input" value="${escHtml(data.cin)}" placeholder="e.g. U55101KA2024PTC189201" style="width:100%;text-transform:uppercase;" />
               </div>
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Udyam / MSME Registration Number</label>
-                <input type="text" id="wiz-f-udyam" class="form-control" value="${escHtml(data.udyamNumber)}" placeholder="e.g. UDYAM-KR-03-0000000" style="width:100%;text-transform:uppercase;" />
+                <input type="text" id="wiz-f-udyam" class="z-input" value="${escHtml(data.udyamNumber)}" placeholder="e.g. UDYAM-KR-03-0000000" style="width:100%;text-transform:uppercase;" />
               </div>
             </div>
             <p style="font-size:11.5px;color:var(--muted);margin-top:6px;">
@@ -286,47 +286,47 @@ function renderMultiStepWizard(container, opts) {
               Premises &amp; Physical Location Profile
             </div>
             <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px;">
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Door, Building &amp; Street Address *</label>
-                <input type="text" id="wiz-f-addr" class="form-control" value="${escHtml(data.addressLine1)}" placeholder="Door No., Street, Premises" required style="width:100%;" />
+                <input type="text" id="wiz-f-addr" class="z-input" value="${escHtml(data.addressLine1)}" placeholder="Door No., Street, Premises" required style="width:100%;" />
               </div>
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Landmark</label>
-                <input type="text" id="wiz-f-landmark" class="form-control" value="${escHtml(data.landmark)}" placeholder="Near Beach Road Circle" style="width:100%;" />
+                <input type="text" id="wiz-f-landmark" class="z-input" value="${escHtml(data.landmark)}" placeholder="Near Beach Road Circle" style="width:100%;" />
               </div>
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;">
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">City / Town *</label>
-                <input type="text" id="wiz-f-city" class="form-control" value="${escHtml(data.city)}" placeholder="Kozhikode" required style="width:100%;" />
+                <input type="text" id="wiz-f-city" class="z-input" value="${escHtml(data.city)}" placeholder="Kozhikode" required style="width:100%;" />
               </div>
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">District</label>
-                <input type="text" id="wiz-f-district" class="form-control" value="${escHtml(data.district)}" placeholder="Kozhikode" style="width:100%;" />
+                <input type="text" id="wiz-f-district" class="z-input" value="${escHtml(data.district)}" placeholder="Kozhikode" style="width:100%;" />
               </div>
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">State *</label>
-                <input type="text" id="wiz-f-state" class="form-control" value="${escHtml(data.state)}" required style="width:100%;" />
+                <input type="text" id="wiz-f-state" class="z-input" value="${escHtml(data.state)}" required style="width:100%;" />
               </div>
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">PIN Code</label>
-                <input type="text" id="wiz-f-pin" class="form-control" value="${escHtml(data.pincode)}" placeholder="673001" maxlength="6" style="width:100%;" />
+                <input type="text" id="wiz-f-pin" class="z-input" value="${escHtml(data.pincode)}" placeholder="673001" maxlength="6" style="width:100%;" />
               </div>
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Premises Possession Status</label>
-                <select id="wiz-f-possession" class="form-control" style="width:100%;">
+                <select id="wiz-f-possession" class="z-input" style="width:100%;">
                   <option value="RENTED" ${data.possessionType === 'RENTED' ? 'selected' : ''}>Rented / Leased Premises</option>
                   <option value="OWNED" ${data.possessionType === 'OWNED' ? 'selected' : ''}>Owned Freehold</option>
                   <option value="FRANCHISE" ${data.possessionType === 'FRANCHISE' ? 'selected' : ''}>Franchise Operated</option>
                 </select>
               </div>
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Timezone</label>
-                <input type="text" class="form-control" value="Asia/Kolkata (IST)" readonly style="width:100%;color:var(--muted);" />
+                <input type="text" class="z-input" value="Asia/Kolkata (IST)" readonly style="width:100%;color:var(--muted);" />
               </div>
             </div>
           </div>
@@ -339,43 +339,43 @@ function renderMultiStepWizard(container, opts) {
               Operational Contact &amp; Trading Parameters
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Operational Phone *</label>
-                <input type="text" id="wiz-f-phone" class="form-control" value="${escHtml(data.phone)}" placeholder="+91 98450 00000" required style="width:100%;" />
+                <input type="text" id="wiz-f-phone" class="z-input" value="${escHtml(data.phone)}" placeholder="+91 98450 00000" required style="width:100%;" />
               </div>
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Branch Email</label>
-                <input type="email" id="wiz-f-email" class="form-control" value="${escHtml(data.email)}" placeholder="beach.branch@zamorin.cafe" style="width:100%;" />
+                <input type="email" id="wiz-f-email" class="z-input" value="${escHtml(data.email)}" placeholder="beach.branch@zamorin.cafe" style="width:100%;" />
               </div>
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Branch In-Charge / Manager</label>
-                <input type="text" id="wiz-f-manager" class="form-control" value="${escHtml(data.managerName)}" placeholder="Rahul K" style="width:100%;" />
+                <input type="text" id="wiz-f-manager" class="z-input" value="${escHtml(data.managerName)}" placeholder="Rahul K" style="width:100%;" />
               </div>
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Opening Time</label>
-                <input type="time" id="wiz-f-opentime" class="form-control" value="${data.openingTime}" style="width:100%;" />
+                <input type="time" id="wiz-f-opentime" class="z-input" value="${data.openingTime}" style="width:100%;" />
               </div>
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Closing Time</label>
-                <input type="time" id="wiz-f-closetime" class="form-control" value="${data.closingTime}" style="width:100%;" />
+                <input type="time" id="wiz-f-closetime" class="z-input" value="${data.closingTime}" style="width:100%;" />
               </div>
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Seating Capacity (Covers)</label>
-                <input type="number" id="wiz-f-seats" class="form-control" value="${data.seatingCapacity}" min="0" style="width:100%;" />
+                <input type="number" id="wiz-f-seats" class="z-input" value="${data.seatingCapacity}" min="0" style="width:100%;" />
               </div>
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Emergency Contact Person</label>
-                <input type="text" id="wiz-f-emgname" class="form-control" value="${escHtml(data.emergencyName)}" placeholder="e.g. Operations Director" style="width:100%;" />
+                <input type="text" id="wiz-f-emgname" class="z-input" value="${escHtml(data.emergencyName)}" placeholder="e.g. Operations Director" style="width:100%;" />
               </div>
-              <div class="form-group">
+              <div class="z-form-group">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Emergency Contact Mobile</label>
-                <input type="text" id="wiz-f-emgphone" class="form-control" value="${escHtml(data.emergencyPhone)}" placeholder="+91 98450 11111" style="width:100%;" />
+                <input type="text" id="wiz-f-emgphone" class="z-input" value="${escHtml(data.emergencyPhone)}" placeholder="+91 98450 11111" style="width:100%;" />
               </div>
             </div>
           </div>
@@ -395,16 +395,16 @@ function renderMultiStepWizard(container, opts) {
                   <input type="checkbox" id="wiz-f-gstapp" ${data.gstApplicable ? 'checked' : ''} />
                   <span>GST Applicable &amp; Registered</span>
                 </label>
-                <span class="status info" style="font-size:10px;">Statutory</span>
+                <span class="z-badge info" style="font-size:10px;">Statutory</span>
               </div>
               <div id="wiz-gst-fields" style="display:${data.gstApplicable ? 'grid' : 'none'};grid-template-columns:1fr 1fr;gap:14px;">
-                <div class="form-group">
+                <div class="z-form-group">
                   <label style="font-size:11.5px;font-weight:700;display:block;margin-bottom:4px;color:var(--muted);">GSTIN (15-digit GST Identifier)</label>
-                  <input type="text" id="wiz-f-gstin" class="form-control" value="${escHtml(data.gstin)}" placeholder="32AAAAA0000A1Z5" maxlength="15" style="width:100%;text-transform:uppercase;" />
+                  <input type="text" id="wiz-f-gstin" class="z-input" value="${escHtml(data.gstin)}" placeholder="32AAAAA0000A1Z5" maxlength="15" style="width:100%;text-transform:uppercase;" />
                 </div>
-                <div class="form-group">
+                <div class="z-form-group">
                   <label style="font-size:11.5px;font-weight:700;display:block;margin-bottom:4px;color:var(--muted);">GST Taxpayer Classification</label>
-                  <select class="form-control" style="width:100%;">
+                  <select class="z-input" style="width:100%;">
                     <option value="REGULAR">Regular Taxpayer</option>
                     <option value="COMPOSITION">Composition Scheme</option>
                   </select>
@@ -419,32 +419,32 @@ function renderMultiStepWizard(container, opts) {
                   <input type="checkbox" id="wiz-f-fssaiapp" ${data.fssaiRequired ? 'checked' : ''} />
                   <span>FSSAI Food Safety Licence / Registration</span>
                 </label>
-                <span class="status success" style="font-size:10px;">FoSCoS Regulated</span>
+                <span class="z-badge success" style="font-size:10px;">FoSCoS Regulated</span>
               </div>
               <div id="wiz-fssai-fields" style="display:${data.fssaiRequired ? 'grid' : 'none'};grid-template-columns:1fr 1fr;gap:14px;">
-                <div class="form-group">
+                <div class="z-form-group">
                   <label style="font-size:11.5px;font-weight:700;display:block;margin-bottom:4px;color:var(--muted);">FSSAI Licence Number (14 digits)</label>
-                  <input type="text" id="wiz-f-fssainum" class="form-control" value="${escHtml(data.fssaiNumber)}" placeholder="10024000000000" maxlength="14" style="width:100%;" />
+                  <input type="text" id="wiz-f-fssainum" class="z-input" value="${escHtml(data.fssaiNumber)}" placeholder="10024000000000" maxlength="14" style="width:100%;" />
                 </div>
-                <div class="form-group">
+                <div class="z-form-group">
                   <label style="font-size:11.5px;font-weight:700;display:block;margin-bottom:4px;color:var(--muted);">FSSAI Kind of Business (Regulatory)</label>
-                  <select id="wiz-f-fssaikob" class="form-control" style="width:100%;">
+                  <select id="wiz-f-fssaikob" class="z-input" style="width:100%;">
                     <option value="RESTAURANT" ${data.fssaiKindOfBusiness === 'RESTAURANT' ? 'selected' : ''}>Food Services — Restaurants &amp; Cafés</option>
                     <option value="FOOD_VENDING_ESTABLISHMENT" ${data.fssaiKindOfBusiness === 'FOOD_VENDING_ESTABLISHMENT' ? 'selected' : ''}>Food Vending / Kiosks / Express</option>
                     <option value="CLUB_CANTEEN_CATERER" ${data.fssaiKindOfBusiness === 'CLUB_CANTEEN_CATERER' ? 'selected' : ''}>Club / Canteen / Catering Services</option>
                   </select>
                 </div>
-                <div class="form-group">
+                <div class="z-form-group">
                   <label style="font-size:11.5px;font-weight:700;display:block;margin-bottom:4px;color:var(--muted);">FSSAI 2026 Category (Perpetual Regime)</label>
-                  <select id="wiz-f-fssaitype" class="form-control" style="width:100%;">
+                  <select id="wiz-f-fssaitype" class="z-input" style="width:100%;">
                     <option value="REGISTRATION" ${data.fssaiType === 'REGISTRATION' ? 'selected' : ''}>Registration (Turnover ≤ ₹1.5 Cr)</option>
                     <option value="STATE_LICENCE" ${data.fssaiType === 'STATE_LICENCE' ? 'selected' : ''}>State Licence (Turnover ₹1.5 Cr - ₹50 Cr)</option>
                     <option value="CENTRAL_LICENCE" ${data.fssaiType === 'CENTRAL_LICENCE' ? 'selected' : ''}>Central Licence (Turnover > ₹50 Cr)</option>
                   </select>
                 </div>
-                <div class="form-group">
+                <div class="z-form-group">
                   <label style="font-size:11.5px;font-weight:700;display:block;margin-bottom:4px;color:var(--muted);">Applicable Statutory Annual Fee</label>
-                  <input type="text" id="wiz-f-fssaifee" class="form-control" value="${data.fssaiType === 'REGISTRATION' ? '₹100 / annum (Perpetual)' : (data.fssaiType === 'CENTRAL_LICENCE' ? '₹7,500 / annum (Perpetual)' : (data.fssaiKindOfBusiness === 'RESTAURANT' ? '₹5,000 / annum (Perpetual)' : '₹2,000 / annum (Perpetual)'))}" readonly style="width:100%;color:var(--muted);" />
+                  <input type="text" id="wiz-f-fssaifee" class="z-input" value="${data.fssaiType === 'REGISTRATION' ? '₹100 / annum (Perpetual)' : (data.fssaiType === 'CENTRAL_LICENCE' ? '₹7,500 / annum (Perpetual)' : (data.fssaiKindOfBusiness === 'RESTAURANT' ? '₹5,000 / annum (Perpetual)' : '₹2,000 / annum (Perpetual)'))}" readonly style="width:100%;color:var(--muted);" />
                 </div>
               </div>
             </div>
@@ -725,7 +725,7 @@ function renderSuccessScreen(container, { cafe, access }, opts) {
 
   container.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(18,17,16,0.85);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px);">
-      <div class="modal-card card" style="width:780px;max-width:96vw;max-height:92vh;overflow-y:auto;padding:28px;background:var(--surface-raised, #242220);border:1px solid var(--bronze-500, #b17d38);box-shadow:var(--shadow-2xl);border-radius:var(--radius-lg, 12px);">
+      <div class="modal-card z-card" style="width:780px;max-width:96vw;max-height:92vh;overflow-y:auto;padding:28px;background:var(--surface-raised, #242220);border:1px solid var(--bronze-500, #b17d38);box-shadow:var(--shadow-2xl);border-radius:var(--radius-lg, 12px);">
 
         <!-- Header -->
         <div style="text-align:center;margin-bottom:24px;border-bottom:1px solid var(--line, #33302c);padding-bottom:18px;">
@@ -738,7 +738,7 @@ function renderSuccessScreen(container, { cafe, access }, opts) {
             <span>·</span>
             <span style="font-family:var(--font-mono);font-weight:700;color:var(--bronze-500);">${escHtml(cafeId)}</span>
             <span>·</span>
-            <span class="status success" style="font-size:10.5px;font-weight:700;">ACCESS READY</span>
+            <span class="z-badge success" style="font-size:10.5px;font-weight:700;">ACCESS READY</span>
           </div>
         </div>
 
@@ -756,7 +756,7 @@ function renderSuccessScreen(container, { cafe, access }, opts) {
                   🔒 Official unique ID. Users authenticate with ERP credentials after resolving Café context via QR/Link.
                 </div>
               </div>
-              <span class="status success" style="font-size:10.5px;font-weight:700;">PROVISIONED</span>
+              <span class="z-badge success" style="font-size:10.5px;font-weight:700;">PROVISIONED</span>
             </div>
 
             <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-sunken, #121110);border:1px solid var(--line-strong, #3d3935);border-radius:8px;padding:12px 18px;">
@@ -767,7 +767,7 @@ function renderSuccessScreen(container, { cafe, access }, opts) {
                 </div>
               </div>
               <div style="display:flex;gap:8px;">
-                <button class="btn btn-xs btn-primary" id="succ-copy-id-btn" type="button">Copy Café ID</button>
+                <button class="z-btn z-btn-xs z-btn-primary" id="succ-copy-id-btn" type="button">Copy Café ID</button>
               </div>
             </div>
           </div>
@@ -783,7 +783,7 @@ function renderSuccessScreen(container, { cafe, access }, opts) {
                   High-entropy access credential. Resolves directly to the ${escHtml(cafe?.name)} gateway.
                 </div>
               </div>
-              <span class="status info" style="font-size:10.5px;font-weight:700;">QR v1 ACTIVE</span>
+              <span class="z-badge info" style="font-size:10.5px;font-weight:700;">QR v1 ACTIVE</span>
             </div>
 
             <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-sunken, #121110);border:1px solid var(--line-strong, #3d3935);border-radius:8px;padding:12px 18px;gap:12px;flex-wrap:wrap;">
@@ -791,11 +791,11 @@ function renderSuccessScreen(container, { cafe, access }, opts) {
                 ${escHtml(qrUrl)}
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-xs btn-primary" id="succ-view-qr-btn" type="button">View QR</button>
-                <button class="btn btn-xs btn-secondary" id="succ-fs-qr-btn" type="button">Full Screen</button>
-                <button class="btn btn-xs btn-secondary" id="succ-dl-qr-btn" type="button">Download</button>
-                <button class="btn btn-xs btn-secondary" id="succ-print-qr-btn" type="button">Print Card</button>
-                <button class="btn btn-xs btn-ghost" id="succ-copy-qr-btn" type="button">Copy URL</button>
+                <button class="z-btn z-btn-xs z-btn-primary" id="succ-view-qr-btn" type="button">View QR</button>
+                <button class="z-btn z-btn-xs z-btn-secondary" id="succ-fs-qr-btn" type="button">Full Screen</button>
+                <button class="z-btn z-btn-xs z-btn-secondary" id="succ-dl-qr-btn" type="button">Download</button>
+                <button class="z-btn z-btn-xs z-btn-secondary" id="succ-print-qr-btn" type="button">Print Card</button>
+                <button class="z-btn z-btn-xs z-btn-ghost" id="succ-copy-qr-btn" type="button">Copy URL</button>
               </div>
             </div>
           </div>
@@ -811,7 +811,7 @@ function renderSuccessScreen(container, { cafe, access }, opts) {
                   Opaque browser link for desktop / register access without typing.
                 </div>
               </div>
-              <span class="status info" style="font-size:10.5px;font-weight:700;">LINK v1 ACTIVE</span>
+              <span class="z-badge info" style="font-size:10.5px;font-weight:700;">LINK v1 ACTIVE</span>
             </div>
 
             <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-sunken, #121110);border:1px solid var(--line-strong, #3d3935);border-radius:8px;padding:12px 18px;gap:12px;flex-wrap:wrap;">
@@ -819,8 +819,8 @@ function renderSuccessScreen(container, { cafe, access }, opts) {
                 ${escHtml(linkUrl)}
               </div>
               <div style="display:flex;gap:8px;">
-                <button class="btn btn-xs btn-secondary" id="succ-copy-link-btn" type="button">Copy Link</button>
-                <a href="${escHtml(linkUrl)}" target="_blank" rel="noopener" class="btn btn-xs btn-ghost" style="text-decoration:none;">Open →</a>
+                <button class="z-btn z-btn-xs z-btn-secondary" id="succ-copy-link-btn" type="button">Copy Link</button>
+                <a href="${escHtml(linkUrl)}" target="_blank" rel="noopener" class="z-btn z-btn-xs z-btn-ghost" style="text-decoration:none;">Open →</a>
               </div>
             </div>
           </div>
@@ -829,14 +829,14 @@ function renderSuccessScreen(container, { cafe, access }, opts) {
 
         <!-- Footer Navigation -->
         <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line, #33302c);padding-top:18px;flex-wrap:wrap;gap:10px;">
-          <button class="btn btn-sm btn-ghost" id="succ-create-another-btn" type="button">
+          <button class="z-btn z-btn-sm z-btn-ghost" id="succ-create-another-btn" type="button">
             + Create Another Café
           </button>
           <div style="display:flex;gap:10px;">
-            <button class="btn btn-sm btn-secondary" id="succ-view-access-btn" type="button">
+            <button class="z-btn z-btn-sm z-btn-secondary" id="succ-view-access-btn" type="button">
               View Café Access →
             </button>
-            <button class="btn btn-sm btn-primary" id="succ-done-btn" type="button" style="font-weight:700;">
+            <button class="z-btn z-btn-sm z-btn-primary" id="succ-done-btn" type="button" style="font-weight:700;">
               Done / Return to Cafés
             </button>
           </div>

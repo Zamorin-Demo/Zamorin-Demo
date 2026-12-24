@@ -75,22 +75,22 @@ function _renderHeaderActions() {
   const canEdit = isPrimary || isOwner;
 
   if (!canEdit) {
-    return `<span class="badge-tag badge-neutral">${icon('lock', 12)} View Only</span>`;
+    return `<span class="z-badge z-badge-neutral">${icon('lock', 12)} View Only</span>`;
   }
 
   if (orgIdentityState.isUnlocked) {
     return `
-      <button id="oi-cancel-edit-btn" class="btn btn-sm btn-secondary">
+      <button id="oi-cancel-edit-btn" class="z-btn z-btn-sm z-btn-secondary">
         ${icon('close', 14)} Cancel Edit
       </button>
-      <button id="oi-save-btn" class="btn btn-sm btn-primary" ${orgIdentityState.isSaving ? 'disabled' : ''}>
+      <button id="oi-save-btn" class="z-btn z-btn-sm z-btn-primary" ${orgIdentityState.isSaving ? 'disabled' : ''}>
         ${orgIdentityState.isSaving ? '...' : icon('save', 14) + ' Save & Version'}
       </button>
     `;
   }
 
   return `
-    <button id="oi-unlock-btn" class="btn btn-sm btn-secondary">
+    <button id="oi-unlock-btn" class="z-btn z-btn-sm z-btn-secondary">
       ${icon('lock', 14)} Unlock to Edit
     </button>
   `;
@@ -105,7 +105,7 @@ function _renderTabNav() {
     { id: 'history', label: 'Version History' },
   ];
   return tabs.map((t) => `
-    <button class="tab-btn${orgIdentityState.activeTab === t.id ? ' active' : ''}" data-oi-tab="${t.id}">
+    <button class="tab-btn ${orgIdentityState.activeTab === t.id ? ' active' : ''}" data-oi-tab="${t.id}">
       ${t.label}
     </button>
   `).join('');
@@ -142,7 +142,7 @@ function _renderOverviewTab(d) {
   return `
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
       <!-- Logo Preview -->
-      <div class="card" style="grid-column:1/-1;display:flex;align-items:center;gap:24px;padding:20px 24px;">
+      <div class="z-card" style="grid-column:1/-1;display:flex;align-items:center;gap:24px;padding:20px 24px;">
         <div style="width:120px;height:60px;display:flex;align-items:center;justify-content:center;background:var(--surface);border-radius:10px;border:1px solid var(--border-subtle);overflow:hidden;padding:8px;">
           ${d.logo?.primarySvg || '<span style="color:var(--text-muted);font-size:12px;">No logo</span>'}
         </div>
@@ -150,8 +150,8 @@ function _renderOverviewTab(d) {
           <div style="font-size:1.1rem;font-weight:700;color:var(--text-primary);">${d.legalName || '—'}</div>
           <div style="font-size:0.85rem;color:var(--text-muted);margin-top:2px;">${d.brandName || '—'} · ${d.tagline || ''}</div>
           <div style="margin-top:6px;">
-            <span class="badge-tag badge-accent">Version ${d.version || 1}</span>
-            <span class="badge-tag badge-success" style="margin-left:4px;">${d.status || 'CURRENT'}</span>
+            <span class="z-badge z-badge-accent">Version ${d.version || 1}</span>
+            <span class="z-badge z-badge-success" style="margin-left:4px;">${d.status || 'CURRENT'}</span>
           </div>
         </div>
         <div style="text-align:right;font-size:0.78rem;color:var(--text-muted);">
@@ -161,45 +161,45 @@ function _renderOverviewTab(d) {
       </div>
 
       <!-- Legal Name -->
-      <div class="card" style="padding:18px 20px;">
-        <div class="form-label">Legal Business Name</div>
+      <div class="z-card" style="padding:18px 20px;">
+        <div class="z-form-label">Legal Business Name</div>
         ${locked
           ? `<div class="detail-value">${d.legalName || '—'}</div>`
-          : `<input class="form-control" id="oi-f-legalName" value="${_esc(d.legalName)}" placeholder="Full registered legal name">`
+          : `<input class="z-input" id="oi-f-legalName" value="${_esc(d.legalName)}" placeholder="Full registered legal name">`
         }
       </div>
 
       <!-- Brand Name -->
-      <div class="card" style="padding:18px 20px;">
-        <div class="form-label">Trading / Brand Name</div>
+      <div class="z-card" style="padding:18px 20px;">
+        <div class="z-form-label">Trading / Brand Name</div>
         ${locked
           ? `<div class="detail-value">${d.brandName || '—'}</div>`
-          : `<input class="form-control" id="oi-f-brandName" value="${_esc(d.brandName)}" placeholder="Brand name as used publicly">`
+          : `<input class="z-input" id="oi-f-brandName" value="${_esc(d.brandName)}" placeholder="Brand name as used publicly">`
         }
       </div>
 
       <!-- Tagline -->
-      <div class="card" style="padding:18px 20px;grid-column:1/-1;">
-        <div class="form-label">Brand Tagline</div>
+      <div class="z-card" style="padding:18px 20px;grid-column:1/-1;">
+        <div class="z-form-label">Brand Tagline</div>
         ${locked
           ? `<div class="detail-value">${d.tagline || '—'}</div>`
-          : `<input class="form-control" id="oi-f-tagline" value="${_esc(d.tagline)}" placeholder="Tagline displayed on exports">`
+          : `<input class="z-input" id="oi-f-tagline" value="${_esc(d.tagline)}" placeholder="Tagline displayed on exports">`
         }
       </div>
 
       <!-- Registered Address -->
-      <div class="card" style="padding:18px 20px;grid-column:1/-1;">
-        <div class="form-label">Registered Office Address</div>
+      <div class="z-card" style="padding:18px 20px;grid-column:1/-1;">
+        <div class="z-form-label">Registered Office Address</div>
         ${locked
           ? `<div class="detail-value">${_formatAddress(d.registeredAddress)}</div>`
           : `
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <input class="form-control" id="oi-f-addr-line1" value="${_esc(d.registeredAddress?.line1)}" placeholder="Line 1 (Street / Building)">
-              <input class="form-control" id="oi-f-addr-line2" value="${_esc(d.registeredAddress?.line2)}" placeholder="Line 2 (Area / Locality)">
-              <input class="form-control" id="oi-f-addr-city" value="${_esc(d.registeredAddress?.city)}" placeholder="City">
-              <input class="form-control" id="oi-f-addr-state" value="${_esc(d.registeredAddress?.state)}" placeholder="State">
-              <input class="form-control" id="oi-f-addr-pincode" value="${_esc(d.registeredAddress?.pincode)}" placeholder="PIN Code" maxlength="6">
-              <input class="form-control" id="oi-f-addr-country" value="${_esc(d.registeredAddress?.country || 'India')}" placeholder="Country">
+              <input class="z-input" id="oi-f-addr-line1" value="${_esc(d.registeredAddress?.line1)}" placeholder="Line 1 (Street / Building)">
+              <input class="z-input" id="oi-f-addr-line2" value="${_esc(d.registeredAddress?.line2)}" placeholder="Line 2 (Area / Locality)">
+              <input class="z-input" id="oi-f-addr-city" value="${_esc(d.registeredAddress?.city)}" placeholder="City">
+              <input class="z-input" id="oi-f-addr-state" value="${_esc(d.registeredAddress?.state)}" placeholder="State">
+              <input class="z-input" id="oi-f-addr-pincode" value="${_esc(d.registeredAddress?.pincode)}" placeholder="PIN Code" maxlength="6">
+              <input class="z-input" id="oi-f-addr-country" value="${_esc(d.registeredAddress?.country || 'India')}" placeholder="Country">
             </div>
           `
         }
@@ -217,41 +217,41 @@ function _renderStatutoryTab(d) {
     <div style="display:flex;flex-direction:column;gap:16px;">
 
       <!-- PAN / CIN / Udyam -->
-      <div class="card" style="padding:18px 20px;">
+      <div class="z-card" style="padding:18px 20px;">
         <div class="form-section-title" style="margin-bottom:14px;">Corporate Registration Numbers</div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
           <div>
-            <div class="form-label">PAN</div>
+            <div class="z-form-label">PAN</div>
             ${locked
               ? `<div class="detail-value">${d.pan || '—'}</div>`
-              : `<input class="form-control" id="oi-f-pan" value="${_esc(d.pan)}" placeholder="AABCZ1234M" maxlength="10" style="text-transform:uppercase;">`
+              : `<input class="z-input" id="oi-f-pan" value="${_esc(d.pan)}" placeholder="AABCZ1234M" maxlength="10" style="text-transform:uppercase;">`
             }
           </div>
           <div>
-            <div class="form-label">CIN</div>
+            <div class="z-form-label">CIN</div>
             ${locked
               ? `<div class="detail-value">${d.cin || '—'}</div>`
-              : `<input class="form-control" id="oi-f-cin" value="${_esc(d.cin)}" placeholder="CIN" maxlength="21">`
+              : `<input class="z-input" id="oi-f-cin" value="${_esc(d.cin)}" placeholder="CIN" maxlength="21">`
             }
           </div>
           <div>
-            <div class="form-label">UDYAM Number</div>
+            <div class="z-form-label">UDYAM Number</div>
             ${locked
               ? `<div class="detail-value">${d.udyamNumber || '—'}</div>`
-              : `<input class="form-control" id="oi-f-udyam" value="${_esc(d.udyamNumber)}" placeholder="UDYAM-XX-00-0000000">`
+              : `<input class="z-input" id="oi-f-udyam" value="${_esc(d.udyamNumber)}" placeholder="UDYAM-XX-00-0000000">`
             }
           </div>
         </div>
       </div>
 
       <!-- GSTINs -->
-      <div class="card" style="padding:18px 20px;">
+      <div class="z-card" style="padding:18px 20px;">
         <div class="form-section-title" style="margin-bottom:14px;">GST Registrations (Multi-State)</div>
         ${gstins.length === 0
           ? `<div style="color:var(--text-muted);font-size:0.85rem;">No GSTINs recorded.</div>`
           : gstins.map((g, i) => `
             <div style="display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-bottom:10px;padding:10px 12px;background:var(--surface);border-radius:8px;border:1px solid var(--border-subtle);">
-              <span class="badge-tag ${g.isPrimary ? 'badge-success' : 'badge-neutral'}">${g.isPrimary ? 'Primary' : g.state}</span>
+              <span class="z-badge ${g.isPrimary ? 'z-badge-success' : 'z-badge-neutral'}">${g.isPrimary ? 'Primary' : g.state}</span>
               <span style="font-family:monospace;font-size:0.92rem;color:var(--text-primary);">${g.number}</span>
               <span style="font-size:0.78rem;color:var(--text-muted);">${g.state}</span>
             </div>
@@ -260,7 +260,7 @@ function _renderStatutoryTab(d) {
       </div>
 
       <!-- Licences (FSSAI etc.) -->
-      <div class="card" style="padding:18px 20px;">
+      <div class="z-card" style="padding:18px 20px;">
         <div class="form-section-title" style="margin-bottom:14px;">Licences &amp; Registrations</div>
         ${licences.length === 0
           ? `<div style="color:var(--text-muted);font-size:0.85rem;">No licences recorded.</div>`
@@ -298,7 +298,7 @@ function _renderContactTab(d) {
   const locked = !orgIdentityState.isUnlocked;
   const c = d.contact || {};
   return `
-    <div class="card" style="padding:18px 20px;">
+    <div class="z-card" style="padding:18px 20px;">
       <div class="form-section-title" style="margin-bottom:14px;">Contact Channels</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
         ${_contactRow('Primary Phone', 'oi-f-phone', c.phone, locked)}
@@ -315,10 +315,10 @@ function _renderContactTab(d) {
 function _contactRow(label, id, value, locked) {
   return `
     <div>
-      <div class="form-label">${label}</div>
+      <div class="z-form-label">${label}</div>
       ${locked
         ? `<div class="detail-value">${value || '—'}</div>`
-        : `<input class="form-control" id="${id}" value="${_esc(value)}" placeholder="${label}">`
+        : `<input class="z-input" id="${id}" value="${_esc(value)}" placeholder="${label}">`
       }
     </div>
   `;
@@ -335,7 +335,7 @@ function _renderBankingTab(d) {
         ${icon('alert', 14)}
         <span>Banking details are <strong>CONFIDENTIAL</strong> and only included in Tax Invoice export documents. Handle with care.</span>
       </div>
-      <div class="card" style="padding:18px 20px;">
+      <div class="z-card" style="padding:18px 20px;">
         <div class="form-section-title" style="margin-bottom:14px;">Bank Account Details</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
           ${_contactRow('Account Name', 'oi-f-bankAccName', b.accountName, locked)}
@@ -344,7 +344,7 @@ function _renderBankingTab(d) {
           ${_contactRow('IFSC Code', 'oi-f-bankIfsc', b.ifsc, locked)}
         </div>
       </div>
-      <div class="card" style="padding:18px 20px;">
+      <div class="z-card" style="padding:18px 20px;">
         <div class="form-section-title" style="margin-bottom:14px;">Authorised Signatory</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
           ${_contactRow('Name', 'oi-f-sigName', sig.name, locked)}
@@ -361,8 +361,8 @@ function _renderHistoryTab() {
     return `<div class="empty-state-block">No version history available yet.</div>`;
   }
   return `
-    <div class="card" style="padding:0;overflow:hidden;">
-      <table class="data-table" style="margin:0;">
+    <div class="z-card" style="padding:0;overflow:hidden;">
+      <table class="z-data-table" style="margin:0;">
         <thead>
           <tr>
             <th>Version</th>
@@ -375,8 +375,8 @@ function _renderHistoryTab() {
         <tbody>
           ${h.map((v) => `
             <tr>
-              <td><span class="badge-tag badge-accent">v${v.version}</span></td>
-              <td><span class="badge-tag ${v.status === 'CURRENT' ? 'badge-success' : 'badge-neutral'}">${v.status}</span></td>
+              <td><span class="z-badge z-badge-accent">v${v.version}</span></td>
+              <td><span class="z-badge ${v.status === 'CURRENT' ? 'z-badge-success' : 'z-badge-neutral'}">${v.status}</span></td>
               <td>${v.createdBy || '—'}</td>
               <td style="max-width:320px;font-size:0.85rem;color:var(--text-muted);">${v.changeReason || '—'}</td>
               <td>${v.effectiveFrom ? new Date(v.effectiveFrom).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '—'}</td>

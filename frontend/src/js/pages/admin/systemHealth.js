@@ -26,13 +26,13 @@ export function renderSystemHealthPage() {
   if (!isMasterOrOwner) {
     return `
       <div class="page-container" style="padding: 2.5rem; text-align: center;">
-        <div class="card" style="max-width: 600px; margin: 3rem auto; padding: 2.5rem; border-left: 4px solid var(--danger-color, #dc2626);">
+        <div class="z-card" style="max-width: 600px; margin: 3rem auto; padding: 2.5rem; border-left: 4px solid var(--danger-color, #dc2626);">
           <h2 style="color: var(--danger-color, #dc2626); margin-bottom: 1rem;">Access Restricted</h2>
           <p style="color: var(--text-muted, #6b7280); line-height: 1.6;">
             The System Health, Operational Control & Scope Governance dashboard is restricted to authorized Primary Master and Owner governance roles.
           </p>
           <div style="margin-top: 2rem;">
-            <a href="#dashboard" class="btn btn-primary">Return to Dashboard</a>
+            <a href="#dashboard" class="z-btn z-btn-primary">Return to Dashboard</a>
           </div>
         </div>
       </div>
@@ -52,8 +52,8 @@ export function renderSystemHealthPage() {
           </p>
         </div>
         <div style="display: flex; gap: 0.75rem; align-items: center;">
-          ${isOwner ? '<span class="badge" style="background: #f59e0b; color: white; padding: 0.35rem 0.65rem; border-radius: 4px; font-weight: 600;">Owner: Read-Only Governance</span>' : '<span class="badge" style="background: #2563eb; color: white; padding: 0.35rem 0.65rem; border-radius: 4px; font-weight: 600;">Primary Master: Full Enterprise Authority</span>'}
-          <button id="btn-refresh-all" class="btn btn-secondary" style="display: flex; align-items: center; gap: 0.5rem;">
+          ${isOwner ? '<span class="z-badge" style="background: #f59e0b; color: white; padding: 0.35rem 0.65rem; border-radius: 4px; font-weight: 600;">Owner: Read-Only Governance</span>' : '<span class="z-badge" style="background: #2563eb; color: white; padding: 0.35rem 0.65rem; border-radius: 4px; font-weight: 600;">Primary Master: Full Enterprise Authority</span>'}
+          <button id="btn-refresh-all" class="z-btn z-btn-secondary" style="display: flex; align-items: center; gap: 0.5rem;">
             <span>🔄</span> Refresh Telemetry
           </button>
         </div>
@@ -75,19 +75,19 @@ export function renderSystemHealthPage() {
       <div id="section-telemetry" style="display: block;">
         <!-- Quick Status Badges -->
         <div id="health-badges-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
-          <div class="card" style="padding: 1.25rem; border-left: 4px solid var(--primary-color, #2563eb);">
+          <div class="z-card" style="padding: 1.25rem; border-left: 4px solid var(--primary-color, #2563eb);">
             <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted, #6b7280); text-transform: uppercase;">System State</div>
             <div id="badge-system-state" style="font-size: 1.25rem; font-weight: 700; color: var(--text-main, #111827); margin-top: 0.25rem;">Checking...</div>
           </div>
-          <div class="card" style="padding: 1.25rem; border-left: 4px solid #10b981;">
+          <div class="z-card" style="padding: 1.25rem; border-left: 4px solid #10b981;">
             <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted, #6b7280); text-transform: uppercase;">Persistent Storage</div>
             <div id="badge-storage-state" style="font-size: 1.25rem; font-weight: 700; color: var(--text-main, #111827); margin-top: 0.25rem;">Checking...</div>
           </div>
-          <div class="card" style="padding: 1.25rem; border-left: 4px solid #f59e0b;">
+          <div class="z-card" style="padding: 1.25rem; border-left: 4px solid #f59e0b;">
             <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted, #6b7280); text-transform: uppercase;">Active Alerts</div>
             <div id="badge-alert-count" style="font-size: 1.25rem; font-weight: 700; color: var(--text-main, #111827); margin-top: 0.25rem;">0</div>
           </div>
-          <div class="card" style="padding: 1.25rem; border-left: 4px solid #8b5cf6;">
+          <div class="z-card" style="padding: 1.25rem; border-left: 4px solid #8b5cf6;">
             <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted, #6b7280); text-transform: uppercase;">Active Release</div>
             <div id="badge-release-commit" style="font-size: 1.1rem; font-weight: 700; color: var(--text-main, #111827); margin-top: 0.25rem; font-family: monospace;">Loading...</div>
           </div>
@@ -98,10 +98,10 @@ export function renderSystemHealthPage() {
           <!-- Left Column: Storage & Backup -->
           <div style="display: flex; flex-direction: column; gap: 2rem;">
             <!-- Storage Capacity Card -->
-            <div class="card" style="padding: 1.5rem;">
+            <div class="z-card" style="padding: 1.5rem;">
               <h3 style="margin: 0 0 1rem 0; font-size: 1.125rem; font-weight: 600; display: flex; align-items: center; justify-content: space-between;">
                 <span>💾 Render Persistent Document Disk</span>
-                <span id="storage-band-badge" class="badge" style="background: #10b981; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">NORMAL</span>
+                <span id="storage-band-badge" class="z-badge" style="background: #10b981; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">NORMAL</span>
               </h3>
               <div style="margin-bottom: 1rem;">
                 <div style="display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: 0.25rem;">
@@ -117,17 +117,17 @@ export function renderSystemHealthPage() {
                 <div>Stored Binaries: <strong id="storage-file-count" style="color: var(--text-main, #111827);">0</strong></div>
               </div>
               <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem;">
-                <button id="btn-reconcile-storage" class="btn btn-secondary btn-sm" style="font-size: 0.875rem;">
+                <button id="btn-reconcile-storage" class="z-btn z-btn-secondary z-btn-sm" style="font-size: 0.875rem;">
                   🔍 Reconcile Metadata &amp; Files
                 </button>
               </div>
             </div>
 
             <!-- Own-Server Readiness Diagnostics Card -->
-            <div class="card" style="padding: 1.5rem;">
+            <div class="z-card" style="padding: 1.5rem;">
               <h3 style="margin: 0 0 1rem 0; font-size: 1.125rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;">
                 <span>🖥️ Own-Server Readiness Diagnostics</span>
-                <span id="readiness-overall-badge" class="badge" style="background: #10b981; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">CHECKING</span>
+                <span id="readiness-overall-badge" class="z-badge" style="background: #10b981; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">CHECKING</span>
               </h3>
               <div id="readiness-checks-list" style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.875rem;">
                 <div style="color: var(--text-muted, #6b7280);">Loading dependency telemetry...</div>
@@ -139,12 +139,12 @@ export function renderSystemHealthPage() {
             </div>
 
             <!-- Authoritative Backup & Restore Rehearsal Card -->
-            <div class="card" style="padding: 1.5rem;">
+            <div class="z-card" style="padding: 1.5rem;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                 <h3 style="margin: 0; font-size: 1.125rem; font-weight: 600;">
                   🛡️ Backup Archives &amp; Restore Rehearsal
                 </h3>
-                <button id="btn-create-backup" class="btn btn-primary btn-sm" style="font-size: 0.75rem;">
+                <button id="btn-create-backup" class="z-btn z-btn-primary z-btn-sm" style="font-size: 0.75rem;">
                   + Create Manual Backup
                 </button>
               </div>
@@ -160,7 +160,7 @@ export function renderSystemHealthPage() {
           <!-- Right Column: Emergency Kill Switches & Maintenance Mode -->
           <div style="display: flex; flex-direction: column; gap: 2rem;">
             <!-- Maintenance Mode Control -->
-            <div class="card" style="padding: 1.5rem;">
+            <div class="z-card" style="padding: 1.5rem;">
               <h3 style="margin: 0 0 1rem 0; font-size: 1.125rem; font-weight: 600;">
                 🚧 Maintenance &amp; Read-Only Governance
               </h3>
@@ -168,10 +168,10 @@ export function renderSystemHealthPage() {
                 Primary Master and Owner accounts retain authorized operational bypass during active maintenance.
               </p>
               <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                <button id="btn-toggle-maintenance" class="btn btn-secondary" style="font-size: 0.875rem;">
+                <button id="btn-toggle-maintenance" class="z-btn z-btn-secondary" style="font-size: 0.875rem;">
                   Enable Maintenance Mode
                 </button>
-                <button id="btn-toggle-readonly" class="btn btn-secondary" style="font-size: 0.875rem;">
+                <button id="btn-toggle-readonly" class="z-btn z-btn-secondary" style="font-size: 0.875rem;">
                   Enable Read-Only Mode
                 </button>
               </div>
@@ -181,7 +181,7 @@ export function renderSystemHealthPage() {
             </div>
 
             <!-- Emergency Kill Switches -->
-            <div class="card" style="padding: 1.5rem;">
+            <div class="z-card" style="padding: 1.5rem;">
               <h3 style="margin: 0 0 1rem 0; font-size: 1.125rem; font-weight: 600; color: var(--danger-color, #dc2626);">
                 🛑 Emergency Kill Switches
               </h3>
@@ -191,7 +191,7 @@ export function renderSystemHealthPage() {
                     <div style="font-weight: 600; font-size: 0.875rem;">Document Upload Ingress</div>
                     <div style="font-size: 0.75rem; color: var(--text-muted, #6b7280);">Suspends multipart upload attachment pipeline</div>
                   </div>
-                  <button id="btn-kill-uploads" class="btn btn-danger btn-sm" style="font-size: 0.75rem;">
+                  <button id="btn-kill-uploads" class="z-btn z-btn-danger z-btn-sm" style="font-size: 0.75rem;">
                     Suspend Uploads
                   </button>
                 </div>
@@ -200,7 +200,7 @@ export function renderSystemHealthPage() {
                     <div style="font-weight: 600; font-size: 0.875rem;">Export Job Queue</div>
                     <div style="font-size: 0.75rem; color: var(--text-muted, #6b7280);">Suspends heavy background PDF / XLSX export generation</div>
                   </div>
-                  <button id="btn-kill-exports" class="btn btn-danger btn-sm" style="font-size: 0.75rem;">
+                  <button id="btn-kill-exports" class="z-btn z-btn-danger z-btn-sm" style="font-size: 0.75rem;">
                     Suspend Exports
                   </button>
                 </div>
@@ -209,7 +209,7 @@ export function renderSystemHealthPage() {
                     <div style="font-weight: 600; font-size: 0.875rem;">External Mail Synchronization</div>
                     <div style="font-size: 0.75rem; color: var(--text-muted, #6b7280);">Suspends Gmail / notification outbound dispatch</div>
                   </div>
-                  <button id="btn-kill-mail" class="btn btn-danger btn-sm" style="font-size: 0.75rem;">
+                  <button id="btn-kill-mail" class="z-btn z-btn-danger z-btn-sm" style="font-size: 0.75rem;">
                     Suspend Sync
                   </button>
                 </div>
@@ -219,7 +219,7 @@ export function renderSystemHealthPage() {
         </div>
 
         <!-- Active Operational Alerts Table -->
-        <div class="card" style="margin-top: 2rem; padding: 1.5rem;">
+        <div class="z-card" style="margin-top: 2rem; padding: 1.5rem;">
           <h3 style="margin: 0 0 1rem 0; font-size: 1.125rem; font-weight: 600;">
             🚨 Active Operational Alerts
           </h3>
@@ -235,27 +235,27 @@ export function renderSystemHealthPage() {
       <div id="section-scope" style="display: none;">
         <!-- P21 Executive Statistics Overview -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
-          <div class="card" style="padding: 1.25rem; border-left: 4px solid #2563eb;">
+          <div class="z-card" style="padding: 1.25rem; border-left: 4px solid #2563eb;">
             <div style="font-size: 0.75rem; font-weight: 600; color: #6b7280; text-transform: uppercase;">Total Scope Items</div>
             <div id="scope-stat-total" style="font-size: 1.5rem; font-weight: 700; color: #111827; margin-top: 0.25rem;">485</div>
             <div style="font-size: 0.75rem; color: #6b7280;">351 Main + 134 Supplement</div>
           </div>
-          <div class="card" style="padding: 1.25rem; border-left: 4px solid #10b981;">
+          <div class="z-card" style="padding: 1.25rem; border-left: 4px solid #10b981;">
             <div style="font-size: 0.75rem; font-weight: 600; color: #6b7280; text-transform: uppercase;">Implemented &amp; Verified</div>
             <div id="scope-stat-verified" style="font-size: 1.5rem; font-weight: 700; color: #10b981; margin-top: 0.25rem;">447</div>
             <div style="font-size: 0.75rem; color: #6b7280;">92.2% Core Delivery</div>
           </div>
-          <div class="card" style="padding: 1.25rem; border-left: 4px solid #f59e0b;">
+          <div class="z-card" style="padding: 1.25rem; border-left: 4px solid #f59e0b;">
             <div style="font-size: 0.75rem; font-weight: 600; color: #6b7280; text-transform: uppercase;">Conditional Integrations</div>
             <div id="scope-stat-conditional" style="font-size: 1.5rem; font-weight: 700; color: #f59e0b; margin-top: 0.25rem;">13</div>
             <div style="font-size: 0.75rem; color: #6b7280;">Awaiting credentials/hardware</div>
           </div>
-          <div class="card" style="padding: 1.25rem; border-left: 4px solid #dc2626;">
+          <div class="z-card" style="padding: 1.25rem; border-left: 4px solid #dc2626;">
             <div style="font-size: 0.75rem; font-weight: 600; color: #6b7280; text-transform: uppercase;">Architecturally Excluded</div>
             <div id="scope-stat-excluded" style="font-size: 1.5rem; font-weight: 700; color: #dc2626; margin-top: 0.25rem;">18</div>
             <div style="font-size: 0.75rem; color: #6b7280;">KDS Deactivated / Frozen</div>
           </div>
-          <div class="card" style="padding: 1.25rem; border-left: 4px solid #8b5cf6;">
+          <div class="z-card" style="padding: 1.25rem; border-left: 4px solid #8b5cf6;">
             <div style="font-size: 0.75rem; font-weight: 600; color: #6b7280; text-transform: uppercase;">Benchmark Context</div>
             <div id="scope-stat-context" style="font-size: 1.5rem; font-weight: 700; color: #8b5cf6; margin-top: 0.25rem;">7</div>
             <div style="font-size: 0.75rem; color: #6b7280;">Retail reference context</div>
@@ -263,7 +263,7 @@ export function renderSystemHealthPage() {
         </div>
 
         <!-- External Provider Adapters & Truthful Probing Grid -->
-        <div class="card" style="padding: 1.5rem; margin-bottom: 2rem;">
+        <div class="z-card" style="padding: 1.5rem; margin-bottom: 2rem;">
           <h3 style="margin: 0 0 0.5rem 0; font-size: 1.125rem; font-weight: 600;">
             🔌 External Partner Services &amp; Truthful Integration Probes
           </h3>
@@ -273,111 +273,111 @@ export function renderSystemHealthPage() {
 
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem;">
             <!-- Provider 1: Pine Labs -->
-            <div class="card" style="padding: 1rem; background: #f9fafb; border: 1px solid #e5e7eb;">
+            <div class="z-card" style="padding: 1rem; background: #f9fafb; border: 1px solid #e5e7eb;">
               <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                 <div>
                   <strong style="font-size: 0.95rem;">Pine Labs Cloud POS Terminal</strong>
                   <div style="font-size: 0.75rem; color: #6b7280;">Benchmark: A057–A066 · Hardware Payment EDC</div>
                 </div>
-                <span id="probe-badge-PINELABS_TERMINAL" class="badge" style="background: #6b7280; color: white; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem;">UNPROBED</span>
+                <span id="probe-badge-PINELABS_TERMINAL" class="z-badge" style="background: #6b7280; color: white; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem;">UNPROBED</span>
               </div>
               <div id="probe-details-PINELABS_TERMINAL" style="margin-top: 0.75rem; font-size: 0.8rem; color: #4b5563;">
                 Prerequisites: <code>PINELABS_CLIENT_ID</code>, <code>PINELABS_TERMINAL_ID</code>
               </div>
               <div style="margin-top: 0.75rem; text-align: right;">
-                <button class="btn btn-secondary btn-sm" onclick="window.probeExternalProvider('PINELABS_TERMINAL')">Probe Adapter</button>
+                <button class="z-btn z-btn-secondary z-btn-sm" onclick="window.probeExternalProvider('PINELABS_TERMINAL')">Probe Adapter</button>
               </div>
             </div>
 
             <!-- Provider 2: Razorpay POS -->
-            <div class="card" style="padding: 1rem; background: #f9fafb; border: 1px solid #e5e7eb;">
+            <div class="z-card" style="padding: 1rem; background: #f9fafb; border: 1px solid #e5e7eb;">
               <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                 <div>
                   <strong style="font-size: 0.95rem;">Razorpay Smart Soundbox &amp; POS</strong>
                   <div style="font-size: 0.75rem; color: #6b7280;">Benchmark: A061 · Dynamic Audio Alert</div>
                 </div>
-                <span id="probe-badge-RAZORPAY_POS" class="badge" style="background: #6b7280; color: white; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem;">UNPROBED</span>
+                <span id="probe-badge-RAZORPAY_POS" class="z-badge" style="background: #6b7280; color: white; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem;">UNPROBED</span>
               </div>
               <div id="probe-details-RAZORPAY_POS" style="margin-top: 0.75rem; font-size: 0.8rem; color: #4b5563;">
                 Prerequisites: <code>RAZORPAY_KEY_ID</code>, <code>RAZORPAY_DEVICE_ID</code>
               </div>
               <div style="margin-top: 0.75rem; text-align: right;">
-                <button class="btn btn-secondary btn-sm" onclick="window.probeExternalProvider('RAZORPAY_POS')">Probe Adapter</button>
+                <button class="z-btn z-btn-secondary z-btn-sm" onclick="window.probeExternalProvider('RAZORPAY_POS')">Probe Adapter</button>
               </div>
             </div>
 
             <!-- Provider 3: NIC e-Invoicing -->
-            <div class="card" style="padding: 1rem; background: #f9fafb; border: 1px solid #e5e7eb;">
+            <div class="z-card" style="padding: 1rem; background: #f9fafb; border: 1px solid #e5e7eb;">
               <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                 <div>
                   <strong style="font-size: 0.95rem;">NIC e-Invoice IRP Gateway</strong>
                   <div style="font-size: 0.75rem; color: #6b7280;">Benchmark: A003 · B2B GST Compliance</div>
                 </div>
-                <span id="probe-badge-NIC_E_INVOICE" class="badge" style="background: #6b7280; color: white; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem;">UNPROBED</span>
+                <span id="probe-badge-NIC_E_INVOICE" class="z-badge" style="background: #6b7280; color: white; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem;">UNPROBED</span>
               </div>
               <div id="probe-details-NIC_E_INVOICE" style="margin-top: 0.75rem; font-size: 0.8rem; color: #4b5563;">
                 Prerequisites: <code>NIC_IRP_API_KEY</code>, <code>NIC_GSTIN</code>
               </div>
               <div style="margin-top: 0.75rem; text-align: right;">
-                <button class="btn btn-secondary btn-sm" onclick="window.probeExternalProvider('NIC_E_INVOICE')">Probe Adapter</button>
+                <button class="z-btn z-btn-secondary z-btn-sm" onclick="window.probeExternalProvider('NIC_E_INVOICE')">Probe Adapter</button>
               </div>
             </div>
 
             <!-- Provider 4: Google Business -->
-            <div class="card" style="padding: 1rem; background: #f9fafb; border: 1px solid #e5e7eb;">
+            <div class="z-card" style="padding: 1rem; background: #f9fafb; border: 1px solid #e5e7eb;">
               <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                 <div>
                   <strong style="font-size: 0.95rem;">Google Business Profile API</strong>
                   <div style="font-size: 0.75rem; color: #6b7280;">Benchmark: A005–A006 · Store Profile &amp; Reviews</div>
                 </div>
-                <span id="probe-badge-GOOGLE_BUSINESS" class="badge" style="background: #6b7280; color: white; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem;">UNPROBED</span>
+                <span id="probe-badge-GOOGLE_BUSINESS" class="z-badge" style="background: #6b7280; color: white; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem;">UNPROBED</span>
               </div>
               <div id="probe-details-GOOGLE_BUSINESS" style="margin-top: 0.75rem; font-size: 0.8rem; color: #4b5563;">
                 Prerequisites: <code>GOOGLE_BUSINESS_ACCOUNT_ID</code>, <code>GOOGLE_OAUTH_CLIENT_ID</code>
               </div>
               <div style="margin-top: 0.75rem; text-align: right;">
-                <button class="btn btn-secondary btn-sm" onclick="window.probeExternalProvider('GOOGLE_BUSINESS')">Probe Adapter</button>
+                <button class="z-btn z-btn-secondary z-btn-sm" onclick="window.probeExternalProvider('GOOGLE_BUSINESS')">Probe Adapter</button>
               </div>
             </div>
 
             <!-- Provider 5: WhatsApp / SMS Gateway -->
-            <div class="card" style="padding: 1rem; background: #f9fafb; border: 1px solid #e5e7eb;">
+            <div class="z-card" style="padding: 1rem; background: #f9fafb; border: 1px solid #e5e7eb;">
               <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                 <div>
                   <strong style="font-size: 0.95rem;">WhatsApp &amp; SMS Dispatch Gateway</strong>
                   <div style="font-size: 0.75rem; color: #6b7280;">Benchmark: F301–F308 · Outbound Messaging</div>
                 </div>
-                <span id="probe-badge-WHATSAPP_SMS" class="badge" style="background: #6b7280; color: white; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem;">UNPROBED</span>
+                <span id="probe-badge-WHATSAPP_SMS" class="z-badge" style="background: #6b7280; color: white; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem;">UNPROBED</span>
               </div>
               <div id="probe-details-WHATSAPP_SMS" style="margin-top: 0.75rem; font-size: 0.8rem; color: #4b5563;">
                 Prerequisites: <code>WHATSAPP_BUSINESS_API_KEY</code>, <code>SMS_GATEWAY_AUTH</code>
               </div>
               <div style="margin-top: 0.75rem; text-align: right;">
-                <button class="btn btn-secondary btn-sm" onclick="window.probeExternalProvider('WHATSAPP_SMS')">Probe Adapter</button>
+                <button class="z-btn z-btn-secondary z-btn-sm" onclick="window.probeExternalProvider('WHATSAPP_SMS')">Probe Adapter</button>
               </div>
             </div>
 
             <!-- Provider 6: Gemini AI OCR -->
-            <div class="card" style="padding: 1rem; background: #f9fafb; border: 1px solid #e5e7eb;">
+            <div class="z-card" style="padding: 1rem; background: #f9fafb; border: 1px solid #e5e7eb;">
               <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                 <div>
                   <strong style="font-size: 0.95rem;">Google Gemini AI Invoice OCR</strong>
                   <div style="font-size: 0.75rem; color: #6b7280;">Benchmark: A012 · AP Invoice Extraction</div>
                 </div>
-                <span id="probe-badge-GEMINI_AI_INVOICE" class="badge" style="background: #6b7280; color: white; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem;">UNPROBED</span>
+                <span id="probe-badge-GEMINI_AI_INVOICE" class="z-badge" style="background: #6b7280; color: white; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem;">UNPROBED</span>
               </div>
               <div id="probe-details-GEMINI_AI_INVOICE" style="margin-top: 0.75rem; font-size: 0.8rem; color: #4b5563;">
                 Prerequisites: <code>GEMINI_API_KEY</code>
               </div>
               <div style="margin-top: 0.75rem; text-align: right;">
-                <button class="btn btn-secondary btn-sm" onclick="window.probeExternalProvider('GEMINI_AI_INVOICE')">Probe Adapter</button>
+                <button class="z-btn z-btn-secondary z-btn-sm" onclick="window.probeExternalProvider('GEMINI_AI_INVOICE')">Probe Adapter</button>
               </div>
             </div>
           </div>
         </div>
 
         <!-- 485 Benchmark Register Table & Governance Filters -->
-        <div class="card" style="padding: 1.5rem;">
+        <div class="z-card" style="padding: 1.5rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
             <div>
               <h3 style="margin: 0; font-size: 1.125rem; font-weight: 600;">
@@ -409,7 +409,7 @@ export function renderSystemHealthPage() {
                 <option value="TAX_COMPLIANCE">Tax Compliance</option>
                 <option value="BENCHMARK_CONTEXT">Benchmark Context</option>
               </select>
-              <button id="scope-filter-btn" class="btn btn-secondary btn-sm">Filter</button>
+              <button id="scope-filter-btn" class="z-btn z-btn-secondary z-btn-sm">Filter</button>
             </div>
           </div>
 
@@ -422,7 +422,7 @@ export function renderSystemHealthPage() {
 
       <!-- Decision Modal -->
       <div id="decision-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
-        <div class="card" style="background: white; border-radius: 8px; max-width: 650px; width: 90%; max-height: 90vh; overflow-y: auto; padding: 2rem; position: relative;">
+        <div class="z-card" style="background: white; border-radius: 8px; max-width: 650px; width: 90%; max-height: 90vh; overflow-y: auto; padding: 2rem; position: relative;">
           <h2 id="modal-benchmark-id" style="margin: 0 0 0.5rem 0; font-size: 1.35rem; font-weight: 700;">Benchmark Detail</h2>
           <div id="modal-subtext" style="font-size: 0.85rem; color: #6b7280; margin-bottom: 1.25rem;"></div>
 
@@ -462,7 +462,7 @@ export function renderSystemHealthPage() {
               <p style="font-size: 0.8rem; color: #7f1d1d; margin: 0.25rem 0 0.75rem 0;">
                 Test that KDS activation is rejected by the server under the Four-Persona architectural freeze.
               </p>
-              <button type="button" id="btn-test-kds-activation" class="btn btn-danger btn-sm">Attempt KDS Activation</button>
+              <button type="button" id="btn-test-kds-activation" class="z-btn z-btn-danger z-btn-sm">Attempt KDS Activation</button>
             </div>
 
             <!-- Audit History Timeline -->
@@ -474,8 +474,8 @@ export function renderSystemHealthPage() {
             </div>
 
             <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end; gap: 0.75rem;">
-              <button type="button" id="btn-close-modal" class="btn btn-secondary">Close</button>
-              ${!isOwner ? '<button type="submit" id="btn-save-decision" class="btn btn-primary">Save Scope Decision</button>' : ''}
+              <button type="button" id="btn-close-modal" class="z-btn z-btn-secondary">Close</button>
+              ${!isOwner ? '<button type="submit" id="btn-save-decision" class="z-btn z-btn-primary">Save Scope Decision</button>' : ''}
             </div>
           </form>
         </div>
@@ -613,7 +613,7 @@ export async function initSystemHealthPage() {
               <strong>${c.name}</strong>
               <div style="font-size:0.75rem; color:#6b7280;">${c.details}</div>
             </div>
-            <span class="badge" style="background:${c.status === 'HEALTHY' || c.status === 'ONLINE' || c.status === 'IN_MEMORY_HEALTHY' ? '#10b981' : c.status === 'WARNING' || c.status === 'DEGRADED' || c.status === 'READY_NO_LOCAL_PRINTER' ? '#f59e0b' : '#dc2626'}; color:white; padding:0.2rem 0.4rem; border-radius:4px; font-size:0.7rem;">
+            <span class="z-badge" style="background:${c.status === 'HEALTHY' || c.status === 'ONLINE' || c.status === 'IN_MEMORY_HEALTHY' ? '#10b981' : c.status === 'WARNING' || c.status === 'DEGRADED' || c.status === 'READY_NO_LOCAL_PRINTER' ? '#f59e0b' : '#dc2626'}; color:white; padding:0.2rem 0.4rem; border-radius:4px; font-size:0.7rem;">
               ${c.status}
             </span>
           </div>
@@ -633,7 +633,7 @@ export async function initSystemHealthPage() {
     }
 
     let html = `
-      <table class="table" style="width:100%; border-collapse:collapse; font-size:0.8rem;">
+      <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:0.8rem;">
         <thead>
           <tr style="border-bottom:1px solid #e5e7eb; text-align:left; color:#6b7280;">
             <th style="padding:0.4rem;">Backup ID</th>
@@ -659,15 +659,15 @@ export async function initSystemHealthPage() {
           <td style="padding:0.5rem;">${sizeKb} KB</td>
           <td style="padding:0.5rem; font-family:monospace; color:#6b7280;" title="${b.sha256Checksum}">${shortSha}...</td>
           <td style="padding:0.5rem;">
-            <span class="badge" style="background:${isVerified ? '#10b981' : '#f59e0b'}; color:white; padding:0.15rem 0.35rem; border-radius:3px; font-size:0.7rem;">
+            <span class="z-badge" style="background:${isVerified ? '#10b981' : '#f59e0b'}; color:white; padding:0.15rem 0.35rem; border-radius:3px; font-size:0.7rem;">
               ${b.status}
             </span>
           </td>
           <td style="padding:0.5rem; text-align:right;">
-            <button class="btn btn-secondary btn-sm" style="font-size:0.7rem; padding:0.2rem 0.4rem;" onclick="window.verifyBackupChecksum('${b.backupId}')">
+            <button class="z-btn z-btn-secondary z-btn-sm" style="font-size:0.7rem; padding:0.2rem 0.4rem;" onclick="window.verifyBackupChecksum('${b.backupId}')">
               Verify
             </button>
-            <button class="btn btn-primary btn-sm" style="font-size:0.7rem; padding:0.2rem 0.4rem; margin-left:4px;" onclick="window.runRestoreRehearsalPrompt('${b.backupId}')">
+            <button class="z-btn z-btn-primary z-btn-sm" style="font-size:0.7rem; padding:0.2rem 0.4rem; margin-left:4px;" onclick="window.runRestoreRehearsalPrompt('${b.backupId}')">
               Rehearsal
             </button>
           </td>
@@ -731,15 +731,15 @@ export async function initSystemHealthPage() {
     switch (disp) {
       case 'VERIFY_AND_EXTEND':
       case 'ADAPT_TO_ZAMORIN':
-        return `<span class="badge" style="background:#10b981; color:white; padding:0.2rem 0.5rem; border-radius:4px; font-size:0.72rem; font-weight:600;">${disp}</span>`;
+        return `<span class="z-badge" style="background:#10b981; color:white; padding:0.2rem 0.5rem; border-radius:4px; font-size:0.72rem; font-weight:600;">${disp}</span>`;
       case 'CONDITIONAL_INTEGRATION':
-        return `<span class="badge" style="background:#f59e0b; color:white; padding:0.2rem 0.5rem; border-radius:4px; font-size:0.72rem; font-weight:600;">${disp}</span>`;
+        return `<span class="z-badge" style="background:#f59e0b; color:white; padding:0.2rem 0.5rem; border-radius:4px; font-size:0.72rem; font-weight:600;">${disp}</span>`;
       case 'EXCLUDED_BY_CURRENT_SCOPE':
-        return `<span class="badge" style="background:#dc2626; color:white; padding:0.2rem 0.5rem; border-radius:4px; font-size:0.72rem; font-weight:600;">${disp}</span>`;
+        return `<span class="z-badge" style="background:#dc2626; color:white; padding:0.2rem 0.5rem; border-radius:4px; font-size:0.72rem; font-weight:600;">${disp}</span>`;
       case 'BENCHMARK_CONTEXT':
-        return `<span class="badge" style="background:#8b5cf6; color:white; padding:0.2rem 0.5rem; border-radius:4px; font-size:0.72rem; font-weight:600;">${disp}</span>`;
+        return `<span class="z-badge" style="background:#8b5cf6; color:white; padding:0.2rem 0.5rem; border-radius:4px; font-size:0.72rem; font-weight:600;">${disp}</span>`;
       default:
-        return `<span class="badge" style="background:#6b7280; color:white; padding:0.2rem 0.5rem; border-radius:4px; font-size:0.72rem; font-weight:600;">${disp}</span>`;
+        return `<span class="z-badge" style="background:#6b7280; color:white; padding:0.2rem 0.5rem; border-radius:4px; font-size:0.72rem; font-weight:600;">${disp}</span>`;
     }
   }
 
@@ -753,7 +753,7 @@ export async function initSystemHealthPage() {
     }
 
     let html = `
-      <table class="table" style="width:100%; border-collapse:collapse; font-size:0.8rem;">
+      <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:0.8rem;">
         <thead style="position:sticky; top:0; background:#f9fafb; z-index:1;">
           <tr style="border-bottom:1px solid #e5e7eb; text-align:left; color:#4b5563;">
             <th style="padding:0.6rem;">ID</th>
@@ -786,7 +786,7 @@ export async function initSystemHealthPage() {
           <td style="padding:0.5rem; color:#4b5563;">${providerText}</td>
           <td style="padding:0.5rem; font-size:0.75rem; color:#4b5563; max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${reasonOrNext}">${reasonOrNext}</td>
           <td style="padding:0.5rem; text-align:right;">
-            <button class="btn btn-secondary btn-sm" style="font-size:0.72rem; padding:0.25rem 0.5rem;" onclick="window.inspectScopeRecord('${r.benchmarkId}')">
+            <button class="z-btn z-btn-secondary z-btn-sm" style="font-size:0.72rem; padding:0.25rem 0.5rem;" onclick="window.inspectScopeRecord('${r.benchmarkId}')">
               Inspect
             </button>
           </td>

@@ -182,21 +182,21 @@ function calculateVariance() {
 }
 
 function directionBadge(dir) {
-  if (dir === "IN")  return `<span class="pill pill-mint" style="font-size:10.5px;">↓ INFLOW</span>`;
-  if (dir === "OUT") return `<span class="pill pill-coral" style="font-size:10.5px;">↑ OUTFLOW</span>`;
-  return `<span class="pill pill-info" style="font-size:10.5px;">↔ ADJUST</span>`;
+  if (dir === "IN")  return `<span class="z-pill z-pill-mint" style="font-size:10.5px;">↓ INFLOW</span>`;
+  if (dir === "OUT") return `<span class="z-pill z-pill-coral" style="font-size:10.5px;">↑ OUTFLOW</span>`;
+  return `<span class="z-pill z-pill-info" style="font-size:10.5px;">↔ ADJUST</span>`;
 }
 
 function statusBadge(status) {
   const map = {
-    POSTED:   "pill-mint",
-    REVERSED: "pill-coral",
-    PENDING:  "pill-amber",
-    ACTIVE:   "pill-info",
-    CLOSED:   "pill-dark",
+    POSTED:   "z-pill-mint",
+    REVERSED: "z-pill-coral",
+    PENDING:  "z-pill-amber",
+    ACTIVE:   "z-pill-info",
+    CLOSED:   "z-pill-dark",
   };
-  const cls = map[status] || "pill-dark";
-  return `<span class="pill ${cls}" style="font-size:10.5px;">${status || "POSTED"}</span>`;
+  const cls = map[status] || "z-pill-dark";
+  return `<span class="z-pill ${cls}" style="font-size:10.5px;">${status || "POSTED"}</span>`;
 }
 
 // ─── Main Render Shell ────────────────────────────────────────────────────────
@@ -223,8 +223,8 @@ export function renderCashBook() {
         <div>
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px; flex-wrap:wrap;">
             <h1 class="page-title" style="font-size:24px; font-weight:800; margin:0; color:var(--ink); letter-spacing:-0.3px;">Sales &amp; Cash Book</h1>
-            <span class="pill pill-gold" style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">FIN-SCB-001</span>
-            <span class="pill pill-mint" style="font-size:10px; font-weight:700;">TILL &amp; DRAWER RECONCILIATION</span>
+            <span class="z-pill z-pill-gold" style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">FIN-SCB-001</span>
+            <span class="z-pill z-pill-mint" style="font-size:10px; font-weight:700;">TILL &amp; DRAWER RECONCILIATION</span>
           </div>
           <p style="font-size:13px; color:var(--muted); margin:0;">
             ${roleLabel} · Real-time Cash Control, Denomination Counting, Petty Cash &amp; Shift Audits
@@ -233,55 +233,55 @@ export function renderCashBook() {
 
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           ${canWrite() ? `
-            <button class="btn btn-secondary btn-sm" id="btn-open-session" type="button" style="font-weight:600;">
+            <button class="z-btn z-btn-secondary z-btn-sm" id="btn-open-session" type="button" style="font-weight:600;">
               Start Session
             </button>
-            <button class="btn btn-secondary btn-sm" id="btn-quick-entry" type="button" style="font-weight:600;">
+            <button class="z-btn z-btn-secondary z-btn-sm" id="btn-quick-entry" type="button" style="font-weight:600;">
               Record Movement
             </button>
-            <button class="btn btn-secondary btn-sm" id="btn-safe-drop" type="button" style="font-weight:600;">
+            <button class="z-btn z-btn-secondary z-btn-sm" id="btn-safe-drop" type="button" style="font-weight:600;">
               Safe Drop
             </button>
-            <button class="btn btn-primary btn-sm" id="btn-close-session" type="button" style="font-weight:700;">
+            <button class="z-btn z-btn-primary z-btn-sm" id="btn-close-session" type="button" style="font-weight:700;">
               Close Till &amp; Reconcile
             </button>
           ` : `
-            <span class="pill pill-info" style="font-size:11px;">READ-ONLY AUDIT MODE</span>
+            <span class="z-pill z-pill-info" style="font-size:11px;">READ-ONLY AUDIT MODE</span>
           `}
-          <button class="btn btn-ghost btn-sm" id="btn-export-eod" type="button">
+          <button class="z-btn z-btn-ghost z-btn-sm" id="btn-export-eod" type="button">
             Export EOD
           </button>
-          <button class="btn btn-ghost btn-sm" id="btn-refresh" type="button">
+          <button class="z-btn z-btn-ghost z-btn-sm" id="btn-refresh" type="button">
             ↻ Refresh
           </button>
         </div>
       </div>
 
       <!-- ── 2. Session Context & Scope Bar ────────────────────────────────── -->
-      <div class="card" style="padding:14px 18px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; background:var(--surface);">
+      <div class="z-card" style="padding:14px 18px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; background:var(--surface);">
         <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
           <div style="display:flex; align-items:center; gap:6px;">
             <label style="font-size:12px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:0.4px;">Café Scope:</label>
-            <select id="scb-cafe-select" class="select select-sm" style="font-size:12.5px; font-weight:600; min-width:200px;">
+            <select id="scb-cafe-select" class="z-input z-select select-sm" style="font-size:12.5px; font-weight:600; min-width:200px;">
               ${cafeOptions}
             </select>
           </div>
 
           <div style="display:flex; align-items:center; gap:6px;">
             <label style="font-size:12px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:0.4px;">Date:</label>
-            <input type="date" id="scb-date-input" class="input input-sm" value="${_selectedDate}" style="font-size:12.5px; padding:4px 10px;" />
+            <input type="date" id="scb-date-input" class="z-input input-sm" value="${_selectedDate}" style="font-size:12.5px; padding:4px 10px;" />
           </div>
 
           <div style="display:flex; align-items:center; gap:6px;">
             <label style="font-size:12px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:0.4px;">Shift:</label>
-            <select id="scb-shift-select" class="select select-sm" style="font-size:12px;">
+            <select id="scb-shift-select" class="z-input z-select select-sm" style="font-size:12px;">
               <option value="MORNING" ${_selectedShift === "MORNING" ? "selected" : ""}>Morning Shift (07:00 - 15:30)</option>
               <option value="EVENING" ${_selectedShift === "EVENING" ? "selected" : ""}>Evening Shift (15:30 - 23:30)</option>
               <option value="FULL_DAY" ${_selectedShift === "FULL_DAY" ? "selected" : ""}>Full Business Day</option>
             </select>
           </div>
 
-          <button class="btn btn-secondary btn-sm" id="btn-apply-filters" type="button" style="font-weight:600;">
+          <button class="z-btn z-btn-secondary z-btn-sm" id="btn-apply-filters" type="button" style="font-weight:600;">
             Apply
           </button>
         </div>
@@ -290,7 +290,7 @@ export function renderCashBook() {
         <div style="display:flex; align-items:center; gap:10px; font-size:12px; flex-wrap:wrap;">
           <span style="color:var(--muted);">Till: <strong style="color:var(--ink);">${_sessionInfo.registerId || '—'}</strong></span>
           <span style="color:var(--muted);">Cashier: <strong style="color:var(--ink);">${_sessionInfo.cashierName || state.user?.name || state.user?.userId || '—'}</strong></span>
-          <span class="pill ${_sessionInfo.status === "ACTIVE" ? "pill-mint" : "pill-dark"}" style="font-size:11px; font-weight:700;">
+          <span class="z-pill ${_sessionInfo.status === "ACTIVE" ? "z-pill-mint" : "z-pill-dark"}" style="font-size:11px; font-weight:700;">
             ● ${_sessionInfo.status || 'NOT_STARTED'}
           </span>
         </div>
@@ -299,7 +299,7 @@ export function renderCashBook() {
       <!-- ── 3. Session Financial KPI Strip ─────────────────────────────────── -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; margin-bottom:18px;">
         
-        <div class="card" style="padding:14px 16px; background:var(--surface);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface);">
           <div style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.4px;">Opening Float</div>
           <div style="font-size:22px; font-weight:800; color:var(--ink); margin:4px 0;" id="kpi-opening">
             ${fmtInr(_sessionInfo.openingFloat)}
@@ -307,7 +307,7 @@ export function renderCashBook() {
           <div style="font-size:11px; color:var(--muted);">Base drawer reserve</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface);">
           <div style="font-size:11px; font-weight:700; color:var(--success); text-transform:uppercase; letter-spacing:0.4px;">Cash In / Sales (+)</div>
           <div style="font-size:22px; font-weight:800; color:var(--success); margin:4px 0;" id="kpi-cashin">
             ${_summary ? fmtInr(_summary.totals?.cashIn) : fmtInr(_sessionInfo.cashSales)}
@@ -315,7 +315,7 @@ export function renderCashBook() {
           <div style="font-size:11px; color:var(--muted);">Total cash received</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface);">
           <div style="font-size:11px; font-weight:700; color:var(--danger); text-transform:uppercase; letter-spacing:0.4px;">Cash Out / Paid (-)</div>
           <div style="font-size:22px; font-weight:800; color:var(--danger); margin:4px 0;" id="kpi-cashout">
             ${_summary ? fmtInr(_summary.totals?.cashOut) : fmtInr(_sessionInfo.totalPaidOut)}
@@ -323,7 +323,7 @@ export function renderCashBook() {
           <div style="font-size:11px; color:var(--muted);">Petty cash &amp; disbursements</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface);">
           <div style="font-size:11px; font-weight:700; color:var(--warning); text-transform:uppercase; letter-spacing:0.4px;">Safe Drops (-)</div>
           <div style="font-size:22px; font-weight:800; color:var(--warning); margin:4px 0;" id="kpi-safedrop">
             ${fmtInr(_sessionInfo.totalSafeDrops)}
@@ -331,7 +331,7 @@ export function renderCashBook() {
           <div style="font-size:11px; color:var(--muted);">Transferred to vault</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface-sunken); border:2px solid var(--line-strong);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface-sunken); border:2px solid var(--line-strong);">
           <div style="font-size:11px; font-weight:700; color:var(--ink); text-transform:uppercase; letter-spacing:0.4px;">Expected in Drawer</div>
           <div style="font-size:22px; font-weight:800; color:var(--ink); margin:4px 0;" id="kpi-expected">
             ${fmtInr(calculateExpectedCash())}
@@ -339,7 +339,7 @@ export function renderCashBook() {
           <div style="font-size:11px; color:var(--muted);">Calculated book balance</div>
         </div>
 
-        <div class="card" style="padding:14px 16px; background:var(--surface);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface);">
           <div style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.4px;">Physical Count</div>
           <div style="font-size:22px; font-weight:800; color:var(--ink); margin:4px 0;" id="kpi-counted">
             ${fmtInr(countTotal())}
@@ -352,7 +352,7 @@ export function renderCashBook() {
       </div>
 
       <!-- ── 4. Multi-Tender Payment Strip ──────────────────────────────────── -->
-      <div class="card" style="padding:10px 16px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--surface-sunken); font-size:12px;">
+      <div class="z-card" style="padding:10px 16px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--surface-sunken); font-size:12px;">
         <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
           <span style="font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.4px;">Tender Summary:</span>
           <span>Cash: <strong style="color:var(--ink);">${fmtInr(_sessionInfo.cashSales)}</strong></span>
@@ -428,7 +428,7 @@ function renderLedgerTab() {
     <div style="display:grid; grid-template-columns: 1fr 340px; gap:16px; align-items:start;">
       
       <!-- Left: Full Transaction Ledger Table -->
-      <div class="card" style="padding:16px 18px; background:var(--surface);">
+      <div class="z-card" style="padding:16px 18px; background:var(--surface);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
           <div>
             <h3 style="font-size:15px; font-weight:700; margin:0; color:var(--ink);">Daily Cash Ledger</h3>
@@ -437,14 +437,14 @@ function renderLedgerTab() {
 
           <!-- Filters -->
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <input type="text" id="tx-search-input" class="input input-sm" placeholder="Search reference, voucher, note..." value="${_searchFilter}" style="font-size:12px; width:180px;" />
+            <input type="text" id="tx-search-input" class="z-input input-sm" placeholder="Search reference, voucher, note..." value="${_searchFilter}" style="font-size:12px; width:180px;" />
             
-            <select id="tx-type-filter" class="select select-sm" style="font-size:12px;">
+            <select id="tx-type-filter" class="z-input z-select select-sm" style="font-size:12px;">
               <option value="ALL" ${_typeFilter === "ALL" ? "selected" : ""}>All Types</option>
               ${TX_TYPES.map(t => `<option value="${t.value}" ${_typeFilter === t.value ? "selected" : ""}>${t.label}</option>`).join("")}
             </select>
 
-            <select id="tx-dir-filter" class="select select-sm" style="font-size:12px;">
+            <select id="tx-dir-filter" class="z-input z-select select-sm" style="font-size:12px;">
               <option value="ALL" ${_directionFilter === "ALL" ? "selected" : ""}>All Directions</option>
               <option value="IN" ${_directionFilter === "IN" ? "selected" : ""}>Inflow (IN)</option>
               <option value="OUT" ${_directionFilter === "OUT" ? "selected" : ""}>Outflow (OUT)</option>
@@ -453,7 +453,7 @@ function renderLedgerTab() {
         </div>
 
         <div class="table-wrap">
-          <table class="glass-table" style="width:100%;">
+          <table class="z-data-table" style="width:100%;">
             <thead>
               <tr>
                 <th>Time / Tx ID</th>
@@ -478,15 +478,15 @@ function renderLedgerTab() {
             Page ${_page} of ${_totalPages} · Showing ${_transactions.length} entries
           </span>
           <div style="display:flex; gap:6px;">
-            <button class="btn btn-outline btn-sm" id="btn-page-prev" ${_page <= 1 ? "disabled" : ""} type="button">‹ Prev</button>
-            <button class="btn btn-outline btn-sm" id="btn-page-next" ${_page >= _totalPages ? "disabled" : ""} type="button">Next ›</button>
+            <button class="z-btn z-btn-outline z-btn-sm" id="btn-page-prev" ${_page <= 1 ? "disabled" : ""} type="button">‹ Prev</button>
+            <button class="z-btn z-btn-outline z-btn-sm" id="btn-page-next" ${_page >= _totalPages ? "disabled" : ""} type="button">Next ›</button>
           </div>
         </div>
       </div>
 
       <!-- Right: Quick Movement Entry Panel -->
       <div style="display:flex; flex-direction:column; gap:16px;">
-        <div class="card" style="padding:16px 18px; background:var(--surface);">
+        <div class="z-card" style="padding:16px 18px; background:var(--surface);">
           <div style="font-size:14px; font-weight:700; color:var(--ink); margin-bottom:12px; display:flex; align-items:center; gap:6px;">
             <span>⚡ Quick Cash Movement</span>
           </div>
@@ -494,37 +494,37 @@ function renderLedgerTab() {
           <form id="quick-entry-form" style="display:flex; flex-direction:column; gap:10px;">
             <div>
               <label style="font-size:11.5px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Transaction Type</label>
-              <select id="qe-type" class="select select-sm" style="width:100%;">
+              <select id="qe-type" class="z-input z-select select-sm" style="width:100%;">
                 ${TX_TYPES.filter(t => t.value !== "OPENING_BALANCE").map(t => `<option value="${t.value}">${t.label} (${t.dir})</option>`).join("")}
               </select>
             </div>
 
             <div>
               <label style="font-size:11.5px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Category / Purpose</label>
-              <select id="qe-category" class="select select-sm" style="width:100%;">
+              <select id="qe-category" class="z-input z-select select-sm" style="width:100%;">
                 ${CATEGORIES.map(c => `<option value="${c}">${c.replaceAll("_", " ")}</option>`).join("")}
               </select>
             </div>
 
             <div>
               <label style="font-size:11.5px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Amount (₹)</label>
-              <input type="number" id="qe-amount" class="input input-sm" placeholder="0.00" min="0.01" step="0.01" required style="width:100%; font-weight:700;" />
+              <input type="number" id="qe-amount" class="z-input input-sm" placeholder="0.00" min="0.01" step="0.01" required style="width:100%; font-weight:700;" />
             </div>
 
             <div>
               <label style="font-size:11.5px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Payment Method</label>
-              <select id="qe-method" class="select select-sm" style="width:100%;">
+              <select id="qe-method" class="z-input z-select select-sm" style="width:100%;">
                 ${PAYMENT_METHODS.map(m => `<option value="${m}">${m}</option>`).join("")}
               </select>
             </div>
 
             <div>
               <label style="font-size:11.5px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Voucher / Description</label>
-              <input type="text" id="qe-desc" class="input input-sm" placeholder="Bill no, vendor name or purpose" style="width:100%;" />
+              <input type="text" id="qe-desc" class="z-input input-sm" placeholder="Bill no, vendor name or purpose" style="width:100%;" />
             </div>
 
             ${canWrite() ? `
-              <button type="submit" class="btn btn-primary btn-sm" style="margin-top:6px; width:100%; font-weight:700;">
+              <button type="submit" class="z-btn z-btn-primary z-btn-sm" style="margin-top:6px; width:100%; font-weight:700;">
                 + Record Transaction
               </button>
             ` : `
@@ -534,17 +534,17 @@ function renderLedgerTab() {
         </div>
 
         <!-- Quick Denomination Snapshot -->
-        <div class="card" style="padding:14px 16px; background:var(--surface-sunken);">
+        <div class="z-card" style="padding:14px 16px; background:var(--surface-sunken);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <span style="font-size:12.5px; font-weight:700; color:var(--ink);">Till Drawer Total</span>
-            <span class="pill pill-gold" style="font-size:10px;">DENOMINATIONS</span>
+            <span class="z-pill z-pill-gold" style="font-size:10px;">DENOMINATIONS</span>
           </div>
           <div style="font-size:20px; font-weight:800; color:var(--ink);">${fmtInr(countTotal())}</div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">
             Expected: <strong>${fmtInr(calculateExpectedCash())}</strong> · Variance: 
             <strong style="color:${calculateVariance() === 0 ? 'var(--success)' : 'var(--danger)'};">${fmtInr(calculateVariance())}</strong>
           </div>
-          <button class="btn btn-secondary btn-sm" id="btn-goto-drawer" type="button" style="margin-top:10px; width:100%; font-size:11.5px;">
+          <button class="z-btn z-btn-secondary z-btn-sm" id="btn-goto-drawer" type="button" style="margin-top:10px; width:100%; font-size:11.5px;">
             Open Detailed Count Drawer
           </button>
         </div>
@@ -565,13 +565,13 @@ function renderDrawerTab() {
     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:18px; align-items:start;">
       
       <!-- Left: Interactive Denomination Counting Grid -->
-      <div class="card" style="padding:18px 20px; background:var(--surface);">
+      <div class="z-card" style="padding:18px 20px; background:var(--surface);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
           <div>
             <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink);">Physical Denomination Counter</h3>
             <div style="font-size:12px; color:var(--muted); margin-top:2px;">Enter physical note and coin counts present inside the till drawer.</div>
           </div>
-          <button class="btn btn-ghost btn-sm" id="btn-clear-denoms" type="button">Reset Counts</button>
+          <button class="z-btn z-btn-ghost z-btn-sm" id="btn-clear-denoms" type="button">Reset Counts</button>
         </div>
 
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
@@ -586,7 +586,7 @@ function renderDrawerTab() {
                 </div>
                 <input 
                   type="number" 
-                  class="input input-sm denom-input" 
+                  class="z-input input-sm denom-input" 
                   data-denom="${d}" 
                   value="${count > 0 ? count : ''}" 
                   placeholder="0" 
@@ -607,7 +607,7 @@ function renderDrawerTab() {
       <!-- Right: Reconciliation Breakdown & Approval Box -->
       <div style="display:flex; flex-direction:column; gap:16px;">
         
-        <div class="card" style="padding:18px 20px; background:var(--surface);">
+        <div class="z-card" style="padding:18px 20px; background:var(--surface);">
           <h3 style="font-size:16px; font-weight:700; margin:0 0 14px 0; color:var(--ink);">Drawer Reconciliation Breakdown</h3>
 
           <div style="display:flex; flex-direction:column; gap:10px; font-size:13px;">
@@ -665,15 +665,15 @@ function renderDrawerTab() {
               <label style="font-size:12px; font-weight:700; color:var(--danger); display:block; margin-bottom:4px;">
                 Variance Explanation (Mandatory for closure)
               </label>
-              <textarea id="reconcile-variance-note" class="textarea input-sm" placeholder="State reason for cash discrepancy..." style="width:100%; min-height:60px;"></textarea>
+              <textarea id="reconcile-variance-note" class="z-input z-textarea input-sm" placeholder="State reason for cash discrepancy..." style="width:100%; min-height:60px;"></textarea>
             </div>
           ` : ""}
 
           <div style="margin-top:16px; display:flex; gap:10px;">
-            <button class="btn btn-secondary" id="btn-save-count" type="button" style="flex:1; font-weight:600;">
+            <button class="z-btn z-btn-secondary" id="btn-save-count" type="button" style="flex:1; font-weight:600;">
               Save Count Draft
             </button>
-            <button class="btn btn-primary" id="btn-reconcile-confirm" type="button" style="flex:1; font-weight:700;">
+            <button class="z-btn z-btn-primary" id="btn-reconcile-confirm" type="button" style="flex:1; font-weight:700;">
               Post &amp; Sign Off
             </button>
           </div>
@@ -690,7 +690,7 @@ function renderMovementsTab() {
   return `
     <div style="display:flex; flex-direction:column; gap:16px;">
       
-      <div class="card" style="padding:16px 18px; background:var(--surface);">
+      <div class="z-card" style="padding:16px 18px; background:var(--surface);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
           <div>
             <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink);">Cash Movements, Petty Cash &amp; Safe Drops</h3>
@@ -698,10 +698,10 @@ function renderMovementsTab() {
           </div>
           ${canWrite() ? `
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-secondary btn-sm" id="btn-movement-safedrop" type="button">New Safe Drop</button>
-              <button class="btn btn-secondary btn-sm" id="btn-movement-bankdeposit" type="button">🏦 Bank Deposit Drop</button>
-              <button class="btn btn-secondary btn-sm" id="btn-movement-petty" type="button">New Petty Cash</button>
-              <button class="btn btn-primary btn-sm" id="btn-movement-topup" type="button">Float Top-up</button>
+              <button class="z-btn z-btn-secondary z-btn-sm" id="btn-movement-safedrop" type="button">New Safe Drop</button>
+              <button class="z-btn z-btn-secondary z-btn-sm" id="btn-movement-bankdeposit" type="button">🏦 Bank Deposit Drop</button>
+              <button class="z-btn z-btn-secondary z-btn-sm" id="btn-movement-petty" type="button">New Petty Cash</button>
+              <button class="z-btn z-btn-primary z-btn-sm" id="btn-movement-topup" type="button">Float Top-up</button>
             </div>
           ` : ""}
         </div>
@@ -728,7 +728,7 @@ function renderMovementsTab() {
         </div>
 
         <div class="table-wrap">
-          <table class="glass-table" style="width:100%;">
+          <table class="z-data-table" style="width:100%;">
             <thead>
               <tr>
                 <th>Timestamp</th>
@@ -749,23 +749,23 @@ function renderMovementsTab() {
                 }
                 return movements.map(t => {
                   const ts = t.createdAt ? new Date(t.createdAt).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) : "—";
-                  const typeClass = t.type === "SAFE_DROP" ? "pill-warning" : t.type === "PAID_OUT" ? "pill-coral" : "pill-mint";
+                  const typeClass = t.type === "SAFE_DROP" ? "pill-warning" : t.type === "PAID_OUT" ? "z-pill-coral" : "z-pill-mint";
                   const amt = t.amount || 0;
                   const isOut = t.direction === "OUT" || ["SAFE_DROP", "PAID_OUT"].includes(t.type);
                   const amtDisplay = `${isOut ? "-" : "+"}${fmtInr(Math.abs(amt))}`;
                   const amtColor = isOut ? "var(--danger)" : "var(--success)";
-                  const statusClass = t.status === "CONFIRMED" || t.status === "APPROVED" ? "pill-mint" : "pill-warning";
+                  const statusClass = t.status === "CONFIRMED" || t.status === "APPROVED" ? "z-pill-mint" : "pill-warning";
                   const recorder = t.recordedBy || t.cashierName || "—";
                   return `
                     <tr>
                       <td>${ts}</td>
-                      <td><span class="pill ${typeClass}">${t.type}</span></td>
+                      <td><span class="z-pill ${typeClass}">${t.type}</span></td>
                       <td>${t.category || t.type}</td>
                       <td>${t.voucherRef || t.referenceNumber || "—"}</td>
                       <td>${recorder}</td>
                       <td>${t.paymentMethod || "CASH"}</td>
                       <td style="text-align:right; font-weight:700; color:${amtColor};">${amtDisplay}</td>
-                      <td><span class="pill ${statusClass}">${t.status || "PENDING"}</span></td>
+                      <td><span class="z-pill ${statusClass}">${t.status || "PENDING"}</span></td>
                     </tr>`;
                 }).join("");
               })()}
@@ -787,7 +787,7 @@ function renderTenderTab() {
     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:18px; align-items:start;">
       
       <!-- Left: Tender Channels Breakdown -->
-      <div class="card" style="padding:18px 20px; background:var(--surface);">
+      <div class="z-card" style="padding:18px 20px; background:var(--surface);">
         <h3 style="font-size:16px; font-weight:700; margin:0 0 14px 0; color:var(--ink);">Tender &amp; Payment Channel Breakdown</h3>
 
         <div style="display:flex; flex-direction:column; gap:12px;">
@@ -840,18 +840,18 @@ function renderTenderTab() {
       </div>
 
       <!-- Right: EDC Terminal Batch & Bank Reconciliation -->
-      <div class="card" style="padding:18px 20px; background:var(--surface);">
+      <div class="z-card" style="padding:18px 20px; background:var(--surface);">
         <h3 style="font-size:16px; font-weight:700; margin:0 0 14px 0; color:var(--ink);">EDC Batch &amp; QR Reconcile</h3>
 
         <div style="display:flex; flex-direction:column; gap:12px; font-size:13px;">
           <div style="padding:10px 12px; background:var(--surface-sunken); border:1px solid var(--line); border-radius:var(--radius-sm); display:flex; justify-content:space-between; align-items:center;">
             <span>EDC Terminal Status:</span>
-            <span class="pill pill-mint">BATCH OPEN (#481)</span>
+            <span class="z-pill z-pill-mint">BATCH OPEN (#481)</span>
           </div>
 
           <div style="padding:10px 12px; background:var(--surface-sunken); border:1px solid var(--line); border-radius:var(--radius-sm); display:flex; justify-content:space-between; align-items:center;">
             <span>Soundbox UPI Status:</span>
-            <span class="pill pill-mint">CONNECTED · AUTO-SETTLED</span>
+            <span class="z-pill z-pill-mint">CONNECTED · AUTO-SETTLED</span>
           </div>
 
           <div style="padding:10px 12px; background:var(--surface-sunken); border:1px solid var(--line); border-radius:var(--radius-sm); display:flex; justify-content:space-between; align-items:center;">
@@ -859,7 +859,7 @@ function renderTenderTab() {
             <strong style="color:var(--danger);">-₹246.00</strong>
           </div>
 
-          <button class="btn btn-secondary" id="btn-settle-edc" type="button" style="margin-top:8px; font-weight:600;">
+          <button class="z-btn z-btn-secondary" id="btn-settle-edc" type="button" style="margin-top:8px; font-weight:600;">
             Trigger EDC Batch Settlement
           </button>
         </div>
@@ -873,7 +873,7 @@ function renderTenderTab() {
 function renderEodTab() {
   return `
     <div style="max-width:860px; margin:0 auto;">
-      <div class="card" style="padding:22px 24px; background:var(--surface);">
+      <div class="z-card" style="padding:22px 24px; background:var(--surface);">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px;">
           <div>
             <h3 style="font-size:18px; font-weight:800; margin:0; color:var(--ink);">End-Of-Day (EOD) Till Closing Checklist</h3>
@@ -881,7 +881,7 @@ function renderEodTab() {
               Mandatory operational procedure prior to locking the till and generating day-end accounting entries.
             </div>
           </div>
-          <span class="pill pill-gold" style="font-size:11px; font-weight:700;">7-STEP AUDIT GATE</span>
+          <span class="z-pill z-pill-gold" style="font-size:11px; font-weight:700;">7-STEP AUDIT GATE</span>
         </div>
 
         <div style="display:flex; flex-direction:column; gap:12px;">
@@ -937,8 +937,8 @@ function renderEodTab() {
         </div>
 
         <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;">
-          <button class="btn btn-ghost" id="btn-print-checklist" type="button">🖨️ Print Checklist</button>
-          <button class="btn btn-primary" id="btn-execute-eod-close" type="button" style="font-size:14px; padding:10px 24px; font-weight:700;">
+          <button class="z-btn z-btn-ghost" id="btn-print-checklist" type="button">🖨️ Print Checklist</button>
+          <button class="z-btn z-btn-primary" id="btn-execute-eod-close" type="button" style="font-size:14px; padding:10px 24px; font-weight:700;">
             Execute Shift Close
           </button>
         </div>
@@ -950,17 +950,17 @@ function renderEodTab() {
 // ─── Tab 6: Session History & Audit Trail ─────────────────────────────────────
 function renderHistoryTab() {
   return `
-    <div class="card" style="padding:16px 18px; background:var(--surface);">
+    <div class="z-card" style="padding:16px 18px; background:var(--surface);">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink);">Past Till Sessions &amp; Closure Audits</h3>
           <div style="font-size:12px; color:var(--muted); margin-top:2px;">Historical till closing records, verified opening floats and variance logs.</div>
         </div>
-        <button class="btn btn-outline btn-sm" id="btn-export-history" type="button">Export Audit Log</button>
+        <button class="z-btn z-btn-outline z-btn-sm" id="btn-export-history" type="button">Export Audit Log</button>
       </div>
 
       <div class="table-wrap">
-        <table class="glass-table" style="width:100%;">
+        <table class="z-data-table" style="width:100%;">
           <thead>
             <tr>
               <th>Session ID</th>
@@ -1045,7 +1045,7 @@ function renderTransactionRows() {
       ${canReverse() ? `
         <td style="text-align:center;">
           ${tx.status !== 'REVERSED' ? `
-            <button class="btn btn-ghost btn-xs btn-reverse-tx" data-id="${tx.cashTransactionId}" style="color:var(--danger); font-size:11px; padding:2px 6px;" title="Reverse this transaction">
+            <button class="z-btn z-btn-ghost z-btn-xs btn-reverse-tx" data-id="${tx.cashTransactionId}" style="color:var(--danger); font-size:11px; padding:2px 6px;" title="Reverse this transaction">
               Reverse
             </button>
           ` : `<span style="font-size:11px; color:var(--muted);">Reversed</span>`}
@@ -1433,21 +1433,21 @@ function openStartSessionModal() {
 
   modalRoot.innerHTML = `
     <div id="scb-modal-overlay" style="position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(0,0,0,0.65);">
-      <div class="card" style="width:100%; max-width:480px; padding:22px 24px; background:var(--surface); border-radius:var(--radius-lg);">
+      <div class="z-card" style="width:100%; max-width:480px; padding:22px 24px; background:var(--surface); border-radius:var(--radius-lg);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
           <h3 style="font-size:17px; font-weight:800; margin:0; color:var(--ink);">Start New Till Session</h3>
-          <button class="btn btn-ghost btn-sm" id="modal-close" style="font-size:16px; padding:4px 8px;">✕</button>
+          <button class="z-btn z-btn-ghost z-btn-sm" id="modal-close" style="font-size:16px; padding:4px 8px;">✕</button>
         </div>
 
         <form id="start-session-form" style="display:flex; flex-direction:column; gap:12px;">
           <div>
             <label style="font-size:12px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Café Location</label>
-            <input type="text" class="input input-sm" value="${_selectedCafe}" readonly style="width:100%; background:var(--surface-sunken);" />
+            <input type="text" class="z-input input-sm" value="${_selectedCafe}" readonly style="width:100%; background:var(--surface-sunken);" />
           </div>
 
           <div>
             <label style="font-size:12px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Shift</label>
-            <select id="modal-shift" class="select select-sm" style="width:100%;">
+            <select id="modal-shift" class="z-input z-select select-sm" style="width:100%;">
               <option value="MORNING">Morning Shift (07:00 - 15:30)</option>
               <option value="EVENING">Evening Shift (15:30 - 23:30)</option>
             </select>
@@ -1455,22 +1455,22 @@ function openStartSessionModal() {
 
           <div>
             <label style="font-size:12px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Assigned Register / Till</label>
-            <input type="text" id="modal-register" class="input input-sm" value="TILL-01" required style="width:100%;" />
+            <input type="text" id="modal-register" class="z-input input-sm" value="TILL-01" required style="width:100%;" />
           </div>
 
           <div>
             <label style="font-size:12px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Opening Float Cash (₹)</label>
-            <input type="number" id="modal-float" class="input input-sm" value="2000" min="0" step="100" required style="width:100%; font-weight:700; font-size:14px;" />
+            <input type="number" id="modal-float" class="z-input input-sm" value="2000" min="0" step="100" required style="width:100%; font-weight:700; font-size:14px;" />
           </div>
 
           <div>
             <label style="font-size:12px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Opening Notes</label>
-            <textarea id="modal-notes" class="textarea input-sm" placeholder="Float verified by supervisor..." style="width:100%; min-height:50px;"></textarea>
+            <textarea id="modal-notes" class="z-input z-textarea input-sm" placeholder="Float verified by supervisor..." style="width:100%; min-height:50px;"></textarea>
           </div>
 
           <div style="display:flex; gap:10px; margin-top:8px;">
-            <button type="button" class="btn btn-secondary" id="modal-cancel" style="flex:1;">Cancel</button>
-            <button type="submit" class="btn btn-primary" style="flex:1; font-weight:700;">Open Till</button>
+            <button type="button" class="z-btn z-btn-secondary" id="modal-cancel" style="flex:1;">Cancel</button>
+            <button type="submit" class="z-btn z-btn-primary" style="flex:1; font-weight:700;">Open Till</button>
           </div>
         </form>
       </div>
@@ -1519,31 +1519,31 @@ function openSafeDropModal() {
 
   modalRoot.innerHTML = `
     <div id="scb-modal-overlay" style="position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(0,0,0,0.65);">
-      <div class="card" style="width:100%; max-width:440px; padding:22px 24px; background:var(--surface); border-radius:var(--radius-lg);">
+      <div class="z-card" style="width:100%; max-width:440px; padding:22px 24px; background:var(--surface); border-radius:var(--radius-lg);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
           <h3 style="font-size:17px; font-weight:800; margin:0; color:var(--ink);">Safe Drop Transfer</h3>
-          <button class="btn btn-ghost btn-sm" id="modal-close" style="font-size:16px; padding:4px 8px;">✕</button>
+          <button class="z-btn z-btn-ghost z-btn-sm" id="modal-close" style="font-size:16px; padding:4px 8px;">✕</button>
         </div>
 
         <form id="safedrop-form" style="display:flex; flex-direction:column; gap:12px;">
           <div>
             <label style="font-size:12px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Drop Amount (₹)</label>
-            <input type="number" id="sd-amount" class="input input-sm" placeholder="e.g. 10000" min="100" step="100" required style="width:100%; font-size:16px; font-weight:800;" />
+            <input type="number" id="sd-amount" class="z-input input-sm" placeholder="e.g. 10000" min="100" step="100" required style="width:100%; font-size:16px; font-weight:800;" />
           </div>
 
           <div>
             <label style="font-size:12px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Safe Bag / Seal Voucher No.</label>
-            <input type="text" id="sd-seal" class="input input-sm" placeholder="e.g. BAG-SEAL-0001" required style="width:100%;" />
+            <input type="text" id="sd-seal" class="z-input input-sm" placeholder="e.g. BAG-SEAL-0001" required style="width:100%;" />
           </div>
 
           <div>
             <label style="font-size:12px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Witness / Manager ID</label>
-            <input type="text" id="sd-witness" class="input input-sm" placeholder="e.g. Staff ID" required style="width:100%;" />
+            <input type="text" id="sd-witness" class="z-input input-sm" placeholder="e.g. Staff ID" required style="width:100%;" />
           </div>
 
           <div style="display:flex; gap:10px; margin-top:8px;">
-            <button type="button" class="btn btn-secondary" id="modal-cancel" style="flex:1;">Cancel</button>
-            <button type="submit" class="btn btn-primary" style="flex:1; font-weight:700;">Execute Safe Drop</button>
+            <button type="button" class="z-btn z-btn-secondary" id="modal-cancel" style="flex:1;">Cancel</button>
+            <button type="submit" class="z-btn z-btn-primary" style="flex:1; font-weight:700;">Execute Safe Drop</button>
           </div>
         </form>
       </div>
@@ -1592,22 +1592,22 @@ function openBankDepositModal() {
 
   modalRoot.innerHTML = `
     <div id="scb-modal-overlay" style="position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(0,0,0,0.65);">
-      <div class="card" style="width:100%; max-width:480px; padding:22px 24px; background:var(--surface); border-radius:var(--radius-lg);">
+      <div class="z-card" style="width:100%; max-width:480px; padding:22px 24px; background:var(--surface); border-radius:var(--radius-lg);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
           <h3 style="font-size:17px; font-weight:800; margin:0; color:var(--ink);">Bank Deposit Acknowledgment</h3>
-          <button class="btn btn-ghost btn-sm" id="modal-close" style="font-size:16px; padding:4px 8px;">✕</button>
+          <button class="z-btn z-btn-ghost z-btn-sm" id="modal-close" style="font-size:16px; padding:4px 8px;">✕</button>
         </div>
 
         <form id="bank-deposit-form" style="display:flex; flex-direction:column; gap:12px;">
           <div>
             <label style="font-size:12px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Deposit Amount (₹) *</label>
-            <input type="number" id="bd-amount" class="input input-sm" placeholder="e.g. 25000" min="100" step="100" required style="width:100%; font-size:16px; font-weight:800;" />
+            <input type="number" id="bd-amount" class="z-input input-sm" placeholder="e.g. 25000" min="100" step="100" required style="width:100%; font-size:16px; font-weight:800;" />
           </div>
 
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
             <div>
               <label style="font-size:12px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Beneficiary Bank *</label>
-              <select id="bd-bank" class="select input-sm" style="width:100%; font-weight:600;" required>
+              <select id="bd-bank" class="z-input z-select input-sm" style="width:100%; font-weight:600;" required>
                 <option value="HDFC_BANK">HDFC Bank (Current A/c 5020...)</option>
                 <option value="SBI">State Bank of India (A/c 3819...)</option>
                 <option value="FEDERAL_BANK">Federal Bank (A/c 1421...)</option>
@@ -1616,29 +1616,29 @@ function openBankDepositModal() {
             </div>
             <div>
               <label style="font-size:12px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Challan / Acknowledgment No. *</label>
-              <input type="text" id="bd-challan" class="input input-sm" placeholder="e.g. CHL-2026-9901" required style="width:100%; font-weight:700;" />
+              <input type="text" id="bd-challan" class="z-input input-sm" placeholder="e.g. CHL-2026-9901" required style="width:100%; font-weight:700;" />
             </div>
           </div>
 
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
             <div>
               <label style="font-size:12px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Deposited By (Staff) *</label>
-              <input type="text" id="bd-staff" class="input input-sm" value="${state.user?.name || 'Store Manager'}" required style="width:100%;" />
+              <input type="text" id="bd-staff" class="z-input input-sm" value="${state.user?.name || 'Store Manager'}" required style="width:100%;" />
             </div>
             <div>
               <label style="font-size:12px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Bank Branch</label>
-              <input type="text" id="bd-branch" class="input input-sm" placeholder="e.g. Beach Road Branch" style="width:100%;" />
+              <input type="text" id="bd-branch" class="z-input input-sm" placeholder="e.g. Beach Road Branch" style="width:100%;" />
             </div>
           </div>
 
           <div>
             <label style="font-size:12px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Deposit Notes &amp; Verification Evidence</label>
-            <input type="text" id="bd-notes" class="input input-sm" placeholder="Stamped deposit counterfoil retained in store register..." style="width:100%;" />
+            <input type="text" id="bd-notes" class="z-input input-sm" placeholder="Stamped deposit counterfoil retained in store register..." style="width:100%;" />
           </div>
 
           <div style="display:flex; gap:10px; margin-top:8px;">
-            <button type="button" class="btn btn-secondary" id="modal-cancel" style="flex:1;">Cancel</button>
-            <button type="submit" class="btn btn-primary" style="flex:1; font-weight:700;">Acknowledge &amp; Post Deposit</button>
+            <button type="button" class="z-btn z-btn-secondary" id="modal-cancel" style="flex:1;">Cancel</button>
+            <button type="submit" class="z-btn z-btn-primary" style="flex:1; font-weight:700;">Acknowledge &amp; Post Deposit</button>
           </div>
         </form>
       </div>
@@ -1705,10 +1705,10 @@ function openReverseModal(txId) {
 
   modalRoot.innerHTML = `
     <div id="scb-modal-overlay" style="position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(0,0,0,0.65);">
-      <div class="card" style="width:100%; max-width:440px; padding:22px 24px; background:var(--surface); border-radius:var(--radius-lg);">
+      <div class="z-card" style="width:100%; max-width:440px; padding:22px 24px; background:var(--surface); border-radius:var(--radius-lg);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
           <h3 style="font-size:16px; font-weight:800; margin:0; color:var(--danger);">Reverse Cash Transaction</h3>
-          <button class="btn btn-ghost btn-sm" id="modal-close" style="font-size:16px; padding:4px 8px;">✕</button>
+          <button class="z-btn z-btn-ghost z-btn-sm" id="modal-close" style="font-size:16px; padding:4px 8px;">✕</button>
         </div>
 
         <p style="font-size:12.5px; color:var(--muted); margin:0 0 12px 0;">
@@ -1718,12 +1718,12 @@ function openReverseModal(txId) {
         <form id="reverse-form" style="display:flex; flex-direction:column; gap:12px;">
           <div>
             <label style="font-size:12px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px;">Reversal Reason (Mandatory)</label>
-            <textarea id="rev-reason" class="textarea input-sm" placeholder="State reason for reversal (e.g. erroneous entry, duplicate bill)" required style="width:100%; min-height:70px;"></textarea>
+            <textarea id="rev-reason" class="z-input z-textarea input-sm" placeholder="State reason for reversal (e.g. erroneous entry, duplicate bill)" required style="width:100%; min-height:70px;"></textarea>
           </div>
 
           <div style="display:flex; gap:10px; margin-top:6px;">
-            <button type="button" class="btn btn-secondary" id="modal-cancel" style="flex:1;">Cancel</button>
-            <button type="submit" class="btn btn-danger" style="flex:1; font-weight:700;">Confirm Reversal</button>
+            <button type="button" class="z-btn z-btn-secondary" id="modal-cancel" style="flex:1;">Cancel</button>
+            <button type="submit" class="z-btn z-btn-danger" style="flex:1; font-weight:700;">Confirm Reversal</button>
           </div>
         </form>
       </div>

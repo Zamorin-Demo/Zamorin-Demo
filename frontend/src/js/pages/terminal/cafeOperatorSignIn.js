@@ -2,7 +2,7 @@
 // ZAMORIN CAFE ERP — CAFE OPERATIONS OPERATOR SIGN-IN PAGE
 //
 // DESIGN RULE: Uses identical visual shell as login.js
-// (login-screen, login-card, login-brand, login-field, text-input, btn btn-primary)
+// (login-screen, login-card, login-brand, login-field, text-input, btn z-btn-primary)
 // This is the dedicated shared-device PIN entry page for authorised Cafe Operators.
 //
 // SECURITY INVARIANTS:
@@ -49,8 +49,8 @@ function getDeviceContext() {
 }
 
 function getOnlineStatus() {
-  if (!navigator.onLine) return { label: '🔴 Offline', cls: 'status error' };
-  return { label: '🟢 Online', cls: 'status success' };
+  if (!navigator.onLine) return { label: '🔴 Offline', cls: 'z-badge error' };
+  return { label: '🟢 Online', cls: 'z-badge success' };
 }
 
 function escapeHtml(v) {
@@ -193,7 +193,7 @@ export function renderCafeOperatorSignIn({ notice = '' } = {}) {
           <button
             id="ops-signin-btn"
             type="submit"
-            class="btn btn-primary login-submit"
+            class="z-btn z-btn-primary login-submit"
             ${signInBusy ? 'disabled' : ''}
             style="height:46px; font-size:15px; font-weight:700;"
           >

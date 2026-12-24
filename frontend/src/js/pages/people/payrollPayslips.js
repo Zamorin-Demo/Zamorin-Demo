@@ -84,7 +84,7 @@ function renderPayslipLoading() {
 
 function statusPill(status) {
   return `
-    <span class="pill pill-dark">
+    <span class="z-pill z-pill-dark">
       ${escapeHtml(status || "UNKNOWN")}
     </span>
   `;
@@ -125,7 +125,7 @@ function derivedIntegerDisplay(fields, values = {}) {
             ${escapeHtml(label)}
           </span>
           <input
-            class="glass-input"
+            class="z-input"
             type="number"
             min="0"
             step="1"
@@ -154,7 +154,7 @@ function moneyInputs(fields, section, values = {}) {
             ${escapeHtml(label)} (₹)
           </span>
           <input
-            class="glass-input"
+            class="z-input"
             type="number"
             min="0"
             step="0.01"
@@ -181,7 +181,7 @@ function renderPayslipRows(payslips) {
 
   return `
     <div style="overflow:auto;">
-      <table class="glass-table">
+      <table class="z-data-table">
         <thead>
           <tr>
             <th>Employee</th>
@@ -234,7 +234,7 @@ function renderPayslipRows(payslips) {
                       payslip.status === "DRAFT"
                         ? `
                           <button
-                            class="btn btn-ghost"
+                            class="z-btn z-btn-ghost"
                             type="button"
                             data-edit-payslip="${escapeHtml(
                               payslip.payslipId
@@ -290,7 +290,7 @@ function renderPayslipForm({
           editing
             ? `
               <button
-                class="btn btn-ghost"
+                class="z-btn z-btn-ghost"
                 type="button"
                 data-cancel-payslip-edit
               >
@@ -307,7 +307,7 @@ function renderPayslipForm({
             Employee
           </span>
           <select
-            class="glass-input"
+            class="z-input"
             name="employeeUserId"
             ${editing ? 'disabled data-payslip-locked' : "required"}
             style="width:100%;"
@@ -324,7 +324,7 @@ function renderPayslipForm({
             Job title
           </span>
           <input
-            class="glass-input"
+            class="z-input"
             type="text"
             name="jobTitle"
             maxlength="120"
@@ -339,7 +339,7 @@ function renderPayslipForm({
             Notes
           </span>
           <input
-            class="glass-input"
+            class="z-input"
             type="text"
             name="notes"
             maxlength="2000"
@@ -392,7 +392,7 @@ function renderPayslipForm({
       </div>
 
       <div style="margin-top:20px;">
-        <button class="btn btn-primary" type="submit">
+        <button class="z-btn z-btn-primary" type="submit">
           ${editing ? "Save draft" : "Add payslip"}
         </button>
       </div>
@@ -529,7 +529,7 @@ function renderPayslipManagerShell(payrollRun) {
 
   return `
     <div
-      class="glass-dark dialog-box"
+      class="z-card dialog-box"
       role="dialog"
       aria-modal="true"
       aria-label="Payroll-run payslips"
@@ -553,14 +553,14 @@ function renderPayslipManagerShell(payrollRun) {
         </div>
         <div class="flex gap-sm">
           <button
-            class="btn btn-ghost"
+            class="z-btn z-btn-ghost"
             type="button"
             data-refresh-payslips
           >
             Refresh
           </button>
           <button
-            class="btn btn-ghost"
+            class="z-btn z-btn-ghost"
             type="button"
             data-close-payslips
           >
@@ -574,7 +574,7 @@ function renderPayslipManagerShell(payrollRun) {
           ? ""
           : `
             <div
-              class="glass"
+              class="z-card"
               style="padding:12px 14px; margin-bottom:16px;"
             >
               <div style="color:var(--muted);" style="font-size:12px;">
@@ -586,7 +586,7 @@ function renderPayslipManagerShell(payrollRun) {
       }
 
       <div
-        class="glass"
+        class="z-card"
         style="padding:18px; margin-bottom:18px;"
       >
         <div
@@ -600,7 +600,7 @@ function renderPayslipManagerShell(payrollRun) {
       </div>
 
       <div
-        class="glass"
+        class="z-card"
         data-payslip-editor
         style="padding:18px;"
       >
@@ -804,7 +804,7 @@ async function loadPayslipManager({
           ${escapeHtml(apiErrorMessage(error))}
         </div>
         <button
-          class="btn btn-primary"
+          class="z-btn z-btn-primary"
           type="button"
           data-retry-payslips
           style="margin-top:14px;"

@@ -32,8 +32,8 @@ export function notConnectedCard(route) {
   const list = NOT_CONNECTED[route];
   if (!list?.length) return "";
   return `<section class="acc nc-card" data-nc="${esc(route)}" aria-label="Capabilities not connected yet"><details>
-    <summary>Not connected yet <span class="badge badge-proposed">${list.length} capabilities</span></summary>
-    <div class="acc-body"><ul class="list">${list.map((x) => `<li><div class="grow"><b>${esc(x.name)}</b><span>${esc(x.note)}</span></div><span class="badge">Not connected</span></li>`).join("")}</ul></div>
+    <summary>Not connected yet <span class="z-badge badge-proposed">${list.length} capabilities</span></summary>
+    <div class="acc-body"><ul class="list">${list.map((x) => `<li><div class="grow"><b>${esc(x.name)}</b><span>${esc(x.note)}</span></div><span class="z-badge">Not connected</span></li>`).join("")}</ul></div>
   </details></section>`;
 }
 let _o = null;

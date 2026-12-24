@@ -134,15 +134,15 @@ export function renderExpenses(subroute) {
         <div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <h1 style="font-size:26px; font-weight:700; margin:0; color:var(--ink);">Expense Management &amp; Approvals</h1>
-            <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-009 EXP</span>
+            <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-009 EXP</span>
           </div>
           <p style="font-size:14px; color:var(--muted); margin:4px 0 0;">Manage operating expenses, receipt evidence, pre-spend authorisations, corporate card matching, and Finance handoffs.</p>
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <button class="btn btn-primary" id="record-expense-btn" type="button" style="font-weight:700; display:flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-primary" id="record-expense-btn" type="button" style="font-weight:700; display:flex; align-items:center; gap:6px;">
             <span>➕</span> <span>Record New Expense</span>
           </button>
-          <button class="btn btn-secondary" id="refresh-expenses-btn" type="button" style="font-weight:600; display:flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-secondary" id="refresh-expenses-btn" type="button" style="font-weight:600; display:flex; align-items:center; gap:6px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             <span>Refresh</span>
           </button>
@@ -278,7 +278,7 @@ function renderOverviewSubpanel() {
 
       <!-- Primary KPI Cards -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;">
-        <article class="card" style="padding:18px 20px;border-radius:var(--radius-lg, 12px);background:var(--surface);border:1px solid var(--line);border-left:4px solid #0284c7;box-shadow:var(--shadow-xs);transition:transform 0.15s ease;">
+        <article class="z-card" style="padding:18px 20px;border-radius:var(--radius-lg, 12px);background:var(--surface);border:1px solid var(--line);border-left:4px solid #0284c7;box-shadow:var(--shadow-xs);transition:transform 0.15s ease;">
           <div style="font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;display:flex;justify-content:space-between;align-items:center;">
             <span>Expenses This Month</span>
             <span>💳</span>
@@ -289,7 +289,7 @@ function renderOverviewSubpanel() {
           </div>
         </article>
 
-        <article class="card" style="padding:18px 20px;border-radius:var(--radius-lg, 12px);background:var(--surface);border:1px solid var(--line);border-left:4px solid #10b981;box-shadow:var(--shadow-xs);transition:transform 0.15s ease;">
+        <article class="z-card" style="padding:18px 20px;border-radius:var(--radius-lg, 12px);background:var(--surface);border:1px solid var(--line);border-left:4px solid #10b981;box-shadow:var(--shadow-xs);transition:transform 0.15s ease;">
           <div style="font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;display:flex;justify-content:space-between;align-items:center;">
             <span>Approved &amp; Paid</span>
             <span>✅</span>
@@ -300,7 +300,7 @@ function renderOverviewSubpanel() {
           </div>
         </article>
 
-        <article class="card" style="padding:18px 20px;border-radius:var(--radius-lg, 12px);background:var(--surface);border:1px solid var(--line);border-left:4px solid #f59e0b;box-shadow:var(--shadow-xs);transition:transform 0.15s ease;">
+        <article class="z-card" style="padding:18px 20px;border-radius:var(--radius-lg, 12px);background:var(--surface);border:1px solid var(--line);border-left:4px solid #f59e0b;box-shadow:var(--shadow-xs);transition:transform 0.15s ease;">
           <div style="font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;display:flex;justify-content:space-between;align-items:center;">
             <span>Pending Approval</span>
             <span>⏳</span>
@@ -311,7 +311,7 @@ function renderOverviewSubpanel() {
           </div>
         </article>
 
-        <article class="card" style="padding:18px 20px;border-radius:var(--radius-lg, 12px);background:var(--surface);border:1px solid var(--line);border-left:4px solid #8b5cf6;box-shadow:var(--shadow-xs);transition:transform 0.15s ease;">
+        <article class="z-card" style="padding:18px 20px;border-radius:var(--radius-lg, 12px);background:var(--surface);border:1px solid var(--line);border-left:4px solid #8b5cf6;box-shadow:var(--shadow-xs);transition:transform 0.15s ease;">
           <div style="font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;display:flex;justify-content:space-between;align-items:center;">
             <span>AP Handoff Readiness</span>
             <span>📑</span>
@@ -324,7 +324,7 @@ function renderOverviewSubpanel() {
       </div>
 
       <!-- Actionable Secondary Control Strip & Audit Exceptions -->
-      <div class="card" style="padding:18px 20px;border-radius:var(--radius-lg, 12px);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-xs);">
+      <div class="z-card" style="padding:18px 20px;border-radius:var(--radius-lg, 12px);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-xs);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
             <div style="width:30px;height:30px;border-radius:8px;background:rgba(217,119,6,0.14);color:var(--color-accent-gold-bright, #f59e0b);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;">
@@ -336,7 +336,7 @@ function renderOverviewSubpanel() {
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="badge-tag badge-neutral" style="font-size:11px;display:inline-flex;align-items:center;gap:6px;padding:3px 9px;">
+            <span class="z-badge z-badge-neutral" style="font-size:11px;display:inline-flex;align-items:center;gap:6px;padding:3px 9px;">
               <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;"></span>
               Audit Automation Live
             </span>
@@ -347,7 +347,7 @@ function renderOverviewSubpanel() {
           <button class="fin-action-pill has-action is-warning" data-exp-action-tab="evidence" type="button" style="width:100%;text-align:left;">
             <div style="display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:4px;">
               <span style="font-size:14px;">🧾</span>
-              <span class="badge-tag badge-success" style="font-size:10.5px;font-weight:700;">100% PROOF</span>
+              <span class="z-badge z-badge-success" style="font-size:10.5px;font-weight:700;">100% PROOF</span>
             </div>
             <div style="font-size:12.5px;font-weight:700;color:var(--ink);">Receipts Vault</div>
             <div style="font-size:11px;color:var(--muted);margin-top:2px;">Digital cryptographic proofs</div>
@@ -356,7 +356,7 @@ function renderOverviewSubpanel() {
           <button class="fin-action-pill has-action is-accent" data-exp-action-tab="cards" type="button" style="width:100%;text-align:left;">
             <div style="display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:4px;">
               <span style="font-size:14px;">💳</span>
-              <span class="badge-tag ${unmatchedCardsCount > 0 ? 'badge-warning' : 'badge-success'}" style="font-size:10.5px;font-weight:700;">${unmatchedCardsCount} UNMATCHED</span>
+              <span class="z-badge ${unmatchedCardsCount > 0 ? 'z-badge-warning' : 'z-badge-success'}" style="font-size:10.5px;font-weight:700;">${unmatchedCardsCount} UNMATCHED</span>
             </div>
             <div style="font-size:12.5px;font-weight:700;color:var(--ink);">Corporate Cards</div>
             <div style="font-size:11px;color:var(--muted);margin-top:2px;">Transaction feeds &amp; floats</div>
@@ -365,7 +365,7 @@ function renderOverviewSubpanel() {
           <button class="fin-action-pill has-action is-danger" data-exp-action-tab="approvals" type="button" style="width:100%;text-align:left;">
             <div style="display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:4px;">
               <span style="font-size:14px;">⚖️</span>
-              <span class="badge-tag badge-warning" style="font-size:10.5px;font-weight:700;">${pendingCount} PENDING</span>
+              <span class="z-badge z-badge-warning" style="font-size:10.5px;font-weight:700;">${pendingCount} PENDING</span>
             </div>
             <div style="font-size:12.5px;font-weight:700;color:var(--ink);">Approvals Queue</div>
             <div style="font-size:11px;color:var(--muted);margin-top:2px;">Managerial reviews</div>
@@ -374,7 +374,7 @@ function renderOverviewSubpanel() {
           <button class="fin-action-pill is-clear" data-exp-action-tab="integrity" type="button" style="width:100%;text-align:left;">
             <div style="display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:4px;">
               <span style="font-size:14px;">🛡️</span>
-              <span class="badge-tag badge-success" style="font-size:10.5px;font-weight:700;">PASS (16/16)</span>
+              <span class="z-badge z-badge-success" style="font-size:10.5px;font-weight:700;">PASS (16/16)</span>
             </div>
             <div style="font-size:12.5px;font-weight:700;color:var(--ink);">Integrity Audit</div>
             <div style="font-size:11px;color:var(--muted);margin-top:2px;">Automated rules verified</div>
@@ -411,20 +411,20 @@ function renderLedgerSubpanel() {
   });
 
   return `
-    <div class="card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md, 10px);">
+    <div class="z-card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md, 10px);">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
         <div style="display:flex;gap:10px;align-items:center;flex:1;max-width:440px;">
-          <input type="text" id="expense-search-input" class="form-control" placeholder="Search by Voucher #, Payee, Category, Invoice..." value="${expenseSearchQuery}" style="padding:8px 12px;font-size:13px;border-radius:6px;border:1px solid var(--border);width:100%;">
+          <input type="text" id="expense-search-input" class="z-input" placeholder="Search by Voucher #, Payee, Category, Invoice..." value="${expenseSearchQuery}" style="padding:8px 12px;font-size:13px;border-radius:6px;border:1px solid var(--border);width:100%;">
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <select id="expense-status-filter" class="form-control" style="padding:8px 12px;font-size:13px;border-radius:6px;border:1px solid var(--border);">
+          <select id="expense-status-filter" class="z-input" style="padding:8px 12px;font-size:13px;border-radius:6px;border:1px solid var(--border);">
             <option value="ALL" ${activeFilter === "ALL" ? "selected" : ""}>All Statuses</option>
             <option value="SUBMITTED" ${activeFilter === "SUBMITTED" ? "selected" : ""}>Submitted (Pending Approval)</option>
             <option value="APPROVED" ${activeFilter === "APPROVED" ? "selected" : ""}>Approved</option>
             <option value="PAID" ${activeFilter === "PAID" ? "selected" : ""}>Paid / Settled</option>
             <option value="REJECTED" ${activeFilter === "REJECTED" ? "selected" : ""}>Rejected</option>
           </select>
-          <button class="btn btn-sm btn-primary" id="btn-record-exp-sub" type="button" style="font-weight:700;">
+          <button class="z-btn z-btn-sm z-btn-primary" id="btn-record-exp-sub" type="button" style="font-weight:700;">
             + Record Expense
           </button>
         </div>
@@ -432,7 +432,7 @@ function renderLedgerSubpanel() {
 
       <!-- Ledger Table -->
       <div class="table-wrap" style="overflow-x:auto;">
-        <table class="data-table" style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
+        <table class="z-data-table" style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
           <thead>
             <tr style="border-bottom:2px solid var(--border);color:var(--muted);font-size:12px;text-transform:uppercase;background:var(--surface-sunken);">
               <th style="padding:10px 10px;">Voucher #</th>
@@ -459,18 +459,18 @@ function renderLedgerSubpanel() {
                     .map((v) => {
                       const statusBadge =
                         v.status === "APPROVED"
-                          ? "badge-success"
+                          ? "z-badge-success"
                           : v.status === "PAID"
-                          ? "badge-accent"
+                          ? "z-badge-accent"
                           : v.status === "SUBMITTED"
-                          ? "badge-warning"
-                          : "badge-danger";
+                          ? "z-badge-warning"
+                          : "z-badge-danger";
                       const sourceBadge =
                         v.paymentSourceCode === "COMPANY_BANK_UPI"
-                          ? "badge-accent"
+                          ? "z-badge-accent"
                           : v.paymentSourceCode === "CORPORATE_CARD"
-                          ? "badge-info"
-                          : "badge-subtle";
+                          ? "z-badge-info"
+                          : "z-badge-subtle";
 
                       return `
                       <tr style="border-bottom:1px solid var(--border-subtle);">
@@ -482,16 +482,16 @@ function renderLedgerSubpanel() {
                         <td style="padding:12px 10px;font-size:12.5px;">${v.cafeName}</td>
                         <td style="padding:12px 10px;font-size:12px;color:var(--muted);">${v.date}</td>
                         <td style="padding:12px 10px;">
-                          <span class="badge ${sourceBadge}" style="font-size:10.5px;">${v.paymentSource}</span>
+                          <span class="z-badge ${sourceBadge}" style="font-size:10.5px;">${v.paymentSource}</span>
                         </td>
                         <td style="padding:12px 10px;text-align:right;font-weight:700;color:var(--ink);font-family:var(--font-mono);font-size:14px;">
                           ₹${v.amount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                         </td>
                         <td style="padding:12px 10px;text-align:center;">
-                          <span class="badge ${statusBadge}" style="font-size:10.5px;font-weight:700;">${v.status}</span>
+                          <span class="z-badge ${statusBadge}" style="font-size:10.5px;font-weight:700;">${v.status}</span>
                         </td>
                         <td style="padding:12px 10px;text-align:center;">
-                          <button class="btn btn-xs btn-secondary view-expense-btn" data-id="${v.id}" type="button" style="font-weight:600;padding:4px 10px;">
+                          <button class="z-btn z-btn-xs z-btn-secondary view-expense-btn" data-id="${v.id}" type="button" style="font-weight:600;padding:4px 10px;">
                             👁️ View 360
                           </button>
                         </td>
@@ -514,13 +514,13 @@ function renderApprovalsSubpanel() {
 
   return `
     <div style="display:flex;flex-direction:column;gap:18px;">
-      <div class="card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md, 10px);">
+      <div class="z-card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md, 10px);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:10px;">
           <div>
             <h3 style="font-size:16px;font-weight:700;margin:0;color:var(--ink);">Expense Approvals Workbench (Side-by-Side Review)</h3>
             <p style="font-size:12.5px;color:var(--muted);margin:2px 0 0;">Review voucher metadata, verify attached invoice files, check policy compliance, and enforce segregation of duties.</p>
           </div>
-          <span class="badge badge-warning" style="font-size:12px;font-weight:700;padding:4px 10px;">
+          <span class="z-badge z-badge-warning" style="font-size:12px;font-weight:700;padding:4px 10px;">
             ${pendingVouchers.length} Vouchers Pending Approval
           </span>
         </div>
@@ -542,7 +542,7 @@ function renderApprovalsSubpanel() {
                     .map((v) => {
                       const isSel = v.id === selectedVoucher.id;
                       return `
-                      <button class="card select-approval-item-btn" data-id="${v.id}" type="button" style="text-align:left;padding:12px;border:1px solid ${isSel ? "var(--color-accent-gold-bright, #d97706)" : "var(--border)"};background:${isSel ? "var(--surface)" : "transparent"};border-radius:6px;cursor:pointer;transition:all 0.15s ease;">
+                      <button class="z-card select-approval-item-btn" data-id="${v.id}" type="button" style="text-align:left;padding:12px;border:1px solid ${isSel ? "var(--color-accent-gold-bright, #d97706)" : "var(--border)"};background:${isSel ? "var(--surface)" : "transparent"};border-radius:6px;cursor:pointer;transition:all 0.15s ease;">
                         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                           <strong style="font-family:var(--font-mono);font-size:12.5px;color:${isSel ? "var(--color-accent-gold-bright, #d97706)" : "var(--ink)"};">${v.id}</strong>
                           <span style="font-weight:800;color:var(--ink);font-family:var(--font-mono);font-size:13px;">₹${v.amount.toLocaleString("en-IN")}</span>
@@ -566,7 +566,7 @@ function renderApprovalsSubpanel() {
                     <h4 style="margin:0 0 2px;font-size:15px;font-weight:700;color:var(--ink);font-family:var(--font-mono);">${selectedVoucher.id}</h4>
                     <span style="font-size:12px;color:var(--muted);">${selectedVoucher.categoryLabel}</span>
                   </div>
-                  <span class="badge ${selectedVoucher.status === 'APPROVED' ? 'badge-success' : selectedVoucher.status === 'SUBMITTED' ? 'badge-warning' : 'badge-danger'}">
+                  <span class="z-badge ${selectedVoucher.status === 'APPROVED' ? 'z-badge-success' : selectedVoucher.status === 'SUBMITTED' ? 'z-badge-warning' : 'z-badge-danger'}">
                     ${selectedVoucher.status}
                   </span>
                 </div>
@@ -586,7 +586,7 @@ function renderApprovalsSubpanel() {
                   </div>
                   <div style="display:flex;justify-content:space-between;">
                     <span style="color:var(--muted);">Payment Method:</span>
-                    <span class="badge badge-subtle">${selectedVoucher.paymentSource}</span>
+                    <span class="z-badge z-badge-subtle">${selectedVoucher.paymentSource}</span>
                   </div>
                   <div style="display:flex;justify-content:space-between;">
                     <span style="color:var(--muted);">Expense Amount:</span>
@@ -603,13 +603,13 @@ function renderApprovalsSubpanel() {
               </div>
 
               <div style="display:flex;gap:8px;margin-top:20px;padding-top:14px;border-top:1px solid var(--border-subtle);">
-                <button class="btn btn-primary" id="btn-approve-voucher" data-id="${selectedVoucher.id}" type="button" style="flex:1;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;">
+                <button class="z-btn z-btn-primary" id="btn-approve-voucher" data-id="${selectedVoucher.id}" type="button" style="flex:1;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;">
                   <span>✅</span> <span>Approve</span>
                 </button>
-                <button class="btn btn-secondary" id="btn-return-voucher" data-id="${selectedVoucher.id}" type="button" style="flex:1;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;">
+                <button class="z-btn z-btn-secondary" id="btn-return-voucher" data-id="${selectedVoucher.id}" type="button" style="flex:1;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;">
                   <span>↩️</span> <span>Return</span>
                 </button>
-                <button class="btn btn-danger" id="btn-reject-voucher" data-id="${selectedVoucher.id}" type="button" style="flex:1;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;">
+                <button class="z-btn z-btn-danger" id="btn-reject-voucher" data-id="${selectedVoucher.id}" type="button" style="flex:1;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;">
                   <span>❌</span> <span>Reject</span>
                 </button>
               </div>
@@ -623,7 +623,7 @@ function renderApprovalsSubpanel() {
               <div style="background:var(--surface);padding:8px 12px;border-radius:6px;font-size:11px;color:var(--muted);margin-bottom:16px;border:1px solid var(--border);max-width:260px;">
                 SHA-256 Cryptographic Checksum Verified · Tamper Evident
               </div>
-              <button class="btn btn-secondary btn-sm open-full-evidence-btn" data-file="${selectedVoucher.fileProof || "Receipt.pdf"}" type="button" style="font-weight:600;display:flex;align-items:center;gap:6px;">
+              <button class="z-btn z-btn-secondary z-btn-sm open-full-evidence-btn" data-file="${selectedVoucher.fileProof || "Receipt.pdf"}" type="button" style="font-weight:600;display:flex;align-items:center;gap:6px;">
                 <span>👁️</span> <span>Open Full Evidence</span>
               </button>
             </div>
@@ -637,19 +637,19 @@ function renderApprovalsSubpanel() {
 // 3. PRE-SPEND AUTHORISATIONS SUBPANEL
 function renderRequestsSubpanel() {
   return `
-    <div class="card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md, 10px);">
+    <div class="z-card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md, 10px);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
         <div>
           <h3 style="font-size:16px;font-weight:700;margin:0;color:var(--ink);">Pre-Spend Authorisations &amp; Requisitions (PR)</h3>
           <p style="font-size:12.5px;color:var(--muted);margin:2px 0 0;">Pre-authorise operational commitments, training, and equipment upgrades before committing company funds.</p>
         </div>
-        <button class="btn btn-primary btn-sm" id="create-request-btn" type="button" style="font-weight:700;display:flex;align-items:center;gap:6px;">
+        <button class="z-btn z-btn-primary z-btn-sm" id="create-request-btn" type="button" style="font-weight:700;display:flex;align-items:center;gap:6px;">
           <span>➕</span> <span>New Spend Request</span>
         </button>
       </div>
 
       <div class="table-wrap" style="overflow-x:auto;">
-        <table class="data-table" style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
+        <table class="z-data-table" style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
           <thead>
             <tr style="border-bottom:2px solid var(--border);color:var(--muted);font-size:11.5px;text-transform:uppercase;background:var(--surface-sunken);">
               <th style="padding:10px 10px;">Request ID</th>
@@ -675,10 +675,10 @@ function renderRequestsSubpanel() {
                 <td style="padding:12px 10px;text-align:right;font-weight:700;color:var(--ink);font-family:var(--font-mono);">₹${r.estimatedAmount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</td>
                 <td style="padding:12px 10px;text-align:right;color:var(--muted);font-family:var(--font-mono);">₹${r.actualSpent.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</td>
                 <td style="padding:12px 10px;text-align:center;">
-                  <span class="badge ${r.status === 'APPROVED' ? 'badge-success' : r.status === 'COMPLETED' ? 'badge-accent' : 'badge-warning'}" style="font-size:10.5px;font-weight:700;">${r.status}</span>
+                  <span class="z-badge ${r.status === 'APPROVED' ? 'z-badge-success' : r.status === 'COMPLETED' ? 'z-badge-accent' : 'z-badge-warning'}" style="font-size:10.5px;font-weight:700;">${r.status}</span>
                 </td>
                 <td style="padding:12px 10px;text-align:center;">
-                  <button class="btn btn-xs btn-secondary view-spend-req-btn" data-id="${r.id}" type="button" style="font-weight:600;">View</button>
+                  <button class="z-btn z-btn-xs z-btn-secondary view-spend-req-btn" data-id="${r.id}" type="button" style="font-weight:600;">View</button>
                 </td>
               </tr>
             `).join("")}
@@ -692,13 +692,13 @@ function renderRequestsSubpanel() {
 // 4. RECEIPTS & EVIDENCE VAULT SUBPANEL
 function renderEvidenceSubpanel() {
   return `
-    <div class="card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md, 10px);">
+    <div class="z-card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md, 10px);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
         <div>
           <h3 style="font-size:16px;font-weight:700;margin:0;color:var(--ink);">Receipts &amp; Evidence Vault</h3>
           <p style="font-size:12.5px;color:var(--muted);margin:2px 0 0;">Cryptographically hashed receipt files, tax invoices, and formal expense proofs.</p>
         </div>
-        <button class="btn btn-primary btn-sm" id="upload-expense-receipt-btn" type="button" style="font-weight:700;display:flex;align-items:center;gap:6px;">
+        <button class="z-btn z-btn-primary z-btn-sm" id="upload-expense-receipt-btn" type="button" style="font-weight:700;display:flex;align-items:center;gap:6px;">
           <span>📤</span> <span>Upload Receipt / Invoice Evidence</span>
         </button>
       </div>
@@ -707,11 +707,11 @@ function renderEvidenceSubpanel() {
         <div style="font-size:12.5px;color:var(--ink);">
           <strong>🛡️ Missing Receipt Declaration Protocol:</strong> Expenses submitted without proof require formal justification and Primary Master waiver before settlement.
         </div>
-        <span class="badge badge-success" style="font-weight:700;font-size:11px;">100% Verified Evidence</span>
+        <span class="z-badge z-badge-success" style="font-weight:700;font-size:11px;">100% Verified Evidence</span>
       </div>
 
       <div class="table-wrap" style="overflow-x:auto;">
-        <table class="data-table" style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">
+        <table class="z-data-table" style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">
           <thead>
             <tr style="border-bottom:2px solid var(--border);color:var(--muted);font-size:11.5px;text-transform:uppercase;background:var(--surface-sunken);">
               <th style="padding:10px 10px;">Voucher Ref</th>
@@ -736,10 +736,10 @@ function renderEvidenceSubpanel() {
                   </span>
                 </td>
                 <td style="padding:10px 10px;text-align:center;">
-                  <span class="badge badge-success" style="padding:3px 8px;border-radius:4px;font-weight:600;font-size:10.5px;">VERIFIED (SHA-256)</span>
+                  <span class="z-badge z-badge-success" style="padding:3px 8px;border-radius:4px;font-weight:600;font-size:10.5px;">VERIFIED (SHA-256)</span>
                 </td>
                 <td style="padding:10px 10px;text-align:center;">
-                  <button class="btn btn-xs btn-secondary view-expense-receipt-btn" data-file="${v.fileProof || "Receipt.pdf"}" type="button" style="font-weight:600;">👁️ View</button>
+                  <button class="z-btn z-btn-xs z-btn-secondary view-expense-receipt-btn" data-file="${v.fileProof || "Receipt.pdf"}" type="button" style="font-weight:600;">👁️ View</button>
                 </td>
               </tr>
             `).join("")}
@@ -757,10 +757,10 @@ function renderCardsSubpanel() {
       <!-- Top Cards Summary Strip -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;">
         ${CORPORATE_CARDS.map((c) => `
-          <div class="card" style="padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+          <div class="z-card" style="padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;">${c.bank}</div>
-              <span class="badge badge-success" style="font-size:10px;">${c.status}</span>
+              <span class="z-badge z-badge-success" style="font-size:10px;">${c.status}</span>
             </div>
             <div style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:2px;">${c.name}</div>
             <div style="font-size:13px;font-family:var(--font-mono);color:var(--muted);margin-bottom:12px;">•••• •••• •••• ${c.last4}</div>
@@ -781,16 +781,16 @@ function renderCardsSubpanel() {
       </div>
 
       <!-- Corporate Card Feeds Table -->
-      <div class="card" style="padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+      <div class="z-card" style="padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
           <div>
             <h3 style="font-size:15px;font-weight:700;margin:0;color:var(--ink);">💳 Corporate Card Automated Feeds</h3>
             <p style="font-size:12px;color:var(--muted);margin:2px 0 0;">Bank statement transaction stream matched against expense vouchers.</p>
           </div>
-          <button class="btn btn-xs btn-secondary" id="btn-sync-card-feed" type="button">🔄 Sync Bank Feed</button>
+          <button class="z-btn z-btn-xs z-btn-secondary" id="btn-sync-card-feed" type="button">🔄 Sync Bank Feed</button>
         </div>
         <div class="table-wrap" style="overflow-x:auto;">
-          <table class="data-table" style="width:100%;font-size:12.5px;">
+          <table class="z-data-table" style="width:100%;font-size:12.5px;">
             <thead>
               <tr style="background:var(--surface-sunken);">
                 <th style="padding:8px 10px;">Card</th>
@@ -809,10 +809,10 @@ function renderCardsSubpanel() {
                   <td style="padding:10px;font-weight:600;color:var(--ink);">${t.merchant}</td>
                   <td style="padding:10px;text-align:right;font-weight:700;font-family:var(--font-mono);">₹${t.amount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</td>
                   <td style="padding:10px;text-align:center;">
-                    <span class="badge ${t.status === 'MATCHED' ? 'badge-success' : 'badge-warning'}">${t.status} ${t.matchedVoucher ? '(' + t.matchedVoucher + ')' : ''}</span>
+                    <span class="z-badge ${t.status === 'MATCHED' ? 'z-badge-success' : 'z-badge-warning'}">${t.status} ${t.matchedVoucher ? '(' + t.matchedVoucher + ')' : ''}</span>
                   </td>
                   <td style="padding:10px;text-align:center;">
-                    ${t.status === 'MATCHED' ? '<span style="color:var(--muted);font-size:11px;">✓ Reconciled</span>' : `<button class="btn btn-xs btn-primary btn-match-card-txn" data-id="${t.id}" type="button">Link Voucher</button>`}
+                    ${t.status === 'MATCHED' ? '<span style="color:var(--muted);font-size:11px;">✓ Reconciled</span>' : `<button class="z-btn z-btn-xs z-btn-primary btn-match-card-txn" data-id="${t.id}" type="button">Link Voucher</button>`}
                   </td>
                 </tr>
               `).join("")}
@@ -822,16 +822,16 @@ function renderCardsSubpanel() {
       </div>
 
       <!-- Operational Cash Advances / Float Table -->
-      <div class="card" style="padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+      <div class="z-card" style="padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
           <div>
             <h3 style="font-size:15px;font-weight:700;margin:0;color:var(--ink);">💰 Operational Cash Advances &amp; Float Register</h3>
             <p style="font-size:12px;color:var(--muted);margin:2px 0 0;">Track temporary staff imprest floats, market purchases, and returned cash balances.</p>
           </div>
-          <button class="btn btn-sm btn-primary" id="btn-disburse-advance" type="button" style="font-weight:700;">+ Disburse Float</button>
+          <button class="z-btn z-btn-sm z-btn-primary" id="btn-disburse-advance" type="button" style="font-weight:700;">+ Disburse Float</button>
         </div>
         <div class="table-wrap" style="overflow-x:auto;">
-          <table class="data-table" style="width:100%;font-size:12.5px;">
+          <table class="z-data-table" style="width:100%;font-size:12.5px;">
             <thead>
               <tr style="background:var(--surface-sunken);">
                 <th style="padding:8px 10px;">Float Ref</th>
@@ -857,10 +857,10 @@ function renderCardsSubpanel() {
                   <td style="padding:10px;text-align:right;font-family:var(--font-mono);">₹${a.spentAmount.toLocaleString("en-IN")}</td>
                   <td style="padding:10px;text-align:right;font-family:var(--font-mono);color:var(--color-success, #10b981);">₹${a.returnedAmount.toLocaleString("en-IN")}</td>
                   <td style="padding:10px;text-align:center;">
-                    <span class="badge ${a.status === 'SETTLED' ? 'badge-success' : 'badge-warning'}">${a.status}</span>
+                    <span class="z-badge ${a.status === 'SETTLED' ? 'z-badge-success' : 'z-badge-warning'}">${a.status}</span>
                   </td>
                   <td style="padding:10px;text-align:center;">
-                    ${a.status === 'ACTIVE' ? `<button class="btn btn-xs btn-secondary btn-settle-advance" data-id="${a.id}" type="button">Settle Float</button>` : `<span style="color:var(--muted);font-size:11px;">✓ Closed</span>`}
+                    ${a.status === 'ACTIVE' ? `<button class="z-btn z-btn-xs z-btn-secondary btn-settle-advance" data-id="${a.id}" type="button">Settle Float</button>` : `<span style="color:var(--muted);font-size:11px;">✓ Closed</span>`}
                   </td>
                 </tr>
               `).join("")}
@@ -877,7 +877,7 @@ function renderPoliciesSubpanel() {
   return `
     <div style="display:flex;flex-direction:column;gap:20px;">
       <!-- Policy Matrix -->
-      <div class="card" style="padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+      <div class="z-card" style="padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
         <h3 style="font-size:16px;font-weight:700;margin:0 0 6px;color:var(--ink);">Corporate Expense Authorization Policy Matrix</h3>
         <p style="font-size:12.5px;color:var(--muted);margin:0 0 16px;">Deterministic spending caps and approval hierarchy enforced across all branches.</p>
         
@@ -906,14 +906,14 @@ function renderPoliciesSubpanel() {
       </div>
 
       <!-- Interactive Policy Rule Simulator -->
-      <div class="card" style="padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+      <div class="z-card" style="padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
         <h3 style="font-size:15px;font-weight:700;margin:0 0 6px;color:var(--ink);">🧪 Interactive Policy Rule Simulator</h3>
         <p style="font-size:12.5px;color:var(--muted);margin:0 0 16px;">Test expenditure scenarios against live organizational governance rules before submission.</p>
 
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:flex-end;">
           <div>
             <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Requester Role</label>
-            <select id="sim-role" class="form-control" style="width:100%;padding:8px;font-size:12.5px;border-radius:6px;border:1px solid var(--border);">
+            <select id="sim-role" class="z-input" style="width:100%;padding:8px;font-size:12.5px;border-radius:6px;border:1px solid var(--border);">
               <option value="STAFF">Barista / Staff</option>
               <option value="MANAGER" selected>Store Manager</option>
               <option value="OPS_HEAD">Head of Operations</option>
@@ -921,7 +921,7 @@ function renderPoliciesSubpanel() {
           </div>
           <div>
             <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Expense Category</label>
-            <select id="sim-cat" class="form-control" style="width:100%;padding:8px;font-size:12.5px;border-radius:6px;border:1px solid var(--border);">
+            <select id="sim-cat" class="z-input" style="width:100%;padding:8px;font-size:12.5px;border-radius:6px;border:1px solid var(--border);">
               <option value="DAIRY">Dairy &amp; Fresh Milk</option>
               <option value="MAINTENANCE" selected>Equipment Maintenance</option>
               <option value="MARKETING">Marketing Collateral</option>
@@ -929,10 +929,10 @@ function renderPoliciesSubpanel() {
           </div>
           <div>
             <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Amount (₹)</label>
-            <input type="number" id="sim-amount" class="form-control" value="6500" style="width:100%;padding:8px;font-size:12.5px;border-radius:6px;border:1px solid var(--border);">
+            <input type="number" id="sim-amount" class="z-input" value="6500" style="width:100%;padding:8px;font-size:12.5px;border-radius:6px;border:1px solid var(--border);">
           </div>
           <div>
-            <button class="btn btn-primary" id="btn-run-simulation" type="button" style="font-weight:700;height:38px;">Test Rule</button>
+            <button class="z-btn z-btn-primary" id="btn-run-simulation" type="button" style="font-weight:700;height:38px;">Test Rule</button>
           </div>
         </div>
 
@@ -940,7 +940,7 @@ function renderPoliciesSubpanel() {
           <div>
             <strong style="color:var(--color-success, #10b981);">✓ Policy Result: PASSED</strong> — Amount ₹6,500 is within Store Manager discretionary limit (₹10,000). Requires receipt proof &amp; General Manager sign-off.
           </div>
-          <span class="badge badge-success">COMPLIANT</span>
+          <span class="z-badge z-badge-success">COMPLIANT</span>
         </div>
       </div>
     </div>
@@ -951,17 +951,17 @@ function renderPoliciesSubpanel() {
 function renderIntegritySubpanel() {
   return `
     <div style="display:flex;flex-direction:column;gap:20px;">
-      <div class="card" style="padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+      <div class="z-card" style="padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
           <div>
             <h3 style="font-size:16px;font-weight:700;margin:0;color:var(--ink);">Expense Integrity Centre &amp; Finance AP Handoff</h3>
             <p style="font-size:12.5px;color:var(--muted);margin:2px 0 0;">16-point automated deterministic integrity audit covering duplicates, unlinked POs, missing receipts, and Accounts Payable synchronisation.</p>
           </div>
           <div style="display:flex;gap:8px;">
-            <button class="btn btn-sm btn-secondary" id="btn-run-integrity-audit" type="button" style="font-weight:600;">
+            <button class="z-btn z-btn-sm z-btn-secondary" id="btn-run-integrity-audit" type="button" style="font-weight:600;">
               🔍 Re-Scan Integrity
             </button>
-            <button class="btn btn-sm btn-primary" id="btn-export-ap-batch" type="button" style="font-weight:700;">
+            <button class="z-btn z-btn-sm z-btn-primary" id="btn-export-ap-batch" type="button" style="font-weight:700;">
               📤 Export AP Batch
             </button>
           </div>
@@ -1105,7 +1105,7 @@ export function wireExpenses(container, subroute) {
       body: `
         <div style="display:flex;flex-direction:column;gap:12px;font-size:13px;">
           <label style="font-weight:600;">Reason for Return to Requester *</label>
-          <textarea id="return-reason-input" class="form-control" rows="3" placeholder="e.g. Please attach original VAT invoice with GSTIN breakdown..."></textarea>
+          <textarea id="return-reason-input" class="z-input" rows="3" placeholder="e.g. Please attach original VAT invoice with GSTIN breakdown..."></textarea>
         </div>
       `,
       primaryLabel: "Return to Draft",
@@ -1132,7 +1132,7 @@ export function wireExpenses(container, subroute) {
       body: `
         <div style="display:flex;flex-direction:column;gap:12px;font-size:13px;">
           <label style="font-weight:600;color:var(--color-danger);">Reason for Rejection *</label>
-          <textarea id="reject-reason-input" class="form-control" rows="3" placeholder="e.g. Expenditure not authorized under quarterly branch budget..."></textarea>
+          <textarea id="reject-reason-input" class="z-input" rows="3" placeholder="e.g. Expenditure not authorized under quarterly branch budget..."></textarea>
         </div>
       `,
       primaryLabel: "Confirm Rejection",
@@ -1256,7 +1256,7 @@ export function wireExpenses(container, subroute) {
         <div>
           <strong style="color:var(--color-danger, #ef4444);">❌ Policy Result: THRESHOLD EXCEEDED</strong> — Staff limit is ₹2,000. Amount ₹${amt.toLocaleString("en-IN")} requires Pre-Spend Requisition or Manager Card payment.
         </div>
-        <span class="badge badge-danger">OVERRIDE REQUIRED</span>
+        <span class="z-badge z-badge-danger">OVERRIDE REQUIRED</span>
       `;
     } else {
       resultBox.style.background = "rgba(16, 185, 129, 0.08)";
@@ -1265,7 +1265,7 @@ export function wireExpenses(container, subroute) {
         <div>
           <strong style="color:var(--color-success, #10b981);">✓ Policy Result: PASSED</strong> — Amount ₹${amt.toLocaleString("en-IN")} is compliant for role ${role} in category ${cat}.
         </div>
-        <span class="badge badge-success">COMPLIANT</span>
+        <span class="z-badge z-badge-success">COMPLIANT</span>
       `;
     }
   });
@@ -1317,14 +1317,14 @@ function openRecordExpenseModal(root) {
 
         <div>
           <label style="font-weight:600;display:block;margin-bottom:4px;">Café Location *</label>
-          <select id="modal-exp-cafe" class="form-control" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
+          <select id="modal-exp-cafe" class="z-input" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
             ${cachedCafes.length > 0 ? cachedCafes.map((c) => `<option value="${escapeHtml(c.cafeId)}">${escapeHtml(c.name || c.cafeId)} (${escapeHtml(c.cafeId)})</option>`).join("") : '<option value="">No active cafés</option>'}
           </select>
         </div>
 
         <div>
           <label style="font-weight:600;display:block;margin-bottom:4px;">Expense Category *</label>
-          <select id="modal-exp-cat" class="form-control" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
+          <select id="modal-exp-cat" class="z-input" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
             <option value="COFFEE_RAW_MATERIALS">Coffee &amp; Raw Ingredients</option>
             <option value="DAIRY_FRESH_MILK">Dairy &amp; Fresh Milk</option>
             <option value="EQUIPMENT_MAINTENANCE">Equipment &amp; Maintenance</option>
@@ -1336,17 +1336,17 @@ function openRecordExpenseModal(root) {
 
         <div>
           <label style="font-weight:600;display:block;margin-bottom:4px;">Payee / Vendor Name *</label>
-          <input type="text" id="modal-exp-payee" class="form-control" placeholder="e.g. Vendor / Supplier Name" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
+          <input type="text" id="modal-exp-payee" class="z-input" placeholder="e.g. Vendor / Supplier Name" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div>
             <label style="font-weight:600;display:block;margin-bottom:4px;">Amount (₹) *</label>
-            <input type="number" id="modal-exp-amount" class="form-control" placeholder="0.00" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
+            <input type="number" id="modal-exp-amount" class="z-input" placeholder="0.00" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
           </div>
           <div>
             <label style="font-weight:600;display:block;margin-bottom:4px;">Payment Source *</label>
-            <select id="modal-exp-source" class="form-control" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
+            <select id="modal-exp-source" class="z-input" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
               <option value="COMPANY_BANK_UPI">Company Bank UPI</option>
               <option value="PETTY_CASH">Petty Cash</option>
               <option value="CORPORATE_CARD">Corporate Card</option>
@@ -1357,7 +1357,7 @@ function openRecordExpenseModal(root) {
 
         <div>
           <label style="font-weight:600;display:block;margin-bottom:4px;">Business Purpose / Description *</label>
-          <textarea id="modal-exp-desc" class="form-control" rows="3" placeholder="Explain the operational justification..." style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;"></textarea>
+          <textarea id="modal-exp-desc" class="z-input" rows="3" placeholder="Explain the operational justification..." style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;"></textarea>
         </div>
       </div>
     `,
@@ -1418,7 +1418,7 @@ function openVoucher360Modal(v) {
             <strong style="font-size:16px;color:var(--ink);">${v.categoryLabel}</strong>
             <div style="font-size:12px;color:var(--muted);">${v.payee} · ${v.cafeName}</div>
           </div>
-          <span class="badge ${v.status === 'APPROVED' ? 'badge-success' : v.status === 'PAID' ? 'badge-accent' : 'badge-warning'}" style="font-weight:700;">${v.status}</span>
+          <span class="z-badge ${v.status === 'APPROVED' ? 'z-badge-success' : v.status === 'PAID' ? 'z-badge-accent' : 'z-badge-warning'}" style="font-weight:700;">${v.status}</span>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--surface-sunken);padding:12px;border-radius:8px;">
@@ -1458,7 +1458,7 @@ function openReceiptEvidenceModal(file) {
           <div>• <strong>Retention:</strong> Statutory 8 Years (FY 2026-2034)</div>
           <div>• <strong>Auditor Status:</strong> Accepted by Zamorin Audit Engine</div>
         </div>
-        <button class="btn btn-primary" type="button" onclick="document.querySelector('#zamorin-global-modal')?.remove(); showToast('Receipt proof downloaded successfully!', 'success');">
+        <button class="z-btn z-btn-primary" type="button" onclick="document.querySelector('#zamorin-global-modal')?.remove(); showToast('Receipt proof downloaded successfully!', 'success');">
           📥 Download Document File
         </button>
       </div>
@@ -1476,12 +1476,12 @@ function openCreateSpendRequestModal(root) {
       <div style="display:flex;flex-direction:column;gap:12px;font-size:13px;">
         <div>
           <label style="font-weight:600;display:block;margin-bottom:4px;">Purpose / Expenditure Item *</label>
-          <input type="text" id="req-modal-purpose" class="form-control" placeholder="e.g. Specialty Cold Brew Tower Replacement" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
+          <input type="text" id="req-modal-purpose" class="z-input" placeholder="e.g. Specialty Cold Brew Tower Replacement" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div>
             <label style="font-weight:600;display:block;margin-bottom:4px;">Department *</label>
-            <select id="req-modal-dept" class="form-control" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
+            <select id="req-modal-dept" class="z-input" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
               <option value="Operations & Training">Operations &amp; Training</option>
               <option value="Facilities & Maintenance">Facilities &amp; Maintenance</option>
               <option value="Marketing & Growth">Marketing &amp; Growth</option>
@@ -1490,12 +1490,12 @@ function openCreateSpendRequestModal(root) {
           </div>
           <div>
             <label style="font-weight:600;display:block;margin-bottom:4px;">Estimated Cost (₹) *</label>
-            <input type="number" id="req-modal-est" class="form-control" placeholder="0.00" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
+            <input type="number" id="req-modal-est" class="z-input" placeholder="0.00" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
           </div>
         </div>
         <div>
           <label style="font-weight:600;display:block;margin-bottom:4px;">Justification &amp; ROI *</label>
-          <textarea id="req-modal-just" class="form-control" rows="3" placeholder="Explain why this pre-spend is required..." style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;"></textarea>
+          <textarea id="req-modal-just" class="z-input" rows="3" placeholder="Explain why this pre-spend is required..." style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;"></textarea>
         </div>
       </div>
     `,
@@ -1542,7 +1542,7 @@ function openSpendRequestDetailModal(r) {
             <strong style="font-size:15px;">${r.purpose}</strong>
             <div style="font-size:12px;color:var(--muted);">${r.department}</div>
           </div>
-          <span class="badge ${r.status === 'APPROVED' ? 'badge-success' : 'badge-warning'}">${r.status}</span>
+          <span class="z-badge ${r.status === 'APPROVED' ? 'z-badge-success' : 'z-badge-warning'}">${r.status}</span>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <div><span style="color:var(--muted);">Requester:</span> <strong>${r.requester}</strong></div>
@@ -1568,23 +1568,23 @@ function openDisburseFloatModal(root) {
       <div style="display:flex;flex-direction:column;gap:12px;font-size:13px;">
         <div>
           <label style="font-weight:600;display:block;margin-bottom:4px;">Employee Name *</label>
-          <input type="text" id="float-employee" class="form-control" placeholder="e.g. Employee Name" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
+          <input type="text" id="float-employee" class="z-input" placeholder="e.g. Employee Name" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div>
             <label style="font-weight:600;display:block;margin-bottom:4px;">Café Outlet *</label>
-            <select id="float-cafe" class="form-control" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
+            <select id="float-cafe" class="z-input" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
               ${cachedCafes.length > 0 ? cachedCafes.map((c) => `<option value="${escapeHtml(c.cafeId)}">${escapeHtml(c.name || c.cafeId)} (${escapeHtml(c.cafeId)})</option>`).join("") : '<option value="">No active cafés</option>'}
             </select>
           </div>
           <div>
             <label style="font-weight:600;display:block;margin-bottom:4px;">Float Amount (₹) *</label>
-            <input type="number" id="float-amount" class="form-control" placeholder="5000.00" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
+            <input type="number" id="float-amount" class="z-input" placeholder="5000.00" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
           </div>
         </div>
         <div>
           <label style="font-weight:600;display:block;margin-bottom:4px;">Float Purpose *</label>
-          <textarea id="float-purpose" class="form-control" rows="2" placeholder="e.g. Weekly local dairy market cash purchases..." style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;"></textarea>
+          <textarea id="float-purpose" class="z-input" rows="2" placeholder="e.g. Weekly local dairy market cash purchases..." style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;"></textarea>
         </div>
       </div>
     `,

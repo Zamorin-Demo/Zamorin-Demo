@@ -39,10 +39,10 @@ export function renderOwnerBcdr() {
         </div>
 
         <div style="display:flex;gap:10px;align-items:center;">
-          <button id="obcdr-btn-new-drill" class="btn btn-secondary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(234,179,8,0.2);color:#fde047;border:1px solid rgba(234,179,8,0.4);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
+          <button id="obcdr-btn-new-drill" class="z-btn z-btn-secondary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(234,179,8,0.2);color:var(--warn);border:1px solid rgba(234,179,8,0.4);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
             ${icon('rotateCcw')} Schedule DR Drill
           </button>
-          <button id="obcdr-btn-new-bia" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
+          <button id="obcdr-btn-new-bia" class="z-btn z-btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
             ${icon('activity')} Register BIA Process
           </button>
         </div>
@@ -324,8 +324,8 @@ function openNewDrillModal() {
         </div>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
-        <button type="button" id="drl-cancel" class="btn btn-secondary" style="padding:8px 14px;background:transparent;border:1px solid var(--border-color,#334155);color:var(--text-muted,#94a3b8);border-radius:6px;">Cancel</button>
-        <button type="submit" class="btn btn-primary" style="padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">Schedule Drill</button>
+        <button type="button" id="drl-cancel" class="z-btn z-btn-secondary" style="padding:8px 14px;background:transparent;border:1px solid var(--border-color,#334155);color:var(--text-muted,#94a3b8);border-radius:6px;">Cancel</button>
+        <button type="submit" class="z-btn z-btn-primary" style="padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">Schedule Drill</button>
       </div>
     </form>
   `);
@@ -387,8 +387,8 @@ function openNewBiaModal() {
         </div>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
-        <button type="button" id="bia-cancel" class="btn btn-secondary" style="padding:8px 14px;background:transparent;border:1px solid var(--border-color,#334155);color:var(--text-muted,#94a3b8);border-radius:6px;">Cancel</button>
-        <button type="submit" class="btn btn-primary" style="padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">Save Process</button>
+        <button type="button" id="bia-cancel" class="z-btn z-btn-secondary" style="padding:8px 14px;background:transparent;border:1px solid var(--border-color,#334155);color:var(--text-muted,#94a3b8);border-radius:6px;">Cancel</button>
+        <button type="submit" class="z-btn z-btn-primary" style="padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">Save Process</button>
       </div>
     </form>
   `);

@@ -202,7 +202,7 @@ function renderCredentials(ctx) {
           <button
             type="submit"
             id="cms-submit-btn"
-            class="btn btn-primary btn-block"
+            class="z-btn z-btn-primary z-btn-block"
             style="height:46px; font-weight:700; font-size:15px; margin-top:4px;"
             ${_busy ? 'disabled' : ''}
             aria-busy="${_busy}"
@@ -272,7 +272,7 @@ function renderMfaChallenge(ctx) {
         <button
           type="button"
           id="cms-mfa-verify-btn"
-          class="btn btn-primary btn-block"
+          class="z-btn z-btn-primary z-btn-block"
           style="height:46px; font-weight:700; font-size:15px;"
           disabled
           aria-disabled="true"

@@ -44,7 +44,7 @@ export function renderOwnerPlanning() {
 
         <div style="display:flex;gap:10px;align-items:center;">
           <!-- Cafe Scope Filter -->
-          <select id="op-cafe-filter" class="form-select" style="background:var(--surface-card,#1e293b);color:var(--text-primary,#fff);border:1px solid var(--border-color,#334155);padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;">
+          <select id="op-cafe-filter" class="z-input z-select" style="background:var(--surface-card,#1e293b);color:var(--text-primary,#fff);border:1px solid var(--border-color,#334155);padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;">
             <option value="ALL">All Authorized Cafés</option>
             ${(state.currentUser?.assignedCafeIds || [])
               .map((c) => `<option value="${c}" ${selectedCafe === c ? 'selected' : ''}>${c}</option>`)
@@ -52,10 +52,10 @@ export function renderOwnerPlanning() {
           </select>
 
           <!-- Action Buttons -->
-          <button id="op-btn-new-budget" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;">
+          <button id="op-btn-new-budget" class="z-btn z-btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;">
             ${icon('finance')} New Budget Version
           </button>
-          <button id="op-btn-new-capex" class="btn btn-secondary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;">
+          <button id="op-btn-new-capex" class="z-btn z-btn-secondary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;">
             ${icon('tasks')} Submit CAPEX
           </button>
         </div>
@@ -173,7 +173,7 @@ async function loadActiveSection() {
         <div style="font-size:18px;font-weight:700;color:#f87171;margin-bottom:8px;">Failed to load planning data</div>
         <div style="font-size:13px;color:var(--text-muted,#94a3b8);">${err.message || 'Server error'}</div>
         <div style="margin-top:16px;">
-          <button class="btn btn-secondary" onclick="window.location.reload();">Retry</button>
+          <button class="z-btn z-btn-secondary" onclick="window.location.reload();">Retry</button>
         </div>
       </div>
     `;
@@ -252,7 +252,7 @@ function renderBudgetsTab(container) {
           <h2 style="font-size:16px;font-weight:700;color:#fff;margin:0;">Budget vs Actual Ledger Variance (FY 2026-27)</h2>
           <div style="font-size:12px;color:var(--text-muted,#94a3b8);margin-top:2px;">Zero Denominator Protected · Real-Time Posted Actuals</div>
         </div>
-        <button id="op-btn-add-budget-inner" class="btn btn-primary btn-sm" style="background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">
+        <button id="op-btn-add-budget-inner" class="z-btn z-btn-primary z-btn-sm" style="background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">
           + New Version
         </button>
       </div>
@@ -316,7 +316,7 @@ function renderForecastsTab(container) {
           <h2 style="font-size:16px;font-weight:700;color:#fff;margin:0;">Deterministic Forecast Engine (${forecasts.length} versions)</h2>
           <div style="font-size:12px;color:var(--text-muted,#94a3b8);margin-top:2px;">Complete formula lineage drill-down. Zero opaque predictive claims.</div>
         </div>
-        <button id="op-btn-gen-forecast" class="btn btn-primary btn-sm" style="background:#3b82f6;color:#fff;border:none;border-radius:6px;font-weight:700;">
+        <button id="op-btn-gen-forecast" class="z-btn z-btn-primary z-btn-sm" style="background:#3b82f6;color:#fff;border:none;border-radius:6px;font-weight:700;">
           + Generate Forecast Version
         </button>
       </div>
@@ -381,7 +381,7 @@ function renderScenariosTab(container) {
           <h2 style="font-size:16px;font-weight:700;color:#fff;margin:0;">What-If Scenario Sandbox (${scenarios.length})</h2>
           <div style="font-size:12px;color:var(--text-muted,#94a3b8);margin-top:2px;">Sandbox modeling strictly isolated from accounting ledger.</div>
         </div>
-        <button id="op-btn-run-scenario" class="btn btn-primary btn-sm" style="background:#10b981;color:#fff;border:none;border-radius:6px;font-weight:700;">
+        <button id="op-btn-run-scenario" class="z-btn z-btn-primary z-btn-sm" style="background:#10b981;color:#fff;border:none;border-radius:6px;font-weight:700;">
           + Simulate New Scenario
         </button>
       </div>
@@ -448,7 +448,7 @@ function renderCapexTab(container) {
     <div style="display:flex;flex-direction:column;gap:16px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h2 style="font-size:16px;font-weight:700;color:#fff;margin:0;">Capital Expenditure (CAPEX) Pipeline (${capex.length})</h2>
-        <button id="op-btn-add-capex-inner" class="btn btn-primary btn-sm" style="background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">
+        <button id="op-btn-add-capex-inner" class="z-btn z-btn-primary z-btn-sm" style="background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">
           + New Request
         </button>
       </div>
@@ -491,7 +491,7 @@ function renderCapexTab(container) {
                   </td>
                   <td style="padding:12px 16px;">
                     ${c.status === 'REQUESTED' || c.status === 'QUOTATIONS_RECEIVED'
-                      ? `<button class="btn btn-primary btn-sm op-btn-approve-capex" data-id="${c.requestId}" style="padding:4px 8px;font-size:11px;background:#10b981;border:none;color:#fff;font-weight:700;">Approve</button>`
+                      ? `<button class="z-btn z-btn-primary z-btn-sm op-btn-approve-capex" data-id="${c.requestId}" style="padding:4px 8px;font-size:11px;background:#10b981;border:none;color:#fff;font-weight:700;">Approve</button>`
                       : '—'}
                   </td>
                 </tr>
@@ -527,7 +527,7 @@ function renderFeasibilityTab(container) {
             Bills/Day × ABV × Days = Monthly Revenue · Transparent Payback Horizon
           </div>
         </div>
-        <button id="op-btn-add-fsb" class="btn btn-primary btn-sm" style="background:#8b5cf6;color:#fff;border:none;border-radius:6px;font-weight:700;">
+        <button id="op-btn-add-fsb" class="z-btn z-btn-primary z-btn-sm" style="background:#8b5cf6;color:#fff;border:none;border-radius:6px;font-weight:700;">
           + New Feasibility Study
         </button>
       </div>
@@ -593,33 +593,33 @@ function openCreateBudgetModal() {
   const content = `
     <div style="display:flex;flex-direction:column;gap:14px;">
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Fiscal Year *</label>
-        <input id="m-bdg-fy" type="text" class="form-control" value="FY2026-27" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Fiscal Year *</label>
+        <input id="m-bdg-fy" type="text" class="z-input" value="FY2026-27" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Sales Target (₹) *</label>
-          <input id="m-bdg-sales" type="number" value="5000000" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Sales Target (₹) *</label>
+          <input id="m-bdg-sales" type="number" value="5000000" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
         </div>
         <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Payroll Budget (₹) *</label>
-          <input id="m-bdg-payroll" type="number" value="1200000" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Payroll Budget (₹) *</label>
+          <input id="m-bdg-payroll" type="number" value="1200000" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
         </div>
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Operating Expenses (₹)</label>
-          <input id="m-bdg-opex" type="number" value="800000" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Operating Expenses (₹)</label>
+          <input id="m-bdg-opex" type="number" value="800000" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
         </div>
         <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Procurement / COGS (₹)</label>
-          <input id="m-bdg-proc" type="number" value="1600000" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Procurement / COGS (₹)</label>
+          <input id="m-bdg-proc" type="number" value="1600000" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
         </div>
       </div>
 
-      <button id="m-btn-save-bdg" class="btn btn-primary" style="margin-top:10px;padding:10px;border-radius:6px;font-weight:700;background:var(--gold-500,#96733a);color:#fff;border:none;">
+      <button id="m-btn-save-bdg" class="z-btn z-btn-primary" style="margin-top:10px;padding:10px;border-radius:6px;font-weight:700;background:var(--gold-500,#96733a);color:#fff;border:none;">
         Create Budget Plan
       </button>
     </div>
@@ -657,22 +657,22 @@ function openGenerateForecastModal() {
   const content = `
     <div style="display:flex;flex-direction:column;gap:14px;">
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Fiscal Year</label>
-        <input id="m-fcst-fy" type="text" class="form-control" value="FY2026-27" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Fiscal Year</label>
+        <input id="m-fcst-fy" type="text" class="z-input" value="FY2026-27" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Revenue Growth (%)</label>
-          <input id="m-fcst-growth" type="number" value="6" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Revenue Growth (%)</label>
+          <input id="m-fcst-growth" type="number" value="6" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
         </div>
         <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Inflation Assumption (%)</label>
-          <input id="m-fcst-inflation" type="number" value="4" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Inflation Assumption (%)</label>
+          <input id="m-fcst-inflation" type="number" value="4" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
         </div>
       </div>
 
-      <button id="m-btn-run-fcst" class="btn btn-primary" style="margin-top:10px;padding:10px;border-radius:6px;font-weight:700;background:#3b82f6;color:#fff;border:none;">
+      <button id="m-btn-run-fcst" class="z-btn z-btn-primary" style="margin-top:10px;padding:10px;border-radius:6px;font-weight:700;background:#3b82f6;color:#fff;border:none;">
         Compute Deterministic Forecast
       </button>
     </div>
@@ -704,33 +704,33 @@ function openRunScenarioModal() {
   const content = `
     <div style="display:flex;flex-direction:column;gap:14px;">
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Scenario Name *</label>
-        <input id="m-scn-name" type="text" class="form-control" placeholder="e.g. 10% Food Cost Spike Scenario" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Scenario Name *</label>
+        <input id="m-scn-name" type="text" class="z-input" placeholder="e.g. 10% Food Cost Spike Scenario" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Revenue Change (%)</label>
-          <input id="m-scn-rev" type="number" value="-5" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Revenue Change (%)</label>
+          <input id="m-scn-rev" type="number" value="-5" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
         </div>
         <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Food Cost Change (%)</label>
-          <input id="m-scn-food" type="number" value="10" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Food Cost Change (%)</label>
+          <input id="m-scn-food" type="number" value="10" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
         </div>
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Wage Change (%)</label>
-          <input id="m-scn-wage" type="number" value="5" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Wage Change (%)</label>
+          <input id="m-scn-wage" type="number" value="5" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
         </div>
         <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Rent Increase (₹)</label>
-          <input id="m-scn-rent" type="number" value="25000" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Rent Increase (₹)</label>
+          <input id="m-scn-rent" type="number" value="25000" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
         </div>
       </div>
 
-      <button id="m-btn-run-scn" class="btn btn-primary" style="margin-top:10px;padding:10px;border-radius:6px;font-weight:700;background:#10b981;color:#fff;border:none;">
+      <button id="m-btn-run-scn" class="z-btn z-btn-primary" style="margin-top:10px;padding:10px;border-radius:6px;font-weight:700;background:#10b981;color:#fff;border:none;">
         Simulate Sandbox
       </button>
     </div>
@@ -773,13 +773,13 @@ function openCreateCapexModal() {
   const content = `
     <div style="display:flex;flex-direction:column;gap:14px;">
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Asset / Project Title *</label>
-        <input id="m-cpx-title" type="text" class="form-control" placeholder="e.g. Commercial Espresso Machine Replacement" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Asset / Project Title *</label>
+        <input id="m-cpx-title" type="text" class="z-input" placeholder="e.g. Commercial Espresso Machine Replacement" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
       </div>
 
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Category *</label>
-        <select id="m-cpx-cat" class="form-select" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;">
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Category *</label>
+        <select id="m-cpx-cat" class="z-input z-select" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;">
           <option value="KITCHEN_EQUIPMENT">Kitchen Equipment</option>
           <option value="HVAC_REFRIGERATION">HVAC & Refrigeration</option>
           <option value="IT_POS_HARDWARE">IT & POS Hardware</option>
@@ -789,16 +789,16 @@ function openCreateCapexModal() {
       </div>
 
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Estimated Cost (₹) *</label>
-        <input id="m-cpx-cost" type="number" value="350000" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Estimated Cost (₹) *</label>
+        <input id="m-cpx-cost" type="number" value="350000" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
       </div>
 
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Business Purpose & Justification *</label>
-        <textarea id="m-cpx-purpose" class="form-control" rows="2" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;"></textarea>
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Business Purpose & Justification *</label>
+        <textarea id="m-cpx-purpose" class="z-input" rows="2" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;"></textarea>
       </div>
 
-      <button id="m-btn-save-cpx" class="btn btn-primary" style="margin-top:10px;padding:10px;border-radius:6px;font-weight:700;background:var(--gold-500,#96733a);color:#fff;border:none;">
+      <button id="m-btn-save-cpx" class="z-btn z-btn-primary" style="margin-top:10px;padding:10px;border-radius:6px;font-weight:700;background:var(--gold-500,#96733a);color:#fff;border:none;">
         Submit CAPEX Request
       </button>
     </div>
@@ -853,49 +853,49 @@ function openCalculateFeasibilityModal() {
   const content = `
     <div style="display:flex;flex-direction:column;gap:14px;">
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Proposed Outlet Name *</label>
-        <input id="m-fsb-name" type="text" class="form-control" placeholder="e.g. Zamorin Cyber Hub Outlet" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Proposed Outlet Name *</label>
+        <input id="m-fsb-name" type="text" class="z-input" placeholder="e.g. Zamorin Cyber Hub Outlet" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
       </div>
 
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Location Description *</label>
-        <input id="m-fsb-loc" type="text" class="form-control" placeholder="e.g. Ground Floor, Building 14" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Location Description *</label>
+        <input id="m-fsb-loc" type="text" class="z-input" placeholder="e.g. Ground Floor, Building 14" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Expected Bills / Day *</label>
-          <input id="m-fsb-bills" type="number" value="250" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Expected Bills / Day *</label>
+          <input id="m-fsb-bills" type="number" value="250" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
         </div>
         <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Avg Bill Value (₹) *</label>
-          <input id="m-fsb-abv" type="number" value="380" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
-        </div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-        <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Monthly Rent (₹) *</label>
-          <input id="m-fsb-rent" type="number" value="220000" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
-        </div>
-        <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Initial CAPEX (₹) *</label>
-          <input id="m-fsb-capex" type="number" value="4500000" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Avg Bill Value (₹) *</label>
+          <input id="m-fsb-abv" type="number" value="380" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
         </div>
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Monthly Payroll (₹) *</label>
-          <input id="m-fsb-pay" type="number" value="320000" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Monthly Rent (₹) *</label>
+          <input id="m-fsb-rent" type="number" value="220000" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
         </div>
         <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Food Cost Target (%)</label>
-          <input id="m-fsb-food" type="number" value="32" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Initial CAPEX (₹) *</label>
+          <input id="m-fsb-capex" type="number" value="4500000" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
         </div>
       </div>
 
-      <button id="m-btn-run-fsb" class="btn btn-primary" style="margin-top:10px;padding:10px;border-radius:6px;font-weight:700;background:#8b5cf6;color:#fff;border:none;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Monthly Payroll (₹) *</label>
+          <input id="m-fsb-pay" type="number" value="320000" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+        </div>
+        <div>
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Food Cost Target (%)</label>
+          <input id="m-fsb-food" type="number" value="32" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+        </div>
+      </div>
+
+      <button id="m-btn-run-fsb" class="z-btn z-btn-primary" style="margin-top:10px;padding:10px;border-radius:6px;font-weight:700;background:#8b5cf6;color:#fff;border:none;">
         Compute Outlet Feasibility
       </button>
     </div>

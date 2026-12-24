@@ -34,7 +34,7 @@ export function renderOwnerMenuPricing() {
         </div>
 
         <div style="display:flex;gap:10px;align-items:center;">
-          <button id="omp-btn-simulate" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
+          <button id="omp-btn-simulate" class="z-btn z-btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
             ${icon('calculator')} Simulate Price Scenario
           </button>
         </div>
@@ -194,8 +194,8 @@ function openSimulateModal() {
       </div>
       <div id="sim-results" style="display:none;padding:12px;background:rgba(0,0,0,0.3);border-radius:6px;border:1px solid var(--border-color,#334155);"></div>
       <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
-        <button type="button" id="sim-cancel" class="btn btn-secondary" style="padding:8px 14px;background:transparent;border:1px solid var(--border-color,#334155);color:var(--text-muted,#94a3b8);border-radius:6px;">Close</button>
-        <button type="submit" class="btn btn-primary" style="padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">Calculate Projection</button>
+        <button type="button" id="sim-cancel" class="z-btn z-btn-secondary" style="padding:8px 14px;background:transparent;border:1px solid var(--border-color,#334155);color:var(--text-muted,#94a3b8);border-radius:6px;">Close</button>
+        <button type="submit" class="z-btn z-btn-primary" style="padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">Calculate Projection</button>
       </div>
     </form>
   `);

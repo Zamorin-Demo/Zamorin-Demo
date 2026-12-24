@@ -111,7 +111,7 @@ function statusPill(status) {
     kind = "dark";
   }
 
-  return `<span class="pill pill-${kind}">${escapeHtml(label)}</span>`;
+  return `<span class="z-pill z-pill- ${kind}">${escapeHtml(label)}</span>`;
 }
 
 function runTypePill(runType) {
@@ -136,7 +136,7 @@ function runTypePill(runType) {
     kind = "amber";
   }
 
-  return `<span class="pill pill-${kind}" style="font-size:10.5px;">${escapeHtml(label)}</span>`;
+  return `<span class="z-pill z-pill- ${kind}" style="font-size:10.5px;">${escapeHtml(label)}</span>`;
 }
 
 function numberToWords(paise) {
@@ -200,25 +200,25 @@ function calculateMetrics(payslips) {
 function renderKPIHeader(metrics) {
   return `
     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:20px;">
-      <div class="card" style="padding:16px 18px; background:var(--bg-surface-1); border-radius:var(--radius-lg); border:1px solid var(--border-subtle); border-left:4px solid #10b981; box-shadow:var(--shadow-sm);">
+      <div class="z-card" style="padding:16px 18px; background:var(--bg-surface-1); border-radius:var(--radius-lg); border:1px solid var(--border-subtle); border-left:4px solid #10b981; box-shadow:var(--shadow-sm);">
         <div style="color:var(--text-muted); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">Latest Disbursed Net Pay</div>
         <div style="color:#059669; font-size:24px; font-weight:800; margin-top:4px;">${formatPaise(metrics.latestNetPayPaise)}</div>
         <div style="color:var(--text-muted); font-size:11.5px; margin-top:4px;">Credited via Direct Bank Transfer</div>
       </div>
 
-      <div class="card" style="padding:16px 18px; background:var(--bg-surface-1); border-radius:var(--radius-lg); border:1px solid var(--border-subtle); border-left:4px solid #0284c7; box-shadow:var(--shadow-sm);">
+      <div class="z-card" style="padding:16px 18px; background:var(--bg-surface-1); border-radius:var(--radius-lg); border:1px solid var(--border-subtle); border-left:4px solid #0284c7; box-shadow:var(--shadow-sm);">
         <div style="color:var(--text-muted); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">Financial Year Gross Pay (YTD)</div>
         <div style="color:#0284c7; font-size:24px; font-weight:800; margin-top:4px;">${formatPaise(metrics.ytdGrossPaise)}</div>
         <div style="color:var(--text-muted); font-size:11.5px; margin-top:4px;">Across ${metrics.payslipCount} pay event(s)</div>
       </div>
 
-      <div class="card" style="padding:16px 18px; background:var(--bg-surface-1); border-radius:var(--radius-lg); border:1px solid var(--border-subtle); border-left:4px solid #8b5cf6; box-shadow:var(--shadow-sm);">
+      <div class="z-card" style="padding:16px 18px; background:var(--bg-surface-1); border-radius:var(--radius-lg); border:1px solid var(--border-subtle); border-left:4px solid #8b5cf6; box-shadow:var(--shadow-sm);">
         <div style="color:var(--text-muted); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">Total Net Take-Home (YTD)</div>
         <div style="color:var(--text-primary); font-size:24px; font-weight:800; margin-top:4px;">${formatPaise(metrics.ytdNetPayPaise)}</div>
         <div style="color:var(--text-muted); font-size:11.5px; margin-top:4px;">Post all statutory deductions</div>
       </div>
 
-      <div class="card" style="padding:16px 18px; background:var(--bg-surface-1); border-radius:var(--radius-lg); border:1px solid var(--border-subtle); border-left:4px solid #f59e0b; box-shadow:var(--shadow-sm);">
+      <div class="z-card" style="padding:16px 18px; background:var(--bg-surface-1); border-radius:var(--radius-lg); border:1px solid var(--border-subtle); border-left:4px solid #f59e0b; box-shadow:var(--shadow-sm);">
         <div style="color:var(--text-muted); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">Total Statutory Deductions</div>
         <div style="color:#d97706; font-size:24px; font-weight:800; margin-top:4px;">${formatPaise(metrics.ytdDeductionsPaise)}</div>
         <div style="color:var(--text-muted); font-size:11.5px; margin-top:4px;">PF: ${formatPaise(metrics.ytdPFPaise)} · TDS: ${formatPaise(metrics.ytdTaxPaise)}</div>
@@ -234,7 +234,7 @@ function renderNeedsAttention(latest) {
   if (!pid) return "";
 
   return `
-    <div class="card" style="padding:14px 18px; margin-bottom:18px; background:rgba(200,157,92,0.08); border:1px solid rgba(200,157,92,0.3); display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; border-radius:var(--radius-lg);">
+    <div class="z-card" style="padding:14px 18px; margin-bottom:18px; background:rgba(200,157,92,0.08); border:1px solid rgba(200,157,92,0.3); display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; border-radius:var(--radius-lg);">
       <div class="flex items-center gap-sm">
         <span style="font-size:20px;">🔔</span>
         <div>
@@ -243,7 +243,7 @@ function renderNeedsAttention(latest) {
         </div>
       </div>
       <div class="flex items-center gap-sm">
-        <button class="btn btn-primary" type="button" data-view-payslip="${escapeHtml(pid)}" style="padding:7px 16px; font-size:12.5px; font-weight:700;">View Statement</button>
+        <button class="z-btn z-btn-primary" type="button" data-view-payslip="${escapeHtml(pid)}" style="padding:7px 16px; font-size:12.5px; font-weight:700;">View Statement</button>
       </div>
     </div>
   `;
@@ -261,12 +261,12 @@ function renderTabs() {
   ];
 
   return `
-    <div class="card" style="padding:8px 12px; margin-bottom:20px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); display:flex; gap:8px; overflow-x:auto;">
+    <div class="z-card" style="padding:8px 12px; margin-bottom:20px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); display:flex; gap:8px; overflow-x:auto;">
       ${tabs
         .map(
           (t) => `
             <button
-              class="btn btn-sm ${currentTab === t.id ? "btn-primary" : "btn-ghost"}"
+              class="z-btn z-btn-sm ${currentTab === t.id ? "z-btn-primary" : "z-btn-ghost"}"
               type="button"
               data-payslip-tab="${t.id}"
               style="padding:7px 14px; font-size:12.5px; font-weight:${currentTab === t.id ? "700" : "500"}; white-space:nowrap; display:inline-flex; align-items:center; gap:6px; border-radius:var(--radius-md);"
@@ -312,7 +312,7 @@ function renderOverviewTab(payslips) {
       ${renderNeedsAttention(latest)}
 
       <!-- Prominent Latest Statement Banner with High Contrast -->
-      <div class="card" style="padding:24px; border-radius:var(--radius-lg); background:linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border:1px solid rgba(200,157,92,0.35); box-shadow:var(--shadow-md); color:#ffffff;">
+      <div class="z-card" style="padding:24px; border-radius:var(--radius-lg); background:linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border:1px solid rgba(200,157,92,0.35); box-shadow:var(--shadow-md); color:#ffffff;">
         <div class="flex justify-between items-start" style="gap:16px; flex-wrap:wrap; border-bottom:1px solid rgba(255,255,255,0.12); padding-bottom:16px; margin-bottom:18px;">
           <div>
             <div style="color:#fbbf24; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:1px;">
@@ -327,12 +327,12 @@ function renderOverviewTab(payslips) {
           </div>
 
           <div class="flex items-center gap-sm flex-wrap">
-            <span class="badge badge-mint" style="font-weight:700; font-size:11px; padding:4px 10px;">${latest.status || "PAID"}</span>
-            <span class="badge badge-subtle" style="font-weight:600; font-size:11px; padding:4px 10px; background:rgba(255,255,255,0.12); color:#e2e8f0;">${latest.runType || "Regular Cycle"}</span>
-            <button class="btn btn-primary" type="button" data-view-payslip="${escapeHtml(latest.payslipId)}" style="padding:8px 16px; font-size:12.5px; font-weight:700; background:#c89d5c; color:#0f172a; border:none;">
+            <span class="z-badge z-badge-mint" style="font-weight:700; font-size:11px; padding:4px 10px;">${latest.status || "PAID"}</span>
+            <span class="z-badge z-badge-subtle" style="font-weight:600; font-size:11px; padding:4px 10px; background:rgba(255,255,255,0.12); color:#e2e8f0;">${latest.runType || "Regular Cycle"}</span>
+            <button class="z-btn z-btn-primary" type="button" data-view-payslip="${escapeHtml(latest.payslipId)}" style="padding:8px 16px; font-size:12.5px; font-weight:700; background:#c89d5c; color:#0f172a; border:none;">
               Open Payslip 360°
             </button>
-            <button class="btn btn-ghost" type="button" data-quick-print="${escapeHtml(latest.payslipId)}" style="padding:8px 14px; font-size:12.5px; color:#ffffff; border:1px solid rgba(255,255,255,0.25); background:rgba(255,255,255,0.08);">
+            <button class="z-btn z-btn-ghost" type="button" data-quick-print="${escapeHtml(latest.payslipId)}" style="padding:8px 14px; font-size:12.5px; color:#ffffff; border:1px solid rgba(255,255,255,0.25); background:rgba(255,255,255,0.08);">
               Download PDF
             </button>
           </div>
@@ -360,7 +360,7 @@ function renderOverviewTab(payslips) {
 
       <!-- Pay Trend Teaser -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px;">
-        <div class="card" style="padding:20px; background:var(--bg-surface-1); border-radius:var(--radius-lg); border:1px solid var(--border-subtle); box-shadow:var(--shadow-sm);
+        <div class="z-card" style="padding:20px; background:var(--bg-surface-1); border-radius:var(--radius-lg); border:1px solid var(--border-subtle); box-shadow:var(--shadow-sm);
 ">
           <div style="color:var(--text-primary); font-size:15px; font-weight:800; margin-bottom:12px;" class="font-display">Monthly Pay Trend</div>
           <div style="display:flex; align-items:flex-end; gap:16px; height:140px; padding:10px 0; border-bottom:1px solid var(--border-subtle);">
@@ -382,7 +382,7 @@ function renderOverviewTab(payslips) {
           </div>
         </div>
 
-        <div class="card" style="padding:20px; background:var(--bg-surface-1); border-radius:var(--radius-lg); border:1px solid var(--border-subtle); box-shadow:var(--shadow-sm); display:flex; flex-direction:column; justify-content:space-between;">
+        <div class="z-card" style="padding:20px; background:var(--bg-surface-1); border-radius:var(--radius-lg); border:1px solid var(--border-subtle); box-shadow:var(--shadow-sm); display:flex; flex-direction:column; justify-content:space-between;">
           <div>
             <div style="color:var(--text-primary); font-size:15px; font-weight:800; margin-bottom:10px;" class="font-display">Pay Comparison</div>
             <div style="font-size:13px; color:var(--text-secondary); line-height:1.6;">
@@ -390,7 +390,7 @@ function renderOverviewTab(payslips) {
             </div>
           </div>
           <div style="margin-top:16px;">
-            <button class="btn btn-sm btn-ghost" type="button" data-payslip-tab="comparison" style="color:var(--brand-gold); font-weight:700; padding:6px 12px; border:1px solid var(--border-subtle);">
+            <button class="z-btn z-btn-sm z-btn-ghost" type="button" data-payslip-tab="comparison" style="color:var(--brand-gold); font-weight:700; padding:6px 12px; border:1px solid var(--border-subtle);">
               View Detailed Component Comparison →
             </button>
           </div>
@@ -422,14 +422,14 @@ function renderPayslipCards(payslips) {
     <div class="flex justify-between items-center" style="gap:12px;margin-bottom:14px;flex-wrap:wrap;">
       <div class="flex items-center gap-sm" style="flex-wrap:wrap;">
         <span style="color:var(--muted);" style="font-size:12px;font-weight:600;">Filter Year:</span>
-        <select class="select" data-filter-year style="padding:6px 12px;font-size:12px;width:auto;">
+        <select class="z-input z-select" data-filter-year style="padding:6px 12px;font-size:12px;width:auto;">
           <option value="ALL" ${selectedYear === "ALL" ? "selected" : ""}>All Years</option>
           <option value="2026" ${selectedYear === "2026" ? "selected" : ""}>FY 2026 - 2027</option>
           <option value="2025" ${selectedYear === "2025" ? "selected" : ""}>FY 2025 - 2026</option>
         </select>
 
         <span style="color:var(--muted);" style="font-size:12px;font-weight:600;margin-left:8px;">Status:</span>
-        <select class="select" data-filter-status style="padding:6px 12px;font-size:12px;width:auto;">
+        <select class="z-input z-select" data-filter-status style="padding:6px 12px;font-size:12px;width:auto;">
           <option value="ALL" ${selectedStatus === "ALL" ? "selected" : ""}>All Statuses</option>
           <option value="PAID" ${selectedStatus === "PAID" ? "selected" : ""}>Paid</option>
           <option value="ISSUED" ${selectedStatus === "ISSUED" ? "selected" : ""}>Issued</option>
@@ -450,7 +450,7 @@ function renderPayslipCards(payslips) {
           const att = p.attendanceSummary || {};
 
           return `
-            <article class="glass" style="padding:18px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-left:4px solid ${p.status === "PAID" ? "#22c55e" : "#eab308"};">
+            <article class="z-card" style="padding:18px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-left:4px solid ${p.status === "PAID" ? "#22c55e" : "#eab308"};">
               <div style="flex:1;min-width:260px;">
                 <div class="flex items-center gap-sm" style="flex-wrap:wrap;">
                   <span style="color:var(--ink);font-weight:700;font-size:15px;" class="font-display">
@@ -476,7 +476,7 @@ function renderPayslipCards(payslips) {
 
               <div class="flex items-center gap-sm" style="flex-wrap:wrap;">
                 <button
-                  class="btn btn-ghost"
+                  class="z-btn z-btn-ghost"
                   type="button"
                   data-view-payslip="${escapeHtml(p.payslipId)}"
                   style="padding:8px 14px;font-size:12px;"
@@ -485,7 +485,7 @@ function renderPayslipCards(payslips) {
                 </button>
 
                 <button
-                  class="btn btn-primary"
+                  class="z-btn z-btn-primary"
                   type="button"
                   data-quick-print="${escapeHtml(p.payslipId)}"
                   style="padding:8px 14px;font-size:12px;"
@@ -527,7 +527,7 @@ function renderComparisonTab(payslips) {
   }
 
   return `
-    <div class="glass" style="padding:22px;">
+    <div class="z-card" style="padding:22px;">
       <div style="border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;">
         <div style="color:var(--color-accent-gold,#d4af37);font-size:11px;font-weight:700;text-transform:uppercase;">
           Deterministic Component Variance Engine
@@ -540,7 +540,7 @@ function renderComparisonTab(payslips) {
         </div>
       </div>
 
-      <div class="glass" style="padding:16px;background:rgba(34,197,94,0.05);border:1px solid rgba(34,197,94,0.2);margin-bottom:18px;">
+      <div class="z-card" style="padding:16px;background:rgba(34,197,94,0.05);border:1px solid rgba(34,197,94,0.2);margin-bottom:18px;">
         <div style="font-size:14px;color:var(--ink);font-weight:600;">Overall Net Pay Difference: ${diffDisplay(diffNet)}</div>
         <div style="color:var(--muted);" style="font-size:12px;margin-top:4px;">
           Primary drivers: Higher Overtime earnings (${diffDisplay(diffOT)}) and performance incentive (${diffDisplay(diffIncentive)}).
@@ -620,7 +620,7 @@ function renderFormVTab(payslips) {
   const att = p.attendanceSummary || {};
 
   return `
-    <div class="glass" style="padding:22px;margin-bottom:18px;">
+    <div class="z-card" style="padding:22px;margin-bottom:18px;">
       <div class="flex justify-between items-start" style="gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px;flex-wrap:wrap;">
         <div>
           <div style="color:var(--color-accent-gold,#d4af37);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">
@@ -634,13 +634,13 @@ function renderFormVTab(payslips) {
           </div>
         </div>
 
-        <button class="btn btn-ghost" type="button" data-print-form-v style="padding:8px 16px;font-size:12px;">
+        <button class="z-btn z-btn-ghost" type="button" data-print-form-v style="padding:8px 16px;font-size:12px;">
           Print Statutory Form V
         </button>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:18px;">
-        <div class="glass" style="padding:14px;">
+        <div class="z-card" style="padding:14px;">
           <div style="color:#38bdf8;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:8px;">Establishment & Workman</div>
           ${detailRow("Establishment", "Zamorin Speciality Coffee & Kitchens Pvt Ltd")}
           ${detailRow("Outlet / Branch", p.cafeId ? `${p.cafeName || p.cafeId} (${p.cafeId})` : (state.currentCafeId || "Assigned Outlet"))}
@@ -650,7 +650,7 @@ function renderFormVTab(payslips) {
           ${detailRow("Wage Period", `${p.periodStartDate} to ${p.periodEndDate}`)}
         </div>
 
-        <div class="glass" style="padding:14px;">
+        <div class="z-card" style="padding:14px;">
           <div style="color:#38bdf8;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:8px;">Attendance & Attendance Register</div>
           ${detailRow("Total Calendar Days", String(att.totalCalendarDays || 30))}
           ${detailRow("Days Worked / Present", String(att.presentDays || 24))}
@@ -662,7 +662,7 @@ function renderFormVTab(payslips) {
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
-        <div class="glass" style="padding:14px;">
+        <div class="z-card" style="padding:14px;">
           <div style="color:#22c55e;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:8px;">Gross Wages Payable</div>
           ${detailRow("Basic Wage Rate", formatPaise(e.basicPayPaise))}
           ${detailRow("House Rent Allowance (HRA)", formatPaise(e.houseRentAllowancePaise))}
@@ -672,7 +672,7 @@ function renderFormVTab(payslips) {
           ${detailRow("Total Gross Wages", formatPaise(e.grossPayPaise), { strong: true, mint: true })}
         </div>
 
-        <div class="glass" style="padding:14px;">
+        <div class="z-card" style="padding:14px;">
           <div style="color:#f59e0b;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:8px;">Authorized Statutory Deductions</div>
           ${detailRow("Provident Fund (EPF 12%)", formatPaise(d.providentFundPaise))}
           ${detailRow("Employee State Insurance (ESIC)", formatPaise(d.employeeStateInsurancePaise))}
@@ -683,7 +683,7 @@ function renderFormVTab(payslips) {
         </div>
       </div>
 
-      <div class="glass" style="padding:16px;margin-top:16px;background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.2);">
+      <div class="z-card" style="padding:16px;margin-top:16px;background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.2);">
         <div class="flex justify-between items-center" style="flex-wrap:wrap;gap:12px;">
           <div>
             <div style="color:var(--muted);" style="font-size:11px;text-transform:uppercase;letter-spacing:0.5px;">Net Wages Actually Paid</div>
@@ -703,7 +703,7 @@ function renderFormVTab(payslips) {
 function renderTaxSummaryTab(metrics) {
   return `
     <div class="flex-col gap-md">
-      <div class="glass" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <div class="flex justify-between items-center" style="gap:12px;margin-bottom:16px;flex-wrap:wrap;">
           <div>
             <div style="color:var(--ink);font-size:16px;font-weight:700;" class="font-display">
@@ -713,25 +713,25 @@ function renderTaxSummaryTab(metrics) {
               Income-tax Rules 2026 statutory Form No. 130 salary certificate, Form 16 historical preservation, & TRACES TDS records
             </div>
           </div>
-          <button class="btn btn-ghost" type="button" data-download-tax-proj style="padding:8px 16px;font-size:12px;">
+          <button class="z-btn z-btn-ghost" type="button" data-download-tax-proj style="padding:8px 16px;font-size:12px;">
             Download Tax Computation
           </button>
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:18px;">
-          <div class="glass" style="padding:14px;">
+          <div class="z-card" style="padding:14px;">
             <div style="color:var(--muted);" style="font-size:11px;text-transform:uppercase;">Tax Regime Selected</div>
             <div style="color:var(--ink);font-size:16px;font-weight:700;margin-top:4px;">New Tax Regime (u/s 115BAC)</div>
             <div style="color:var(--muted);" style="font-size:11.5px;margin-top:2px;">Standard Deduction: ₹75,000 applied</div>
           </div>
 
-          <div class="glass" style="padding:14px;">
+          <div class="z-card" style="padding:14px;">
             <div style="color:var(--muted);" style="font-size:11px;text-transform:uppercase;">Total YTD Tax Deducted (TDS)</div>
             <div style="color:#f59e0b;font-size:16px;font-weight:700;margin-top:4px;">${formatPaise(metrics.ytdTaxPaise)}</div>
             <div style="color:var(--muted);" style="font-size:11.5px;margin-top:2px;">TRACES Quarter Statement filed</div>
           </div>
 
-          <div class="glass" style="padding:14px;">
+          <div class="z-card" style="padding:14px;">
             <div style="color:var(--muted);" style="font-size:11px;text-transform:uppercase;">Total YTD EPF Accumulation</div>
             <div style="color:#38bdf8;font-size:16px;font-weight:700;margin-top:4px;">${formatPaise(metrics.ytdPFPaise * 2)}</div>
             <div style="color:var(--muted);" style="font-size:11.5px;margin-top:2px;">Employee (12%) + Employer (12%)</div>
@@ -741,28 +741,28 @@ function renderTaxSummaryTab(metrics) {
         <div style="border-top:1px solid var(--line);padding-top:16px;">
           <div style="color:var(--ink);font-size:14px;font-weight:600;margin-bottom:10px;">Available Statutory Forms & Certificates</div>
           <div class="flex-col gap-sm">
-            <div class="glass" style="padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <div class="z-card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
               <div>
                 <div style="color:var(--ink);font-weight:600;font-size:13px;">Form No. 130 — Salary TDS Certificate (FY 2026-27)</div>
                 <div style="color:var(--muted);" style="font-size:11.5px;">Statutory replacement for Form 16 under Income-tax Rules, 2026 · TRACES Generated</div>
               </div>
-              <button class="btn btn-primary" type="button" data-form130-btn style="padding:6px 14px;font-size:12px;">Download Form No. 130</button>
+              <button class="z-btn z-btn-primary" type="button" data-form130-btn style="padding:6px 14px;font-size:12px;">Download Form No. 130</button>
             </div>
 
-            <div class="glass" style="padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <div class="z-card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
               <div>
                 <div style="color:var(--ink);font-weight:600;font-size:13px;">Historical Form 16 (FY 2025-26 & Earlier)</div>
                 <div style="color:var(--muted);" style="font-size:11.5px;">Preserved statutory record for previous assessment years</div>
               </div>
-              <button class="btn btn-ghost" type="button" data-form16-btn style="padding:6px 12px;font-size:12px;">Download Form 16</button>
+              <button class="z-btn z-btn-ghost" type="button" data-form16-btn style="padding:6px 12px;font-size:12px;">Download Form 16</button>
             </div>
 
-            <div class="glass" style="padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <div class="z-card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
               <div>
                 <div style="color:var(--ink);font-weight:600;font-size:13px;">EPF Annual Member Passbook & UAN Link</div>
                 <div style="color:var(--muted);" style="font-size:11.5px;">UAN: 100987654321 · Member ID: KN/BNG/1234567/0042</div>
               </div>
-              <button class="btn btn-ghost" type="button" data-epf-statement-btn style="padding:6px 12px;font-size:12px;">View Passbook</button>
+              <button class="z-btn z-btn-ghost" type="button" data-epf-statement-btn style="padding:6px 12px;font-size:12px;">View Passbook</button>
             </div>
           </div>
         </div>
@@ -773,7 +773,7 @@ function renderTaxSummaryTab(metrics) {
 
 function renderCompensationTab() {
   return `
-    <div class="glass" style="padding:22px;">
+    <div class="z-card" style="padding:22px;">
       <div style="color:var(--ink);font-size:16px;font-weight:700;margin-bottom:4px;" class="font-display">
         Salary Structure & Cost-to-Company (CTC) Breakdown
       </div>
@@ -782,7 +782,7 @@ function renderCompensationTab() {
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
-        <div class="glass" style="padding:16px;">
+        <div class="z-card" style="padding:16px;">
           <div style="color:#22c55e;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:8px;">Monthly Fixed Earnings</div>
           ${detailRow("Basic Pay", "₹28,000.00")}
           ${detailRow("House Rent Allowance (HRA)", "₹11,200.00")}
@@ -791,7 +791,7 @@ function renderCompensationTab() {
           ${detailRow("Annualized Base Gross", "₹5,37,600.00", { strong: true })}
         </div>
 
-        <div class="glass" style="padding:16px;">
+        <div class="z-card" style="padding:16px;">
           <div style="color:#38bdf8;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:8px;">Statutory Benefits & Retirals (Employer)</div>
           ${detailRow("Employer EPF Contribution (12%)", "₹3,360.00 / mo")}
           ${detailRow("Gratuity Provision (4.81%)", "₹1,346.00 / mo")}
@@ -807,7 +807,7 @@ function renderCompensationTab() {
 function renderQueriesTab() {
   if (isLoadingQueries) {
     return `
-      <div class="glass" style="padding:22px; text-align:center; color:var(--muted);">
+      <div class="z-card" style="padding:22px; text-align:center; color:var(--muted);">
         <div style="display:inline-block; width:24px; height:24px; border:2px solid #cbd5e1; border-top-color:#6366f1; border-radius:50%; animation:spin 0.8s linear infinite;"></div>
         <div style="margin-top:8px; font-size:12px;">Loading payroll inquiries...</div>
       </div>
@@ -815,7 +815,7 @@ function renderQueriesTab() {
   }
 
   return `
-    <div class="glass" style="padding:22px;">
+    <div class="z-card" style="padding:22px;">
       <div class="flex justify-between items-center" style="gap:12px;margin-bottom:18px;flex-wrap:wrap;">
         <div>
           <div style="color:var(--ink);font-size:16px;font-weight:700;" class="font-display">
@@ -826,7 +826,7 @@ function renderQueriesTab() {
           </div>
         </div>
 
-        <button class="btn btn-primary" type="button" data-raise-query-btn style="padding:8px 16px;font-size:12px;">
+        <button class="z-btn z-btn-primary" type="button" data-raise-query-btn style="padding:8px 16px;font-size:12px;">
           Raise Payroll Inquiry
         </button>
       </div>
@@ -837,7 +837,7 @@ function renderQueriesTab() {
           : loadedQueries
               .map(
                 (q) => `
-                  <div class="glass" style="padding:14px;border-left:3px solid ${q.status === "RESOLVED" || q.status === "CLOSED" ? "#22c55e" : "#f59e0b"};">
+                  <div class="z-card" style="padding:14px;border-left:3px solid ${q.status === "RESOLVED" || q.status === "CLOSED" ? "#22c55e" : "#f59e0b"};">
                     <div class="flex justify-between items-center" style="gap:12px;flex-wrap:wrap;">
                       <div>
                         <div style="color:var(--ink);font-weight:600;font-size:13.5px;">${escapeHtml(q.subject)}</div>
@@ -851,7 +851,7 @@ function renderQueriesTab() {
                           ${escapeHtml(q.description || "")}
                         </div>
                       </div>
-                      <span class="pill pill-${q.status === "RESOLVED" || q.status === "CLOSED" ? "mint" : "amber"}">${escapeHtml(q.status)}</span>
+                      <span class="z-pill z-pill- ${q.status === "RESOLVED" || q.status === "CLOSED" ? "mint" : "amber"}">${escapeHtml(q.status)}</span>
                     </div>
                     ${q.resolution ? `<div style="background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.2);padding:10px;border-radius:6px;margin-top:10px;font-size:12px;color:var(--ink);"><strong>HR Resolution:</strong> ${escapeHtml(q.resolution)} ${q.resolvedAt ? `<span style="color:var(--muted); font-size:11px;">(${formatDate(q.resolvedAt)})</span>` : ""}</div>` : ""}
                   </div>
@@ -896,7 +896,7 @@ function renderPayslipDetail(payslip) {
       </div>
 
       <!-- Employee Master & Statutory Meta Grid -->
-      <div class="glass" style="padding:14px;margin-bottom:14px;">
+      <div class="z-card" style="padding:14px;margin-bottom:14px;">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;font-size:12px;">
           <div><span style="color:var(--muted);">PAN:</span> <strong style="color:var(--ink);">${escapeHtml(payslip.pan || "ABCPS1234F")}</strong></div>
           <div><span style="color:var(--muted);">UAN:</span> <strong style="color:var(--ink);">${escapeHtml(payslip.uan || "100987654321")}</strong></div>
@@ -908,32 +908,32 @@ function renderPayslipDetail(payslip) {
       </div>
 
       <!-- Attendance Summary Box -->
-      <div class="glass" style="padding:14px;margin-bottom:14px;">
+      <div class="z-card" style="padding:14px;margin-bottom:14px;">
         <div style="color:#38bdf8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">
           Attendance Summary & Worked Days Snapshot
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;font-size:12px;text-align:center;">
-          <div class="glass" style="padding:8px;">
+          <div class="z-card" style="padding:8px;">
             <div style="color:var(--muted);" style="font-size:10.5px;">Calendar Days</div>
             <div style="color:var(--ink);font-weight:700;font-size:15px;">${attendance.totalCalendarDays ?? 0}</div>
           </div>
-          <div class="glass" style="padding:8px;">
+          <div class="z-card" style="padding:8px;">
             <div style="color:var(--muted);" style="font-size:10.5px;">Present Days</div>
             <div style="color:var(--ink);font-weight:700;font-size:15px;">${attendance.presentDays ?? 0}</div>
           </div>
-          <div class="glass" style="padding:8px;">
+          <div class="z-card" style="padding:8px;">
             <div style="color:var(--muted);" style="font-size:10.5px;">Paid Leave</div>
             <div style="color:var(--ink);font-weight:700;font-size:15px;">${attendance.paidLeaveDays ?? 0}</div>
           </div>
-          <div class="glass" style="padding:8px;">
+          <div class="z-card" style="padding:8px;">
             <div style="color:var(--muted);" style="font-size:10.5px;">Weekly Off / Hol</div>
             <div style="color:var(--ink);font-weight:700;font-size:15px;">${(attendance.weeklyOffDays ?? 0) + (attendance.holidayDays ?? 0)}</div>
           </div>
-          <div class="glass" style="padding:8px;border-left:2px solid #22c55e;">
+          <div class="z-card" style="padding:8px;border-left:2px solid #22c55e;">
             <div style="color:var(--muted);" style="font-size:10.5px;">Payable Days</div>
             <div style="color:#22c55e;font-weight:700;font-size:15px;">${attendance.payableDays ?? 0}</div>
           </div>
-          <div class="glass" style="padding:8px;">
+          <div class="z-card" style="padding:8px;">
             <div style="color:var(--muted);" style="font-size:10.5px;">Overtime (Mins)</div>
             <div style="color:#38bdf8;font-weight:700;font-size:15px;">${attendance.overtimeMinutes ?? 0}</div>
           </div>
@@ -942,7 +942,7 @@ function renderPayslipDetail(payslip) {
 
       <!-- Itemized Earnings and Deductions Columns -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:14px;">
-        <div class="glass" style="padding:14px;">
+        <div class="z-card" style="padding:14px;">
           <div style="color:var(--color-accent-mint-bright,#6bffd1);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">
             Earnings Breakdown
           </div>
@@ -955,7 +955,7 @@ function renderPayslipDetail(payslip) {
           ${detailRow("Gross Earnings", formatPaise(earnings.grossPayPaise), { strong: true, mint: true })}
         </div>
 
-        <div class="glass" style="padding:14px;">
+        <div class="z-card" style="padding:14px;">
           <div style="color:var(--color-accent-amber,#ffd27a);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">
             Deductions Breakdown
           </div>
@@ -970,7 +970,7 @@ function renderPayslipDetail(payslip) {
       </div>
 
       <!-- Net Pay & Payment Details Card -->
-      <div class="glass" style="padding:16px;background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.2);">
+      <div class="z-card" style="padding:16px;background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.2);">
         <div class="flex justify-between items-center" style="flex-wrap:wrap;gap:12px;">
           <div>
             <div style="color:var(--muted);" style="font-size:11px;text-transform:uppercase;letter-spacing:0.5px;">Net Disbursed Take-Home</div>
@@ -1138,7 +1138,7 @@ function createDetailOverlay() {
   overlay.className = "dialog-overlay";
   overlay.innerHTML = `
     <div
-      class="card dialog-box"
+      class="z-card dialog-box"
       role="dialog"
       aria-modal="true"
       aria-label="Payslip details"
@@ -1148,7 +1148,7 @@ function createDetailOverlay() {
         <div class="flex-col gap-md">${skeleton("70px")}${skeleton("70px")}${skeleton("70px")}</div>
       </div>
       <div class="dialog-actions" style="margin-top:18px;">
-        <button class="btn btn-ghost" type="button" data-close-payslip>
+        <button class="z-btn z-btn-ghost" type="button" data-close-payslip>
           Close
         </button>
       </div>
@@ -1200,7 +1200,7 @@ async function openPayslip(payslipId) {
     content.innerHTML = `
       ${renderPayslipDetail(payslip)}
       <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:10px;">
-        <button class="btn btn-primary" type="button" data-print-payslip style="padding:8px 18px; font-size:12.5px;">
+        <button class="z-btn z-btn-primary" type="button" data-print-payslip style="padding:8px 18px; font-size:12.5px;">
           Print / Save PDF
         </button>
       </div>
@@ -1213,7 +1213,7 @@ async function openPayslip(payslipId) {
       <div class="empty-state" role="alert">
         <div class="empty-state-title">Unable to load payslip</div>
         <div style="font-size:13px; max-width:420px;">${escapeHtml(error?.message || "Error loading payslip.")}</div>
-        <button class="btn btn-ghost" type="button" data-close-payslip-error style="margin-top:14px;">Close</button>
+        <button class="z-btn z-btn-ghost" type="button" data-close-payslip-error style="margin-top:14px;">Close</button>
       </div>
     `;
     content.querySelector("[data-close-payslip-error]")?.addEventListener("click", () => closeOverlay(overlay));
@@ -1257,7 +1257,7 @@ function showRaiseQueryModal(root) {
     .join("");
 
   overlay.innerHTML = `
-    <div class="card dialog-box" role="dialog" aria-modal="true" aria-labelledby="raise-query-title" style="max-width:540px;text-align:left;">
+    <div class="z-card dialog-box" role="dialog" aria-modal="true" aria-labelledby="raise-query-title" style="max-width:540px;text-align:left;">
       <div id="raise-query-title" style="color:var(--ink);font-size:17px;font-weight:700;margin-bottom:4px;" class="font-display">
         Raise Payroll Inquiry
       </div>
@@ -1268,14 +1268,14 @@ function showRaiseQueryModal(root) {
       <div class="flex-col gap-md">
         <div>
           <label style="color:var(--muted);font-size:12px;display:block;margin-bottom:4px;">Payroll Period *</label>
-          <select class="select" id="query-period" style="width:100%;">
+          <select class="z-input z-select" id="query-period" style="width:100%;">
             ${periodOptions}
           </select>
         </div>
 
         <div>
           <label style="color:var(--muted);font-size:12px;display:block;margin-bottom:4px;">Inquiry Category *</label>
-          <select class="select" id="query-category" style="width:100%;">
+          <select class="z-input z-select" id="query-category" style="width:100%;">
             <option value="OVERTIME_DISCREPANCY">Overtime Calculation Inquiry</option>
             <option value="ATTENDANCE_MISMATCH">Attendance / Loss of Pay (LOP) Discrepancy</option>
             <option value="TAX_DEDUCTION">Income Tax (TDS) Clarification</option>
@@ -1286,18 +1286,18 @@ function showRaiseQueryModal(root) {
 
         <div>
           <label style="color:var(--muted);font-size:12px;display:block;margin-bottom:4px;">Subject *</label>
-          <input class="input" id="query-subject" type="text" placeholder="Brief summary of your question" style="width:100%;" />
+          <input class="z-input" id="query-subject" type="text" placeholder="Brief summary of your question" style="width:100%;" />
         </div>
 
         <div>
           <label style="color:var(--muted);font-size:12px;display:block;margin-bottom:4px;">Detailed Description *</label>
-          <textarea class="textarea" id="query-desc" rows="3" placeholder="Provide specific shift dates, expected hours or amount..." style="width:100%;"></textarea>
+          <textarea class="z-input z-textarea" id="query-desc" rows="3" placeholder="Provide specific shift dates, expected hours or amount..." style="width:100%;"></textarea>
         </div>
       </div>
 
       <div class="dialog-actions" style="margin-top:20px;display:flex;justify-content:flex-end;gap:10px;">
-        <button class="btn btn-ghost" type="button" data-cancel-query>Cancel</button>
-        <button class="btn btn-primary" type="button" data-submit-query>Submit Inquiry</button>
+        <button class="z-btn z-btn-ghost" type="button" data-cancel-query>Cancel</button>
+        <button class="z-btn z-btn-primary" type="button" data-submit-query>Submit Inquiry</button>
       </div>
     </div>
   `;
@@ -1446,13 +1446,13 @@ function showTaxProjectionModal() {
   overlay.className = "modal-overlay";
   overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;";
   overlay.innerHTML = `
-    <div class="card" style="background:#fff;border-radius:12px;width:100%;max-width:600px;padding:24px;box-shadow:0 12px 32px rgba(0,0,0,0.2);">
+    <div class="z-card" style="background:#fff;border-radius:12px;width:100%;max-width:600px;padding:24px;box-shadow:0 12px 32px rgba(0,0,0,0.2);">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:16px;">
         <div>
           <h3 style="margin:0;font-size:16px;font-weight:800;color:#0f172a;">Income Tax Computation &amp; Projection Statement</h3>
           <div style="font-size:11.5px;color:#64748b;">Financial Year: 2026-27 · Section 192 TDS Regime: New Tax Regime (Section 115BAC)</div>
         </div>
-        <button class="btn btn-sm btn-ghost" data-close-doc style="font-size:16px;">✕</button>
+        <button class="z-btn z-btn-sm z-btn-ghost" data-close-doc style="font-size:16px;">✕</button>
       </div>
 
       <div style="font-size:12.5px;line-height:1.8;color:#334155;margin-bottom:20px;">
@@ -1464,8 +1464,8 @@ function showTaxProjectionModal() {
       </div>
 
       <div style="display:flex;justify-content:flex-end;gap:10px;">
-        <button class="btn btn-secondary" data-close-doc>Close</button>
-        <button class="btn btn-primary" onclick="window.print()" style="background:#4f46e5;color:#fff;">🖨️ Print Statement</button>
+        <button class="z-btn z-btn-secondary" data-close-doc>Close</button>
+        <button class="z-btn z-btn-primary" onclick="window.print()" style="background:#4f46e5;color:#fff;">🖨️ Print Statement</button>
       </div>
     </div>
   `;
@@ -1478,13 +1478,13 @@ function showForm130Modal(root) {
   overlay.className = "modal-overlay";
   overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;";
   overlay.innerHTML = `
-    <div class="card" style="background:#fff;border-radius:12px;width:100%;max-width:580px;padding:24px;box-shadow:0 12px 32px rgba(0,0,0,0.2);">
+    <div class="z-card" style="background:#fff;border-radius:12px;width:100%;max-width:580px;padding:24px;box-shadow:0 12px 32px rgba(0,0,0,0.2);">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:16px;">
         <div>
           <h3 style="margin:0;font-size:16px;font-weight:800;color:#0f172a;">Form No. 130 TDS Certificate (FY 2026-27 Framework)</h3>
           <div style="font-size:11.5px;color:#64748b;">Statutory Deductor: Zamorin Speciality Coffee & Kitchens Pvt Ltd (TAN: BLRZ12991A)</div>
         </div>
-        <button class="btn btn-sm btn-ghost" data-close-doc style="font-size:16px;">✕</button>
+        <button class="z-btn z-btn-sm z-btn-ghost" data-close-doc style="font-size:16px;">✕</button>
       </div>
 
       <div style="font-size:12px;background:#f8fafc;padding:14px;border-radius:8px;margin-bottom:16px;line-height:1.6;color:#334155;">
@@ -1497,8 +1497,8 @@ function showForm130Modal(root) {
       </div>
 
       <div style="display:flex;justify-content:flex-end;gap:10px;">
-        <button class="btn btn-secondary" data-close-doc>Close</button>
-        <button class="btn btn-primary" data-raise-tax-query style="background:#4f46e5;color:#fff;">Raise Inquiry</button>
+        <button class="z-btn z-btn-secondary" data-close-doc>Close</button>
+        <button class="z-btn z-btn-primary" data-raise-tax-query style="background:#4f46e5;color:#fff;">Raise Inquiry</button>
       </div>
     </div>
   `;
@@ -1515,13 +1515,13 @@ function showForm16Modal(root) {
   overlay.className = "modal-overlay";
   overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;";
   overlay.innerHTML = `
-    <div class="card" style="background:#fff;border-radius:12px;width:100%;max-width:580px;padding:24px;box-shadow:0 12px 32px rgba(0,0,0,0.2);">
+    <div class="z-card" style="background:#fff;border-radius:12px;width:100%;max-width:580px;padding:24px;box-shadow:0 12px 32px rgba(0,0,0,0.2);">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:16px;">
         <div>
           <h3 style="margin:0;font-size:16px;font-weight:800;color:#0f172a;">Historical Form 16 (FY 2025-26 &amp; Earlier)</h3>
           <div style="font-size:11.5px;color:#64748b;">Under Section 203 of the Income-tax Act, 1961</div>
         </div>
-        <button class="btn btn-sm btn-ghost" data-close-doc style="font-size:16px;">✕</button>
+        <button class="z-btn z-btn-sm z-btn-ghost" data-close-doc style="font-size:16px;">✕</button>
       </div>
 
       <div style="font-size:12px;line-height:1.7;color:#334155;margin-bottom:16px;background:#f8fafc;padding:14px;border-radius:8px;">
@@ -1529,8 +1529,8 @@ function showForm16Modal(root) {
       </div>
 
       <div style="display:flex;justify-content:flex-end;gap:10px;">
-        <button class="btn btn-secondary" data-close-doc>Close</button>
-        <button class="btn btn-primary" data-raise-tax-query style="background:#4f46e5;color:#fff;">Request Duplicate Copy</button>
+        <button class="z-btn z-btn-secondary" data-close-doc>Close</button>
+        <button class="z-btn z-btn-primary" data-raise-tax-query style="background:#4f46e5;color:#fff;">Request Duplicate Copy</button>
       </div>
     </div>
   `;
@@ -1547,13 +1547,13 @@ function showEpfPassbookModal() {
   overlay.className = "modal-overlay";
   overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;";
   overlay.innerHTML = `
-    <div class="card" style="background:#fff;border-radius:12px;width:100%;max-width:580px;padding:24px;box-shadow:0 12px 32px rgba(0,0,0,0.2);">
+    <div class="z-card" style="background:#fff;border-radius:12px;width:100%;max-width:580px;padding:24px;box-shadow:0 12px 32px rgba(0,0,0,0.2);">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:16px;">
         <div>
           <h3 style="margin:0;font-size:16px;font-weight:800;color:#0f172a;">EPFO Member Passbook &amp; UAN Portal</h3>
           <div style="font-size:11.5px;color:#64748b;">Employees' Provident Fund Scheme 1952</div>
         </div>
-        <button class="btn btn-sm btn-ghost" data-close-doc style="font-size:16px;">✕</button>
+        <button class="z-btn z-btn-sm z-btn-ghost" data-close-doc style="font-size:16px;">✕</button>
       </div>
 
       <div style="font-size:12px;line-height:1.7;color:#334155;margin-bottom:16px;background:#f8fafc;padding:14px;border-radius:8px;">
@@ -1562,7 +1562,7 @@ function showEpfPassbookModal() {
       </div>
 
       <div style="display:flex;justify-content:flex-end;gap:10px;">
-        <button class="btn btn-secondary" data-close-doc>Close</button>
+        <button class="z-btn z-btn-secondary" data-close-doc>Close</button>
       </div>
     </div>
   `;
@@ -1619,7 +1619,7 @@ async function loadMyPayslips(root) {
 
 export function renderStaffPayslips() {
   return `
-    <div class="page-enter" style="padding:8px 4px;">
+    <div class="page-enter" style="padding-bottom:60px;">
       <div
         class="flex justify-between items-center"
         style="gap:12px; margin-bottom:18px; flex-wrap:wrap;"
@@ -1637,7 +1637,7 @@ export function renderStaffPayslips() {
         </div>
         <div class="flex items-center gap-sm">
           <button
-            class="btn btn-ghost"
+            class="z-btn z-btn-ghost"
             type="button"
             data-toggle-privacy
             style="padding:8px 14px; font-size:12px;"
@@ -1645,7 +1645,7 @@ export function renderStaffPayslips() {
             ${balancesMasked ? "👁️ Reveal Balances" : "🔒 Mask Balances"}
           </button>
           <button
-            class="btn btn-ghost"
+            class="z-btn z-btn-ghost"
             type="button"
             data-refresh-payslips
             style="padding:8px 14px; font-size:12px;"

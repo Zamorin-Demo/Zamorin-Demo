@@ -43,7 +43,7 @@ export class CafeAttendanceDisplayPage {
       <div class="kiosk-container" id="kiosk-fullscreen-root" style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; background:#0c0b0a; color:#ede8e1; font-family:var(--font-sans, system-ui, -apple-system, sans-serif); text-align:center; padding:2rem; position:relative;">
         <!-- Top Toolbar -->
         <div style="position:absolute; top:1.5rem; right:1.5rem; display:flex; gap:10px; align-items:center;">
-          <button id="btn-kiosk-fullscreen" class="btn btn-ghost btn-sm" type="button" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); color:#ede8e1; font-size:12px; padding:6px 12px; border-radius:6px; cursor:pointer;" title="Toggle Fullscreen">
+          <button id="btn-kiosk-fullscreen" class="z-btn z-btn-ghost z-btn-sm" type="button" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); color:#ede8e1; font-size:12px; padding:6px 12px; border-radius:6px; cursor:pointer;" title="Toggle Fullscreen">
             ⛶ Fullscreen
           </button>
         </div>
@@ -172,7 +172,7 @@ export class CafeAttendanceDisplayPage {
             <div style="font-size:28px; margin-bottom:8px;">⚠️</div>
             <div style="font-size:12px; font-weight:700;">Challenge Sync Failed</div>
             <div style="font-size:11px; color:#a8a29e; margin-top:4px;">${err?.message || 'Server unreachable'}</div>
-            <button id="btn-retry-qr" class="btn btn-xs btn-primary" style="margin-top:12px; padding:4px 10px; font-size:11px;" type="button">Retry</button>
+            <button id="btn-retry-qr" class="z-btn z-btn-xs z-btn-primary" style="margin-top:12px; padding:4px 10px; font-size:11px;" type="button">Retry</button>
           </div>
         `;
         qrWrap.querySelector('#btn-retry-qr')?.addEventListener('click', () => this.fetchNewChallenge());

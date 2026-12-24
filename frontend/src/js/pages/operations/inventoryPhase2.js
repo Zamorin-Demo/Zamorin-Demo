@@ -35,30 +35,30 @@ export async function renderStockFreezeTab(wrap) {
   wrap.innerHTML = `<div style="display:flex;flex-direction:column;gap:16px;">
     ${renderChildHeader({ parentTitle: "Inventory & Stock", parentRoute: "inventory", childTitle: "Historical Stock Freeze", childSubtitle: "Lock closed periods so late entries cannot change past stock.", icon: "🔒", backBtnId: "inv-back-to-hub-btn", actionsHtml: "" })}
     ${canWrite() ? "" : readOnlyBanner()}
-    <div class="card"><div class="card-head"><div><h2>Freeze control</h2><p>Transactions dated on or before the freeze date are rejected.</p></div><span id="frz-badge" class="badge">Loading</span></div>
+    <div class="z-card"><div class="z-card-head"><div><h2>Freeze control</h2><p>Transactions dated on or before the freeze date are rejected.</p></div><span id="frz-badge" class="z-badge">Loading</span></div>
       <div class="card-body" id="frz-body"><div role="status" class="sk sk-stack"><div class="sk-bar sk-w60"></div><div class="sk-bar sk-w40"></div><span class="sr-only">Loading</span></div></div></div></div>`;
   wrap.querySelector("#inv-back-to-hub-btn")?.addEventListener("click", () => navigate("inventory"));
   const body = wrap.querySelector("#frz-body"), badge = wrap.querySelector("#frz-badge");
   const cafes = await loadCafes();
   if (!cafes.length) { body.innerHTML = stateBlock("error", "Cafés could not be loaded", "Check your connection and try again.", [{ label: "Retry", id: "frz-retry" }]); badge.textContent = "Unavailable"; body.querySelector("#frz-retry")?.addEventListener("click", () => renderStockFreezeTab(wrap)); return; }
   const preset = state.user?.role === "CAFE_ADMIN" ? (state.user?.cafeId || state.selectedCafeId) : null;
-  body.innerHTML = `<div class="form-grid">
-      <div class="field"><label class="label" for="frz-cafe">Café</label><select id="frz-cafe" class="select">${cafes.map((c) => `<option value="${esc(c.id)}" ${c.id === preset ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></div>
-      <div class="field"><label class="label" for="frz-current">Current freeze date</label><input id="frz-current" class="input" readonly value="—"></div>
-      <div class="field"><label class="label" for="frz-new">New freeze date</label><input id="frz-new" class="input" type="date" ${canWrite() ? "" : "disabled"} aria-describedby="frz-hint"><span id="frz-hint" class="hint">Forward only. The date cannot be moved back once set.</span><span id="frz-err" class="error-text" role="alert"></span></div>
+  body.innerHTML = `<div class="z-form-grid">
+      <div class="z-field"><label class="z-form-label" for="frz-cafe">Café</label><select id="frz-cafe" class="z-input z-select">${cafes.map((c) => `<option value="${esc(c.id)}" ${c.id === preset ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></div>
+      <div class="z-field"><label class="z-form-label" for="frz-current">Current freeze date</label><input id="frz-current" class="z-input" readonly value="—"></div>
+      <div class="z-field"><label class="z-form-label" for="frz-new">New freeze date</label><input id="frz-new" class="z-input" type="date" ${canWrite() ? "" : "disabled"} aria-describedby="frz-hint"><span id="frz-hint" class="z-hint">Forward only. The date cannot be moved back once set.</span><span id="frz-err" class="error-text" role="alert"></span></div>
     </div>
-    <div class="st-actions" style="justify-content:flex-start;margin-top:16px;">${canWrite() ? `<button id="frz-apply" class="btn btn-primary" type="button">Advance freeze date</button>` : `<span class="tt"><button class="btn btn-secondary" type="button" aria-disabled="true">Advance freeze date</button><span class="tt-bubble" role="tooltip">Only Primary Master and Café Operations can change this.</span></span>`}</div>`;
+    <div class="st-actions" style="justify-content:flex-start;margin-top:16px;">${canWrite() ? `<button id="frz-apply" class="z-btn z-btn-primary" type="button">Advance freeze date</button>` : `<span class="tt"><button class="z-btn z-btn-secondary" type="button" aria-disabled="true">Advance freeze date</button><span class="tt-bubble" role="tooltip">Only Primary Master and Café Operations can change this.</span></span>`}</div>`;
   let current = null;
   async function refresh() {
     const id = body.querySelector("#frz-cafe").value;
-    badge.className = "badge"; badge.textContent = "Loading";
+    badge.className = "z-badge"; badge.textContent = "Loading";
     try {
       const c = unwrap(await apiGet(`/cafes/${encodeURIComponent(id)}`, { bypassCache: true }));
       current = c.historicalStockFreezeDate || null;
       body.querySelector("#frz-current").value = current ? fmtDate(current) : "Not frozen";
-      badge.className = `badge ${current ? "badge-info" : "badge-ok"}`; badge.textContent = current ? "FROZEN" : "ACTIVE";
+      badge.className = `z-badge ${current ? "z-badge-info" : "z-badge-success"}`; badge.textContent = current ? "FROZEN" : "ACTIVE";
       const n = body.querySelector("#frz-new"); if (current) n.min = istDate(current);
-    } catch (e) { current = null; body.querySelector("#frz-current").value = "—"; badge.className = "badge badge-err"; badge.textContent = "Unavailable"; showToast(e.message || "Could not load the café.", "error"); }
+    } catch (e) { current = null; body.querySelector("#frz-current").value = "—"; badge.className = "z-badge z-badge-danger"; badge.textContent = "Unavailable"; showToast(e.message || "Could not load the café.", "error"); }
   }
   body.querySelector("#frz-cafe").addEventListener("change", refresh);
   await refresh();
@@ -90,19 +90,19 @@ export function renderProductionYieldTab(wrap) {
     ${renderChildHeader({ parentTitle: "Inventory & Stock", parentRoute: "inventory", childTitle: "Production Yield", childSubtitle: "Record the weighed output of a production batch to see yield, shrinkage and the true unit cost.", icon: "⚖️", backBtnId: "inv-back-to-hub-btn", actionsHtml: "" })}
     ${canWrite() ? "" : readOnlyBanner()}
     <div class="split">
-      <form id="yld-form" class="card" novalidate><div class="card-head"><div><h2>Record actual yield</h2><p>Enter the batch number and the weighed quantity after preparation.</p></div></div>
-        <div class="card-body"><div class="form-grid">
-          <div class="field"><label class="label" for="yld-batch">Batch number</label><input id="yld-batch" class="input" maxlength="60" autocomplete="off" style="text-transform:uppercase" ${canWrite() ? "" : "disabled"} aria-describedby="yld-batch-e"><span id="yld-batch-e" class="error-text" role="alert"></span></div>
-          <div class="field"><label class="label" for="yld-qty">Actual yield weighed</label><input id="yld-qty" class="input num" type="number" min="0" step="any" inputmode="decimal" ${canWrite() ? "" : "disabled"} aria-describedby="yld-qty-e"><span id="yld-qty-e" class="error-text" role="alert"></span></div>
-          <div class="field" style="grid-column:1/-1"><label class="label" for="yld-notes">Notes (optional)</label><textarea id="yld-notes" class="textarea" maxlength="500" ${canWrite() ? "" : "disabled"}></textarea></div>
+      <form id="yld-form" class="z-card" novalidate><div class="z-card-head"><div><h2>Record actual yield</h2><p>Enter the batch number and the weighed quantity after preparation.</p></div></div>
+        <div class="card-body"><div class="z-form-grid">
+          <div class="z-field"><label class="z-form-label" for="yld-batch">Batch number</label><input id="yld-batch" class="z-input" maxlength="60" autocomplete="off" style="text-transform:uppercase" ${canWrite() ? "" : "disabled"} aria-describedby="yld-batch-e"><span id="yld-batch-e" class="error-text" role="alert"></span></div>
+          <div class="z-field"><label class="z-form-label" for="yld-qty">Actual yield weighed</label><input id="yld-qty" class="z-input num" type="number" min="0" step="any" inputmode="decimal" ${canWrite() ? "" : "disabled"} aria-describedby="yld-qty-e"><span id="yld-qty-e" class="error-text" role="alert"></span></div>
+          <div class="z-field" style="grid-column:1/-1"><label class="z-form-label" for="yld-notes">Notes (optional)</label><textarea id="yld-notes" class="z-input z-textarea" maxlength="500" ${canWrite() ? "" : "disabled"}></textarea></div>
         </div></div>
-        <div class="card-foot">${canWrite() ? `<button id="yld-save" class="btn btn-primary" type="submit">Record yield</button>` : `<span class="tt"><button class="btn btn-secondary" type="button" aria-disabled="true">Record yield</button><span class="tt-bubble" role="tooltip">Only Primary Master and Café Operations can record yield.</span></span>`}</div></form>
-      <div class="card"><div class="card-head"><h2>Result</h2></div><div class="card-body" id="yld-result" aria-live="polite">${stateBlock("empty", "No result yet", "Record a batch to see its yield and cost.")}</div></div>
+        <div class="card-foot">${canWrite() ? `<button id="yld-save" class="z-btn z-btn-primary" type="submit">Record yield</button>` : `<span class="tt"><button class="z-btn z-btn-secondary" type="button" aria-disabled="true">Record yield</button><span class="tt-bubble" role="tooltip">Only Primary Master and Café Operations can record yield.</span></span>`}</div></form>
+      <div class="z-card"><div class="z-card-head"><h2>Result</h2></div><div class="card-body" id="yld-result" aria-live="polite">${stateBlock("empty", "No result yet", "Record a batch to see its yield and cost.")}</div></div>
     </div>
-    <div class="card"><div class="card-head"><div><h2>Recorded in this session</h2><p>Cleared when you leave the app. The server keeps the permanent record.</p></div></div><div id="yld-log" class="table-wrap"></div></div></div>`;
+    <div class="z-card"><div class="z-card-head"><div><h2>Recorded in this session</h2><p>Cleared when you leave the app. The server keeps the permanent record.</p></div></div><div id="yld-log" class="table-wrap"></div></div></div>`;
   wrap.querySelector("#inv-back-to-hub-btn")?.addEventListener("click", () => navigate("inventory"));
   const form = wrap.querySelector("#yld-form"), result = wrap.querySelector("#yld-result"), logEl = wrap.querySelector("#yld-log");
-  const drawLog = () => { logEl.innerHTML = yieldLog.length ? `<table class="table"><thead><tr><th>Batch</th><th class="r">Planned</th><th class="r">Actual</th><th class="r">Efficiency</th><th class="r">Shrinkage</th><th class="r">Unit cost</th></tr></thead><tbody>${yieldLog.map((r) => `<tr><td class="mono">${esc(r.batchNumber)}</td><td class="r">${esc(r.plannedYield)}</td><td class="r">${esc(r.actualYieldWeighed)}</td><td class="r">${esc(r.yieldEfficiencyPercent)}%</td><td class="r">${esc(r.shrinkagePercent)}%</td><td class="r">${inr(r.adjustedUnitCostPaisa)}</td></tr>`).join("")}</tbody></table>` : stateBlock("empty", "Nothing recorded yet"); };
+  const drawLog = () => { logEl.innerHTML = yieldLog.length ? `<table class="z-data-table"><thead><tr><th>Batch</th><th class="r">Planned</th><th class="r">Actual</th><th class="r">Efficiency</th><th class="r">Shrinkage</th><th class="r">Unit cost</th></tr></thead><tbody>${yieldLog.map((r) => `<tr><td class="mono">${esc(r.batchNumber)}</td><td class="r">${esc(r.plannedYield)}</td><td class="r">${esc(r.actualYieldWeighed)}</td><td class="r">${esc(r.yieldEfficiencyPercent)}%</td><td class="r">${esc(r.shrinkagePercent)}%</td><td class="r">${inr(r.adjustedUnitCostPaisa)}</td></tr>`).join("")}</tbody></table>` : stateBlock("empty", "Nothing recorded yet"); };
   drawLog();
   form.addEventListener("submit", async (e) => {
     e.preventDefault();

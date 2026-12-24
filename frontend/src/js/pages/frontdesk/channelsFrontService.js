@@ -108,26 +108,26 @@ export function renderChannelsFrontService(subroute) {
         </div>
 
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <button id="btn-launch-captain-app" class="btn" style="background:#0F766E; color:#FFFFFF; border:none; padding:7px 12px; font-size:11.5px; font-weight:700; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:5px;" title="Launch Mobile Waiter / Captain Floor Web App (F253-F259, A131)">
+          <button id="btn-launch-captain-app" class="z-btn" style="background:#0F766E; color:#FFFFFF; border:none; padding:7px 12px; font-size:11.5px; font-weight:700; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:5px;" title="Launch Mobile Waiter / Captain Floor Web App (F253-F259, A131)">
             <span>📱</span> Captain App
           </button>
-          <button id="btn-launch-token-display" class="btn" style="background:#1E293B; color:#FFFFFF; border:none; padding:7px 12px; font-size:11.5px; font-weight:700; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:5px;" title="Launch Takeaway Fullscreen TV Token Display (F276-F280)">
+          <button id="btn-launch-token-display" class="z-btn" style="background:#1E293B; color:#FFFFFF; border:none; padding:7px 12px; font-size:11.5px; font-weight:700; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:5px;" title="Launch Takeaway Fullscreen TV Token Display (F276-F280)">
             <span>📺</span> TV Tokens
           </button>
-          <button id="btn-launch-call-center" class="btn" style="background:var(--surface, #FFFFFF); border:1px solid var(--line, #E2E8F0); padding:7px 12px; font-size:11.5px; font-weight:700; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:5px;" title="Central Multi-Outlet Phone Order Call Center Desk (F111)">
+          <button id="btn-launch-call-center" class="z-btn" style="background:var(--surface, #FFFFFF); border:1px solid var(--line, #E2E8F0); padding:7px 12px; font-size:11.5px; font-weight:700; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:5px;" title="Central Multi-Outlet Phone Order Call Center Desk (F111)">
             <span>📞</span> Call Center
           </button>
-          <button id="btn-launch-emergency-terminal" class="btn" style="background:rgba(239,68,68,0.1); color:#DC2626; border:1px solid rgba(239,68,68,0.3); padding:7px 12px; font-size:11.5px; font-weight:700; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:5px;" title="Emergency Offline Order Acceptance Terminal (A007 / F086)">
+          <button id="btn-launch-emergency-terminal" class="z-btn" style="background:rgba(239,68,68,0.1); color:var(--err); border:1px solid rgba(239,68,68,0.3); padding:7px 12px; font-size:11.5px; font-weight:700; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:5px;" title="Emergency Offline Order Acceptance Terminal (A007 / F086)">
             <span>⚡</span> Emergency Terminal
           </button>
-          <button id="btn-refresh-channels" class="btn" style="background:var(--surface, #FFFFFF); border:1px solid var(--line, #E2E8F0); padding:7px 12px; font-size:11.5px; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:5px;">
+          <button id="btn-refresh-channels" class="z-btn" style="background:var(--surface, #FFFFFF); border:1px solid var(--line, #E2E8F0); padding:7px 12px; font-size:11.5px; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:5px;">
             <span>🔄</span> Refresh
           </button>
           ${!isOwner ? `
-            <button id="btn-quick-new-res" class="btn" style="background:#16223F; color:#FFFFFF; border:none; padding:7px 12px; font-size:11.5px; font-weight:600; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:5px;">
+            <button id="btn-quick-new-res" class="z-btn" style="background:#16223F; color:#FFFFFF; border:none; padding:7px 12px; font-size:11.5px; font-weight:600; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:5px;">
               <span>📅</span> New Booking
             </button>
-            <button id="btn-quick-waitlist" class="btn" style="background:#D4AF37; color:#16223F; border:none; padding:7px 12px; font-size:11.5px; font-weight:700; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:5px;">
+            <button id="btn-quick-waitlist" class="z-btn" style="background:#D4AF37; color:#16223F; border:none; padding:7px 12px; font-size:11.5px; font-weight:700; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:5px;">
               <span>⏱️</span> Waitlist
             </button>
           ` : `
@@ -192,11 +192,11 @@ function renderTablesTab() {
           <p style="margin:0; font-size:12px; color:#64748B;">Floor status, active guest QR sessions, multi-round ordering rounds, and instant billing.</p>
         </div>
         <div style="display:flex; gap:8px;">
-          <button id="btn-captain-app-dining" class="btn" style="background:#0F766E; color:#FFFFFF; border:none; padding:7px 12px; font-size:12px; font-weight:700; border-radius:6px; cursor:pointer;" title="Launch Mobile Waiter Captain Web App (A131)">
+          <button id="btn-captain-app-dining" class="z-btn" style="background:#0F766E; color:#FFFFFF; border:none; padding:7px 12px; font-size:12px; font-weight:700; border-radius:6px; cursor:pointer;" title="Launch Mobile Waiter Captain Web App (A131)">
             📱 Floor Captain App
           </button>
           ${!isOwner ? `
-            <button id="btn-add-table" class="btn" style="background:#16223F; color:#FFFFFF; border:none; padding:7px 12px; font-size:12px; font-weight:600; border-radius:6px; cursor:pointer;">
+            <button id="btn-add-table" class="z-btn" style="background:#16223F; color:#FFFFFF; border:none; padding:7px 12px; font-size:12px; font-weight:600; border-radius:6px; cursor:pointer;">
               ➕ Add Dining Table
             </button>
           ` : ''}
@@ -310,7 +310,7 @@ function renderPickupTab() {
             <span style="font-size:11px; color:#94A3B8;">Public Projection Preview (Zero PII Guaranteed)</span>
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
-            <button id="btn-launch-fullscreen-tv" class="btn" style="background:#D4AF37; color:#16223F; border:none; padding:5px 12px; font-size:11.5px; font-weight:800; border-radius:6px; cursor:pointer;" title="Launch Fullscreen Takeaway TV Token Screen (F276-F280)">
+            <button id="btn-launch-fullscreen-tv" class="z-btn" style="background:#D4AF37; color:#16223F; border:none; padding:5px 12px; font-size:11.5px; font-weight:800; border-radius:6px; cursor:pointer;" title="Launch Fullscreen Takeaway TV Token Screen (F276-F280)">
               📺 Launch TV Display
             </button>
             <span style="background:rgba(212,175,55,0.2); color:#D4AF37; font-size:11px; font-weight:700; padding:3px 8px; border-radius:8px;">
@@ -369,22 +369,22 @@ function renderAggregatorCard(provider, name, brandColor, statusObj = {}) {
         </p>
 
         ${isPaused ? `
-          <button class="btn btn-resume-agg" data-provider="${provider}" style="background:#059669; color:#FFFFFF; border:none; padding:8px 14px; font-size:12px; font-weight:700; border-radius:6px; cursor:pointer; width:100%;">
+          <button class="z-btn btn-resume-agg" data-provider="${provider}" style="background:#059669; color:#FFFFFF; border:none; padding:8px 14px; font-size:12px; font-weight:700; border-radius:6px; cursor:pointer; width:100%;">
             ▶️ Resume ${name} Store Now
           </button>
         ` : `
           <div style="display:flex; flex-direction:column; gap:8px;">
-            <select class="select agg-pause-reason" data-provider="${provider}" style="font-size:11.5px; padding:5px 8px; border-radius:6px; border:1px solid #CBD5E1; width:100%;">
+            <select class="z-input z-select agg-pause-reason" data-provider="${provider}" style="font-size:11.5px; padding:5px 8px; border-radius:6px; border:1px solid #CBD5E1; width:100%;">
               <option value="Kitchen Rush / Surge Orders">Kitchen Rush / Surge Orders</option>
               <option value="Heavy Rain / Delivery Partner Shortage">Heavy Rain / Delivery Partner Shortage</option>
               <option value="Key Raw Material Exhaustion">Key Raw Material Exhaustion</option>
               <option value="Equipment Maintenance / Power Outage">Equipment Maintenance / Power Outage</option>
             </select>
             <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px;">
-              <button class="btn btn-pause-agg" data-provider="${provider}" data-mins="15" style="background:#F1F5F9; border:1px solid #CBD5E1; padding:6px 0; font-size:11px; font-weight:700; border-radius:6px; cursor:pointer;" type="button">⏸️ 15m</button>
-              <button class="btn btn-pause-agg" data-provider="${provider}" data-mins="30" style="background:#F1F5F9; border:1px solid #CBD5E1; padding:6px 0; font-size:11px; font-weight:700; border-radius:6px; cursor:pointer;" type="button">⏸️ 30m</button>
-              <button class="btn btn-pause-agg" data-provider="${provider}" data-mins="60" style="background:#F1F5F9; border:1px solid #CBD5E1; padding:6px 0; font-size:11px; font-weight:700; border-radius:6px; cursor:pointer;" type="button">⏸️ 60m</button>
-              <button class="btn btn-pause-agg" data-provider="${provider}" data-mins="0" style="background:#FEE2E2; border:1px solid #FCA5A5; color:#991B1B; padding:6px 0; font-size:11px; font-weight:700; border-radius:6px; cursor:pointer;" type="button">⏸️ Off</button>
+              <button class="z-btn btn-pause-agg" data-provider="${provider}" data-mins="15" style="background:#F1F5F9; border:1px solid #CBD5E1; padding:6px 0; font-size:11px; font-weight:700; border-radius:6px; cursor:pointer;" type="button">⏸️ 15m</button>
+              <button class="z-btn btn-pause-agg" data-provider="${provider}" data-mins="30" style="background:#F1F5F9; border:1px solid #CBD5E1; padding:6px 0; font-size:11px; font-weight:700; border-radius:6px; cursor:pointer;" type="button">⏸️ 30m</button>
+              <button class="z-btn btn-pause-agg" data-provider="${provider}" data-mins="60" style="background:#F1F5F9; border:1px solid #CBD5E1; padding:6px 0; font-size:11px; font-weight:700; border-radius:6px; cursor:pointer;" type="button">⏸️ 60m</button>
+              <button class="z-btn btn-pause-agg" data-provider="${provider}" data-mins="0" style="background:#FEE2E2; border:1px solid #FCA5A5; color:#991B1B; padding:6px 0; font-size:11px; font-weight:700; border-radius:6px; cursor:pointer;" type="button">⏸️ Off</button>
             </div>
           </div>
         `}
@@ -429,7 +429,7 @@ function renderConfigTab() {
           </div>
 
           ${!isOwner ? `
-            <button type="submit" class="btn" style="background:#16223F; color:#FFFFFF; border:none; padding:10px 16px; font-size:13px; font-weight:600; border-radius:6px; cursor:pointer; align-self:flex-start;">
+            <button type="submit" class="z-btn" style="background:#16223F; color:#FFFFFF; border:none; padding:10px 16px; font-size:13px; font-weight:600; border-radius:6px; cursor:pointer; align-self:flex-start;">
               Save Channel Policies
             </button>
           ` : ''}
@@ -443,7 +443,7 @@ function renderConfigTab() {
             <h3 style="margin:0 0 4px 0; font-size:16px; font-weight:700; color:#16223F;">1-Click Aggregator Store Controls (F088, A081)</h3>
             <p style="margin:0; font-size:12px; color:#64748B;">Instantly pause and resume store availability on Zomato & Swiggy during kitchen rushes, bad weather, or stock-outs.</p>
           </div>
-          <button class="btn btn-sm btn-ghost" id="btn-refresh-agg-status" type="button" style="font-size:11px; font-weight:700;">
+          <button class="z-btn z-btn-sm z-btn-ghost" id="btn-refresh-agg-status" type="button" style="font-size:11px; font-weight:700;">
             🔄 Refresh Status
           </button>
         </div>
@@ -467,7 +467,7 @@ function renderConfigTab() {
               Line-by-line audit of Zomato & Swiggy weekly payout remittance statements. Detects overcharged commissions, TDS/TCS miscalculations, and unacknowledged cancellation penalties with 1-click legal dispute ticket generation.
             </p>
           </div>
-          <button class="btn" id="btn-launch-statement-reconciler" style="background:#D4AF37; color:#16223F; border:none; padding:10px 16px; font-size:12.5px; font-weight:800; border-radius:8px; cursor:pointer; display:flex; align-items:center; gap:6px;">
+          <button class="z-btn" id="btn-launch-statement-reconciler" style="background:#D4AF37; color:#16223F; border:none; padding:10px 16px; font-size:12.5px; font-weight:800; border-radius:8px; cursor:pointer; display:flex; align-items:center; gap:6px;">
             <span>📊</span> Launch Statement Reconciler
           </button>
         </div>
@@ -628,11 +628,11 @@ function renderTablesGrid(tables) {
                 💵 Settle & Bill
               </button>
             ` : `
-              <button class="btn-open-session" data-table="${t.tableId}" style="flex:1; background:#F1F5F9; color:#16223F; border:1px solid #CBD5E1; padding:6px 10px; font-size:11px; font-weight:600; border-radius:6px; cursor:pointer;">
+              <button class="btn-open-session" z-data-table="${t.tableId}" style="flex:1; background:#F1F5F9; color:#16223F; border:1px solid #CBD5E1; padding:6px 10px; font-size:11px; font-weight:600; border-radius:6px; cursor:pointer;">
                 ▶ Open Session
               </button>
             `}
-            <button class="btn-qr-table" data-table="${t.tableId}" data-num="${t.tableNumber}" style="background:#FFFFFF; border:1px solid #CBD5E1; padding:6px 10px; font-size:11px; border-radius:6px; cursor:pointer;">
+            <button class="btn-qr-table" z-data-table="${t.tableId}" data-num="${t.tableNumber}" style="background:#FFFFFF; border:1px solid #CBD5E1; padding:6px 10px; font-size:11px; border-radius:6px; cursor:pointer;">
               📱 QR Code
             </button>
           ` : `
@@ -646,7 +646,7 @@ function renderTablesGrid(tables) {
   // Wire table buttons
   document.querySelectorAll(".btn-qr-table").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const tableId = btn.getAttribute("data-table");
+      const tableId = btn.getAttribute("z-data-table");
       const tableNumber = btn.getAttribute("data-num");
       openTableQrModal(tableId, tableNumber);
     });
@@ -654,7 +654,7 @@ function renderTablesGrid(tables) {
 
   document.querySelectorAll(".btn-open-session").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const tableId = btn.getAttribute("data-table");
+      const tableId = btn.getAttribute("z-data-table");
       try {
         await apiPost("/api/v1/channels/tables/session/open", {
           tableId,
@@ -1185,18 +1185,18 @@ function openAggregatorStatementModal() {
         <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
           <div>
             <label style="font-weight:700; color:#16223F; display:block; margin-bottom:3px;">Aggregator</label>
-            <select id="modal-stmt-provider" class="select" style="width:100%; font-size:12px;">
+            <select id="modal-stmt-provider" class="z-input z-select" style="width:100%; font-size:12px;">
               <option value="ZOMATO" selected>Zomato (Hyperpure)</option>
               <option value="SWIGGY">Swiggy (Bundl)</option>
             </select>
           </div>
           <div>
             <label style="font-weight:700; color:#16223F; display:block; margin-bottom:3px;">Agreed Commission (%)</label>
-            <input type="number" id="modal-stmt-comm" class="input" value="18" min="5" max="40" step="0.5" style="width:100%; font-size:12px; font-weight:700;" />
+            <input type="number" id="modal-stmt-comm" class="z-input" value="18" min="5" max="40" step="0.5" style="width:100%; font-size:12px; font-weight:700;" />
           </div>
           <div>
             <label style="font-weight:700; color:#16223F; display:block; margin-bottom:3px;">Statement Reference</label>
-            <input type="text" id="modal-stmt-ref" class="input" value="" placeholder="e.g. weekly statement number" style="width:100%; font-size:12px;" />
+            <input type="text" id="modal-stmt-ref" class="z-input" value="" placeholder="e.g. weekly statement number" style="width:100%; font-size:12px;" />
           </div>
         </div>
 
@@ -1205,20 +1205,20 @@ function openAggregatorStatementModal() {
             <label style="font-weight:700; color:#16223F;">Statement Line Items (<span id="stmt-line-count">${statementLines.length}</span> orders)</label>
           </div>
           <div style="display:grid; grid-template-columns:repeat(7,1fr) auto; gap:4px; margin-bottom:6px;">
-            <input class="input" id="stmt-add-ref" placeholder="Order ref" style="font-size:11px;" />
-            <input class="input" id="stmt-add-date" type="date" style="font-size:11px;" />
-            <input class="input" id="stmt-add-gross" type="number" min="0" step="0.01" placeholder="Gross ₹" style="font-size:11px;" />
-            <input class="input" id="stmt-add-comm" type="number" min="0" step="0.01" placeholder="Commission ₹" style="font-size:11px;" />
-            <input class="input" id="stmt-add-tcs" type="number" min="0" step="0.01" placeholder="TCS ₹" style="font-size:11px;" />
-            <input class="input" id="stmt-add-tds" type="number" min="0" step="0.01" placeholder="TDS ₹" style="font-size:11px;" />
-            <input class="input" id="stmt-add-net" type="number" min="0" step="0.01" placeholder="Net ₹" style="font-size:11px;" />
-            <button class="btn btn-sm btn-secondary" id="stmt-add-btn" type="button">Add line</button>
+            <input class="z-input" id="stmt-add-ref" placeholder="Order ref" style="font-size:11px;" />
+            <input class="z-input" id="stmt-add-date" type="date" style="font-size:11px;" />
+            <input class="z-input" id="stmt-add-gross" type="number" min="0" step="0.01" placeholder="Gross ₹" style="font-size:11px;" />
+            <input class="z-input" id="stmt-add-comm" type="number" min="0" step="0.01" placeholder="Commission ₹" style="font-size:11px;" />
+            <input class="z-input" id="stmt-add-tcs" type="number" min="0" step="0.01" placeholder="TCS ₹" style="font-size:11px;" />
+            <input class="z-input" id="stmt-add-tds" type="number" min="0" step="0.01" placeholder="TDS ₹" style="font-size:11px;" />
+            <input class="z-input" id="stmt-add-net" type="number" min="0" step="0.01" placeholder="Net ₹" style="font-size:11px;" />
+            <button class="z-btn z-btn-sm z-btn-secondary" id="stmt-add-btn" type="button">Add line</button>
           </div>
           <div id="modal-stmt-lines-table" style="max-height:160px; overflow-y:auto; border:1px solid #E2E8F0; border-radius:6px; background:#FFFFFF;">
           </div>
         </div>
 
-        <button class="btn btn-primary" id="modal-stmt-run-audit-btn" type="button" style="padding:10px 16px; font-weight:800; font-size:13px; border-radius:6px; background:#16223F; color:#FFFFFF;">
+        <button class="z-btn z-btn-primary" id="modal-stmt-run-audit-btn" type="button" style="padding:10px 16px; font-weight:800; font-size:13px; border-radius:6px; background:#16223F; color:#FFFFFF;">
           ⚡ Run Payout & Statutory Audit
         </button>
 
@@ -1325,7 +1325,7 @@ function openAggregatorStatementModal() {
               <span style="font-weight:800; font-size:13px; color:${hasLeakage ? '#92400E' : '#065F46'};">
                 ${hasLeakage ? `⚠️ AUDIT COMPLETE: ₹${totalDiscrepancy.toFixed(2)} LEAKAGE FLAGGED` : '🟢 AUDIT COMPLETE: 100% RECONCILED CLEAN'}
               </span>
-              <span class="badge" style="font-size:10px; background:${hasLeakage ? '#F59E0B' : '#10B981'}; color:#FFFFFF; font-weight:700;">
+              <span class="z-badge" style="font-size:10px; background:${hasLeakage ? '#F59E0B' : '#10B981'}; color:#FFFFFF; font-weight:700;">
                 ${auditData.status || (hasLeakage ? 'DISCREPANCY_FLAGGED' : 'RECONCILED_CLEAN')}
               </span>
             </div>
@@ -1365,7 +1365,7 @@ function openAggregatorStatementModal() {
 
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span style="font-size:11.5px; color:#64748B;">Discrepant orders are eligible for merchant dispute filing.</span>
-              <button class="btn btn-sm" id="modal-stmt-gen-dispute-btn" style="background:#16223F; color:#FFFFFF; font-weight:700; font-size:11.5px; padding:6px 12px; border-radius:6px;">
+              <button class="z-btn z-btn-sm" id="modal-stmt-gen-dispute-btn" style="background:#16223F; color:#FFFFFF; font-weight:700; font-size:11.5px; padding:6px 12px; border-radius:6px;">
                 📩 Generate Merchant Dispute Notice
               </button>
             </div>
@@ -1433,7 +1433,7 @@ function openAddTableModal() {
           <label style="font-size:12px; font-weight:600; color:#16223F; display:block; margin-bottom:4px;">Seating Capacity</label>
           <input type="number" id="modal-table-cap" value="4" min="1" style="width:100%; padding:8px; border:1px solid #CBD5E1; border-radius:6px;" />
         </div>
-        <button type="submit" class="btn" style="background:#16223F; color:#FFFFFF; border:none; padding:10px; font-weight:600; border-radius:6px; cursor:pointer; margin-top:8px;">
+        <button type="submit" class="z-btn" style="background:#16223F; color:#FFFFFF; border:none; padding:10px; font-weight:600; border-radius:6px; cursor:pointer; margin-top:8px;">
           Create Table
         </button>
       </form>
@@ -1520,7 +1520,7 @@ function openNewReservationModal() {
             <input type="datetime-local" id="modal-res-time" required style="width:100%; padding:8px; border:1px solid #CBD5E1; border-radius:6px;" />
           </div>
         </div>
-        <button type="submit" class="btn" style="background:#16223F; color:#FFFFFF; border:none; padding:10px; font-weight:600; border-radius:6px; cursor:pointer; margin-top:8px;">
+        <button type="submit" class="z-btn" style="background:#16223F; color:#FFFFFF; border:none; padding:10px; font-weight:600; border-radius:6px; cursor:pointer; margin-top:8px;">
           Confirm Booking
         </button>
       </form>
@@ -1598,7 +1598,7 @@ async function openAddWaitlistModal() {
         <div style="font-size:11px; color:#DC2626; background:#FEF2F2; padding:6px 8px; border-radius:6px; border:1px solid #FECACA;">
           No tables available right now — party will be waitlisted.
         </div>
-        <button type="submit" class="btn" style="background:#D4AF37; color:#16223F; border:none; padding:10px; font-weight:700; border-radius:6px; cursor:pointer; margin-top:8px;">
+        <button type="submit" class="z-btn" style="background:#D4AF37; color:#16223F; border:none; padding:10px; font-weight:700; border-radius:6px; cursor:pointer; margin-top:8px;">
           Issue Waitlist Ticket
         </button>
       </form>
@@ -1701,7 +1701,7 @@ function openSeatWaitlistModal(waitlistId) {
         <p style="font-size:13px; color:#16223F; margin-bottom:12px;">Select an available dining table to seat the party:</p>
         <div style="display:flex; flex-direction:column; gap:8px;">
           ${availableTables.map((t) => `
-            <button class="btn-confirm-seat" data-table="${t.tableId}" style="background:#F8FAFC; border:1px solid #CBD5E1; padding:10px; border-radius:6px; text-align:left; cursor:pointer; display:flex; justify-content:space-between;">
+            <button class="btn-confirm-seat" z-data-table="${t.tableId}" style="background:#F8FAFC; border:1px solid #CBD5E1; padding:10px; border-radius:6px; text-align:left; cursor:pointer; display:flex; justify-content:space-between;">
               <span style="font-weight:700; color:#16223F;">Table ${t.tableNumber}</span>
               <span style="font-size:11px; color:#64748B;">${t.section} (${t.seatingCapacity} covers)</span>
             </button>
@@ -1714,7 +1714,7 @@ function openSeatWaitlistModal(waitlistId) {
   setTimeout(() => {
     document.querySelectorAll(".btn-confirm-seat").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        const tableId = btn.getAttribute("data-table");
+        const tableId = btn.getAttribute("z-data-table");
         try {
           await apiPost("/api/v1/channels/waitlist/seat", {
             waitlistId,

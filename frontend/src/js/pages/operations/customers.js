@@ -83,11 +83,11 @@ export function renderCustomers(subroute) {
         <div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <h1 class="page-title" style="font-size:26px; font-weight:700; margin:0; color:var(--ink);">Customer Directory &amp; Loyalty Rewards</h1>
-            <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-006 CRM</span>
+            <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-006 CRM</span>
             ${
               isPrimary
-                ? `<span class="badge" style="background:rgba(201,154,92,0.2); color:#c99a5c; font-weight:800; font-size:11px; padding:4px 8px; border-radius:12px;">PRIMARY MASTER</span>`
-                : `<span class="badge" style="background:var(--surface-sunken); color:var(--muted); font-weight:700; font-size:11px; padding:4px 8px; border-radius:12px;">OPERATIONAL MASTER</span>`
+                ? `<span class="z-badge" style="background:rgba(201,154,92,0.2); color:#c99a5c; font-weight:800; font-size:11px; padding:4px 8px; border-radius:12px;">PRIMARY MASTER</span>`
+                : `<span class="z-badge" style="background:var(--surface-sunken); color:var(--muted); font-weight:700; font-size:11px; padding:4px 8px; border-radius:12px;">OPERATIONAL MASTER</span>`
             }
           </div>
           <p class="page-subtitle" style="font-size:14px; color:var(--muted); margin:4px 0 0;">
@@ -95,7 +95,7 @@ export function renderCustomers(subroute) {
           </p>
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <button class="btn btn-secondary" id="refresh-cust-btn" type="button" style="display:flex; align-items:center; gap:6px; font-weight:600;">
+          <button class="z-btn z-btn-secondary" id="refresh-cust-btn" type="button" style="display:flex; align-items:center; gap:6px; font-weight:600;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             Refresh Customers
           </button>
@@ -128,37 +128,37 @@ function renderActiveSubpanelInner() {
       title: "Customer 360° Directory",
       icon: "👤",
       desc: "Guest profiles, purchase history, favorite orders and contact preferences.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-reg-guest" type="button">+ Register New Guest</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-reg-guest" type="button">+ Register New Guest</button>`
     },
     rewards: {
       title: "Loyalty Points & Rewards Catalogue",
       icon: "🎁",
       desc: "Active rewards, point redemption thresholds and tiered benefits.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-new-reward" type="button">+ Add Reward Tier</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-new-reward" type="button">+ Add Reward Tier</button>`
     },
     segments: {
       title: "Customer Segments & Retention",
       icon: "🎯",
       desc: "VIP guests, regular commuters, churn risk and automated engagement.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-new-segment" type="button">+ Create Segment</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-new-segment" type="button">+ Create Segment</button>`
     },
     feedback: {
       title: "Guest Feedback & Service Recovery",
       icon: "💬",
       desc: "NPS ratings, barista compliments, service incident tracking and resolution.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-log-feedback" type="button">+ Record Feedback</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-log-feedback" type="button">+ Record Feedback</button>`
     },
     integrity: {
       title: "Loyalty Ledger Integrity",
       icon: "🛡️",
       desc: "Point balance invariant audits, double-spend guards and POS sync.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-audit-loyalty" type="button">Run Audit Invariant</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-audit-loyalty" type="button">Run Audit Invariant</button>`
     },
     governance: {
       title: "Programme Governance & Privacy",
       icon: "📜",
       desc: "DPDP statutory compliance, opt-out management and data retention rules.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-dpdp-settings" type="button">DPDP Settings</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-dpdp-settings" type="button">DPDP Settings</button>`
     },
   };
 
@@ -177,11 +177,11 @@ function renderActiveSubpanelInner() {
 
   return `
     <div style="display:flex; flex-direction:column; gap:16px;">
-      <div class="card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+      <div class="z-card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
           <div>
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; font-size:12.5px; color:var(--muted);">
-              <button id="cust-back-to-hub-btn" data-back-to-hub="true" data-customers-back-to-hub="true" class="btn-link" style="color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:4px; font-weight:600; cursor:pointer; background:none; border:none; padding:0;">
+              <button id="cust-back-to-hub-btn" data-back-to-hub="true" data-customers-back-to-hub="true" class="z-btn-link" style="color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:4px; font-weight:600; cursor:pointer; background:none; border:none; padding:0;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
                 Customers
               </button>
@@ -263,20 +263,20 @@ function renderOverviewSubpanel() {
           <h3 style="font-size:15px; font-weight:700; margin:0 0 2px; color:var(--ink);">Multi-Café Guest Footfall &amp; Rewards</h3>
           <p style="font-size:12px; color:var(--muted); margin:0;">Real-time loyalty distribution across registered outlets</p>
         </div>
-        ${isCafeOps ? `<span class="status info" style="font-size:11px;">Scaped to ${userCafe}</span>` : ""}
+        ${isCafeOps ? `<span class="z-badge info" style="font-size:11px;">Scaped to ${userCafe}</span>` : ""}
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px;">
         ${visibleSummaries
           .map(
             (c) => `
-          <div class="card" style="padding:16px;">
+          <div class="z-card" style="padding:16px;">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
               <div>
                 <strong style="color:var(--ink); font-size:14px;">${c.cafeName}</strong>
                 <div style="font-size:11px; color:var(--muted); font-family:var(--font-mono);">${c.cafeId}</div>
               </div>
-              <span class="status ${c.activeMembers > 0 ? "success" : "default"}" style="font-size:11px;">
+              <span class="z-badge ${c.activeMembers > 0 ? "success" : "default"}" style="font-size:11px;">
                 ${c.activeMembers} Active
               </span>
             </div>
@@ -300,26 +300,26 @@ function renderDirectorySubpanel() {
   const customers = cachedCustomers || [];
 
   return `
-    <div class="card" style="padding:24px;">
+    <div class="z-card" style="padding:24px;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
-        <input type="text" class="input" id="cust-search-input" placeholder="Search by Name, Phone, Email, Membership ID, or B2B GSTIN..." style="max-width:440px; font-size:13px;">
+        <input type="text" class="z-input" id="cust-search-input" placeholder="Search by Name, Phone, Email, Membership ID, or B2B GSTIN..." style="max-width:440px; font-size:13px;">
         <div style="display:flex; gap:8px;">
-          <select class="input" id="cust-tier-filter" style="font-size:12.5px; width:auto;">
+          <select class="z-input" id="cust-tier-filter" style="font-size:12.5px; width:auto;">
             <option value="">All Tiers</option>
             <option value="BRONZE">Bronze</option>
             <option value="SILVER">Silver</option>
             <option value="GOLD">Gold</option>
             <option value="PLATINUM">Platinum VIP</option>
           </select>
-          <select class="input" id="cust-cafe-filter" style="font-size:12.5px; width:auto;">
+          <select class="z-input" id="cust-cafe-filter" style="font-size:12.5px; width:auto;">
             ${renderCafeOptions("", true)}
           </select>
-          <button class="btn btn-ghost" id="open-merge-btn" type="button" style="font-size:12px;">Merge Duplicates</button>
+          <button class="z-btn z-btn-ghost" id="open-merge-btn" type="button" style="font-size:12px;">Merge Duplicates</button>
         </div>
       </div>
 
       <div class="table-wrap">
-        <table class="table" style="width:100%;">
+        <table class="z-data-table" style="width:100%;">
           <thead>
             <tr>
               <th>Member</th>
@@ -355,21 +355,21 @@ function renderDirectorySubpanel() {
                     <div style="font-size:12.5px; color:var(--ink); font-family:var(--font-mono);">${c.phone}</div>
                     <div style="font-size:11px; color:var(--muted);">${c.email || "No email"}</div>
                   </td>
-                  <td><span class="status ${tierClass}" style="font-size:11px; font-weight:700;">${c.tier}</span></td>
+                  <td><span class="z-badge ${tierClass}" style="font-size:11px; font-weight:700;">${c.tier}</span></td>
                   <td><strong style="font-family:var(--font-mono); color:var(--color-accent-amber); font-size:14px;">${c.pointsBalance || 0} pts</strong></td>
                   <td><strong style="font-size:13px; color:var(--ink);">${c.totalVisits || 0} visits</strong></td>
                   <td style="font-family:var(--font-mono); font-weight:700; color:var(--ink);">₹${Number(totalSpent).toLocaleString("en-IN")}</td>
-                  <td><span class="status info" style="font-size:11px; font-family:var(--font-mono);">${c.preferredCafeId || "—"}</span></td>
-                  <td><span class="status success" style="font-size:10.5px;">${c.status || "ACTIVE"}</span></td>
+                  <td><span class="z-badge info" style="font-size:11px; font-family:var(--font-mono);">${c.preferredCafeId || "—"}</span></td>
+                  <td><span class="z-badge success" style="font-size:10.5px;">${c.status || "ACTIVE"}</span></td>
                   <td style="text-align:right;">
                     <div style="display:inline-flex; gap:6px;">
-                      <button class="btn btn-ghost view-cust-360-btn" data-cust="${c.customerId}" type="button" style="font-size:12px; padding:4px 10px;">
+                      <button class="z-btn z-btn-ghost view-cust-360-btn" data-cust="${c.customerId}" type="button" style="font-size:12px; padding:4px 10px;">
                         Customer 360
                       </button>
-                      <button class="btn btn-ghost view-wallet-btn" data-cust="${c.customerId}" type="button" style="font-size:12px; padding:4px 10px; color:var(--color-accent-amber); font-weight:700;" title="View Stored-Value Wallet Balance Breakdown & Top-Up (F234 / A061)">
+                      <button class="z-btn z-btn-ghost view-wallet-btn" data-cust="${c.customerId}" type="button" style="font-size:12px; padding:4px 10px; color:var(--color-accent-amber); font-weight:700;" title="View Stored-Value Wallet Balance Breakdown & Top-Up (F234 / A061)">
                         👛 Wallet
                       </button>
-                      <button class="btn btn-ghost adjust-points-btn" data-cust="${c.customerId}" type="button" style="font-size:12px; padding:4px 10px;">
+                      <button class="z-btn z-btn-ghost adjust-points-btn" data-cust="${c.customerId}" type="button" style="font-size:12px; padding:4px 10px;">
                         Adjust Pts
                       </button>
                     </div>
@@ -399,10 +399,10 @@ function renderRewardsSubpanel() {
       ${rewards
         .map(
           (r) => `
-        <div class="card" style="padding:20px; display:flex; flex-direction:column; justify-content:space-between;">
+        <div class="z-card" style="padding:20px; display:flex; flex-direction:column; justify-content:space-between;">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
-              <span class="status warning" style="font-size:11px; font-weight:700;">${r.minTierRequired}+ TIER</span>
+              <span class="z-badge warning" style="font-size:11px; font-weight:700;">${r.minTierRequired}+ TIER</span>
               <strong style="color:var(--color-accent-amber); font-family:var(--font-mono); font-size:16px;">${r.pointsCost} PTS</strong>
             </div>
             <h3 style="font-size:16px; font-weight:800; margin:0 0 4px; color:var(--ink);">${r.customerFacingName}</h3>
@@ -410,7 +410,7 @@ function renderRewardsSubpanel() {
           </div>
           <div style="border-top:1px solid var(--border-subtle); padding-top:12px; display:flex; justify-content:space-between; align-items:center;">
             <span style="font-size:11.5px; color:var(--muted); font-family:var(--font-mono);">${r.rewardId}</span>
-            <span class="status success" style="font-size:10.5px;">ACTIVE</span>
+            <span class="z-badge success" style="font-size:10.5px;">ACTIVE</span>
           </div>
         </div>
       `
@@ -424,21 +424,21 @@ function renderRewardsSubpanel() {
 function renderSegmentsSubpanel() {
   return `
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px;">
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink);">Daily Regulars</h3>
         <p style="font-size:12px; color:var(--muted); margin:0 0 16px;">Visited ≥ 5 times in the last 14 days</p>
         <div style="font-size:32px; font-weight:800; color:var(--color-success); font-family:var(--font-mono);">184</div>
         <div style="font-size:12px; color:var(--muted); margin-top:6px;">High retention cohort · Avg. spend ₹480/week</div>
       </div>
 
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink);">Platinum VIP Members</h3>
         <p style="font-size:12px; color:var(--muted); margin:0 0 16px;">Lifetime spend > ₹25,000</p>
         <div style="font-size:32px; font-weight:800; color:var(--color-accent-amber); font-family:var(--font-mono);">76</div>
         <div style="font-size:12px; color:var(--muted); margin-top:6px;">Top revenue contributors · Priority hospitality</div>
       </div>
 
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink);">Lapsed (45+ Days)</h3>
         <p style="font-size:12px; color:var(--muted); margin:0 0 16px;">No visits in the last 45 days</p>
         <div style="font-size:32px; font-weight:800; color:var(--color-warning); font-family:var(--font-mono);">124</div>
@@ -453,7 +453,7 @@ function renderFeedbackSubpanel() {
   const feedbacks = cachedFeedbacks || [];
 
   return `
-    <div class="card" style="padding:24px;">
+    <div class="z-card" style="padding:24px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0 0 2px; color:var(--ink);">Customer Feedback &amp; Service Cases</h3>
@@ -462,7 +462,7 @@ function renderFeedbackSubpanel() {
       </div>
 
       <div class="table-wrap">
-        <table class="table" style="width:100%;">
+        <table class="z-data-table" style="width:100%;">
           <thead>
             <tr>
               <th>Feedback ID</th>
@@ -487,11 +487,11 @@ function renderFeedbackSubpanel() {
               <tr>
                 <td style="font-family:var(--font-mono); font-size:12px; color:var(--color-accent-amber);">${f.feedbackId}</td>
                 <td><strong style="font-size:13px; color:var(--ink);">${f.customerId}</strong></td>
-                <td><span class="status info" style="font-size:11px; font-family:var(--font-mono);">${f.cafeId}</span></td>
+                <td><span class="z-badge info" style="font-size:11px; font-family:var(--font-mono);">${f.cafeId}</span></td>
                 <td><strong style="color:var(--color-accent-amber); font-size:14px;">${"★".repeat(f.rating)}</strong></td>
-                <td><span class="status default" style="font-size:11px;">${f.category}</span></td>
+                <td><span class="z-badge default" style="font-size:11px;">${f.category}</span></td>
                 <td style="font-size:12.5px; color:var(--ink); max-width:320px;">${f.comment}</td>
-                <td><span class="status ${f.status === "RESOLVED" ? "success" : "warning"}" style="font-size:10.5px;">${f.status}</span></td>
+                <td><span class="z-badge ${f.status === "RESOLVED" ? "success" : "warning"}" style="font-size:10.5px;">${f.status}</span></td>
               </tr>
             `
               )
@@ -506,13 +506,13 @@ function renderFeedbackSubpanel() {
 // 6. LOYALTY INTEGRITY SUBPANEL
 function renderIntegritySubpanel() {
   return `
-    <div class="card" style="padding:24px; max-width:840px; margin:0 auto;">
+    <div class="z-card" style="padding:24px; max-width:840px; margin:0 auto;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0 0 2px; color:var(--ink);">Loyalty Ledger Integrity &amp; Reconciliation</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:0;">Point balances ↔ POS accruals ↔ Refund reversals ↔ Redemptions</p>
         </div>
-        <span class="status success" style="font-size:11px; font-weight:700;">HEALTHY (100%)</span>
+        <span class="z-badge success" style="font-size:11px; font-weight:700;">HEALTHY (100%)</span>
       </div>
 
       <div style="padding:16px; border:1px solid var(--border-subtle); border-radius:8px; margin-bottom:20px; font-size:13px;">
@@ -537,7 +537,7 @@ function renderGovernanceSubpanel() {
 
   return `
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:20px;">
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink);">Active Programme Version: ${prog.programmeVersion}</h3>
         <p style="font-size:12px; color:var(--muted); margin:0 0 16px;">Governed earning rules and tier qualification policy</p>
 
@@ -548,7 +548,7 @@ function renderGovernanceSubpanel() {
         </div>
       </div>
 
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink);">Privacy &amp; Consent Governance</h3>
         <p style="font-size:12px; color:var(--muted); margin:0 0 16px;">Consent provenance, suppression lists, and erasure requests</p>
 
@@ -565,7 +565,7 @@ function renderGovernanceSubpanel() {
 // Helper: KPI Card
 function kpiCard(title, value, subtitle, valColor) {
   return `
-    <div class="card" style="padding:14px 16px;">
+    <div class="z-card" style="padding:14px 16px;">
       <div style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.4px; margin-bottom:4px;">${title}</div>
       <div style="font-size:22px; font-weight:800; color:${valColor}; font-family:var(--font-mono); line-height:1.1;">${value}</div>
       <div style="font-size:11px; color:var(--muted); margin-top:4px;">${subtitle}</div>
@@ -726,32 +726,32 @@ function openRegisterCustomerModal(root) {
       <h3 style="font-size:17px; font-weight:800; margin:0 0 6px; color:var(--ink);">Register New Guest</h3>
       <p style="font-size:12.5px; color:var(--muted); margin:0 0 16px;">Create guest profile and enrol into Zamorin Loyalty Programme.</p>
 
-      <div class="form-group">
-        <label class="label">Guest Full Name*</label>
-        <input type="text" id="new-cust-name" class="input" placeholder="e.g. Guest Name" required>
+      <div class="z-form-group">
+        <label class="z-form-label">Guest Full Name*</label>
+        <input type="text" id="new-cust-name" class="z-input" placeholder="e.g. Guest Name" required>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-        <div class="form-group">
-          <label class="label">Mobile Number*</label>
-          <input type="tel" id="new-cust-phone" class="input" placeholder="+91 98450 11223" required>
+        <div class="z-form-group">
+          <label class="z-form-label">Mobile Number*</label>
+          <input type="tel" id="new-cust-phone" class="z-input" placeholder="+91 98450 11223" required>
         </div>
-        <div class="form-group">
-          <label class="label">Email Address (Optional)</label>
-          <input type="email" id="new-cust-email" class="input" placeholder="guest@domain.com">
+        <div class="z-form-group">
+          <label class="z-form-label">Email Address (Optional)</label>
+          <input type="email" id="new-cust-email" class="z-input" placeholder="guest@domain.com">
         </div>
       </div>
 
-      <div class="form-group">
-        <label class="label">Preferred Home Café</label>
-        <select id="new-cust-cafe" class="input">
+      <div class="z-form-group">
+        <label class="z-form-label">Preferred Home Café</label>
+        <select id="new-cust-cafe" class="z-input">
           ${renderCafeOptions(state.selectedCafeId)}
         </select>
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; border-top:1px solid var(--border-subtle); padding-top:14px;">
-        <button class="btn btn-ghost" id="reg-cancel-btn" type="button">Cancel</button>
-        <button class="btn btn-primary" id="reg-submit-btn" type="button">Register Guest</button>
+        <button class="z-btn z-btn-ghost" id="reg-cancel-btn" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="reg-submit-btn" type="button">Register Guest</button>
       </div>
     </div>
   `;
@@ -790,7 +790,7 @@ function openCustomer360Modal(cust) {
           <h3 style="font-size:18px; font-weight:800; margin:0; color:var(--ink);">${cust.name}</h3>
           <div style="font-size:12px; color:var(--muted); font-family:var(--font-mono);">${cust.membershipId || cust.customerId} · ${cust.phone}</div>
         </div>
-        <span class="status ${cust.tier === "PLATINUM" ? "purple" : cust.tier === "GOLD" ? "warning" : "info"}" style="font-size:12px; font-weight:800;">
+        <span class="z-badge ${cust.tier === "PLATINUM" ? "purple" : cust.tier === "GOLD" ? "warning" : "info"}" style="font-size:12px; font-weight:800;">
           ${cust.tier} TIER
         </span>
       </div>
@@ -817,10 +817,10 @@ function openCustomer360Modal(cust) {
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-subtle); padding-top:14px;">
-        <button class="btn btn-secondary" id="c360-view-wallet-btn" type="button" style="color:var(--color-accent-amber); font-weight:700;">
+        <button class="z-btn z-btn-secondary" id="c360-view-wallet-btn" type="button" style="color:var(--color-accent-amber); font-weight:700;">
           👛 Manage Wallet (F234)
         </button>
-        <button class="btn btn-primary" id="c360-close-btn" type="button">Close</button>
+        <button class="z-btn z-btn-primary" id="c360-close-btn" type="button">Close</button>
       </div>
     </div>
   `;
@@ -854,7 +854,7 @@ async function openCustomerWalletModal(cust, root) {
           <h3 style="font-size:18px; font-weight:800; margin:0; color:var(--ink);">Customer Stored-Value Wallet (F234 / A061)</h3>
           <div style="font-size:12px; color:var(--muted); font-family:var(--font-mono);">${escapeHtml(cust.name)} · ${escapeHtml(cust.phone)}</div>
         </div>
-        <span class="badge" style="background:var(--color-accent-amber); color:#000; font-weight:700;">STORED VALUE</span>
+        <span class="z-badge" style="background:var(--color-accent-amber); color:#000; font-weight:700;">STORED VALUE</span>
       </div>
 
       <!-- Balance Separation Cards (F234 / A061) -->
@@ -882,24 +882,24 @@ async function openCustomerWalletModal(cust, root) {
         <div style="display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:8px; align-items:flex-end;">
           <div>
             <label style="font-size:10.5px; font-weight:700; color:var(--muted); display:block; margin-bottom:2px;">Amount (₹)*</label>
-            <input type="number" id="wallet-topup-amount" class="input" placeholder="e.g. 500" min="1" style="font-size:12px; padding:5px 8px; width:100%;" />
+            <input type="number" id="wallet-topup-amount" class="z-input" placeholder="e.g. 500" min="1" style="font-size:12px; padding:5px 8px; width:100%;" />
           </div>
           <div>
             <label style="font-size:10.5px; font-weight:700; color:var(--muted); display:block; margin-bottom:2px;">Credit Type</label>
-            <select id="wallet-topup-type" class="select" style="font-size:12px; padding:5px 8px; width:100%;">
+            <select id="wallet-topup-type" class="z-input z-select" style="font-size:12px; padding:5px 8px; width:100%;">
               <option value="PURCHASED">Purchased (Real Money)</option>
               <option value="PROMOTIONAL">Promotional (Credit)</option>
             </select>
           </div>
           <div>
             <label style="font-size:10.5px; font-weight:700; color:var(--muted); display:block; margin-bottom:2px;">Payment / Tender</label>
-            <select id="wallet-topup-method" class="select" style="font-size:12px; padding:5px 8px; width:100%;">
+            <select id="wallet-topup-method" class="z-input z-select" style="font-size:12px; padding:5px 8px; width:100%;">
               <option value="CASH">Cash</option>
               <option value="UPI">UPI</option>
               <option value="CARD">Card</option>
             </select>
           </div>
-          <button class="btn btn-primary" id="wallet-submit-topup-btn" type="button" style="font-size:12px; padding:6px 14px; font-weight:700;">
+          <button class="z-btn z-btn-primary" id="wallet-submit-topup-btn" type="button" style="font-size:12px; padding:6px 14px; font-weight:700;">
             Top Up
           </button>
         </div>
@@ -927,7 +927,7 @@ async function openCustomerWalletModal(cust, root) {
                 return `
                   <tr style="border-bottom:1px solid var(--line);">
                     <td style="padding:5px 8px; font-family:var(--font-mono); color:var(--muted);">${new Date(tx.createdAt || Date.now()).toLocaleDateString("en-IN")}</td>
-                    <td style="padding:5px 8px;"><span class="badge" style="font-size:9.5px; background:${tx.creditType === "PROMOTIONAL" ? "#fef3c7" : "#dcfce7"}; color:${tx.creditType === "PROMOTIONAL" ? "#92400e" : "#166534"};">${tx.creditType || "PURCHASED"}</span></td>
+                    <td style="padding:5px 8px;"><span class="z-badge" style="font-size:9.5px; background:${tx.creditType === "PROMOTIONAL" ? "#fef3c7" : "#dcfce7"}; color:${tx.creditType === "PROMOTIONAL" ? "#92400e" : "#166534"};">${tx.creditType || "PURCHASED"}</span></td>
                     <td style="padding:5px 8px; color:var(--ink);">${escapeHtml(tx.description || tx.reason || "Wallet transaction")}</td>
                     <td style="padding:5px 8px; text-align:right; font-family:var(--font-mono); font-weight:700; color:${isCredit ? "#059669" : "#dc2626"};">
                       ${isCredit ? "+" : "-"}₹${amt.toFixed(2)}
@@ -941,7 +941,7 @@ async function openCustomerWalletModal(cust, root) {
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid var(--border-subtle); padding-top:10px;">
-        <button class="btn btn-secondary" id="wallet-modal-close-btn" type="button">Close</button>
+        <button class="z-btn z-btn-secondary" id="wallet-modal-close-btn" type="button">Close</button>
       </div>
     </div>
   `;
@@ -982,19 +982,19 @@ function openAdjustPointsModal(cust, root) {
       <h3 style="font-size:16px; font-weight:800; margin:0 0 6px; color:var(--ink);">Adjust Loyalty Points</h3>
       <p style="font-size:12px; color:var(--muted); margin:0 0 16px;">Manual balance correction for <strong>${cust.name}</strong> (${cust.membershipId || cust.customerId})</p>
 
-      <div class="form-group">
-        <label class="label">Adjustment Points (+ to add, - to deduct)*</label>
-        <input type="number" id="adj-points" class="input" placeholder="e.g. 50 or -50" required>
+      <div class="z-form-group">
+        <label class="z-form-label">Adjustment Points (+ to add, - to deduct)*</label>
+        <input type="number" id="adj-points" class="z-input" placeholder="e.g. 50 or -50" required>
       </div>
 
-      <div class="form-group">
-        <label class="label">Reason / Justification*</label>
-        <input type="text" id="adj-reason" class="input" placeholder="e.g. Service recovery courtesy / System reconciliation" required>
+      <div class="z-form-group">
+        <label class="z-form-label">Reason / Justification*</label>
+        <input type="text" id="adj-reason" class="z-input" placeholder="e.g. Service recovery courtesy / System reconciliation" required>
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
-        <button class="btn btn-ghost" id="adj-cancel-btn" type="button">Cancel</button>
-        <button class="btn btn-primary" id="adj-submit-btn" type="button">Apply Adjustment</button>
+        <button class="z-btn z-btn-ghost" id="adj-cancel-btn" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="adj-submit-btn" type="button">Apply Adjustment</button>
       </div>
     </div>
   `;
@@ -1029,19 +1029,19 @@ function openMergeModal(root) {
       <h3 style="font-size:16px; font-weight:800; margin:0 0 6px; color:var(--ink);">Merge Duplicate Customer Profiles</h3>
       <p style="font-size:12.5px; color:var(--muted); margin:0 0 16px;">Combines purchase history, visit logs, and loyalty points into the primary profile.</p>
 
-      <div class="form-group">
-        <label class="label">Primary Customer ID (To Keep)*</label>
-        <input type="text" id="merge-primary-id" class="input" placeholder="e.g. Primary Customer ID" required>
+      <div class="z-form-group">
+        <label class="z-form-label">Primary Customer ID (To Keep)*</label>
+        <input type="text" id="merge-primary-id" class="z-input" placeholder="e.g. Primary Customer ID" required>
       </div>
 
-      <div class="form-group">
-        <label class="label">Duplicate Customer ID (To Merge &amp; Close)*</label>
-        <input type="text" id="merge-dup-id" class="input" placeholder="e.g. Duplicate Customer ID" required>
+      <div class="z-form-group">
+        <label class="z-form-label">Duplicate Customer ID (To Merge &amp; Close)*</label>
+        <input type="text" id="merge-dup-id" class="z-input" placeholder="e.g. Duplicate Customer ID" required>
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
-        <button class="btn btn-ghost" id="merge-cancel-btn" type="button">Cancel</button>
-        <button class="btn btn-primary" id="merge-submit-btn" type="button">Execute Merge</button>
+        <button class="z-btn z-btn-ghost" id="merge-cancel-btn" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="merge-submit-btn" type="button">Execute Merge</button>
       </div>
     </div>
   `;
@@ -1076,19 +1076,19 @@ function openCreateRewardModal(root) {
       <h3 style="font-size:16px; font-weight:800; margin:0 0 6px; color:var(--ink);">Add Loyalty Reward Item</h3>
       <p style="font-size:12.5px; color:var(--muted); margin:0 0 16px;">Configure a redeemable reward in the guest loyalty catalogue.</p>
 
-      <div class="form-group">
-        <label class="label">Reward Title*</label>
-        <input type="text" id="rew-name" class="input" placeholder="e.g. Free Pour-Over Single Origin" required>
+      <div class="z-form-group">
+        <label class="z-form-label">Reward Title*</label>
+        <input type="text" id="rew-name" class="z-input" placeholder="e.g. Free Pour-Over Single Origin" required>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-        <div class="form-group">
-          <label class="label">Points Required*</label>
-          <input type="number" id="rew-points" class="input" placeholder="150" value="150" required>
+        <div class="z-form-group">
+          <label class="z-form-label">Points Required*</label>
+          <input type="number" id="rew-points" class="z-input" placeholder="150" value="150" required>
         </div>
-        <div class="form-group">
-          <label class="label">Reward Category</label>
-          <select id="rew-category" class="input">
+        <div class="z-form-group">
+          <label class="z-form-label">Reward Category</label>
+          <select id="rew-category" class="z-input">
             <option value="BEVERAGE">Beverage</option>
             <option value="BAKERY">Bakery &amp; Food</option>
             <option value="MERCHANDISE">Merchandise &amp; Beans</option>
@@ -1098,8 +1098,8 @@ function openCreateRewardModal(root) {
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
-        <button class="btn btn-ghost" id="rew-cancel-btn" type="button">Cancel</button>
-        <button class="btn btn-primary" id="rew-submit-btn" type="button">Save Reward</button>
+        <button class="z-btn z-btn-ghost" id="rew-cancel-btn" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="rew-submit-btn" type="button">Save Reward</button>
       </div>
     </div>
   `;
@@ -1135,25 +1135,25 @@ function openCreateSegmentModal(root) {
       <h3 style="font-size:16px; font-weight:800; margin:0 0 6px; color:var(--ink);">Create Dynamic Guest Segment</h3>
       <p style="font-size:12.5px; color:var(--muted); margin:0 0 16px;">Define audience targeting rules for loyalty engagement.</p>
 
-      <div class="form-group">
-        <label class="label">Segment Name*</label>
-        <input type="text" id="seg-name" class="input" placeholder="e.g. Weekend Brunch Connoisseurs" required>
+      <div class="z-form-group">
+        <label class="z-form-label">Segment Name*</label>
+        <input type="text" id="seg-name" class="z-input" placeholder="e.g. Weekend Brunch Connoisseurs" required>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-        <div class="form-group">
-          <label class="label">Minimum Visits / Mo</label>
-          <input type="number" id="seg-visits" class="input" value="4">
+        <div class="z-form-group">
+          <label class="z-form-label">Minimum Visits / Mo</label>
+          <input type="number" id="seg-visits" class="z-input" value="4">
         </div>
-        <div class="form-group">
-          <label class="label">Minimum Spend (₹)</label>
-          <input type="number" id="seg-spend" class="input" value="2500">
+        <div class="z-form-group">
+          <label class="z-form-label">Minimum Spend (₹)</label>
+          <input type="number" id="seg-spend" class="z-input" value="2500">
         </div>
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
-        <button class="btn btn-ghost" id="seg-cancel-btn" type="button">Cancel</button>
-        <button class="btn btn-primary" id="seg-submit-btn" type="button">Create Segment</button>
+        <button class="z-btn z-btn-ghost" id="seg-cancel-btn" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="seg-submit-btn" type="button">Create Segment</button>
       </div>
     </div>
   `;
@@ -1200,13 +1200,13 @@ function openRecordFeedbackModal(root) {
       <p style="font-size:12.5px; color:var(--muted); margin:0 0 16px;">Log in-cafe feedback, rating score, and service recovery notes.</p>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-        <div class="form-group">
-          <label class="label">Customer Phone / ID</label>
-          <input type="text" id="fb-cust" class="input" placeholder="+91 98450 11223">
+        <div class="z-form-group">
+          <label class="z-form-label">Customer Phone / ID</label>
+          <input type="text" id="fb-cust" class="z-input" placeholder="+91 98450 11223">
         </div>
-        <div class="form-group">
-          <label class="label">NPS Rating (1-10)*</label>
-          <select id="fb-rating" class="input">
+        <div class="z-form-group">
+          <label class="z-form-label">NPS Rating (1-10)*</label>
+          <select id="fb-rating" class="z-input">
             <option value="10">10 - Promoter (Exceptional)</option>
             <option value="9">9 - Promoter</option>
             <option value="8">8 - Passive</option>
@@ -1217,14 +1217,14 @@ function openRecordFeedbackModal(root) {
         </div>
       </div>
 
-      <div class="form-group">
-        <label class="label">Guest Comments &amp; Service Notes*</label>
-        <textarea id="fb-notes" class="input" rows="3" placeholder="Barista hospitality, brew temperature, ambience feedback..." required style="resize:none;"></textarea>
+      <div class="z-form-group">
+        <label class="z-form-label">Guest Comments &amp; Service Notes*</label>
+        <textarea id="fb-notes" class="z-input" rows="3" placeholder="Barista hospitality, brew temperature, ambience feedback..." required style="resize:none;"></textarea>
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
-        <button class="btn btn-ghost" id="fb-cancel-btn" type="button">Cancel</button>
-        <button class="btn btn-primary" id="fb-submit-btn" type="button">Record Feedback</button>
+        <button class="z-btn z-btn-ghost" id="fb-cancel-btn" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="fb-submit-btn" type="button">Record Feedback</button>
       </div>
     </div>
   `;
@@ -1283,7 +1283,7 @@ function openDpdpSettingsModal(root) {
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
-        <button class="btn btn-primary" id="dpdp-close-btn" type="button">Done</button>
+        <button class="z-btn z-btn-primary" id="dpdp-close-btn" type="button">Done</button>
       </div>
     </div>
   `;

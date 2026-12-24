@@ -83,7 +83,7 @@ export function renderPassbook() {
   const paramId = parts[2] || null;
 
   return `
-    <div class="passbook-module page-enter" style="padding: 20px 24px; max-width: 1440px; margin: 0 auto;">
+    <div class="passbook-module page-enter" style="padding-bottom:60px;">
       <!-- TOP CONTROL BAR -->
       ${renderTopControlBar()}
 
@@ -107,8 +107,8 @@ function renderTopControlBar() {
           <h1 class="page-title" style="font-size:26px; font-weight:700; color:var(--ink); margin:0;">
             Passbook &amp; Treasury Control
           </h1>
-          <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-024 PASSBOOK</span>
-          <span class="badge" style="background:rgba(201,154,92,0.2); color:#c99a5c; font-weight:800; font-size:11px; padding:4px 8px; border-radius:12px;">PRIMARY MASTER</span>
+          <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-024 PASSBOOK</span>
+          <span class="z-badge" style="background:rgba(201,154,92,0.2); color:var(--ink); font-weight:800; font-size:11px; padding:4px 8px; border-radius:12px;">PRIMARY MASTER</span>
         </div>
         <p class="page-subtitle" style="font-size:14px; color:var(--muted); margin:4px 0 0 0;">
           Multi-Café Cash &amp; Bank Book • Treasury Operations • Reconciliation • Liquidity Runway
@@ -117,10 +117,10 @@ function renderTopControlBar() {
 
       <!-- Context Selectors & Global Actions -->
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-        <a href="#passbook/adjustments" class="btn btn-primary" style="font-weight:700; display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
+        <a href="#passbook/adjustments" class="z-btn z-btn-primary" style="font-weight:700; display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
           <span>✍️</span> <span>Direct Adjustment</span>
         </a>
-        <button id="pbk-refresh-btn" class="btn btn-secondary" style="font-weight:600;">
+        <button id="pbk-refresh-btn" class="z-btn z-btn-secondary" style="font-weight:600;">
           ↻ Refresh
         </button>
       </div>
@@ -195,27 +195,27 @@ function renderOverview() {
     <div style="display: flex; flex-direction: column; gap: 24px;">
       <!-- KPI STRIP -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;">
-        <div class="kpi-card glass" style="padding: 16px; border-left: 4px solid var(--gold, #d4af37);">
+        <div class="z-kpi-card z-card" style="padding: 16px; border-left: 4px solid var(--gold, #d4af37);">
           <div class="kpi-label" style="font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase;">Total Treasury Balance</div>
           <div class="kpi-value" style="font-size: 22px; font-weight: 800; color: var(--ink); margin: 4px 0;">${formatPaisa(kpis.totalTreasuryBalancePaisa)}</div>
           <div style="font-size: 11.5px; color: var(--muted);">Combined Cash &amp; Bank</div>
         </div>
-        <div class="kpi-card glass" style="padding: 16px; border-left: 4px solid #10b981;">
+        <div class="z-kpi-card z-card" style="padding: 16px; border-left: 4px solid #10b981;">
           <div class="kpi-label" style="font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase;">Bank Book Liquidity</div>
           <div class="kpi-value" style="font-size: 22px; font-weight: 800; color: #059669; margin: 4px 0;">${formatPaisa(kpis.totalBankBalancePaisa)}</div>
           <div style="font-size: 11.5px; color: var(--muted);">Across 3 Scheduled Banks</div>
         </div>
-        <div class="kpi-card glass" style="padding: 16px; border-left: 4px solid #3b82f6;">
+        <div class="z-kpi-card z-card" style="padding: 16px; border-left: 4px solid #3b82f6;">
           <div class="kpi-label" style="font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase;">Vault &amp; Float Cash</div>
           <div class="kpi-value" style="font-size: 22px; font-weight: 800; color: #2563eb; margin: 4px 0;">${formatPaisa(kpis.totalVaultCashPaisa)}</div>
           <div style="font-size: 11.5px; color: var(--muted);">Verified Physical Count</div>
         </div>
-        <div class="kpi-card glass" style="padding: 16px; border-left: 4px solid #8b5cf6;">
+        <div class="z-kpi-card z-card" style="padding: 16px; border-left: 4px solid #8b5cf6;">
           <div class="kpi-label" style="font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase;">Reserved Commitments</div>
           <div class="kpi-value" style="font-size: 22px; font-weight: 800; color: #7c3aed; margin: 4px 0;">${formatPaisa(kpis.reservedFundsPaisa)}</div>
           <div style="font-size: 11.5px; color: var(--muted);">Payroll &amp; Tax Earmarks</div>
         </div>
-        <div class="kpi-card glass" style="padding: 16px; border-left: 4px solid #06b6d4;">
+        <div class="z-kpi-card z-card" style="padding: 16px; border-left: 4px solid #06b6d4;">
           <div class="kpi-label" style="font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase;">Free Uncommitted Liquidity</div>
           <div class="kpi-value" style="font-size: 22px; font-weight: 800; color: #0891b2; margin: 4px 0;">${formatPaisa(kpis.freeLiquidityPaisa)}</div>
           <div style="font-size: 11.5px; color: var(--muted);">Operational Runway: 94 Days</div>
@@ -228,24 +228,24 @@ function renderOverview() {
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px;">
 
           <!-- Group 1 -->
-          <div class="card" style="padding: 18px;">
+          <div class="z-card" style="padding: 18px;">
             <div style="font-size: 13px; font-weight: 700; color: var(--gold, #d4af37); text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
               <span>🏦</span> <span>1. Accounts &amp; Structure</span>
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-              <a href="#passbook/accounts" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/accounts" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Accounts Directory</strong>
                 <span style="font-size: 11px; color: var(--muted);">All Bank &amp; Cash Books</span>
               </a>
-              <a href="#passbook/mapping" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/mapping" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Café Mapping</strong>
                 <span style="font-size: 11px; color: var(--muted);">Tenders &amp; Defaults</span>
               </a>
-              <a href="#passbook/payment-mapping" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/payment-mapping" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Payment Simulator</strong>
                 <span style="font-size: 11px; color: var(--muted);">Routing Rules Test</span>
               </a>
-              <a href="#passbook/migration" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/migration" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Opening &amp; Migration</strong>
                 <span style="font-size: 11px; color: var(--muted);">Historical Roll-in</span>
               </a>
@@ -253,24 +253,24 @@ function renderOverview() {
           </div>
 
           <!-- Group 2 -->
-          <div class="card" style="padding: 18px;">
+          <div class="z-card" style="padding: 18px;">
             <div style="font-size: 13px; font-weight: 700; color: #10b981; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
               <span>📜</span> <span>2. Transactions &amp; Transfers</span>
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-              <a href="#passbook/transactions" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/transactions" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Transaction Log</strong>
                 <span style="font-size: 11px; color: var(--muted);">Digital Passbook</span>
               </a>
-              <a href="#passbook/daybook" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/daybook" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Day Book</strong>
                 <span style="font-size: 11px; color: var(--muted);">Daily Vouchers</span>
               </a>
-              <a href="#passbook/transfers" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/transfers" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Internal Transfers</strong>
                 <span style="font-size: 11px; color: var(--muted);">Account Sweeps</span>
               </a>
-              <a href="#passbook/inter-cafe-transfers" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/inter-cafe-transfers" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Inter-Café Funding</strong>
                 <span style="font-size: 11px; color: var(--muted);">Branch Liquidity</span>
               </a>
@@ -278,24 +278,24 @@ function renderOverview() {
           </div>
 
           <!-- Group 3 -->
-          <div class="card" style="padding: 18px;">
+          <div class="z-card" style="padding: 18px;">
             <div style="font-size: 13px; font-weight: 700; color: #3b82f6; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
               <span>🔄</span> <span>3. Reconciliation &amp; Statements</span>
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-              <a href="#passbook/reconciliation" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/reconciliation" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Reconciliation Centre</strong>
                 <span style="font-size: 11px; color: var(--muted);">Matching &amp; Variances</span>
               </a>
-              <a href="#passbook/statements" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/statements" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Statement Imports</strong>
                 <span style="font-size: 11px; color: var(--muted);">XLSX Upload</span>
               </a>
-              <a href="#passbook/adjustments" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/adjustments" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Balance Adjustments</strong>
                 <span style="font-size: 11px; color: var(--muted);">Direct Owner Fix</span>
               </a>
-              <a href="#passbook/confirmations" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/confirmations" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Confirmations</strong>
                 <span style="font-size: 11px; color: var(--muted);">Period Sign-Off</span>
               </a>
@@ -303,24 +303,24 @@ function renderOverview() {
           </div>
 
           <!-- Group 4 -->
-          <div class="card" style="padding: 18px;">
+          <div class="z-card" style="padding: 18px;">
             <div style="font-size: 13px; font-weight: 700; color: #8b5cf6; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
               <span>💵</span> <span>4. Control &amp; Cash Ops</span>
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-              <a href="#passbook/cash-verification" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/cash-verification" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Cash Verification</strong>
                 <span style="font-size: 11px; color: var(--muted);">Denomination Count</span>
               </a>
-              <a href="#passbook/petty-cash" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/petty-cash" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Petty Cash Imprest</strong>
                 <span style="font-size: 11px; color: var(--muted);">Replenishment Flow</span>
               </a>
-              <a href="#passbook/reservations" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/reservations" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Reserved Funds</strong>
                 <span style="font-size: 11px; color: var(--muted);">Earmarks &amp; Holds</span>
               </a>
-              <a href="#passbook/integrity" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/integrity" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Integrity Centre</strong>
                 <span style="font-size: 11px; color: var(--muted);">Invariants Check</span>
               </a>
@@ -328,24 +328,24 @@ function renderOverview() {
           </div>
 
           <!-- Group 5 -->
-          <div class="card" style="padding: 18px;">
+          <div class="z-card" style="padding: 18px;">
             <div style="font-size: 13px; font-weight: 700; color: #ec4899; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
               <span>📁</span> <span>5. Evidence &amp; Exports</span>
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-              <a href="#passbook/documents" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/documents" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Document Vault</strong>
                 <span style="font-size: 11px; color: var(--muted);">Receipts &amp; Slips</span>
               </a>
-              <a href="#passbook/exports" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/exports" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">ZURF Exports</strong>
                 <span style="font-size: 11px; color: var(--muted);">PDF / XLSX Statements</span>
               </a>
-              <a href="#passbook/unallocated" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/unallocated" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Unallocated Queue</strong>
                 <span style="font-size: 11px; color: var(--muted);">Multi-Branch Splits</span>
               </a>
-              <a href="#passbook/period-close" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/period-close" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Period Close</strong>
                 <span style="font-size: 11px; color: var(--muted);">Carry Forward Lock</span>
               </a>
@@ -353,24 +353,24 @@ function renderOverview() {
           </div>
 
           <!-- Group 6 -->
-          <div class="card" style="padding: 18px;">
+          <div class="z-card" style="padding: 18px;">
             <div style="font-size: 13px; font-weight: 700; color: #06b6d4; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
               <span>📊</span> <span>6. Intelligence &amp; Governance</span>
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-              <a href="#passbook/analytics" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/analytics" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Cash Flow Analytics</strong>
                 <span style="font-size: 11px; color: var(--muted);">Trends &amp; Outflows</span>
               </a>
-              <a href="#passbook/cafe-comparison" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/cafe-comparison" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Café Benchmark</strong>
                 <span style="font-size: 11px; color: var(--muted);">Side-by-Side Matrix</span>
               </a>
-              <a href="#passbook/liquidity" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/liquidity" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Liquidity Runway</strong>
                 <span style="font-size: 11px; color: var(--muted);">Days of Buffer</span>
               </a>
-              <a href="#passbook/audit" class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
+              <a href="#passbook/audit" class="z-btn z-btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-decoration: none; text-align: left; height: auto;">
                 <strong style="font-size: 12.5px; color: var(--ink);">Immutable Audit</strong>
                 <span style="font-size: 11px; color: var(--muted);">Non-Disableable Trail</span>
               </a>
@@ -381,14 +381,14 @@ function renderOverview() {
       </div>
 
       <!-- MULTI-CAFÉ FINANCIAL POSITIONS TABLE -->
-      <div class="card" style="padding: 20px;">
+      <div class="z-card" style="padding: 20px;">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
           <h3 style="font-size: 15px; font-weight: 700; color: var(--ink); margin: 0;">Multi-Café Financial Positions</h3>
-          <a href="#passbook/cafe-comparison" class="btn btn-secondary btn-sm" style="text-decoration: none;">View Detailed Benchmark →</a>
+          <a href="#passbook/cafe-comparison" class="z-btn z-btn-secondary z-btn-sm" style="text-decoration: none;">View Detailed Benchmark →</a>
         </div>
 
         <div style="overflow-x: auto;">
-          <table class="table" style="width: 100%; font-size: 13px;">
+          <table class="z-data-table" style="width: 100%; font-size: 13px;">
             <thead>
               <tr style="border-bottom: 2px solid var(--border);">
                 <th style="text-align: left; padding: 10px 8px;">CAFÉ LOCATION</th>
@@ -404,17 +404,17 @@ function renderOverview() {
               ${cafes.map((c) => `
                 <tr style="border-bottom: 1px solid var(--border);">
                   <td style="padding: 12px 8px; font-weight: 600;">${c.cafeName}</td>
-                  <td style="padding: 12px 8px; text-align: center;"><span class="badge badge-neutral">${c.accountCount} Accounts</span></td>
+                  <td style="padding: 12px 8px; text-align: center;"><span class="z-badge z-badge-neutral">${c.accountCount} Accounts</span></td>
                   <td style="padding: 12px 8px; text-align: right; font-weight: 700; color: var(--ink);">${formatPaisa(c.bookBalancePaisa)}</td>
                   <td style="padding: 12px 8px; text-align: right; color: #8b5cf6;">${formatPaisa(c.reservedPaisa)}</td>
                   <td style="padding: 12px 8px; text-align: right; font-weight: 700; color: #0891b2;">${formatPaisa(c.freeBalancePaisa)}</td>
                   <td style="padding: 12px 8px; text-align: center;">
-                    <span class="badge ${c.reconciliationStatus === 'RECONCILED' ? 'badge-success' : 'badge-warning'}">
+                    <span class="z-badge ${c.reconciliationStatus === 'RECONCILED' ? 'z-badge-success' : 'z-badge-warning'}">
                       ${c.reconciliationStatus}
                     </span>
                   </td>
                   <td style="padding: 12px 8px; text-align: right;">
-                    <a href="#passbook/accounts" class="btn btn-secondary btn-xs" style="text-decoration: none;">View Accounts</a>
+                    <a href="#passbook/accounts" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none;">View Accounts</a>
                   </td>
                 </tr>
               `).join("")}
@@ -434,20 +434,20 @@ function renderAccountsDirectory() {
     <div>
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
         <div>
-          <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+          <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
           <h2 style="font-size: 20px; font-weight: 700; color: var(--ink); margin-top: 4px;">Treasury Accounts Directory</h2>
         </div>
-        <button id="pbk-open-create-acc-modal" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 6px;">
+        <button id="pbk-open-create-acc-modal" class="z-btn z-btn-primary" style="display: inline-flex; align-items: center; gap: 6px;">
           ${icon("plus")} <span>Create Treasury Account</span>
         </button>
       </div>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px;">
         ${accounts.map((acc) => `
-          <div class="card" style="padding: 18px; border-top: 3px solid ${acc.accountType === 'BANK_OPERATING' ? 'var(--gold, #d4af37)' : acc.accountType === 'CASH_IN_HAND' ? '#10b981' : '#3b82f6'};">
+          <div class="z-card" style="padding: 18px; border-top: 3px solid ${acc.accountType === 'BANK_OPERATING' ? 'var(--gold, #d4af37)' : acc.accountType === 'CASH_IN_HAND' ? '#10b981' : '#3b82f6'};">
             <div style="display: flex; align-items: start; justify-content: space-between;">
               <div>
-                <span class="badge badge-neutral" style="font-size: 10px; margin-bottom: 6px;">${acc.accountType}</span>
+                <span class="z-badge z-badge-neutral" style="font-size: 10px; margin-bottom: 6px;">${acc.accountType}</span>
                 <div style="font-size: 15px; font-weight: 700; color: var(--ink);">${acc.accountName}</div>
                 <div style="font-size: 12px; color: var(--muted);">${acc.institutionName || 'In-House'} · ${acc.maskedAccountNumber}</div>
               </div>
@@ -466,7 +466,7 @@ function renderAccountsDirectory() {
 
             <div style="margin-top: 12px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted);">
               <span>Last Recon: <strong>${acc.lastReconciledDate || 'Today'}</strong></span>
-              <a href="#passbook/accounts/${acc.accountId}" class="btn btn-secondary btn-xs" style="text-decoration: none;">Account 360 →</a>
+              <a href="#passbook/accounts/${acc.accountId}" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none;">Account 360 →</a>
             </div>
           </div>
         `).join("")}
@@ -484,39 +484,39 @@ function renderAccount360(accountId) {
     <div>
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
         <div>
-          <a href="#passbook/accounts" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Accounts Directory</a>
+          <a href="#passbook/accounts" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Accounts Directory</a>
           <h2 style="font-size: 20px; font-weight: 700; color: var(--ink); margin-top: 4px;">${account.accountName}</h2>
-          <div style="font-size: 12.5px; color: var(--muted);">${account.institutionName} · ${account.maskedAccountNumber} · <span class="badge badge-neutral">${account.scopeType}</span></div>
+          <div style="font-size: 12.5px; color: var(--muted);">${account.institutionName} · ${account.maskedAccountNumber} · <span class="z-badge z-badge-neutral">${account.scopeType}</span></div>
         </div>
         <div style="display: flex; gap: 8px;">
-          <a href="#passbook/adjustments" class="btn btn-secondary" style="font-size: 13px; text-decoration: none;">Direct Adjustment</a>
-          <button id="pbk-btn-export-zurf" class="btn btn-primary" style="font-size: 13px;">Export ZURF Statement</button>
+          <a href="#passbook/adjustments" class="z-btn z-btn-secondary" style="font-size: 13px; text-decoration: none;">Direct Adjustment</a>
+          <button id="pbk-btn-export-zurf" class="z-btn z-btn-primary" style="font-size: 13px;">Export ZURF Statement</button>
         </div>
       </div>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px;">
-        <div class="card" style="padding: 14px;">
+        <div class="z-card" style="padding: 14px;">
           <div style="font-size: 11px; color: var(--muted); font-weight: 700;">ERP BOOK BALANCE</div>
           <div style="font-size: 18px; font-weight: 800; color: var(--ink); margin-top: 4px; font-family: var(--font-mono);">${formatPaisa(account.bookBalancePaisa)}</div>
         </div>
-        <div class="card" style="padding: 14px;">
+        <div class="z-card" style="padding: 14px;">
           <div style="font-size: 11px; color: var(--muted); font-weight: 700;">VERIFIED STATEMENT</div>
           <div style="font-size: 18px; font-weight: 800; color: #059669; margin-top: 4px; font-family: var(--font-mono);">${formatPaisa(account.verifiedStatementBalancePaisa)}</div>
         </div>
-        <div class="card" style="padding: 14px;">
+        <div class="z-card" style="padding: 14px;">
           <div style="font-size: 11px; color: var(--muted); font-weight: 700;">RESERVED FUNDS</div>
           <div style="font-size: 18px; font-weight: 800; color: #7c3aed; margin-top: 4px; font-family: var(--font-mono);">${formatPaisa(account.reservedPaisa)}</div>
         </div>
-        <div class="card" style="padding: 14px;">
+        <div class="z-card" style="padding: 14px;">
           <div style="font-size: 11px; color: var(--muted); font-weight: 700;">FREE LIQUIDITY</div>
           <div style="font-size: 18px; font-weight: 800; color: #0891b2; margin-top: 4px; font-family: var(--font-mono);">${formatPaisa(account.freeBalancePaisa)}</div>
         </div>
       </div>
 
-      <div class="card" style="padding: 20px;">
+      <div class="z-card" style="padding: 20px;">
         <h3 style="font-size: 15px; font-weight: 700; color: var(--ink); margin: 0 0 8px;">Recent Account Transactions</h3>
         <p style="font-size: 13px; color: var(--muted); margin: 0 0 14px;">Authoritative chronological postings with cryptographic audit hash and running balances.</p>
-        <a href="#passbook/transactions" class="btn btn-secondary" style="text-decoration: none; font-size: 13px;">Open Digital Passbook Log →</a>
+        <a href="#passbook/transactions" class="z-btn z-btn-secondary" style="text-decoration: none; font-size: 13px;">Open Digital Passbook Log →</a>
       </div>
     </div>
   `;
@@ -530,17 +530,17 @@ function renderTransactionLog() {
     <div>
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
         <div>
-          <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+          <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
           <h2 style="font-size: 20px; font-weight: 700; color: var(--ink); margin-top: 4px;">Digital Passbook &amp; Transaction Log</h2>
         </div>
-        <button id="pbk-open-post-txn-modal" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 6px;">
+        <button id="pbk-open-post-txn-modal" class="z-btn z-btn-primary" style="display: inline-flex; align-items: center; gap: 6px;">
           ${icon("plus")} <span>Post Manual Entry</span>
         </button>
       </div>
 
-      <div class="card" style="padding: 16px;">
+      <div class="z-card" style="padding: 16px;">
         <div style="overflow-x: auto;">
-          <table class="table" style="width: 100%; font-size: 13px;">
+          <table class="z-data-table" style="width: 100%; font-size: 13px;">
             <thead>
               <tr style="border-bottom: 2px solid var(--border);">
                 <th style="text-align: left; padding: 10px 8px;">DATE</th>
@@ -579,33 +579,33 @@ function renderDirectAdjustments() {
   const accounts = passbookData?.accounts || DEFAULT_PASSBOOK_DATA.accounts;
 
   return `
-    <div style="max-width: 720px; margin: 0 auto;">
+    <div>
       <div style="margin-bottom: 16px;">
-        <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+        <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
         <h2 style="font-size: 20px; font-weight: 700; color: var(--ink); margin-top: 4px;">Direct Balance Adjustment</h2>
         <p style="font-size: 13px; color: var(--muted);">Direct balance corrections execute immediately under Primary Master / Owner authority without maker-checker delays, creating an immutable audit transaction.</p>
       </div>
 
-      <div class="card" style="padding: 24px; border-left: 4px solid var(--gold, #d4af37);">
+      <div class="z-card" style="padding: 24px; border-left: 4px solid var(--gold, #d4af37);">
         <form id="pbk-direct-adjustment-form">
           <div style="margin-bottom: 16px;">
             <label style="display: block; font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px;">Select Treasury Account *</label>
-            <select id="adj-account-id" class="form-control" style="width: 100%; padding: 8px 12px; font-size: 13px;" required>
+            <select id="adj-account-id" class="z-input" style="width: 100%; padding: 8px 12px; font-size: 13px;" required>
               ${accounts.map((a) => `<option value="${a.accountId}">${a.accountName} (Current: ${formatPaisa(a.bookBalancePaisa)})</option>`).join("")}
             </select>
           </div>
 
           <div style="margin-bottom: 16px;">
             <label style="display: block; font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px;">New Target Book Balance (₹) *</label>
-            <input type="number" step="0.01" id="adj-new-balance" class="form-control" style="width: 100%; padding: 8px 12px; font-size: 14px; font-weight: 600;" placeholder="e.g. 2845000.00" required />
+            <input type="number" step="0.01" id="adj-new-balance" class="z-input" style="width: 100%; padding: 8px 12px; font-size: 14px; font-weight: 600;" placeholder="e.g. 2845000.00" required />
           </div>
 
           <div style="margin-bottom: 16px;">
             <label style="display: block; font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px;">Mandatory Justification Reason *</label>
-            <textarea id="adj-reason" class="form-control" style="width: 100%; padding: 8px 12px; font-size: 13px; height: 80px;" placeholder="Explain reason for adjustment (e.g. Bank statement fee alignment or physical vault count correction)" required></textarea>
+            <textarea id="adj-reason" class="z-input" style="width: 100%; padding: 8px 12px; font-size: 13px; height: 80px;" placeholder="Explain reason for adjustment (e.g. Bank statement fee alignment or physical vault count correction)" required></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 14px; font-weight: 600;">
+          <button type="submit" class="z-btn z-btn-primary" style="width: 100%; padding: 12px; font-size: 14px; font-weight: 600;">
             Execute Direct Balance Adjustment
           </button>
         </form>
@@ -620,13 +620,13 @@ function renderReconciliationCentre() {
     <div>
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
         <div>
-          <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+          <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
           <h2 style="font-size: 20px; font-weight: 700; color: var(--ink); margin-top: 4px;">Reconciliation Centre</h2>
         </div>
-        <a href="#passbook/statements" class="btn btn-primary" style="text-decoration: none; font-size: 13px;">Upload Statement File</a>
+        <a href="#passbook/statements" class="z-btn z-btn-primary" style="text-decoration: none; font-size: 13px;">Upload Statement File</a>
       </div>
 
-      <div class="card" style="padding: 20px; margin-bottom: 20px;">
+      <div class="z-card" style="padding: 20px; margin-bottom: 20px;">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 20px;">
           <div style="padding: 14px; background: rgba(0,0,0,0.02); border-radius: 8px; border: 1px solid var(--border);">
             <div style="font-size: 11px; color: var(--muted); font-weight: 700;">ERP BOOK BALANCE</div>
@@ -646,7 +646,7 @@ function renderReconciliationCentre() {
 
         <h4 style="font-size: 14px; font-weight: 700; color: var(--ink); margin: 0 0 10px;">Recent Automated Statement Matches</h4>
         <div style="overflow-x: auto;">
-          <table class="table" style="width: 100%; font-size: 12.5px;">
+          <table class="z-data-table" style="width: 100%; font-size: 12.5px;">
             <thead>
               <tr style="border-bottom: 1px solid var(--border);">
                 <th style="text-align: left; padding: 8px;">DATE</th>
@@ -674,21 +674,21 @@ function renderReconciliationCentre() {
 // ─── 6. CASH & PHYSICAL VERIFICATION ─────────────────────────────────────────
 function renderCashVerification() {
   return `
-    <div style="max-width: 680px; margin: 0 auto;">
+    <div>
       <div style="margin-bottom: 16px;">
-        <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+        <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
         <h2 style="font-size: 20px; font-weight: 700; color: var(--ink); margin-top: 4px;">Physical Cash &amp; Denomination Verification</h2>
         <p style="font-size: 13px; color: var(--muted);">Count physical INR bank notes to verify vault cash against ERP cash book balances.</p>
       </div>
 
-      <div class="card" style="padding: 20px;">
+      <div class="z-card" style="padding: 20px;">
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-          <div><label style="font-size: 12px; font-weight: 600; display:block; margin-bottom:4px;">₹500 Notes</label><input type="number" id="denom-500" class="form-control" placeholder="Count" min="0" value="0" style="padding:8px;" /></div>
-          <div><label style="font-size: 12px; font-weight: 600; display:block; margin-bottom:4px;">₹200 Notes</label><input type="number" id="denom-200" class="form-control" placeholder="Count" min="0" value="0" style="padding:8px;" /></div>
-          <div><label style="font-size: 12px; font-weight: 600; display:block; margin-bottom:4px;">₹100 Notes</label><input type="number" id="denom-100" class="form-control" placeholder="Count" min="0" value="0" style="padding:8px;" /></div>
-          <div><label style="font-size: 12px; font-weight: 600; display:block; margin-bottom:4px;">₹50 Notes</label><input type="number" id="denom-50" class="form-control" placeholder="Count" min="0" value="0" style="padding:8px;" /></div>
-          <div><label style="font-size: 12px; font-weight: 600; display:block; margin-bottom:4px;">₹20 Notes</label><input type="number" id="denom-20" class="form-control" placeholder="Count" min="0" value="0" style="padding:8px;" /></div>
-          <div><label style="font-size: 12px; font-weight: 600; display:block; margin-bottom:4px;">₹10 / Coins (₹)</label><input type="number" id="denom-coins" class="form-control" placeholder="Amount" min="0" value="0" style="padding:8px;" /></div>
+          <div><label style="font-size: 12px; font-weight: 600; display:block; margin-bottom:4px;">₹500 Notes</label><input type="number" id="denom-500" class="z-input" placeholder="Count" min="0" value="0" style="padding:8px;" /></div>
+          <div><label style="font-size: 12px; font-weight: 600; display:block; margin-bottom:4px;">₹200 Notes</label><input type="number" id="denom-200" class="z-input" placeholder="Count" min="0" value="0" style="padding:8px;" /></div>
+          <div><label style="font-size: 12px; font-weight: 600; display:block; margin-bottom:4px;">₹100 Notes</label><input type="number" id="denom-100" class="z-input" placeholder="Count" min="0" value="0" style="padding:8px;" /></div>
+          <div><label style="font-size: 12px; font-weight: 600; display:block; margin-bottom:4px;">₹50 Notes</label><input type="number" id="denom-50" class="z-input" placeholder="Count" min="0" value="0" style="padding:8px;" /></div>
+          <div><label style="font-size: 12px; font-weight: 600; display:block; margin-bottom:4px;">₹20 Notes</label><input type="number" id="denom-20" class="z-input" placeholder="Count" min="0" value="0" style="padding:8px;" /></div>
+          <div><label style="font-size: 12px; font-weight: 600; display:block; margin-bottom:4px;">₹10 / Coins (₹)</label><input type="number" id="denom-coins" class="z-input" placeholder="Amount" min="0" value="0" style="padding:8px;" /></div>
         </div>
 
         <div style="margin-top: 18px; padding: 14px; background: rgba(0,0,0,0.03); border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
@@ -697,7 +697,7 @@ function renderCashVerification() {
         </div>
 
         <div style="margin-top: 16px;">
-          <button id="pbk-btn-save-cash-count" class="btn btn-primary" style="width:100%; padding:10px; font-weight:600;">
+          <button id="pbk-btn-save-cash-count" class="z-btn z-btn-primary" style="width:100%; padding:10px; font-weight:600;">
             ✓ Save Cash Count Sign-Off
           </button>
         </div>
@@ -710,18 +710,18 @@ function renderCashVerification() {
 
 function renderCafeMapping() {
   return `
-    <div class="card" style="padding: 24px;">
+    <div class="z-card" style="padding: 24px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
         <div>
-          <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+          <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
           <h3 style="font-size:18px; font-weight:700; margin:4px 0 0; color:var(--ink);">Café Tender &amp; Account Mappings</h3>
           <p style="color:var(--muted); font-size:12.5px; margin:2px 0 0;">Temporal effective-dated payment channel assignments to treasury ledger accounts.</p>
         </div>
-        <button class="btn btn-primary btn-sm" id="pbk-btn-add-mapping">+ Add Tender Mapping</button>
+        <button class="z-btn z-btn-primary z-btn-sm" id="pbk-btn-add-mapping">+ Add Tender Mapping</button>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="table" style="width:100%; font-size:13px;">
+        <table class="z-data-table" style="width:100%; font-size:13px;">
           <thead>
             <tr style="border-bottom:2px solid var(--border);">
               <th style="padding:8px;">CAFÉ BRANCH</th>
@@ -747,33 +747,33 @@ function renderCafeMapping() {
 
 function renderDayBook() {
   return `
-    <div class="card" style="padding: 24px;">
+    <div class="z-card" style="padding: 24px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
         <div>
-          <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+          <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
           <h3 style="font-size:18px; font-weight:700; margin:4px 0 0; color:var(--ink);">Daily Day Book &amp; Cash Position</h3>
           <p style="color:var(--muted); font-size:12.5px; margin:2px 0 0;">Chronological register of daily opening floats, shift cash deposits, safe drops, and payouts.</p>
         </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn btn-secondary btn-sm" id="pbk-btn-export-daybook">Export Day Book</button>
-          <button class="btn btn-primary btn-sm" id="pbk-btn-close-day">+ Record Day Close</button>
+          <button class="z-btn z-btn-secondary z-btn-sm" id="pbk-btn-export-daybook">Export Day Book</button>
+          <button class="z-btn z-btn-primary z-btn-sm" id="pbk-btn-close-day">+ Record Day Close</button>
         </div>
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:16px;">
-        <div class="card" style="padding:12px; background:rgba(0,0,0,0.02);">
+        <div class="z-card" style="padding:12px; background:rgba(0,0,0,0.02);">
           <div style="font-size:11px; color:var(--muted); font-weight:700;">OPENING FLOAT</div>
           <div style="font-size:16px; font-weight:800; color:var(--ink); font-family:var(--font-mono);">₹0.00</div>
         </div>
-        <div class="card" style="padding:12px; background:rgba(0,0,0,0.02);">
+        <div class="z-card" style="padding:12px; background:rgba(0,0,0,0.02);">
           <div style="font-size:11px; color:var(--muted); font-weight:700;">CASH COLLECTIONS</div>
           <div style="font-size:16px; font-weight:800; color:#059669; font-family:var(--font-mono);">+₹0.00</div>
         </div>
-        <div class="card" style="padding:12px; background:rgba(0,0,0,0.02);">
+        <div class="z-card" style="padding:12px; background:rgba(0,0,0,0.02);">
           <div style="font-size:11px; color:var(--muted); font-weight:700;">PETTY PAYOUTS</div>
           <div style="font-size:16px; font-weight:800; color:#dc2626; font-family:var(--font-mono);">-₹0.00</div>
         </div>
-        <div class="card" style="padding:12px; background:#ecfdf5; border:1px solid #a7f3d0;">
+        <div class="z-card" style="padding:12px; background:#ecfdf5; border:1px solid #a7f3d0;">
           <div style="font-size:11px; color:#065f46; font-weight:700;">CLOSING SAFE BALANCE</div>
           <div style="font-size:16px; font-weight:800; color:#059669; font-family:var(--font-mono);">₹0.00</div>
         </div>
@@ -784,18 +784,18 @@ function renderDayBook() {
 
 function renderTransfersWorkspace() {
   return `
-    <div class="card" style="padding: 24px;">
+    <div class="z-card" style="padding: 24px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
         <div>
-          <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+          <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
           <h3 style="font-size:18px; font-weight:700; margin:4px 0 0; color:var(--ink);">Treasury Transfers (Internal &amp; Inter-Café)</h3>
           <p style="color:var(--muted); font-size:12.5px; margin:2px 0 0;">Atomic two-leg treasury transfer manager ensuring zero-sum balance invariance.</p>
         </div>
-        <button class="btn btn-primary btn-sm" id="pbk-btn-new-transfer">+ Initiate Transfer</button>
+        <button class="z-btn z-btn-primary z-btn-sm" id="pbk-btn-new-transfer">+ Initiate Transfer</button>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="table" style="width:100%; font-size:13px;">
+        <table class="z-data-table" style="width:100%; font-size:13px;">
           <thead>
             <tr style="border-bottom:2px solid var(--border);">
               <th style="padding:8px;">TRANSFER ID</th>
@@ -821,8 +821,8 @@ function renderTransfersWorkspace() {
 
 function renderInterCafeTransfers() {
   return `
-    <div class="card" style="padding: 24px;">
-      <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+    <div class="z-card" style="padding: 24px;">
+      <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
       <h3 style="font-size:18px; font-weight:700; margin:4px 0 0; color:var(--ink);">Inter-Café Cross Funding</h3>
       <p style="color:var(--muted); font-size:12.5px; margin:2px 0 16px;">Cross-branch operational advances and cash pickups between retail outlets.</p>
       <div style="background:#fafafa; border:1px solid var(--border); padding:16px; border-radius:8px; text-align:center; color:var(--muted); font-size:13px;">
@@ -834,12 +834,12 @@ function renderInterCafeTransfers() {
 
 function renderMigration() {
   return `
-    <div class="card" style="padding: 24px;">
-      <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+    <div class="z-card" style="padding: 24px;">
+      <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
       <h3 style="font-size:18px; font-weight:700; margin:4px 0 0; color:var(--ink);">Opening Balances &amp; System Migration</h3>
       <p style="color:var(--muted); font-size:12.5px; margin:2px 0 16px;">Audited cut-over opening balances recorded as of 01-Apr-2026.</p>
       <div style="overflow-x:auto;">
-        <table class="table" style="width:100%; font-size:13px;">
+        <table class="z-data-table" style="width:100%; font-size:13px;">
           <thead>
             <tr style="border-bottom:2px solid var(--border);">
               <th style="padding:8px;">ACCOUNT</th>
@@ -863,15 +863,15 @@ function renderMigration() {
 
 function renderStatementImports() {
   return `
-    <div class="card" style="padding: 24px; max-width:760px; margin:0 auto;">
-      <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+    <div class="z-card" style="padding: 24px;">
+      <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
       <h3 style="font-size:18px; font-weight:700; margin:4px 0 0; color:var(--ink);">Statement Imports (XLSX / PDF)</h3>
       <p style="color:var(--muted); font-size:12.5px; margin:2px 0 16px;">Bank statement parser with automated SHA-256 deduplication and line matching.</p>
 
       <div style="border: 2px dashed var(--border); border-radius: 12px; padding: 36px 20px; text-align: center; background: var(--surface-sunken); cursor: pointer;" id="pbk-dropzone">
         <div style="font-size: 32px; margin-bottom: 8px;">📄</div>
         <div style="font-weight: 700; font-size: 15px; color: var(--ink);">Drag &amp; Drop Bank Statement Here</div>
-        <button class="btn btn-secondary btn-sm" id="pbk-browse-file-btn" style="margin-top: 14px;" type="button">Browse File</button>
+        <button class="z-btn z-btn-secondary z-btn-sm" id="pbk-browse-file-btn" style="margin-top: 14px;" type="button">Browse File</button>
       </div>
     </div>
   `;
@@ -879,8 +879,8 @@ function renderStatementImports() {
 
 function renderUnallocatedWorkspace() {
   return `
-    <div class="card" style="padding: 24px;">
-      <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+    <div class="z-card" style="padding: 24px;">
+      <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
       <h3 style="font-size:18px; font-weight:700; margin:4px 0 0; color:var(--ink);">Unallocated Multi-Café Transactions</h3>
       <p style="color:var(--muted); font-size:12.5px; margin:2px 0 16px;">Shared overhead transactions awaiting multi-branch percentage cost allocation.</p>
       <div style="background:#fafafa; border:1px solid var(--border); padding:20px; border-radius:8px; text-align:center; color:var(--muted); font-size:13px;">
@@ -892,8 +892,8 @@ function renderUnallocatedWorkspace() {
 
 function renderBalanceConfirmations() {
   return `
-    <div class="card" style="padding: 24px;">
-      <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+    <div class="z-card" style="padding: 24px;">
+      <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
       <h3 style="font-size:18px; font-weight:700; margin:4px 0 0; color:var(--ink);">Period Balance Confirmations</h3>
       <p style="color:var(--muted); font-size:12.5px; margin:2px 0 16px;">Formal sign-off schedules between Primary Master, Store Managers, and Statutory Auditors.</p>
       <div style="background:#fafafa; border:1px solid var(--border); padding:20px; border-radius:8px; text-align:center; color:var(--muted); font-size:13px;">
@@ -905,14 +905,14 @@ function renderBalanceConfirmations() {
 
 function renderPettyCash() {
   return `
-    <div class="card" style="padding: 24px;">
+    <div class="z-card" style="padding: 24px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
         <div>
-          <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+          <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
           <h3 style="font-size:18px; font-weight:700; margin:4px 0 0; color:var(--ink);">Petty Cash Imprest &amp; Replenishment</h3>
           <p style="color:var(--muted); font-size:12.5px; margin:2px 0 0;">Monitor branch cash float limits, daily burn rates, and execute top-up sweeps.</p>
         </div>
-        <button class="btn btn-primary btn-sm" id="pbk-btn-replenish-float">+ Replenish Store Float</button>
+        <button class="z-btn z-btn-primary z-btn-sm" id="pbk-btn-replenish-float">+ Replenish Store Float</button>
       </div>
 
       <div style="background:#fafafa; border:1px solid var(--border); padding:24px; border-radius:8px; text-align:center; color:var(--muted); font-size:13px;">
@@ -924,18 +924,18 @@ function renderPettyCash() {
 
 function renderReservedFunds() {
   return `
-    <div class="card" style="padding: 24px;">
+    <div class="z-card" style="padding: 24px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
         <div>
-          <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+          <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
           <h3 style="font-size:18px; font-weight:700; margin:4px 0 0; color:var(--ink);">Reserved &amp; Committed Funds</h3>
           <p style="color:var(--muted); font-size:12.5px; margin:2px 0 0;">Manage statutory tax escrows, monthly payroll buffers, and supplier advance holds.</p>
         </div>
-        <button class="btn btn-primary btn-sm" id="pbk-btn-add-earmark">+ Add Liquidity Earmark</button>
+        <button class="z-btn z-btn-primary z-btn-sm" id="pbk-btn-add-earmark">+ Add Liquidity Earmark</button>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="table" style="width:100%; font-size:13px;">
+        <table class="z-data-table" style="width:100%; font-size:13px;">
           <thead>
             <tr style="border-bottom:2px solid var(--border);">
               <th style="padding:8px;">EARMARK PURPOSE</th>
@@ -960,8 +960,8 @@ function renderReservedFunds() {
 
 function renderPeriodClose() {
   return `
-    <div class="card" style="padding: 24px; max-width:800px; margin:0 auto;">
-      <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+    <div class="z-card" style="padding: 24px;">
+      <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
       <h3 style="font-size:18px; font-weight:700; margin:4px 0 0; color:var(--ink);">Monthly Period Close &amp; Carry Forward</h3>
       <p style="color:var(--muted); font-size:12.5px; margin:2px 0 16px;">Deterministic month-end treasury lock ensuring mathematical continuity.</p>
 
@@ -977,7 +977,7 @@ function renderPeriodClose() {
         </div>
       </div>
 
-      <button class="btn btn-primary" style="width:100%; padding:12px; font-weight:700;" id="pbk-btn-lock-period">
+      <button class="z-btn z-btn-primary" style="width:100%; padding:12px; font-weight:700;" id="pbk-btn-lock-period">
         🔒 Execute Formal Month-End Treasury Lock
       </button>
     </div>
@@ -986,14 +986,14 @@ function renderPeriodClose() {
 
 function renderIntegrityCentre() {
   return `
-    <div class="card" style="padding: 24px;">
+    <div class="z-card" style="padding: 24px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
         <div>
-          <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+          <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
           <h3 style="font-size:18px; font-weight:700; margin:4px 0 0; color:var(--ink);">Account Integrity &amp; Invariant Radar</h3>
           <p style="color:var(--muted); font-size:12.5px; margin:2px 0 0;">Mathematical invariant validator testing debit-credit parity, monotonic sequences, and zero-sum sweeps.</p>
         </div>
-        <button class="btn btn-primary btn-sm" id="pbk-btn-run-integrity">⚡ Run Live Invariant Audit</button>
+        <button class="z-btn z-btn-primary z-btn-sm" id="pbk-btn-run-integrity">⚡ Run Live Invariant Audit</button>
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:12px;">
@@ -1016,8 +1016,8 @@ function renderIntegrityCentre() {
 
 function renderDocumentVault() {
   return `
-    <div class="card" style="padding: 24px;">
-      <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+    <div class="z-card" style="padding: 24px;">
+      <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
       <h3 style="font-size:18px; font-weight:700; margin:4px 0 0; color:var(--ink);">Receipts &amp; Document Vault</h3>
       <p style="color:var(--muted); font-size:12.5px; margin:2px 0 16px;">Cryptographically stored bank deposit challans, NEFT receipts, and verified statements.</p>
       <div style="background:#fafafa; border:1px solid var(--border); padding:24px; border-radius:8px; text-align:center; color:var(--muted); font-size:13px;">
@@ -1029,8 +1029,8 @@ function renderDocumentVault() {
 
 function renderCorporateExports() {
   return `
-    <div class="card" style="padding: 24px; max-width:720px; margin:0 auto;">
-      <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+    <div class="z-card" style="padding: 24px;">
+      <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
       <h3 style="font-size:18px; font-weight:700; margin:4px 0 0; color:var(--ink);">Corporate ZURF Statements &amp; Reports</h3>
       <p style="color:var(--muted); font-size:12.5px; margin:2px 0 16px;">Generate certified financial and treasury statements for statutory audits.</p>
 
@@ -1040,14 +1040,14 @@ function renderCorporateExports() {
             <div style="font-weight:700; font-size:14px;">Treasury Cash &amp; Bank Summary (PDF)</div>
             <div style="font-size:12px; color:var(--muted);">Certified multi-account balance certificate with auditor seal.</div>
           </div>
-          <button class="btn btn-primary btn-sm" id="pbk-btn-download-pdf">Generate PDF</button>
+          <button class="z-btn z-btn-primary z-btn-sm" id="pbk-btn-download-pdf">Generate PDF</button>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; padding:14px; border:1px solid var(--border); border-radius:8px;">
           <div>
             <div style="font-weight:700; font-size:14px;">Transaction Ledger Feed (XLSX / PDF)</div>
             <div style="font-size:12px; color:var(--muted);">Detailed chronological journal with UTR tags and tax breakdowns.</div>
           </div>
-          <button class="btn btn-secondary btn-sm" id="pbk-btn-download-csv">Export XLSX</button>
+          <button class="z-btn z-btn-secondary z-btn-sm" id="pbk-btn-download-csv">Export XLSX</button>
         </div>
       </div>
     </div>
@@ -1056,23 +1056,23 @@ function renderCorporateExports() {
 
 function renderAnalyticsView() {
   return `
-    <div class="card" style="padding: 24px;">
-      <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+    <div class="z-card" style="padding: 24px;">
+      <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
       <h3 style="font-size:18px; font-weight:700; margin:4px 0 0; color:var(--ink);">Treasury Cash Flow Analytics</h3>
       <p style="color:var(--muted); font-size:12.5px; margin:2px 0 16px;">Visual liquidity trends, burn velocities, and 30-day projection modeling.</p>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px;">
-        <div class="card" style="padding:16px;">
+        <div class="z-card" style="padding:16px;">
           <div style="font-size:11px; color:var(--muted); font-weight:700;">AVERAGE DAILY INFLOW</div>
           <div style="font-size:20px; font-weight:800; color:#059669; font-family:var(--font-mono); margin:4px 0;">₹0.00</div>
           <div style="font-size:12px; color:var(--muted);">POS &amp; Online Aggregators</div>
         </div>
-        <div class="card" style="padding:16px;">
+        <div class="z-card" style="padding:16px;">
           <div style="font-size:11px; color:var(--muted); font-weight:700;">AVERAGE DAILY OUTFLOW</div>
           <div style="font-size:20px; font-weight:800; color:#dc2626; font-family:var(--font-mono); margin:4px 0;">₹0.00</div>
           <div style="font-size:12px; color:var(--muted);">Vendor Sourcing &amp; OpEx</div>
         </div>
-        <div class="card" style="padding:16px;">
+        <div class="z-card" style="padding:16px;">
           <div style="font-size:11px; color:var(--muted); font-weight:700;">NET DAILY SURPLUS</div>
           <div style="font-size:20px; font-weight:800; color:#0891b2; font-family:var(--font-mono); margin:4px 0;">₹0.00</div>
           <div style="font-size:12px; color:var(--muted); font-weight:600;">Net Cash Flow</div>
@@ -1084,13 +1084,13 @@ function renderAnalyticsView() {
 
 function renderCafeComparison() {
   return `
-    <div class="card" style="padding: 24px;">
-      <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+    <div class="z-card" style="padding: 24px;">
+      <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
       <h3 style="font-size:18px; font-weight:700; margin:4px 0 0; color:var(--ink);">Café Comparison Matrix</h3>
       <p style="color:var(--muted); font-size:12.5px; margin:2px 0 16px;">Cross-location performance comparison on float turnover, liquidity, and settlement speeds.</p>
 
       <div style="overflow-x:auto;">
-        <table class="table" style="width:100%; font-size:13px;">
+        <table class="z-data-table" style="width:100%; font-size:13px;">
           <thead>
             <tr style="border-bottom:2px solid var(--border);">
               <th style="padding:8px;">LOCATION</th>
@@ -1115,8 +1115,8 @@ function renderCafeComparison() {
 
 function renderLiquidityRunway() {
   return `
-    <div class="card" style="padding: 24px; max-width:760px; margin:0 auto;">
-      <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+    <div class="z-card" style="padding: 24px;">
+      <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
       <h3 style="font-size:18px; font-weight:700; margin:4px 0 0; color:var(--ink);">Liquidity Runway &amp; Stress Forecast</h3>
       <p style="color:var(--muted); font-size:12.5px; margin:2px 0 16px;">Buffer estimation and cash runway days under multiple revenue shock scenarios.</p>
 
@@ -1131,8 +1131,8 @@ function renderLiquidityRunway() {
 
 function renderAuditTrail() {
   return `
-    <div class="card" style="padding: 24px;">
-      <a href="#passbook" class="btn btn-secondary btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
+    <div class="z-card" style="padding: 24px;">
+      <a href="#passbook" class="z-btn z-btn-secondary z-btn-xs" style="text-decoration: none; margin-bottom: 6px;">← Back to Control Centre</a>
       <h3 style="font-size:18px; font-weight:700; margin:4px 0 0; color:var(--ink);">Immutable Treasury Audit Trail</h3>
       <p style="color:var(--muted); font-size:12.5px; margin:2px 0 16px;">Append-only activity log for every balance modification, transfer, and period lock.</p>
 
@@ -1153,12 +1153,12 @@ function openCreateAccountModal() {
         <form id="pbk-create-acc-form" style="display:grid; gap:12px;">
           <div>
             <label style="font-weight:600; display:block; margin-bottom:4px;">Account Name *</label>
-            <input type="text" id="new-acc-name" class="form-control" placeholder="e.g. Axis Bank — Digital Collections" required style="width:100%; padding:8px;" />
+            <input type="text" id="new-acc-name" class="z-input" placeholder="e.g. Axis Bank — Digital Collections" required style="width:100%; padding:8px;" />
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
             <div>
               <label style="font-weight:600; display:block; margin-bottom:4px;">Account Type *</label>
-              <select id="new-acc-type" class="form-control" style="width:100%; padding:8px;">
+              <select id="new-acc-type" class="z-input" style="width:100%; padding:8px;">
                 <option value="BANK_OPERATING">Bank Operating Account</option>
                 <option value="BANK_SETTLEMENT">Bank POS / Aggregator Settlement</option>
                 <option value="CASH_IN_HAND">Store Petty Cash Float</option>
@@ -1167,16 +1167,16 @@ function openCreateAccountModal() {
             </div>
             <div>
               <label style="font-weight:600; display:block; margin-bottom:4px;">Institution / Bank Name</label>
-              <input type="text" id="new-acc-inst" class="form-control" placeholder="e.g. Axis Bank Ltd." style="width:100%; padding:8px;" />
+              <input type="text" id="new-acc-inst" class="z-input" placeholder="e.g. Axis Bank Ltd." style="width:100%; padding:8px;" />
             </div>
           </div>
           <div>
             <label style="font-weight:600; display:block; margin-bottom:4px;">Account Number *</label>
-            <input type="text" id="new-acc-num" class="form-control" placeholder="e.g. 9210200481920" required style="width:100%; padding:8px;" />
+            <input type="text" id="new-acc-num" class="z-input" placeholder="e.g. 9210200481920" required style="width:100%; padding:8px;" />
           </div>
           <div>
             <label style="font-weight:600; display:block; margin-bottom:4px;">Initial Opening Book Balance (₹) *</label>
-            <input type="number" step="0.01" id="new-acc-bal" class="form-control" placeholder="e.g. 100000.00" required style="width:100%; padding:8px;" />
+            <input type="number" step="0.01" id="new-acc-bal" class="z-input" placeholder="e.g. 100000.00" required style="width:100%; padding:8px;" />
           </div>
         </form>
       </div>
@@ -1208,24 +1208,24 @@ function openPostManualEntryModal() {
         <form id="pbk-post-entry-form" style="display:grid; gap:12px;">
           <div>
             <label style="font-weight:600; display:block; margin-bottom:4px;">Particulars / Description *</label>
-            <input type="text" id="manual-txn-desc" class="form-control" placeholder="e.g. Direct bank charges or cash vault transfer" required style="width:100%; padding:8px;" />
+            <input type="text" id="manual-txn-desc" class="z-input" placeholder="e.g. Direct bank charges or cash vault transfer" required style="width:100%; padding:8px;" />
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
             <div>
               <label style="font-weight:600; display:block; margin-bottom:4px;">Entry Direction *</label>
-              <select id="manual-txn-dir" class="form-control" style="width:100%; padding:8px;">
+              <select id="manual-txn-dir" class="z-input" style="width:100%; padding:8px;">
                 <option value="CREDIT">Credit (Money Received / Inflow)</option>
                 <option value="DEBIT">Debit (Money Paid / Outflow)</option>
               </select>
             </div>
             <div>
               <label style="font-weight:600; display:block; margin-bottom:4px;">Amount (₹) *</label>
-              <input type="number" step="0.01" id="manual-txn-amt" class="form-control" placeholder="e.g. 5000.00" required style="width:100%; padding:8px;" />
+              <input type="number" step="0.01" id="manual-txn-amt" class="z-input" placeholder="e.g. 5000.00" required style="width:100%; padding:8px;" />
             </div>
           </div>
           <div>
             <label style="font-weight:600; display:block; margin-bottom:4px;">Reference / UTR</label>
-            <input type="text" id="manual-txn-ref" class="form-control" placeholder="e.g. UTR-BANK-99120" style="width:100%; padding:8px;" />
+            <input type="text" id="manual-txn-ref" class="z-input" placeholder="e.g. UTR-BANK-99120" style="width:100%; padding:8px;" />
           </div>
         </form>
       </div>

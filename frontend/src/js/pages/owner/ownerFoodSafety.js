@@ -49,7 +49,7 @@ export function renderOwnerFoodSafety() {
 
         <div style="display:flex;gap:10px;align-items:center;">
           <!-- Cafe Scope Filter -->
-          <select id="ofs-cafe-filter" class="form-select" style="background:var(--surface-card,#1e293b);color:var(--text-primary,#fff);border:1px solid var(--border-color,#334155);padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;">
+          <select id="ofs-cafe-filter" class="z-input z-select" style="background:var(--surface-card,#1e293b);color:var(--text-primary,#fff);border:1px solid var(--border-color,#334155);padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;">
             <option value="ALL">All Authorized Cafés</option>
             ${(state.currentUser?.assignedCafeIds || [])
               .map((c) => `<option value="${c}" ${selectedCafe === c ? 'selected' : ''}>${c}</option>`)
@@ -57,10 +57,10 @@ export function renderOwnerFoodSafety() {
           </select>
 
           <!-- Action Buttons -->
-          <button id="ofs-btn-export-pdf" class="btn btn-secondary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;">
+          <button id="ofs-btn-export-pdf" class="z-btn z-btn-secondary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;">
             ${icon('download')} Export Report
           </button>
-          <button id="ofs-btn-new-recall" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:#ef4444;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;">
+          <button id="ofs-btn-new-recall" class="z-btn z-btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:#ef4444;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;">
             ${icon('alert')} Initiate Recall
           </button>
         </div>
@@ -204,7 +204,7 @@ async function loadSectionData(section) {
       <div style="padding:40px;text-align:center;background:var(--surface-card,#1e293b);border-radius:12px;border:1px solid #ef4444;">
         <div style="color:#ef4444;font-size:18px;font-weight:700;margin-bottom:8px;">Failed to load Food Safety data</div>
         <div style="color:var(--text-muted,#94a3b8);font-size:13px;margin-bottom:16px;">${err.message || 'Network or server error'}</div>
-        <button class="btn btn-secondary" onclick="window.location.reload();">Retry</button>
+        <button class="z-btn z-btn-secondary" onclick="window.location.reload();">Retry</button>
       </div>
     `;
   }
@@ -254,8 +254,8 @@ function renderOverviewTab(container, ov) {
             Under the revised 2026 FSSAI framework, compliant licences and registrations are granted perpetual validity without periodic renewal fees, subject to ongoing Schedule 4 compliance, annual return filings, and zero unaddressed suspension notices.
           </p>
           <div style="display:flex;gap:10px;">
-            <button class="btn btn-secondary ofs-sub-tab-jump" data-target="licences" style="font-size:12px;padding:6px 12px;">View Licence Register</button>
-            <button class="btn btn-secondary ofs-sub-tab-jump" data-target="recalls" style="font-size:12px;padding:6px 12px;">Review Active Recalls</button>
+            <button class="z-btn z-btn-secondary ofs-sub-tab-jump" data-target="licences" style="font-size:12px;padding:6px 12px;">View Licence Register</button>
+            <button class="z-btn z-btn-secondary ofs-sub-tab-jump" data-target="recalls" style="font-size:12px;padding:6px 12px;">Review Active Recalls</button>
           </div>
         </div>
 
@@ -264,7 +264,7 @@ function renderOverviewTab(container, ov) {
           <p style="font-size:13px;color:var(--text-muted,#94a3b8);line-height:1.6;margin:0 0 16px 0;">
             Zero fabricated linkages: the farm-to-fork chain connects Supplier PO/GRN to received lots, recipe usage, and customer billing. There are currently <strong style="color:#f59e0b;">${ov.traceability?.openGapsCount || 0} open supply-chain gaps</strong> requiring corrective resolution.
           </p>
-          <button class="btn btn-secondary ofs-sub-tab-jump" data-target="traceability" style="font-size:12px;padding:6px 12px;">Explore Traceability Gaps</button>
+          <button class="z-btn z-btn-secondary ofs-sub-tab-jump" data-target="traceability" style="font-size:12px;padding:6px 12px;">Explore Traceability Gaps</button>
         </div>
       </div>
     </div>
@@ -285,7 +285,7 @@ function renderLicencesTab(container, licences) {
     <div style="background:var(--surface-card,#1e293b);border:1px solid var(--border-color,#334155);border-radius:12px;padding:20px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
         <h3 style="margin:0;font-size:16px;font-weight:700;color:#fff;">Food Safety Registration & Licence Register</h3>
-        <button id="ofs-btn-add-licence" class="btn btn-primary" style="font-size:12px;padding:6px 12px;">+ Add Licence</button>
+        <button id="ofs-btn-add-licence" class="z-btn z-btn-primary" style="font-size:12px;padding:6px 12px;">+ Add Licence</button>
       </div>
 
       ${
@@ -293,7 +293,7 @@ function renderLicencesTab(container, licences) {
           ? `<div style="padding:40px;text-align:center;color:var(--text-muted,#94a3b8);">No registration records found for this scope.</div>`
           : `
         <div style="overflow-x:auto;">
-          <table class="data-table" style="width:100%;border-collapse:collapse;font-size:13px;">
+          <table class="z-data-table" style="width:100%;border-collapse:collapse;font-size:13px;">
             <thead>
               <tr style="border-bottom:1px solid var(--border-color,#334155);text-align:left;color:var(--text-muted,#94a3b8);">
                 <th style="padding:10px;">Licence ID</th>
@@ -317,13 +317,13 @@ function renderLicencesTab(container, licences) {
                   <td style="padding:10px;">
                     ${
                       l.isPerpetual
-                        ? `<span class="badge" style="background:#10b981;color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;">PERPETUAL (2026)</span>`
+                        ? `<span class="z-badge" style="background:#10b981;color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;">PERPETUAL (2026)</span>`
                         : `<span style="color:#f59e0b;">Expires: ${new Date(l.legacyExpiryDate).toLocaleDateString()}</span>`
                     }
                   </td>
                   <td style="padding:10px;">${l.responsiblePerson}</td>
                   <td style="padding:10px;">
-                    <span class="badge" style="background:${l.status === 'ACTIVE' ? '#10b981' : '#ef4444'};color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;">${l.status}</span>
+                    <span class="z-badge" style="background:${l.status === 'ACTIVE' ? '#10b981' : '#ef4444'};color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;">${l.status}</span>
                   </td>
                 </tr>
               `
@@ -376,7 +376,7 @@ function renderHygieneTab(container, inspections, templates) {
             ? `<div style="padding:30px;text-align:center;color:var(--text-muted,#94a3b8);">No hygiene inspections logged yet.</div>`
             : `
           <div style="overflow-x:auto;">
-            <table class="data-table" style="width:100%;border-collapse:collapse;font-size:13px;">
+            <table class="z-data-table" style="width:100%;border-collapse:collapse;font-size:13px;">
               <thead>
                 <tr style="border-bottom:1px solid var(--border-color,#334155);text-align:left;color:var(--text-muted,#94a3b8);">
                   <th style="padding:10px;">Inspection ID</th>
@@ -399,7 +399,7 @@ function renderHygieneTab(container, inspections, templates) {
                     <td style="padding:10px;">${new Date(i.inspectedAt).toLocaleString()}</td>
                     <td style="padding:10px;">${i.inspectedByUserId}</td>
                     <td style="padding:10px;">
-                      <span class="badge" style="background:${i.overallResult === 'PASSED' ? '#10b981' : i.overallResult === 'FAILED_WITH_ACTION' ? '#f59e0b' : '#ef4444'};color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;">
+                      <span class="z-badge" style="background:${i.overallResult === 'PASSED' ? '#10b981' : i.overallResult === 'FAILED_WITH_ACTION' ? '#f59e0b' : '#ef4444'};color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;">
                         ${i.overallResult}
                       </span>
                     </td>
@@ -446,7 +446,7 @@ function renderTemperatureTab(container, rules, logs) {
             ? `<div style="padding:30px;text-align:center;color:var(--text-muted,#94a3b8);">No temperature logs recorded yet.</div>`
             : `
           <div style="overflow-x:auto;">
-            <table class="data-table" style="width:100%;border-collapse:collapse;font-size:13px;">
+            <table class="z-data-table" style="width:100%;border-collapse:collapse;font-size:13px;">
               <thead>
                 <tr style="border-bottom:1px solid var(--border-color,#334155);text-align:left;color:var(--text-muted,#94a3b8);">
                   <th style="padding:10px;">Log ID</th>
@@ -467,7 +467,7 @@ function renderTemperatureTab(container, rules, logs) {
                     <td style="padding:10px;">${l.monitoringPointName || l.monitoringPoint}</td>
                     <td style="padding:10px;font-weight:800;color:${l.isExcursion ? '#ef4444' : '#10b981'};">${l.readingCelsius}°C</td>
                     <td style="padding:10px;">
-                      <span class="badge" style="background:${l.isExcursion ? '#ef4444' : '#10b981'};color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;">
+                      <span class="z-badge" style="background:${l.isExcursion ? '#ef4444' : '#10b981'};color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;">
                         ${l.isExcursion ? 'EXCURSION' : 'WITHIN_RANGE'}
                       </span>
                     </td>
@@ -500,7 +500,7 @@ function renderFoSTaCTab(container, supervisors) {
           ? `<div style="padding:30px;text-align:center;color:var(--text-muted,#94a3b8);">No FoSTaC supervisor records located for this scope.</div>`
           : `
         <div style="overflow-x:auto;">
-          <table class="data-table" style="width:100%;border-collapse:collapse;font-size:13px;">
+          <table class="z-data-table" style="width:100%;border-collapse:collapse;font-size:13px;">
             <thead>
               <tr style="border-bottom:1px solid var(--border-color,#334155);text-align:left;color:var(--text-muted,#94a3b8);">
                 <th style="padding:10px;">Training ID</th>
@@ -522,7 +522,7 @@ function renderFoSTaCTab(container, supervisors) {
                   <td style="padding:10px;">${s.trainingTitle}</td>
                   <td style="padding:10px;font-family:monospace;color:var(--gold-300,#cba968);">${s.fostacCertificateNumber || 'PENDING'}</td>
                   <td style="padding:10px;">
-                    <span class="badge" style="background:#10b981;color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;">
+                    <span class="z-badge" style="background:#10b981;color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;">
                       ${s.fostacVerificationStatus}
                     </span>
                   </td>
@@ -551,8 +551,8 @@ function renderTraceabilityTab(container, gaps) {
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <input type="text" id="ofs-trace-query" placeholder="Enter Lot ID, Supplier Batch, or Bill ID..." style="flex:1;min-width:260px;background:rgba(255,255,255,0.05);border:1px solid var(--border-color,#334155);padding:8px 12px;border-radius:8px;color:#fff;" />
-          <button id="ofs-btn-trace-fwd" class="btn btn-primary" style="padding:8px 16px;font-size:13px;font-weight:700;">Forward Trace</button>
-          <button id="ofs-btn-trace-bwd" class="btn btn-secondary" style="padding:8px 16px;font-size:13px;font-weight:700;">Backward Trace</button>
+          <button id="ofs-btn-trace-fwd" class="z-btn z-btn-primary" style="padding:8px 16px;font-size:13px;font-weight:700;">Forward Trace</button>
+          <button id="ofs-btn-trace-bwd" class="z-btn z-btn-secondary" style="padding:8px 16px;font-size:13px;font-weight:700;">Backward Trace</button>
         </div>
         <div id="ofs-trace-results" style="margin-top:16px;"></div>
       </div>
@@ -565,7 +565,7 @@ function renderTraceabilityTab(container, gaps) {
             ? `<div style="padding:30px;text-align:center;color:var(--text-muted,#94a3b8);">Zero open traceability gaps. Full chain integrity verified.</div>`
             : `
           <div style="overflow-x:auto;">
-            <table class="data-table" style="width:100%;border-collapse:collapse;font-size:13px;">
+            <table class="z-data-table" style="width:100%;border-collapse:collapse;font-size:13px;">
               <thead>
                 <tr style="border-bottom:1px solid var(--border-color,#334155);text-align:left;color:var(--text-muted,#94a3b8);">
                   <th style="padding:10px;">Gap ID</th>
@@ -586,7 +586,7 @@ function renderTraceabilityTab(container, gaps) {
                     <td style="padding:10px;color:#f59e0b;">${g.gapType}</td>
                     <td style="padding:10px;">${g.affectedEntity?.entityType}: ${g.affectedEntity?.entityId}</td>
                     <td style="padding:10px;">
-                      <span class="badge" style="background:${g.severity === 'HIGH' ? '#ef4444' : '#f59e0b'};color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;">${g.severity}</span>
+                      <span class="z-badge" style="background:${g.severity === 'HIGH' ? '#ef4444' : '#f59e0b'};color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;">${g.severity}</span>
                     </td>
                     <td style="padding:10px;">${g.status}</td>
                   </tr>
@@ -643,7 +643,7 @@ function renderRecallsTab(container, recalls) {
           <h3 style="margin:0 0 4px 0;font-size:16px;font-weight:700;color:#fff;">Food Recall Master & 8-State Server-Validated Lifecycle</h3>
           <div style="font-size:12px;color:var(--text-muted,#94a3b8);">FoSCoS Food Recall Integration (FSSAI 18 March 2026 Order)</div>
         </div>
-        <button id="ofs-btn-add-recall-tab" class="btn btn-primary" style="background:#ef4444;color:#fff;border:none;font-size:12px;padding:6px 14px;">+ Initiate Recall</button>
+        <button id="ofs-btn-add-recall-tab" class="z-btn z-btn-primary" style="background:#ef4444;color:#fff;border:none;font-size:12px;padding:6px 14px;">+ Initiate Recall</button>
       </div>
 
       ${
@@ -651,7 +651,7 @@ function renderRecallsTab(container, recalls) {
           ? `<div style="padding:40px;text-align:center;color:var(--text-muted,#94a3b8);">Zero active food recall cases. All estate inventory is clear.</div>`
           : `
         <div style="overflow-x:auto;">
-          <table class="data-table" style="width:100%;border-collapse:collapse;font-size:13px;">
+          <table class="z-data-table" style="width:100%;border-collapse:collapse;font-size:13px;">
             <thead>
               <tr style="border-bottom:1px solid var(--border-color,#334155);text-align:left;color:var(--text-muted,#94a3b8);">
                 <th style="padding:10px;">Recall ID</th>
@@ -677,14 +677,14 @@ function renderRecallsTab(container, recalls) {
                   <td style="padding:10px;">${r.severity}</td>
                   <td style="padding:10px;">${r.affectedCafes?.join(', ') || 'None'}</td>
                   <td style="padding:10px;">
-                    <span class="badge" style="background:#3b82f6;color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">
+                    <span class="z-badge" style="background:#3b82f6;color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">
                       ${r.status}
                     </span>
                   </td>
                   <td style="padding:10px;">
                     ${
                       r.status !== 'CLOSED'
-                        ? `<button class="btn btn-secondary ofs-step-recall" data-id="${r.recallId}" style="font-size:11px;padding:4px 8px;">Advance State</button>`
+                        ? `<button class="z-btn z-btn-secondary ofs-step-recall" data-id="${r.recallId}" style="font-size:11px;padding:4px 8px;">Advance State</button>`
                         : `<span style="color:#10b981;font-weight:700;">CLOSED</span>`
                     }
                   </td>
@@ -726,7 +726,7 @@ function renderCapasTab(container, capas) {
     <div style="background:var(--surface-card,#1e293b);border:1px solid var(--border-color,#334155);border-radius:12px;padding:20px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
         <h3 style="margin:0;font-size:16px;font-weight:700;color:#fff;">Corrective & Preventive Actions (CAPA Engine)</h3>
-        <button id="ofs-btn-add-capa" class="btn btn-primary" style="font-size:12px;padding:6px 12px;">+ New CAPA</button>
+        <button id="ofs-btn-add-capa" class="z-btn z-btn-primary" style="font-size:12px;padding:6px 12px;">+ New CAPA</button>
       </div>
 
       ${
@@ -734,7 +734,7 @@ function renderCapasTab(container, capas) {
           ? `<div style="padding:30px;text-align:center;color:var(--text-muted,#94a3b8);">No CAPA records found.</div>`
           : `
         <div style="overflow-x:auto;">
-          <table class="data-table" style="width:100%;border-collapse:collapse;font-size:13px;">
+          <table class="z-data-table" style="width:100%;border-collapse:collapse;font-size:13px;">
             <thead>
               <tr style="border-bottom:1px solid var(--border-color,#334155);text-align:left;color:var(--text-muted,#94a3b8);">
                 <th style="padding:10px;">CAPA ID</th>
@@ -761,7 +761,7 @@ function renderCapasTab(container, capas) {
                   <td style="padding:10px;color:var(--gold-300,#cba968);">${c.rootCauseAnalysis}</td>
                   <td style="padding:10px;">${new Date(c.dueDate).toLocaleDateString()}</td>
                   <td style="padding:10px;">
-                    <span class="badge" style="background:${c.status === 'CLOSED' ? '#10b981' : '#f59e0b'};color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">${c.status}</span>
+                    <span class="z-badge" style="background:${c.status === 'CLOSED' ? '#10b981' : '#f59e0b'};color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">${c.status}</span>
                   </td>
                 </tr>
               `
@@ -791,7 +791,7 @@ function openAddLicenceModal() {
       <form id="ofs-form-licence" style="display:flex;flex-direction:column;gap:12px;">
         <div>
           <label style="font-size:12px;font-weight:700;color:#fff;">Café Scope</label>
-          <select id="modal-lic-cafe" class="form-select" style="width:100%;padding:8px;border-radius:6px;background:rgba(255,255,255,0.05);color:#fff;border:1px solid #334155;">
+          <select id="modal-lic-cafe" class="z-input z-select" style="width:100%;padding:8px;border-radius:6px;background:rgba(255,255,255,0.05);color:#fff;border:1px solid #334155;">
             ${(state.currentUser?.assignedCafeIds || state.user?.assignedCafeIds || []).map((c) => `<option value="${c}">${c}</option>`).join('')}
           </select>
         </div>
@@ -801,7 +801,7 @@ function openAddLicenceModal() {
         </div>
         <div>
           <label style="font-size:12px;font-weight:700;color:#fff;">Regulatory Regime</label>
-          <select id="modal-lic-regime" class="form-select" style="width:100%;padding:8px;border-radius:6px;background:rgba(255,255,255,0.05);color:#fff;border:1px solid #334155;">
+          <select id="modal-lic-regime" class="z-input z-select" style="width:100%;padding:8px;border-radius:6px;background:rgba(255,255,255,0.05);color:#fff;border:1px solid #334155;">
             <option value="2026_AMENDMENT_PERPETUAL" selected>2026 Amendment Perpetual Validity (No Expiry)</option>
             <option value="LEGACY_EXPIRING">Legacy Expiring Framework</option>
           </select>
@@ -810,7 +810,7 @@ function openAddLicenceModal() {
           <label style="font-size:12px;font-weight:700;color:#fff;">Responsible Food Safety Person</label>
           <input type="text" id="modal-lic-resp" placeholder="Chef Executive" required style="width:100%;padding:8px;border-radius:6px;background:rgba(255,255,255,0.05);color:#fff;border:1px solid #334155;" />
         </div>
-        <button type="submit" class="btn btn-primary" style="margin-top:10px;padding:10px;font-weight:700;">Save & Register Licence</button>
+        <button type="submit" class="z-btn z-btn-primary" style="margin-top:10px;padding:10px;font-weight:700;">Save & Register Licence</button>
       </form>
     `,
   });
@@ -860,14 +860,14 @@ function openInitiateRecallModal() {
         </div>
         <div>
           <label style="font-size:12px;font-weight:700;color:#fff;">Severity Classification</label>
-          <select id="modal-rec-sev" class="form-select" style="width:100%;padding:8px;border-radius:6px;background:rgba(255,255,255,0.05);color:#fff;border:1px solid #334155;">
+          <select id="modal-rec-sev" class="z-input z-select" style="width:100%;padding:8px;border-radius:6px;background:rgba(255,255,255,0.05);color:#fff;border:1px solid #334155;">
             <option value="CLASS_I_SERIOUS_HEALTH">Class I (Serious Health Hazard)</option>
             <option value="CLASS_II_TEMPORARY_HEALTH" selected>Class II (Temporary / Reversible Risk)</option>
             <option value="CLASS_III_UNLIKELY_HEALTH">Class III (Unlikely to Cause Adverse Consequence)</option>
             <option value="INTERNAL_PRECAUTIONARY">Internal Precautionary</option>
           </select>
         </div>
-        <button type="submit" class="btn btn-primary" style="background:#ef4444;color:#fff;border:none;margin-top:10px;padding:10px;font-weight:700;">Submit Recall Initiation</button>
+        <button type="submit" class="z-btn z-btn-primary" style="background:#ef4444;color:#fff;border:none;margin-top:10px;padding:10px;font-weight:700;">Submit Recall Initiation</button>
       </form>
     `,
   });

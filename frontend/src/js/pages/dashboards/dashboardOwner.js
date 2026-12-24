@@ -143,18 +143,18 @@ export function renderOwnerDashboard() {
                 </option>
               `).join('')}
             </select>
-            <button id="occ-save-view-btn" class="btn btn-secondary btn-sm" title="Save current filter set">
+            <button id="occ-save-view-btn" class="z-btn z-btn-secondary z-btn-sm" title="Save current filter set">
               Save View
             </button>
           </div>
 
           <!-- Live Refresh & Manual Trigger -->
-          <button id="occ-live-toggle-btn" class="btn btn-sm ${ownerDashboardState.liveRefreshEnabled ? 'btn-primary' : 'btn-secondary'}" title="Toggle 30s Live Portfolio Refresh">
+          <button id="occ-live-toggle-btn" class="z-btn z-btn-sm ${ownerDashboardState.liveRefreshEnabled ? 'z-btn-primary' : 'z-btn-secondary'}" title="Toggle 30s Live Portfolio Refresh">
             <span class="live-indicator ${ownerDashboardState.liveRefreshEnabled ? 'active' : ''}"></span>
             ${ownerDashboardState.liveRefreshEnabled ? 'LIVE' : 'PAUSED'}
           </button>
 
-          <button id="occ-refresh-btn" class="btn btn-secondary btn-sm" title="Refresh Live Portfolio Data">
+          <button id="occ-refresh-btn" class="z-btn z-btn-secondary z-btn-sm" title="Refresh Live Portfolio Data">
             ${icon("reports", 14)} Refresh
           </button>
         </div>
@@ -165,20 +165,20 @@ export function renderOwnerDashboard() {
         <div class="occ-modal-card">
           <div class="occ-modal-header">
             <h3>Select Custom Date Range</h3>
-            <button id="occ-close-date-modal" class="btn btn-ghost btn-sm">✕</button>
+            <button id="occ-close-date-modal" class="z-btn z-btn-ghost z-btn-sm">✕</button>
           </div>
           <div class="occ-modal-body">
-            <div class="form-group mb-3">
-              <label class="form-label">From Date (YYYY-MM-DD)</label>
-              <input type="date" id="occ-custom-from" class="form-input" value="${ownerDashboardState.customFrom || ''}" />
+            <div class="z-form-group mb-3">
+              <label class="z-form-label">From Date (YYYY-MM-DD)</label>
+              <input type="date" id="occ-custom-from" class="z-input" value="${ownerDashboardState.customFrom || ''}" />
             </div>
-            <div class="form-group mb-4">
-              <label class="form-label">To Date (YYYY-MM-DD)</label>
-              <input type="date" id="occ-custom-to" class="form-input" value="${ownerDashboardState.customTo || ''}" />
+            <div class="z-form-group mb-4">
+              <label class="z-form-label">To Date (YYYY-MM-DD)</label>
+              <input type="date" id="occ-custom-to" class="z-input" value="${ownerDashboardState.customTo || ''}" />
             </div>
             <div class="flex justify-end gap-2">
-              <button id="occ-cancel-custom-date" class="btn btn-secondary btn-sm">Cancel</button>
-              <button id="occ-apply-custom-date" class="btn btn-primary btn-sm">Apply Range</button>
+              <button id="occ-cancel-custom-date" class="z-btn z-btn-secondary z-btn-sm">Cancel</button>
+              <button id="occ-apply-custom-date" class="z-btn z-btn-primary z-btn-sm">Apply Range</button>
             </div>
           </div>
         </div>
@@ -189,20 +189,20 @@ export function renderOwnerDashboard() {
         <div class="occ-modal-card">
           <div class="occ-modal-header">
             <h3>Save Executive Dashboard View</h3>
-            <button id="occ-close-save-modal" class="btn btn-ghost btn-sm">✕</button>
+            <button id="occ-close-save-modal" class="z-btn z-btn-ghost z-btn-sm">✕</button>
           </div>
           <div class="occ-modal-body">
-            <div class="form-group mb-3">
-              <label class="form-label">View Name</label>
-              <input type="text" id="occ-new-view-name" class="form-input" placeholder="e.g. Monthly Executive Summary" />
+            <div class="z-form-group mb-3">
+              <label class="z-form-label">View Name</label>
+              <input type="text" id="occ-new-view-name" class="z-input" placeholder="e.g. Monthly Executive Summary" />
             </div>
             <div class="form-check mb-4">
               <input type="checkbox" id="occ-new-view-default" class="form-check-input" />
               <label for="occ-new-view-default" class="form-check-label text-sm text-slate-300">Set as my default view</label>
             </div>
             <div class="flex justify-end gap-2">
-              <button id="occ-cancel-save-view" class="btn btn-secondary btn-sm">Cancel</button>
-              <button id="occ-confirm-save-view" class="btn btn-primary btn-sm">Save View</button>
+              <button id="occ-cancel-save-view" class="z-btn z-btn-secondary z-btn-sm">Cancel</button>
+              <button id="occ-confirm-save-view" class="z-btn z-btn-primary z-btn-sm">Save View</button>
             </div>
           </div>
         </div>
@@ -216,7 +216,7 @@ export function renderOwnerDashboard() {
               ${icon("pos", 20)}
               <h3>Cash Drawer Management & Reconciliation</h3>
             </div>
-            <button id="occ-close-drawer-modal" class="btn btn-ghost btn-sm">✕</button>
+            <button id="occ-close-drawer-modal" class="z-btn z-btn-ghost z-btn-sm">✕</button>
           </div>
           <div class="occ-modal-body" id="occ-drawer-modal-content">
             <!-- Loaded dynamically via openCashDrawerManagement() -->
@@ -232,7 +232,7 @@ export function renderOwnerDashboard() {
               ${icon("tasks", 20)}
               <h3>Daily Café Close Packs & Variance Reviews</h3>
             </div>
-            <button id="occ-close-daily-close-modal" class="btn btn-ghost btn-sm">✕</button>
+            <button id="occ-close-daily-close-modal" class="z-btn z-btn-ghost z-btn-sm">✕</button>
           </div>
           <div class="occ-modal-body" id="occ-daily-close-modal-content">
             <!-- Loaded dynamically via openDailyClosePacksModal() -->
@@ -515,7 +515,7 @@ export function hydrateOwnerDashboard(container) {
   if (liveToggleBtn) {
     liveToggleBtn.addEventListener("click", () => {
       ownerDashboardState.liveRefreshEnabled = !ownerDashboardState.liveRefreshEnabled;
-      liveToggleBtn.className = `btn btn-sm ${ownerDashboardState.liveRefreshEnabled ? 'btn-primary' : 'btn-secondary'}`;
+      liveToggleBtn.className = `z-btn z-btn-sm ${ownerDashboardState.liveRefreshEnabled ? 'z-btn-primary' : 'z-btn-secondary'}`;
       liveToggleBtn.innerHTML = `
         <span class="live-indicator ${ownerDashboardState.liveRefreshEnabled ? 'active' : ''}"></span>
         ${ownerDashboardState.liveRefreshEnabled ? 'LIVE' : 'PAUSED'}
@@ -949,7 +949,7 @@ export function renderDashboardBodyHtml(data) {
               <div class="occ-attention-title">${item.title}</div>
               <div class="occ-attention-desc">${item.description}</div>
             </div>
-            <button class="btn btn-secondary btn-xs occ-nav-btn" data-route="${item.route || 'dashboard'}">
+            <button class="z-btn z-btn-secondary z-btn-xs occ-nav-btn" data-route="${item.route || 'dashboard'}">
               View Details →
             </button>
           </div>
@@ -975,7 +975,7 @@ export function renderDashboardBodyHtml(data) {
     </div>
 
     <!-- Statutory Compliance & Section 194-O TDS Action Card (A090) -->
-    <div class="card occ-section-card mt-6" id="occ-compliance-action-mount" style="padding:18px 22px;border:1px solid #e2e8f0;background:linear-gradient(135deg, rgba(212,175,55,0.04) 0%, rgba(255,255,255,1) 100%);">
+    <div class="z-card occ-section-card mt-6" id="occ-compliance-action-mount" style="padding:18px 22px;border:1px solid #e2e8f0;background:linear-gradient(135deg, rgba(212,175,55,0.04) 0%, rgba(255,255,255,1) 100%);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
         <div style="display:flex;align-items:center;gap:8px;">
           <span style="font-size:18px;">⚖️</span>
@@ -1017,7 +1017,7 @@ export function renderDashboardBodyHtml(data) {
         </div>
         <div style="display:flex;gap:10px;align-items:center;">
           <span class="occ-tag">${cafes.length} Authorized Locations</span>
-          <button class="btn btn-sm btn-primary" id="occ-btn-add-cafe" type="button" style="font-weight:700;">
+          <button class="z-btn z-btn-sm z-btn-primary" id="occ-btn-add-cafe" type="button" style="font-weight:700;">
             + Add New Café
           </button>
         </div>
@@ -1086,10 +1086,10 @@ export function renderDashboardBodyHtml(data) {
               </div>
 
               <div style="margin-top:6px; padding-top:10px; border-top:1px solid var(--line); display:flex; gap:8px;">
-                <button class="btn btn-ghost occ-filter-cafe-btn" data-cafe-id="${cafe.cafeId}" style="flex:1; font-size:12px; font-weight:600; justify-content:center;" type="button">
+                <button class="z-btn z-btn-ghost occ-filter-cafe-btn" data-cafe-id="${cafe.cafeId}" style="flex:1; font-size:12px; font-weight:600; justify-content:center;" type="button">
                   Focus Portfolio →
                 </button>
-                <button class="btn btn-secondary occ-access-cafe-btn" data-access-cafe="${cafe.cafeId}" style="font-size:12px; font-weight:700; color:var(--bronze-500);" type="button" title="Manage Café Operations Access">
+                <button class="z-btn z-btn-secondary occ-access-cafe-btn" data-access-cafe="${cafe.cafeId}" style="font-size:12px; font-weight:700; color:var(--bronze-500);" type="button" title="Manage Café Operations Access">
                   Access
                 </button>
               </div>
@@ -1164,7 +1164,7 @@ export function renderDashboardBodyHtml(data) {
             ${icon("pos", 18)}
             <span>Cash & Drawer Control</span>
           </div>
-          <button class="btn btn-outline btn-xs" id="occ-btn-open-drawer-modal">Manage Drawers →</button>
+          <button class="z-btn z-btn-ghost z-btn-xs" id="occ-btn-open-drawer-modal">Manage Drawers →</button>
         </div>
         <div class="occ-control-metrics">
           <div class="occ-control-metric">
@@ -1193,7 +1193,7 @@ export function renderDashboardBodyHtml(data) {
             ${icon("ledger", 18)}
             <span>Personal Ledger & Owner Account</span>
           </div>
-          <button class="btn btn-outline btn-xs occ-nav-btn" data-route="ledger">View Ledger →</button>
+          <button class="z-btn z-btn-ghost z-btn-xs occ-nav-btn" data-route="ledger">View Ledger →</button>
         </div>
         <div class="occ-control-metrics">
           <div class="occ-control-metric">
@@ -1285,7 +1285,7 @@ export function renderDashboardBodyHtml(data) {
             ${icon("menuItem", 18)}
             <span>Commercial Velocity — Top Menu Items</span>
           </div>
-          <button class="btn btn-outline btn-xs occ-nav-btn" data-route="reports">Sales Mix →</button>
+          <button class="z-btn z-btn-ghost z-btn-xs occ-nav-btn" data-route="reports">Sales Mix →</button>
         </div>
         <div class="occ-menu-list">
           ${(commercial.topMenuItems || []).length === 0 ? `
@@ -1500,7 +1500,7 @@ async function openDailyClosePacksModal() {
             Total Packs: <strong class="text-slate-200">${packs.length}</strong> · 
             Pending Owner Review: <strong class="text-amber-400">${pendingCount}</strong>
           </div>
-          <button id="occ-refresh-close-packs" class="btn btn-secondary btn-sm">Refresh List</button>
+          <button id="occ-refresh-close-packs" class="z-btn z-btn-secondary z-btn-sm">Refresh List</button>
         </div>
 
         <div class="space-y-3" style="max-height: 550px; overflow-y: auto;">
@@ -1553,10 +1553,10 @@ async function openDailyClosePacksModal() {
                 ` : ''}
 
                 <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
-                  <button class="btn btn-secondary btn-sm occ-btn-return-pack" data-pack-id="${p.packId}">
+                  <button class="z-btn z-btn-secondary z-btn-sm occ-btn-return-pack" data-pack-id="${p.packId}">
                     Return with Notes
                   </button>
-                  <button class="btn btn-primary btn-sm occ-btn-ack-pack" data-pack-id="${p.packId}" ${p.status === 'ACKNOWLEDGED' ? 'disabled' : ''}>
+                  <button class="z-btn z-btn-primary z-btn-sm occ-btn-ack-pack" data-pack-id="${p.packId}" ${p.status === 'ACKNOWLEDGED' ? 'disabled' : ''}>
                     ${p.status === 'ACKNOWLEDGED' ? '✓ Acknowledged' : 'Acknowledge Close'}
                   </button>
                 </div>
@@ -1690,7 +1690,7 @@ async function openCashDrawerManagement() {
           <h4 class="font-bold text-slate-100 mb-2">Record Cash Drawer Event</h4>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
             <div>
-              <label class="form-label text-xs">Event Type</label>
+              <label class="z-form-label text-xs">Event Type</label>
               <select id="occ-de-type" class="occ-select w-full">
                 <option value="CASH_IN">Cash In (Float Addition)</option>
                 <option value="CASH_OUT">Cash Out (Expense/Payout)</option>
@@ -1699,11 +1699,11 @@ async function openCashDrawerManagement() {
               </select>
             </div>
             <div>
-              <label class="form-label text-xs">Amount (₹)</label>
-              <input type="number" id="occ-de-amount" class="form-input text-xs" placeholder="e.g. 500" min="1" />
+              <label class="z-form-label text-xs">Amount (₹)</label>
+              <input type="number" id="occ-de-amount" class="z-input text-xs" placeholder="e.g. 500" min="1" />
             </div>
             <div>
-              <label class="form-label text-xs">Reason Category (Mandatory)</label>
+              <label class="z-form-label text-xs">Reason Category (Mandatory)</label>
               <select id="occ-de-reason-cat" class="occ-select w-full">
                 <option value="Authorized cash addition">Authorized cash addition</option>
                 <option value="Authorized cash removal">Authorized cash removal</option>
@@ -1715,10 +1715,10 @@ async function openCashDrawerManagement() {
             </div>
           </div>
           <div class="mb-3">
-            <input type="text" id="occ-de-remarks" class="form-input text-xs" placeholder="Optional notes / remarks..." />
+            <input type="text" id="occ-de-remarks" class="z-input text-xs" placeholder="Optional notes / remarks..." />
           </div>
           <div class="flex justify-end">
-            <button id="occ-btn-submit-cash-event" class="btn btn-primary btn-sm" ${!currentSession ? 'disabled' : ''}>
+            <button id="occ-btn-submit-cash-event" class="z-btn z-btn-primary z-btn-sm" ${!currentSession ? 'disabled' : ''}>
               Submit Cash Event
             </button>
           </div>
@@ -1730,16 +1730,16 @@ async function openCashDrawerManagement() {
             <h4 class="font-bold text-slate-100 mb-2">Close Drawer Session & Blind Count</h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
               <div>
-                <label class="form-label text-xs">Counted Cash in Drawer (₹)</label>
-                <input type="number" id="occ-close-counted" class="form-input text-xs" placeholder="e.g. 42350" />
+                <label class="z-form-label text-xs">Counted Cash in Drawer (₹)</label>
+                <input type="number" id="occ-close-counted" class="z-input text-xs" placeholder="e.g. 42350" />
               </div>
               <div>
-                <label class="form-label text-xs">Closing Declaration Note</label>
-                <input type="text" id="occ-close-note" class="form-input text-xs" placeholder="End of shift remarks..." />
+                <label class="z-form-label text-xs">Closing Declaration Note</label>
+                <input type="text" id="occ-close-note" class="z-input text-xs" placeholder="End of shift remarks..." />
               </div>
             </div>
             <div class="flex justify-end">
-              <button id="occ-btn-close-drawer-session" class="btn btn-danger btn-sm">
+              <button id="occ-btn-close-drawer-session" class="z-btn z-btn-danger z-btn-sm">
                 Close Drawer & Reconcile
               </button>
             </div>

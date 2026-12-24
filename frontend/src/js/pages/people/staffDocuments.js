@@ -39,7 +39,7 @@ const IMMUTABLE_CATEGORIES = new Set([
 
 export function renderStaffDocuments() {
   return `
-    <div class="staff-docs-page" style="padding: 1.5rem; max-width: 1200px; margin: 0 auto;">
+    <div class="staff-docs-page" style="padding-bottom:1.5rem;">
       <!-- Header -->
       <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
         <div>
@@ -52,11 +52,11 @@ export function renderStaffDocuments() {
           </p>
         </div>
         <div style="display: flex; gap: 0.5rem; align-items: center;">
-          <button id="btn-export-profile-doc" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.875rem; font-size: 0.875rem; border-radius: 6px; cursor: pointer;">
+          <button id="btn-export-profile-doc" class="z-btn z-btn-secondary" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.875rem; font-size: 0.875rem; border-radius: 6px; cursor: pointer;">
             ${icon("download", 16)}
             <span>Export Profile Summary</span>
           </button>
-          <button id="btn-open-upload-modal" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 1rem; font-size: 0.875rem; font-weight: 600; border-radius: 6px; cursor: pointer; background: var(--primary, #6366f1); color: #fff; border: none;">
+          <button id="btn-open-upload-modal" class="z-btn z-btn-primary" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 1rem; font-size: 0.875rem; font-weight: 600; border-radius: 6px; cursor: pointer; background: var(--primary, #6366f1); color: #fff; border: none;">
             ${icon("upload", 16)}
             <span>Upload Document</span>
           </button>
@@ -65,19 +65,19 @@ export function renderStaffDocuments() {
 
       <!-- Stats Banner -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
-        <div class="card" style="padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color, #e2e8f0); background: var(--card-bg, #ffffff);">
+        <div class="z-card" style="padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color, #e2e8f0); background: var(--card-bg, #ffffff);">
           <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary, #64748b); text-transform: uppercase;">Total Documents</div>
           <div id="stat-total-docs" style="font-size: 1.75rem; font-weight: 700; color: var(--text-primary, #1e293b); margin-top: 0.25rem;">—</div>
         </div>
-        <div class="card" style="padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color, #e2e8f0); background: var(--card-bg, #ffffff);">
+        <div class="z-card" style="padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color, #e2e8f0); background: var(--card-bg, #ffffff);">
           <div style="font-size: 0.75rem; font-weight: 600; color: #16a34a; text-transform: uppercase;">Verified Records</div>
           <div id="stat-verified-docs" style="font-size: 1.75rem; font-weight: 700; color: #16a34a; margin-top: 0.25rem;">—</div>
         </div>
-        <div class="card" style="padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color, #e2e8f0); background: var(--card-bg, #ffffff);">
+        <div class="z-card" style="padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color, #e2e8f0); background: var(--card-bg, #ffffff);">
           <div style="font-size: 0.75rem; font-weight: 600; color: #6366f1; text-transform: uppercase;">HR Letters</div>
           <div id="stat-hr-letters" style="font-size: 1.75rem; font-weight: 700; color: #6366f1; margin-top: 0.25rem;">—</div>
         </div>
-        <div class="card" style="padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color, #e2e8f0); background: var(--card-bg, #ffffff);">
+        <div class="z-card" style="padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color, #e2e8f0); background: var(--card-bg, #ffffff);">
           <div style="font-size: 0.75rem; font-weight: 600; color: #ca8a04; text-transform: uppercase;">Awaiting Verification</div>
           <div id="stat-pending-docs" style="font-size: 1.75rem; font-weight: 700; color: #ca8a04; margin-top: 0.25rem;">—</div>
         </div>
@@ -100,7 +100,7 @@ export function renderStaffDocuments() {
       </div>
 
       <!-- Document List Table / Container -->
-      <div class="card" style="border-radius: 8px; border: 1px solid var(--border-color, #e2e8f0); background: var(--card-bg, #ffffff); overflow: hidden;">
+      <div class="z-card" style="border-radius: 8px; border: 1px solid var(--border-color, #e2e8f0); background: var(--card-bg, #ffffff); overflow: hidden;">
         <div id="docs-loading-state" style="padding: 3rem; text-align: center; color: var(--text-secondary, #64748b);">
           <div style="display: inline-block; width: 2rem; height: 2rem; border: 3px solid #e2e8f0; border-top-color: var(--primary, #6366f1); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
           <div style="margin-top: 0.75rem; font-size: 0.875rem;">Loading documents...</div>
@@ -109,7 +109,7 @@ export function renderStaffDocuments() {
           <div style="margin-bottom: 0.75rem; color: #94a3b8;">${icon("files", 48)}</div>
           <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--text-primary, #1e293b); margin: 0 0 0.25rem 0;">No documents found</h3>
           <p style="color: var(--text-secondary, #64748b); margin: 0 0 1.25rem 0; font-size: 0.875rem;">Upload your identity documents or certification proofs to keep your file complete.</p>
-          <button id="btn-empty-upload" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem; border-radius: 6px; background: var(--primary, #6366f1); color: #fff; border: none; cursor: pointer;">
+          <button id="btn-empty-upload" class="z-btn z-btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem; border-radius: 6px; background: var(--primary, #6366f1); color: #fff; border: none; cursor: pointer;">
             Upload First Document
           </button>
         </div>
@@ -176,8 +176,8 @@ export function renderStaffDocuments() {
             </div>
 
             <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
-              <button type="button" id="btn-cancel-upload" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.875rem; border-radius: 6px; cursor: pointer;">Cancel</button>
-              <button type="submit" id="btn-submit-upload" class="btn btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.875rem; font-weight: 600; border-radius: 6px; background: #6366f1; color: #fff; border: none; cursor: pointer;">Upload File</button>
+              <button type="button" id="btn-cancel-upload" class="z-btn z-btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.875rem; border-radius: 6px; cursor: pointer;">Cancel</button>
+              <button type="submit" id="btn-submit-upload" class="z-btn z-btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.875rem; font-weight: 600; border-radius: 6px; background: #6366f1; color: #fff; border: none; cursor: pointer;">Upload File</button>
             </div>
           </form>
         </div>

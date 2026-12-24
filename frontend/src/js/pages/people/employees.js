@@ -45,7 +45,7 @@ export function renderEmployees(subroute) {
   // If on child subroute, render dedicated child shell directly
   if (activeSubpanel && activeSubpanel !== "overview") {
     return `
-      <div class="page-enter" style="padding: 24px; max-width: 1600px; margin: 0 auto; color: var(--ink); padding-bottom:60px;">
+      <div class="page-enter" style="color: var(--ink); padding-bottom:60px;">
         <div id="workforce-content-area">
           ${renderActiveSubpanel()}
         </div>
@@ -54,22 +54,22 @@ export function renderEmployees(subroute) {
   }
 
   return `
-    <div class="page-enter" style="padding: 24px; max-width: 1600px; margin: 0 auto; color: var(--ink); padding-bottom:60px;">
+    <div class="page-enter" style="color: var(--ink); padding-bottom:60px;">
       <!-- PAGE HEADER -->
       <div class="page-header" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
         <div>
           <div style="display:flex; align-items:center; gap:10px;">
             <h1 style="font-size:26px; font-weight:700; margin:0; color:var(--ink);">Employee Directory &amp; Staffing</h1>
-            <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-008 HRIS</span>
+            <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-008 HRIS</span>
           </div>
           <p style="font-size:14px; color:var(--muted); margin:4px 0 0;">Authoritative workforce administration, position structure, onboarding, skills matrix, and lifecycle mobility.</p>
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <a class="btn btn-primary" href="#staff-home" style="display:flex; align-items:center; gap:6px; text-decoration:none; font-weight:700;">
+          <a class="z-btn z-btn-primary" href="#staff-home" style="display:flex; align-items:center; gap:6px; text-decoration:none; font-weight:700;">
             <span>👤</span>
             <span>Open Staff Portal →</span>
           </a>
-          <button class="btn btn-secondary" id="refresh-workforce-btn" type="button" style="display:flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-secondary" id="refresh-workforce-btn" type="button" style="display:flex; align-items:center; gap:6px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             Refresh Directory
           </button>
@@ -94,43 +94,43 @@ function renderActiveSubpanel() {
       title: "Employee Directory & Profiles",
       icon: "👥",
       desc: "Authoritative staff directory, 360 employee profiles and contact records.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-onboard-emp" type="button">+ Onboard Employee</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-onboard-emp" type="button">+ Onboard Employee</button>`
     },
     positions: {
       title: "Positions & Org Structure",
       icon: "🏛️",
       desc: "Sanctioned organizational positions, reporting lines and café headcounts.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-add-position" type="button">+ Create Position</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-add-position" type="button">+ Create Position</button>`
     },
     staffing: {
       title: "Workforce Planning & Staffing",
       icon: "📊",
       desc: "Headcount requests, capacity planning and recruitment approvals.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-new-staffing-req" type="button">+ Staffing Requisition</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-new-staffing-req" type="button">+ Staffing Requisition</button>`
     },
     onboarding: {
       title: "Onboarding & Probation Reviews",
       icon: "🚀",
       desc: "New hire checklists, document verification and 90-day probation reviews.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-review-probation" type="button">Review Probation</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-review-probation" type="button">Review Probation</button>`
     },
     skills: {
       title: "Skills Matrix & Training Logs",
       icon: "🎓",
       desc: "Barista certifications, food safety training and station competencies.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-verify-skill" type="button">+ Verify Competency</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-verify-skill" type="button">+ Verify Competency</button>`
     },
     documents: {
       title: "Documents, Contracts & Letters",
       icon: "📄",
       desc: "Employment contracts, offer letters, statutory proofs and certificates.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-gen-letter" type="button">+ Generate Letter</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-gen-letter" type="button">+ Generate Letter</button>`
     },
     integrity: {
       title: "Integrity & Offboarding",
       icon: "🔒",
       desc: "Resignation clearance, asset recovery, access revocation and exit interviews.",
-      actionsHtml: `<button class="btn btn-sm btn-danger" id="btn-child-init-offboard" type="button">+ Initiate Clearance</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-danger" id="btn-child-init-offboard" type="button">+ Initiate Clearance</button>`
     },
   };
 
@@ -165,11 +165,11 @@ function renderActiveSubpanel() {
 
   return `
     <div style="display:flex; flex-direction:column; gap:16px;">
-      <div class="card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+      <div class="z-card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
           <div>
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; font-size:12.5px; color:var(--muted);">
-              <button id="employees-back-to-hub-btn" data-back-to-hub="true" data-workforce-back-to-hub="true" class="btn-link" style="color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:4px; font-weight:600; cursor:pointer; background:none; border:none; padding:0;">
+              <button id="employees-back-to-hub-btn" data-back-to-hub="true" data-workforce-back-to-hub="true" class="z-btn-link" style="color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:4px; font-weight:600; cursor:pointer; background:none; border:none; padding:0;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
                 Workforce
               </button>
@@ -247,52 +247,52 @@ function renderOverviewSubpanel() {
 
       <!-- TOP KPIS -->
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:14px;">
-        <div class="kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
+        <div class="z-kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.4px;">Active Employees</div>
           <div style="font-size:26px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-top:4px;">${kpis.activeEmployees}</div>
           <div style="font-size:11.5px; color:#059669; font-weight:600; margin-top:2px;">● Authoritative Workforce</div>
         </div>
 
-        <div class="kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
+        <div class="z-kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.4px;">Approved Capacity</div>
           <div style="font-size:26px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-top:4px;">${kpis.approvedCapacity || 38}</div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Sanctioned Headcount</div>
         </div>
 
-        <div class="kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
+        <div class="z-kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.4px;">Capacity Gap</div>
           <div style="font-size:26px; font-weight:800; color:#d97706; font-family:var(--font-heading); margin-top:4px;">${kpis.capacityGap !== undefined ? kpis.capacityGap : 4}</div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Seats to Approved Total</div>
         </div>
 
-        <div class="kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);" title="3 Sanctioned & Actively Recruiting Positions (1 Capacity Gap Paused/Frozen)">
+        <div class="z-kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);" title="3 Sanctioned & Actively Recruiting Positions (1 Capacity Gap Paused/Frozen)">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div style="font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.4px;">Open Positions</div>
-            <span class="badge-tag" style="background:rgba(37,99,235,0.1); color:#2563eb; font-size:10px; font-weight:700; padding:1px 6px; border-radius:4px;">Recruiting</span>
+            <span class="z-badge" style="background:rgba(37,99,235,0.1); color:var(--ink); font-size:10px; font-weight:700; padding:1px 6px; border-radius:4px;">Recruiting</span>
           </div>
           <div style="font-size:26px; font-weight:800; color:#2563eb; font-family:var(--font-heading); margin-top:4px;">${kpis.openPositions}</div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Actively Sanctioned &amp; Open</div>
         </div>
 
-        <div class="kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
+        <div class="z-kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.4px;">On Probation</div>
           <div style="font-size:26px; font-weight:800; color:#b45309; font-family:var(--font-heading); margin-top:4px;">${kpis.employeesOnProbation}</div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Reviews in progress</div>
         </div>
 
-        <div class="kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
+        <div class="z-kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.4px;">New Joiners (30D)</div>
           <div style="font-size:26px; font-weight:800; color:#059669; font-family:var(--font-heading); margin-top:4px;">${kpis.newJoiners30Days}</div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Onboarded staff</div>
         </div>
 
-        <div class="kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
+        <div class="z-kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.4px;">Exits (30D)</div>
           <div style="font-size:26px; font-weight:800; color:var(--muted); font-family:var(--font-heading); margin-top:4px;">${kpis.exits30Days}</div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Offboarded staff</div>
         </div>
 
-        <div class="kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
+        <div class="z-kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.4px;">Cafés Staffed</div>
           <div style="font-size:26px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-top:4px;">${kpis.cafesStaffed} / 3</div>
           <div style="font-size:11.5px; color:#059669; font-weight:600; margin-top:2px;">● 100% Location Coverage</div>
@@ -300,17 +300,17 @@ function renderOverviewSubpanel() {
       </div>
 
       <!-- SECONDARY CONTROL STRIP -->
-      <div class="card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs); padding:16px 20px; display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between;">
+      <div class="z-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs); padding:16px 20px; display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between;">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <span style="font-weight:700; font-size:12.5px; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em;">Actionable Items:</span>
-          <span class="badge-tag badge-warning" style="font-weight:700;">${strip.probationReviewsDue} Probation Due</span>
-          <span class="badge-tag badge-warning" style="font-weight:700;">${strip.certificationsExpiring} Certs Expiring</span>
-          <span class="badge-tag badge-accent" style="font-weight:700;">${strip.onboardingIncomplete} Preboarding</span>
-          <span class="badge-tag badge-neutral" style="font-weight:600;">${strip.transfersPending} Transfers Scheduled</span>
-          <span class="badge-tag badge-danger" style="font-weight:700;">${strip.criticalVacancies} Critical Vacancies</span>
-          <span class="badge-tag badge-neutral" style="font-weight:600;">${strip.documentsMissing} Docs Pending</span>
+          <span class="z-badge z-badge-warning" style="font-weight:700;">${strip.probationReviewsDue} Probation Due</span>
+          <span class="z-badge z-badge-warning" style="font-weight:700;">${strip.certificationsExpiring} Certs Expiring</span>
+          <span class="z-badge z-badge-accent" style="font-weight:700;">${strip.onboardingIncomplete} Preboarding</span>
+          <span class="z-badge z-badge-neutral" style="font-weight:600;">${strip.transfersPending} Transfers Scheduled</span>
+          <span class="z-badge z-badge-danger" style="font-weight:700;">${strip.criticalVacancies} Critical Vacancies</span>
+          <span class="z-badge z-badge-neutral" style="font-weight:600;">${strip.documentsMissing} Docs Pending</span>
         </div>
-        <button class="btn btn-ghost btn-sm" id="view-integrity-fast-btn" style="font-size:12px; font-weight:600;">View Integrity Audit →</button>
+        <button class="z-btn z-btn-ghost z-btn-sm" id="view-integrity-fast-btn" style="font-size:12px; font-weight:600;">View Integrity Audit →</button>
       </div>
 
       <!-- CAFÉ WORKFORCE CAPACITIES -->
@@ -322,7 +322,7 @@ function renderOverviewSubpanel() {
                 <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink);">${c.name}</h3>
                 <span style="font-size:12px; color:var(--muted);">${c.cafeId}</span>
               </div>
-              <span class="badge-tag" style="background:${(c.openPositions || c.vacancies) > 0 ? 'rgba(59,130,246,0.1)' : 'rgba(16,185,129,0.1)'}; color:${(c.openPositions || c.vacancies) > 0 ? '#2563eb' : '#10b981'};">
+              <span class="z-badge" style="background:${(c.openPositions || c.vacancies) > 0 ? 'rgba(59,130,246,0.1)' : 'rgba(16,185,129,0.1)'}; color:${(c.openPositions || c.vacancies) > 0 ? '#2563eb' : '#10b981'};">
                 ${(c.openPositions || c.vacancies) > 0 ? (c.openPositions || c.vacancies) + ' Open Pos' : 'Fully Staffed'}
               </span>
             </div>
@@ -352,7 +352,7 @@ function renderOverviewSubpanel() {
                 <div style="font-weight:700; font-size:16px; color:#10b981;">${c.crossTrained}</div>
               </div>
             </div>
-            <button class="btn btn-ghost filter-cafe-btn" data-cafe-id="${c.cafeId}" style="width:100%; font-size:12px; justify-content:center;">View Roster &amp; Positions →</button>
+            <button class="z-btn z-btn-ghost filter-cafe-btn" data-cafe-id="${c.cafeId}" style="width:100%; font-size:12px; justify-content:center;">View Roster &amp; Positions →</button>
           </div>
         `).join('')}
       </div>
@@ -414,7 +414,7 @@ function renderDirectorySubpanel() {
             <option value="NOTICE_PERIOD" ${selectedStatus === 'NOTICE_PERIOD' ? 'selected' : ''}>Notice Period</option>
             <option value="EXITED" ${selectedStatus === 'EXITED' ? 'selected' : ''}>Exited</option>
           </select>
-          <button class="btn btn-secondary" id="export-directory-btn" style="font-size:12.5px; display:flex; align-items:center; gap:6px;" title="Export Directory">
+          <button class="z-btn z-btn-secondary" id="export-directory-btn" style="font-size:12.5px; display:flex; align-items:center; gap:6px;" title="Export Directory">
             <span>📥</span>
             <span>Export Register</span>
           </button>
@@ -448,24 +448,24 @@ function renderDirectorySubpanel() {
                 </td>
                 <td style="padding:12px 14px; font-weight:500;">${emp.designation || 'Staff'}</td>
                 <td style="padding:12px 14px; color:var(--muted);">${emp.department || 'Operations'}</td>
-                <td style="padding:12px 14px;"><span class="badge-tag badge-neutral" style="font-size:11.5px; font-weight:600;">${emp.primaryCafeId || '—'}</span></td>
+                <td style="padding:12px 14px;"><span class="z-badge z-badge-neutral" style="font-size:11.5px; font-weight:600;">${emp.primaryCafeId || '—'}</span></td>
                 <td style="padding:12px 14px; font-size:12px;">${emp.workerType || 'PERMANENT'}</td>
                 <td style="padding:12px 14px;">
-                  <span class="badge-tag ${emp.role === 'MASTER' ? 'badge-accent' : emp.role === 'OWNER' ? 'badge-accent' : 'badge-neutral'}" style="font-size:11px; font-weight:700;">
+                  <span class="z-badge ${emp.role === 'MASTER' ? 'z-badge-accent' : emp.role === 'OWNER' ? 'z-badge-accent' : 'z-badge-neutral'}" style="font-size:11px; font-weight:700;">
                     ${emp.role}
                   </span>
                 </td>
                 <td style="padding:12px 14px; font-size:12px; color:var(--muted);">${emp.joiningDate ? String(emp.joiningDate).split('T')[0] : '—'}</td>
                 <td style="padding:12px 14px;">
-                  <span class="badge-tag ${emp.employmentStatus === 'ACTIVE' ? 'badge-success' : emp.employmentStatus === 'PROBATION' ? 'badge-warning' : 'badge-neutral'}" style="font-size:11.5px; font-weight:700;">
+                  <span class="z-badge ${emp.employmentStatus === 'ACTIVE' ? 'z-badge-success' : emp.employmentStatus === 'PROBATION' ? 'z-badge-warning' : 'z-badge-neutral'}" style="font-size:11.5px; font-weight:700;">
                     ${emp.employmentStatus || 'ACTIVE'}
                   </span>
                 </td>
                 <td style="padding:12px 14px; text-align:right; white-space:nowrap;">
-                  <button class="btn btn-ghost open-employee-360-btn" data-user-id="${emp.userId}" style="font-size:12px; padding:4px 8px;">View 360</button>
-                  <button class="btn btn-ghost view-emp-attendance-btn" data-user-id="${emp.userId}" style="font-size:12px; padding:4px 8px; color:var(--brand-gold, #c89d5c);">Attendance</button>
-                  <button class="btn btn-ghost open-transfer-modal-btn" data-user-id="${emp.userId}" style="font-size:12px; padding:4px 8px;">Transfer</button>
-                  <button class="btn btn-ghost open-offboard-modal-btn" data-user-id="${emp.userId}" style="font-size:12px; padding:4px 8px; color:#dc2626;">Offboard</button>
+                  <button class="z-btn z-btn-ghost open-employee-360-btn" data-user-id="${emp.userId}" style="font-size:12px; padding:4px 8px;">View 360</button>
+                  <button class="z-btn z-btn-ghost view-emp-attendance-btn" data-user-id="${emp.userId}" style="font-size:12px; padding:4px 8px; color:var(--brand-gold, #c89d5c);">Attendance</button>
+                  <button class="z-btn z-btn-ghost open-transfer-modal-btn" data-user-id="${emp.userId}" style="font-size:12px; padding:4px 8px;">Transfer</button>
+                  <button class="z-btn z-btn-ghost open-offboard-modal-btn" data-user-id="${emp.userId}" style="font-size:12px; padding:4px 8px; color:#dc2626;">Offboard</button>
                 </td>
               </tr>
             `).join('')}
@@ -491,7 +491,7 @@ function renderPositionsSubpanel() {
           <h2 style="font-size:18px; font-weight:700; margin:0;">Sanctioned Positions &amp; Capacity</h2>
           <p style="font-size:13px; color:var(--muted); margin:2px 0 0;">Authoritative position registry and capacity allocations across café locations.</p>
         </div>
-        <button class="btn btn-primary" id="add-position-btn" style="font-size:13px;">+ Create Sanctioned Position</button>
+        <button class="z-btn z-btn-primary" id="add-position-btn" style="font-size:13px;">+ Create Sanctioned Position</button>
       </div>
 
       <div style="background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:12px; overflow-x:auto;">
@@ -513,15 +513,15 @@ function renderPositionsSubpanel() {
                 <td style="padding:12px 14px; font-weight:600; color:var(--gold,#b45309);">${p.positionId}</td>
                 <td style="padding:12px 14px; font-weight:600; color:var(--ink);">${p.positionTitle}</td>
                 <td style="padding:12px 14px; color:var(--muted);">${p.department}</td>
-                <td style="padding:12px 14px;"><span class="badge-tag" style="background:#f1f5f9; color:#334155;">${p.cafeId}</span></td>
+                <td style="padding:12px 14px;"><span class="z-badge" style="background:#f1f5f9; color:#334155;">${p.cafeId}</span></td>
                 <td style="padding:12px 14px; font-weight:600;">${p.approvedCapacity} Seat(s)</td>
                 <td style="padding:12px 14px;">
-                  <span class="badge-tag" style="background:${p.status === 'FILLED' ? 'rgba(16,185,129,0.1)' : p.status === 'OPEN' ? 'rgba(59,130,246,0.1)' : 'rgba(245,158,11,0.1)'}; color:${p.status === 'FILLED' ? '#10b981' : p.status === 'OPEN' ? '#3b82f6' : '#d97706'};">
+                  <span class="z-badge" style="background:${p.status === 'FILLED' ? 'rgba(16,185,129,0.1)' : p.status === 'OPEN' ? 'rgba(59,130,246,0.1)' : 'rgba(245,158,11,0.1)'}; color:${p.status === 'FILLED' ? '#10b981' : p.status === 'OPEN' ? '#3b82f6' : '#d97706'};">
                     ${p.status}
                   </span>
                 </td>
                 <td style="padding:12px 14px;">
-                  ${p.isCritical ? '<span class="badge-tag" style="background:#fef2f2; color:#dc2626;">CRITICAL ROLE</span>' : '<span style="color:var(--muted);">Standard</span>'}
+                  ${p.isCritical ? '<span class="z-badge" style="background:#fef2f2; color:#dc2626;">CRITICAL ROLE</span>' : '<span style="color:var(--muted);">Standard</span>'}
                 </td>
               </tr>
             `).join('')}
@@ -543,7 +543,7 @@ function renderStaffingSubpanel() {
           <h2 style="font-size:18px; font-weight:700; margin:0;">Staffing Requests &amp; Headcount Gaps</h2>
           <p style="font-size:13px; color:var(--muted); margin:2px 0 0;">Formal requisitions for replacement, seasonal peak, and café expansion.</p>
         </div>
-        <button class="btn btn-primary" id="new-requisition-btn" style="font-size:13px;">+ New Requisition</button>
+        <button class="z-btn z-btn-primary" id="new-requisition-btn" style="font-size:13px;">+ New Requisition</button>
       </div>
 
       <div style="background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:12px; overflow-x:auto;">
@@ -563,16 +563,16 @@ function renderStaffingSubpanel() {
             ${requests && requests.length > 0 ? requests.map(r => `
               <tr style="border-bottom:1px solid rgba(0,0,0,0.04);">
                 <td style="padding:12px 14px; font-weight:600; color:var(--gold,#b45309);">${r.requestId}</td>
-                <td style="padding:12px 14px;"><span class="badge-tag" style="background:#f1f5f9; color:#334155;">${r.cafeId}</span></td>
+                <td style="padding:12px 14px;"><span class="z-badge" style="background:#f1f5f9; color:#334155;">${r.cafeId}</span></td>
                 <td style="padding:12px 14px;">
                   <div style="font-weight:600; color:var(--ink);">${r.positionTitle}</div>
                   <div style="font-size:11px; color:var(--muted);">${r.department}</div>
                 </td>
                 <td style="padding:12px 14px; font-weight:600;">${r.headcountRequired} (${r.fteRequired} FTE)</td>
                 <td style="padding:12px 14px; color:var(--muted);">${r.desiredDate}</td>
-                <td style="padding:12px 14px;"><span class="badge-tag badge-neutral" style="font-weight:600;">${r.reason}</span></td>
+                <td style="padding:12px 14px;"><span class="z-badge z-badge-neutral" style="font-weight:600;">${r.reason}</span></td>
                 <td style="padding:12px 14px;">
-                  <span class="badge-tag ${r.status === 'APPROVED' ? 'badge-success' : 'badge-accent'}" style="font-weight:700;">
+                  <span class="z-badge ${r.status === 'APPROVED' ? 'z-badge-success' : 'z-badge-accent'}" style="font-weight:700;">
                     ${r.status}
                   </span>
                 </td>
@@ -589,7 +589,7 @@ function renderStaffingSubpanel() {
 function renderOnboardingSubpanel() {
   return `
     <div style="display:flex; flex-direction:column; gap:24px;">
-      <div class="card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs); padding:22px;">
+      <div class="z-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs); padding:22px;">
         <h3 style="font-size:16px; font-weight:700; margin:0 0 4px; color:var(--ink);">Active Preboarding &amp; Onboarding Checklists</h3>
         <p style="font-size:12.5px; color:var(--muted); margin:0 0 16px;">Readiness verification before and during the first 90 days of employment.</p>
 
@@ -604,26 +604,26 @@ function renderOnboardingSubpanel() {
 // ─── 6. SKILLS & TRAINING ─────────────────────────────────────────────────────
 function renderSkillsSubpanel() {
   return `
-    <div class="card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs); padding:22px;">
+    <div class="z-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs); padding:22px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink);">Skills Matrix &amp; Verified Competencies (${liveSkills.length})</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Espresso extraction, manual brewing, food safety compliance, and supervision.</p>
         </div>
         <div style="display:flex; gap:10px;">
-          <button class="btn btn-secondary btn-sm" id="assign-training-btn">+ Assign Training</button>
-          <button class="btn btn-primary btn-sm" id="verify-skill-btn">+ Verify Staff Skill</button>
+          <button class="z-btn z-btn-secondary z-btn-sm" id="assign-training-btn">+ Assign Training</button>
+          <button class="z-btn z-btn-primary z-btn-sm" id="verify-skill-btn">+ Verify Staff Skill</button>
         </div>
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px;">
         ${liveSkills.map(sk => `
-          <div class="card" style="background:var(--surface-sunken, rgba(0,0,0,0.02)); border:1px solid var(--line); border-radius:var(--radius-sm, 8px); padding:16px;">
+          <div class="z-card" style="background:var(--surface-sunken, rgba(0,0,0,0.02)); border:1px solid var(--line); border-radius:var(--radius-sm, 8px); padding:16px;">
             <div style="font-weight:700; color:var(--ink); font-size:13.5px;">${sk.employeeName} (${sk.userId})</div>
             <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${sk.designation || 'Staff'} — ${sk.cafeName || '—'}</div>
             <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:6px;">
               ${(sk.skills || []).map(s => `
-                <span class="badge-tag ${s.proficiency === 'Expert' || s.proficiency === 'Certified' ? 'badge-success' : s.status === 'IN_PROGRESS' ? 'badge-warning' : 'badge-accent'}" style="font-weight:600;">
+                <span class="z-badge ${s.proficiency === 'Expert' || s.proficiency === 'Certified' ? 'z-badge-success' : s.status === 'IN_PROGRESS' ? 'z-badge-warning' : 'z-badge-accent'}" style="font-weight:600;">
                   ${s.name}: ${s.proficiency}
                 </span>
               `).join('')}
@@ -645,24 +645,24 @@ function renderDocumentsSubpanel() {
             <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink);">Authoritative Document Generator</h3>
             <p style="font-size:13px; color:var(--muted); margin:2px 0 0;">Generate appointment letters, confirmation letters, and experience certificates.</p>
           </div>
-          <button class="btn btn-primary" id="open-letter-gen-btn" style="font-size:13px;">+ Generate HR Letter</button>
+          <button class="z-btn z-btn-primary" id="open-letter-gen-btn" style="font-size:13px;">+ Generate HR Letter</button>
         </div>
 
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-bottom:24px;">
           <div style="border:1px solid rgba(0,0,0,0.08); border-radius:8px; padding:16px;">
             <div style="font-weight:600; color:var(--ink);">Appointment Letter</div>
             <p style="font-size:12px; color:var(--muted); margin:4px 0 12px;">Standard full-time employment agreement with compensation terms.</p>
-            <span class="badge-tag" style="background:#f1f5f9; color:#475569;">Template v2.4</span>
+            <span class="z-badge" style="background:#f1f5f9; color:#475569;">Template v2.4</span>
           </div>
           <div style="border:1px solid rgba(0,0,0,0.08); border-radius:8px; padding:16px;">
             <div style="font-weight:600; color:var(--ink);">Probation Confirmation</div>
             <p style="font-size:12px; color:var(--muted); margin:4px 0 12px;">Formal notice confirming completion of the 90-day probationary period.</p>
-            <span class="badge-tag" style="background:#f1f5f9; color:#475569;">Template v1.8</span>
+            <span class="z-badge" style="background:#f1f5f9; color:#475569;">Template v1.8</span>
           </div>
           <div style="border:1px solid rgba(0,0,0,0.08); border-radius:8px; padding:16px;">
             <div style="font-weight:600; color:var(--ink);">Transfer &amp; Rotation Order</div>
             <p style="font-size:12px; color:var(--muted); margin:4px 0 12px;">Authoritative relocation or temporary café rotation documentation.</p>
-            <span class="badge-tag" style="background:#f1f5f9; color:#475569;">Template v2.1</span>
+            <span class="z-badge" style="background:#f1f5f9; color:#475569;">Template v2.1</span>
           </div>
         </div>
 
@@ -686,9 +686,9 @@ function renderDocumentsSubpanel() {
                   <td style="padding:12px 14px; font-family:var(--font-mono); font-weight:700; color:var(--gold,#b45309);">${doc.docId}</td>
                   <td style="padding:12px 14px; font-weight:600; color:var(--ink);">${doc.title}</td>
                   <td style="padding:12px 14px;">${doc.employeeName || doc.employeeId} <span style="font-size:11px; color:var(--muted);">(${doc.employeeId})</span></td>
-                  <td style="padding:12px 14px;"><span class="badge-tag badge-neutral" style="font-size:11px;">${doc.category}</span></td>
+                  <td style="padding:12px 14px;"><span class="z-badge z-badge-neutral" style="font-size:11px;">${doc.category}</span></td>
                   <td style="padding:12px 14px; color:var(--muted);">${doc.date}</td>
-                  <td style="padding:12px 14px;"><span class="badge-tag badge-success" style="font-weight:700;">${doc.status || 'ISSUED'}</span></td>
+                  <td style="padding:12px 14px;"><span class="z-badge z-badge-success" style="font-weight:700;">${doc.status || 'ISSUED'}</span></td>
                 </tr>
               `).join('')}
             </tbody>
@@ -712,7 +712,7 @@ function renderIntegritySubpanel() {
             <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink);">Deterministic Workforce Integrity Audit</h3>
             <p style="font-size:13px; color:var(--muted); margin:2px 0 0;">15-point automated verification across organisation hierarchies, active logins, and credentials.</p>
           </div>
-          <span class="badge-tag" style="background:${status === 'HEALTHY' ? 'rgba(16,185,129,0.1)' : 'rgba(239,68,68,0.1)'}; color:${status === 'HEALTHY' ? '#10b981' : '#ef4444'}; font-size:13px; padding:6px 12px;">
+          <span class="z-badge" style="background:${status === 'HEALTHY' ? 'rgba(16,185,129,0.1)' : 'rgba(239,68,68,0.1)'}; color:${status === 'HEALTHY' ? '#10b981' : '#ef4444'}; font-size:13px; padding:6px 12px;">
             ${status === 'HEALTHY' ? '✓ SYSTEM HEALTHY' : '⚠ ATTENTION REQUIRED'}
           </span>
         </div>
@@ -729,7 +729,7 @@ function renderIntegritySubpanel() {
                   <div style="font-weight:600; color:#9f1239; font-size:13px;">${iss.title}</div>
                   <div style="font-size:11px; color:#be123c;">Category: ${iss.category} · Entity: ${iss.entity}</div>
                 </div>
-                <span class="badge-tag" style="background:#fecdd3; color:#881337;">${iss.severity}</span>
+                <span class="z-badge" style="background:#fecdd3; color:#881337;">${iss.severity}</span>
               </div>
             `).join('')}
           </div>
@@ -1069,8 +1069,8 @@ function openOnboardingWizard() {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
-          <button class="btn btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
-          <button class="btn btn-primary" type="submit" style="background:var(--gold,#b45309); border-color:var(--gold,#b45309); color:#fff; font-weight:600;">Complete Onboarding</button>
+          <button class="z-btn z-btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
+          <button class="z-btn z-btn-primary" type="submit" style="background:var(--gold,#b45309); border-color:var(--gold,#b45309); color:#fff; font-weight:600;">Complete Onboarding</button>
         </div>
       </form>
     </div>
@@ -1171,8 +1171,8 @@ function openStaffingRequestModal() {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
-          <button class="btn btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
-          <button class="btn btn-primary" type="submit">Submit Requisition</button>
+          <button class="z-btn z-btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
+          <button class="z-btn z-btn-primary" type="submit">Submit Requisition</button>
         </div>
       </form>
     </div>
@@ -1260,8 +1260,8 @@ function openCreatePositionModal() {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
-          <button class="btn btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
-          <button class="btn btn-primary" type="submit">Create Position</button>
+          <button class="z-btn z-btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
+          <button class="z-btn z-btn-primary" type="submit">Create Position</button>
         </div>
       </form>
     </div>
@@ -1334,8 +1334,8 @@ function openTransferModal(userId) {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
-          <button class="btn btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
-          <button class="btn btn-primary" type="submit">Schedule Movement</button>
+          <button class="z-btn z-btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
+          <button class="z-btn z-btn-primary" type="submit">Schedule Movement</button>
         </div>
       </form>
     </div>
@@ -1398,8 +1398,8 @@ function openProbationModal(userId) {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
-          <button class="btn btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
-          <button class="btn btn-primary" type="submit">Submit Review</button>
+          <button class="z-btn z-btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
+          <button class="z-btn z-btn-primary" type="submit">Submit Review</button>
         </div>
       </form>
     </div>
@@ -1468,8 +1468,8 @@ function openVerifySkillModal() {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
-          <button class="btn btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
-          <button class="btn btn-primary" type="submit">Verify Skill</button>
+          <button class="z-btn z-btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
+          <button class="z-btn z-btn-primary" type="submit">Verify Skill</button>
         </div>
       </form>
     </div>
@@ -1546,8 +1546,8 @@ function openAssignTrainingModal() {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
-          <button class="btn btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
-          <button class="btn btn-primary" type="submit">Assign Module</button>
+          <button class="z-btn z-btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
+          <button class="z-btn z-btn-primary" type="submit">Assign Module</button>
         </div>
       </form>
     </div>
@@ -1645,8 +1645,8 @@ function openOffboardModal(targetUserId) {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
-          <button class="btn btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
-          <button class="btn btn-primary" type="submit" style="background:#dc2626; border-color:#dc2626; color:#fff;">Initiate Exit Clearance</button>
+          <button class="z-btn z-btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
+          <button class="z-btn z-btn-primary" type="submit" style="background:#dc2626; border-color:#dc2626; color:#fff;">Initiate Exit Clearance</button>
         </div>
       </form>
     </div>
@@ -1691,7 +1691,7 @@ function openEmployee360Drawer(userId) {
           <h2 style="font-size:22px; font-weight:700; margin:0;">Employee 360 Overview</h2>
           <span style="font-size:13px; color:var(--gold,#b45309); font-weight:600;">${userId}</span>
         </div>
-        <button class="btn btn-ghost" onclick="document.getElementById('modal-root').innerHTML=''" style="padding:4px 8px;">✕</button>
+        <button class="z-btn z-btn-ghost" onclick="document.getElementById('modal-root').innerHTML=''" style="padding:4px 8px;">✕</button>
       </div>
 
       <div style="display:flex; flex-direction:column; gap:16px;">
@@ -1720,11 +1720,11 @@ function openEmployee360Drawer(userId) {
         </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:10px;">
-          <button class="btn btn-secondary" id="e360-view-attendance-btn" type="button" style="display:flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-secondary" id="e360-view-attendance-btn" type="button" style="display:flex; align-items:center; gap:6px;">
             <span>⏱️</span>
             <span>View Attendance &amp; Timesheets</span>
           </button>
-          <button class="btn btn-ghost" onclick="document.getElementById('modal-root').innerHTML=''">Close Profile</button>
+          <button class="z-btn z-btn-ghost" onclick="document.getElementById('modal-root').innerHTML=''">Close Profile</button>
         </div>
       </div>
     </div>
@@ -1779,8 +1779,8 @@ function openLetterGeneratorModal() {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
-          <button class="btn btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
-          <button class="btn btn-primary" type="submit">Generate Letter</button>
+          <button class="z-btn z-btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
+          <button class="z-btn z-btn-primary" type="submit">Generate Letter</button>
         </div>
       </form>
     </div>
@@ -1834,7 +1834,7 @@ export function openOnboardEmployeeModal() {
           <span style="font-size:11px; font-weight:700; color:#b45309; text-transform:uppercase; letter-spacing:0.5px;">Workforce Enrollment &amp; Readiness</span>
           <h2 style="font-size:20px; font-weight:700; margin:4px 0 0;">New Employee Registration</h2>
         </div>
-        <button class="btn btn-ghost" onclick="document.getElementById('modal-root').innerHTML=''" style="padding:4px 8px;">✕</button>
+        <button class="z-btn z-btn-ghost" onclick="document.getElementById('modal-root').innerHTML=''" style="padding:4px 8px;">✕</button>
       </div>
 
       <form id="onboard-emp-form" style="display:flex; flex-direction:column; gap:16px;">
@@ -1928,8 +1928,8 @@ export function openOnboardEmployeeModal() {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
-          <button class="btn btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
-          <button class="btn btn-primary" type="submit" id="oe-submit-btn">+ Onboard Employee</button>
+          <button class="z-btn z-btn-ghost" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Cancel</button>
+          <button class="z-btn z-btn-primary" type="submit" id="oe-submit-btn">+ Onboard Employee</button>
         </div>
       </form>
     </div>

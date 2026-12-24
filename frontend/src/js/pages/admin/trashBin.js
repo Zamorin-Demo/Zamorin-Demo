@@ -39,23 +39,23 @@ function formatDate(d) {
 
 function statusPill(status, isHoldActive) {
   if (isHoldActive) {
-    return `<span class="pill pill-amber" style="font-size:10px; font-weight:700;">⚖️ ON HOLD</span>`;
+    return `<span class="z-pill z-pill-amber" style="font-size:10px; font-weight:700;">⚖️ ON HOLD</span>`;
   }
   switch (status) {
     case 'RECOVERABLE':
-      return `<span class="pill pill-mint" style="font-size:10px;">Recoverable</span>`;
+      return `<span class="z-pill z-pill-mint" style="font-size:10px;">Recoverable</span>`;
     case 'EXPIRING_SOON':
-      return `<span class="pill pill-coral" style="font-size:10px;">Expiring Soon</span>`;
+      return `<span class="z-pill z-pill-coral" style="font-size:10px;">Expiring Soon</span>`;
     case 'DISPOSITION_REVIEW':
-      return `<span class="pill pill-amber" style="font-size:10px;">Review Queue</span>`;
+      return `<span class="z-pill z-pill-amber" style="font-size:10px;">Review Queue</span>`;
     case 'DISPOSITION_APPROVED':
-      return `<span class="pill pill-mint" style="font-size:10px;">Ready for Purge</span>`;
+      return `<span class="z-pill z-pill-mint" style="font-size:10px;">Ready for Purge</span>`;
     case 'DISPOSED':
-      return `<span class="pill pill-dark" style="font-size:10px;">Disposed</span>`;
+      return `<span class="z-pill z-pill-dark" style="font-size:10px;">Disposed</span>`;
     case 'RESTORED':
-      return `<span class="pill pill-mint" style="font-size:10px;">Restored</span>`;
+      return `<span class="z-pill z-pill-mint" style="font-size:10px;">Restored</span>`;
     default:
-      return `<span class="pill pill-dark" style="font-size:10px;">${escHtml(status)}</span>`;
+      return `<span class="z-pill z-pill-dark" style="font-size:10px;">${escHtml(status)}</span>`;
   }
 }
 
@@ -69,15 +69,15 @@ export function renderTrashBin() {
             <h1 class="page-title" style="font-size:26px; font-weight:700; color:var(--ink); margin:0;">
               Trash Bin, Recovery &amp; Data Disposition
             </h1>
-            <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-028 TRASH</span>
+            <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-028 TRASH</span>
           </div>
           <p class="page-subtitle" style="font-size:14px; color:var(--muted); margin:4px 0 0 0;">
             Administration → Data Management · Governed recovery, retention holds &amp; multi-store purge
           </p>
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <button class="btn btn-secondary" id="trash-refresh-btn" type="button" style="font-weight:600;">↻ Refresh Register</button>
-          <button class="btn btn-ghost" id="trash-emergency-pause-btn" type="button" style="border-color:var(--color-accent-coral); color:var(--color-accent-coral); font-weight:600;">
+          <button class="z-btn z-btn-secondary" id="trash-refresh-btn" type="button" style="font-weight:600;">↻ Refresh Register</button>
+          <button class="z-btn z-btn-ghost" id="trash-emergency-pause-btn" type="button" style="border-color:var(--color-accent-coral); color:var(--color-accent-coral); font-weight:600;">
             ${_emergencyPause.isPaused ? '▶ Resume Disposition' : '⏸ Pause Disposition'}
           </button>
         </div>
@@ -93,27 +93,27 @@ export function renderTrashBin() {
 
       <!-- KPI Summary Cards -->
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:22px;">
-        <div class="card" style="padding:16px; background:var(--surface); border:1px solid var(--line); border-radius:10px;">
+        <div class="z-card" style="padding:16px; background:var(--surface); border:1px solid var(--line); border-radius:10px;">
           <div style="color:var(--muted); font-size:10.5px; font-weight:700; letter-spacing:0.5px;">IN ACTIVE TRASH</div>
           <div style="color:var(--ink); font-size:24px; font-weight:800; font-family:var(--font-mono); margin-top:4px;" id="kpi-in-trash">${_kpis.inTrash}</div>
           <div style="color:var(--muted); font-size:11px; margin-top:2px;">Recoverable items</div>
         </div>
-        <div class="card" style="padding:16px; background:var(--surface); border:1px solid var(--line); border-radius:10px;">
+        <div class="z-card" style="padding:16px; background:var(--surface); border:1px solid var(--line); border-radius:10px;">
           <div style="color:var(--muted); font-size:10.5px; font-weight:700; letter-spacing:0.5px;">EXPIRING SOON (&lt;7d)</div>
           <div style="color:var(--color-accent-coral); font-size:24px; font-weight:800; font-family:var(--font-mono); margin-top:4px;" id="kpi-expiring">${_kpis.expiringSoon}</div>
           <div style="color:var(--muted); font-size:11px; margin-top:2px;">Retention completing</div>
         </div>
-        <div class="card" style="padding:16px; background:var(--surface); border:1px solid var(--line); border-radius:10px;">
+        <div class="z-card" style="padding:16px; background:var(--surface); border:1px solid var(--line); border-radius:10px;">
           <div style="color:var(--muted); font-size:10.5px; font-weight:700; letter-spacing:0.5px;">PRESERVATION HOLDS</div>
           <div style="color:var(--color-accent-amber); font-size:24px; font-weight:800; font-family:var(--font-mono); margin-top:4px;" id="kpi-holds">${_kpis.onHold}</div>
           <div style="color:var(--muted); font-size:11px; margin-top:2px;">Purge strictly blocked</div>
         </div>
-        <div class="card" style="padding:16px; background:var(--surface); border:1px solid var(--line); border-radius:10px;">
+        <div class="z-card" style="padding:16px; background:var(--surface); border:1px solid var(--line); border-radius:10px;">
           <div style="color:var(--muted); font-size:10.5px; font-weight:700; letter-spacing:0.5px;">DISPOSITION REVIEW</div>
           <div style="color:var(--ink); font-size:24px; font-weight:800; font-family:var(--font-mono); margin-top:4px;" id="kpi-review">${_kpis.pendingDisposition}</div>
           <div style="color:var(--muted); font-size:11px; margin-top:2px;">Maker-checker queue</div>
         </div>
-        <div class="card" style="padding:16px; background:var(--surface); border:1px solid var(--line); border-radius:10px;">
+        <div class="z-card" style="padding:16px; background:var(--surface); border:1px solid var(--line); border-radius:10px;">
           <div style="color:var(--muted); font-size:10.5px; font-weight:700; letter-spacing:0.5px;">PROOF CERTIFICATES</div>
           <div style="color:var(--color-accent-mint-bright); font-size:24px; font-weight:800; font-family:var(--font-mono); margin-top:4px;" id="kpi-certs">${_kpis.certificatesIssued}</div>
           <div style="color:var(--muted); font-size:11px; margin-top:2px;">ZURF verified purges</div>
@@ -130,14 +130,14 @@ export function renderTrashBin() {
           { id: 'certificates', label: 'Disposition Register & Certificates' },
           { id: 'policies', label: 'Retention Policies' },
         ].map(t => `
-          <button class="btn btn-ghost btn-sm ${(_activeTab === t.id ? 'selected' : '')}" data-trash-tab="${t.id}" type="button" style="white-space:nowrap;">
+          <button class="z-btn z-btn-ghost z-btn-sm ${(_activeTab === t.id ? 'selected' : '')}" data-trash-tab="${t.id}" type="button" style="white-space:nowrap;">
             ${t.label}
           </button>
         `).join('')}
       </div>
 
       <!-- Search & Filters Bar -->
-      <div class="card" style="padding:14px 18px; margin-bottom:18px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; border-radius:10px; background:var(--surface); border:1px solid var(--line);">
+      <div class="z-card" style="padding:14px 18px; margin-bottom:18px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; border-radius:10px; background:var(--surface); border:1px solid var(--line);">
         <div style="flex:1; min-width:200px; position:relative;">
           <input
             id="trash-search-input"
@@ -168,7 +168,7 @@ export function renderTrashBin() {
       </div>
 
       <!-- Main Content Area -->
-      <div class="card" style="padding:20px; border-radius:10px; background:var(--surface); border:1px solid var(--line);" id="trash-main-container">
+      <div class="z-card" style="padding:20px; border-radius:10px; background:var(--surface); border:1px solid var(--line);" id="trash-main-container">
         ${skeleton('240px')}
       </div>
 
@@ -273,7 +273,7 @@ async function _loadTabContent(root) {
         <div style="color:var(--muted); font-size:12px; margin-top:4px;">
           ${escHtml(err?.message || 'Your authorised session could not be verified.')}
         </div>
-        <button class="btn btn-ghost btn-sm" id="trash-retry-btn" type="button" style="margin-top:14px;">Try Again</button>
+        <button class="z-btn z-btn-ghost z-btn-sm" id="trash-retry-btn" type="button" style="margin-top:14px;">Try Again</button>
       </div>`;
     container.querySelector('#trash-retry-btn')?.addEventListener('click', () => _loadTabContent(root));
   }
@@ -341,7 +341,7 @@ async function _renderTrashListTab(root, container) {
 
   container.innerHTML = `
     <div style="overflow-x:auto;">
-      <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:12.5px;">
+      <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:12.5px;">
         <thead>
           <tr style="border-bottom:1px solid var(--line); text-align:left;">
             <th style="padding:10px 12px; color:var(--muted); font-weight:600; font-size:11px;">RECORD / TITLE</th>
@@ -361,7 +361,7 @@ async function _renderTrashListTab(root, container) {
                 <div style="color:var(--ink); font-weight:600;">${escHtml(i.recordTitle)}</div>
                 <div style="color:var(--muted); font-size:11px; margin-top:2px;">Ref: ${escHtml(i.recordReference || i.recordId)} · ID: ${escHtml(i.trashId)}</div>
               </td>
-              <td style="padding:12px;"><span class="pill pill-dark" style="font-size:9.5px;">${escHtml(i.sourceModule || i.module)}</span></td>
+              <td style="padding:12px;"><span class="z-pill z-pill-dark" style="font-size:9.5px;">${escHtml(i.sourceModule || i.module)}</span></td>
               <td style="padding:12px;"><span style="color:var(--muted);">${escHtml(i.cafeId)}</span></td>
               <td style="padding:12px;">
                 <div style="color:var(--ink);">${escHtml(i.deletedByName || i.deletedByUserId)}</div>
@@ -377,18 +377,18 @@ async function _renderTrashListTab(root, container) {
               <td style="padding:12px;">${statusPill(i.lifecycleStatus || i.status, i.isHoldActive || i.hasHold)}</td>
               <td style="padding:12px; text-align:right;">
                 <div style="display:flex; justify-content:flex-end; gap:6px;">
-                  <button class="btn btn-ghost btn-sm" data-trash-action="details" data-trash-id="${escHtml(i.trashId)}" type="button" style="padding:4px 8px; font-size:11px;">Details</button>
+                  <button class="z-btn z-btn-ghost z-btn-sm" data-trash-action="details" data-trash-id="${escHtml(i.trashId)}" type="button" style="padding:4px 8px; font-size:11px;">Details</button>
                   ${i.lifecycleStatus !== 'RESTORED' && i.lifecycleStatus !== 'DISPOSED' ? `
-                    <button class="btn btn-primary btn-sm" data-trash-action="restore-preview" data-trash-id="${escHtml(i.trashId)}" type="button" style="padding:4px 8px; font-size:11px;">Restore</button>
+                    <button class="z-btn z-btn-primary z-btn-sm" data-trash-action="restore-preview" data-trash-id="${escHtml(i.trashId)}" type="button" style="padding:4px 8px; font-size:11px;">Restore</button>
                   ` : ''}
                   ${!i.isHoldActive && i.lifecycleStatus !== 'DISPOSED' ? `
-                    <button class="btn btn-ghost btn-sm" data-trash-action="hold" data-trash-id="${escHtml(i.trashId)}" type="button" style="padding:4px 8px; font-size:11px; border-color:var(--color-accent-amber); color:var(--color-accent-amber);">Hold</button>
+                    <button class="z-btn z-btn-ghost z-btn-sm" data-trash-action="hold" data-trash-id="${escHtml(i.trashId)}" type="button" style="padding:4px 8px; font-size:11px; border-color:var(--color-accent-amber); color:var(--color-accent-amber);">Hold</button>
                   ` : ''}
                   ${i.isHoldActive ? `
-                    <button class="btn btn-ghost btn-sm" data-trash-action="release-hold" data-trash-id="${escHtml(i.trashId)}" data-hold-id="${escHtml(i.holds?.[0]?.holdId || '')}" type="button" style="padding:4px 8px; font-size:11px;">Release</button>
+                    <button class="z-btn z-btn-ghost z-btn-sm" data-trash-action="release-hold" data-trash-id="${escHtml(i.trashId)}" data-hold-id="${escHtml(i.holds?.[0]?.holdId || '')}" type="button" style="padding:4px 8px; font-size:11px;">Release</button>
                   ` : ''}
                   ${i.lifecycleStatus === 'DISPOSITION_APPROVED' ? `
-                    <button class="btn btn-ghost btn-sm" data-trash-action="purge" data-trash-id="${escHtml(i.trashId)}" type="button" style="padding:4px 8px; font-size:11px; border-color:var(--color-accent-coral); color:var(--color-accent-coral);">Purge</button>
+                    <button class="z-btn z-btn-ghost z-btn-sm" data-trash-action="purge" data-trash-id="${escHtml(i.trashId)}" type="button" style="padding:4px 8px; font-size:11px; border-color:var(--color-accent-coral); color:var(--color-accent-coral);">Purge</button>
                   ` : ''}
                 </div>
               </td>
@@ -509,7 +509,7 @@ async function _renderCertificatesTab(root, container) {
 
   container.innerHTML = `
     <div style="overflow-x:auto;">
-      <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:12.5px;">
+      <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:12.5px;">
         <thead>
           <tr style="border-bottom:1px solid var(--line); text-align:left;">
             <th style="padding:10px 12px; color:var(--muted); font-weight:600; font-size:11px;">CERTIFICATE ID</th>
@@ -525,11 +525,11 @@ async function _renderCertificatesTab(root, container) {
             <tr style="border-top:1px solid var(--line);">
               <td style="padding:12px; color:var(--color-accent-mint-bright); font-weight:700;">${escHtml(c.certificateId)}</td>
               <td style="padding:12px; color:var(--ink); font-weight:600;">${escHtml(c.recordReference)}</td>
-              <td style="padding:12px;"><span class="pill pill-dark" style="font-size:9.5px;">${escHtml(c.sourceModule)}</span></td>
+              <td style="padding:12px;"><span class="z-pill z-pill-dark" style="font-size:9.5px;">${escHtml(c.sourceModule)}</span></td>
               <td style="padding:12px; color:var(--muted);">${escHtml(c.executedByUserId)}</td>
               <td style="padding:12px; color:var(--muted);">${formatDate(c.executedAt)}</td>
               <td style="padding:12px; text-align:right;">
-                <button class="btn btn-ghost btn-sm" data-cert-id="${escHtml(c.certificateId)}" type="button" style="padding:4px 8px; font-size:11px;">View ZURF Proof</button>
+                <button class="z-btn z-btn-ghost z-btn-sm" data-cert-id="${escHtml(c.certificateId)}" type="button" style="padding:4px 8px; font-size:11px;">View ZURF Proof</button>
               </td>
             </tr>
           `).join('')}
@@ -587,12 +587,12 @@ async function _renderPoliciesTab(root, container) {
     </div>
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:14px;">
       ${policies.map((p) => `
-        <div class="card" style="padding:16px; border-radius:8px; border-left:3px solid var(--color-accent-mint-bright); background:var(--surface);">
+        <div class="z-card" style="padding:16px; border-radius:8px; border-left:3px solid var(--color-accent-mint-bright); background:var(--surface);">
           <div style="color:var(--ink); font-weight:600; font-size:13.5px;">${escHtml(p.name)}</div>
           <div style="color:var(--muted); font-size:11px; margin-top:4px;">Entity: <strong>${escHtml(p.entityType)}</strong> · Classification: ${escHtml(p.dataClassification)}</div>
           <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:10px;">
             <div style="color:var(--muted); font-size:11px;">Retention: <strong>${p.retentionDurationDays} days</strong></div>
-            <span class="pill pill-${p.dispositionReviewRequired ? 'amber' : 'dark'}" style="font-size:9px;">
+            <span class="z-pill z-pill- ${p.dispositionReviewRequired ? 'amber' : 'dark'}" style="font-size:9px;">
               ${p.dispositionReviewRequired ? 'Review Required' : 'Auto Eligible'}
             </span>
           </div>
@@ -609,13 +609,13 @@ function _showDetailsModal(root, item) {
 
   modalContainer.innerHTML = `
     <div class="modal-overlay active" style="position:fixed; inset:0; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:9999; padding:20px;">
-      <div class="card" style="background:var(--surface); color:var(--ink); border:1px solid var(--line); max-width:620px; width:100%; border-radius:12px; padding:24px; max-height:85vh; overflow-y:auto; box-shadow:var(--shadow-lg);">
+      <div class="z-card" style="background:var(--surface); color:var(--ink); border:1px solid var(--line); max-width:620px; width:100%; border-radius:12px; padding:24px; max-height:85vh; overflow-y:auto; box-shadow:var(--shadow-lg);">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px; border-bottom:1px solid var(--line); padding-bottom:12px;">
           <div>
             <div style="color:var(--ink); font-size:16px; font-weight:700;">${escHtml(item.recordTitle)}</div>
             <div style="color:var(--muted); font-size:12px; margin-top:2px;">Ref: ${escHtml(item.recordReference)} · ${escHtml(item.trashId)}</div>
           </div>
-          <button class="btn btn-ghost btn-sm" id="trash-modal-close" type="button">✕</button>
+          <button class="z-btn z-btn-ghost z-btn-sm" id="trash-modal-close" type="button">✕</button>
         </div>
 
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-bottom:18px;">
@@ -653,7 +653,7 @@ function _showDetailsModal(root, item) {
         ` : ''}
 
         <div style="display:flex; justify-content:flex-end; gap:8px;">
-          <button class="btn btn-ghost btn-sm" id="trash-modal-close-btn" type="button">Close</button>
+          <button class="z-btn z-btn-ghost z-btn-sm" id="trash-modal-close-btn" type="button">Close</button>
         </div>
       </div>
     </div>`;
@@ -669,13 +669,13 @@ function _showRestorePreflightModal(root, trashId, sim) {
 
   modalContainer.innerHTML = `
     <div class="modal-overlay active" style="position:fixed; inset:0; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:9999; padding:20px;">
-      <div class="card" style="background:var(--surface); color:var(--ink); border:1px solid var(--line); max-width:580px; width:100%; border-radius:12px; padding:24px; box-shadow:var(--shadow-lg);">
+      <div class="z-card" style="background:var(--surface); color:var(--ink); border:1px solid var(--line); max-width:580px; width:100%; border-radius:12px; padding:24px; box-shadow:var(--shadow-lg);">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px; border-bottom:1px solid var(--line); padding-bottom:12px;">
           <div>
             <div style="color:var(--ink); font-size:16px; font-weight:700;">Restore Preflight Simulation</div>
             <div style="color:var(--muted); font-size:12px; margin-top:2px;">${escHtml(sim.recordTitle)} (${escHtml(sim.recordReference)})</div>
           </div>
-          <button class="btn btn-ghost btn-sm" id="trash-sim-close" type="button">✕</button>
+          <button class="z-btn z-btn-ghost z-btn-sm" id="trash-sim-close" type="button">✕</button>
         </div>
 
         <div style="padding:14px; background:var(--success-soft); border-left:3px solid var(--success); border-radius:6px; margin-bottom:16px;">
@@ -699,11 +699,11 @@ function _showRestorePreflightModal(root, trashId, sim) {
         ` : ''}
 
         <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:20px;">
-          <button class="btn btn-ghost btn-sm" id="trash-sim-cancel" type="button">Cancel</button>
+          <button class="z-btn z-btn-ghost z-btn-sm" id="trash-sim-cancel" type="button">Cancel</button>
           ${sim.canRestore ? `
-            <button class="btn btn-primary btn-sm" id="trash-sim-confirm" type="button">Confirm Domain Restore</button>
+            <button class="z-btn z-btn-primary z-btn-sm" id="trash-sim-confirm" type="button">Confirm Domain Restore</button>
           ` : `
-            <button class="btn btn-ghost btn-sm" disabled type="button" style="opacity:0.5;">Restore Blocked</button>
+            <button class="z-btn z-btn-ghost z-btn-sm" disabled type="button" style="opacity:0.5;">Restore Blocked</button>
           `}
         </div>
       </div>

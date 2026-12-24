@@ -170,20 +170,20 @@ const SUBTAB_REPORT_MAP = {
 };
 
 const TRUST_PILLS = {
-  CERTIFIED: 'pill-mint',
-  OPERATIONAL: 'pill-sky',
-  ESTIMATED: 'pill-amber',
-  FORECAST: 'pill-purple',
-  CUSTOM: 'pill-slate',
-  DATA_ISSUE: 'pill-coral',
-  GOVERNED: 'pill-sky',
-  DRAFT: 'pill-amber',
-  DEPRECATED: 'pill-coral',
+  CERTIFIED: 'z-pill-mint',
+  OPERATIONAL: 'z-pill-sky',
+  ESTIMATED: 'z-pill-amber',
+  FORECAST: 'z-pill-purple',
+  CUSTOM: 'z-pill-slate',
+  DATA_ISSUE: 'z-pill-coral',
+  GOVERNED: 'z-pill-sky',
+  DRAFT: 'z-pill-amber',
+  DEPRECATED: 'z-pill-coral',
 };
 
 function renderTrustPill(status) {
-  const pillClass = TRUST_PILLS[status] || 'pill-dark';
-  return `<span class="pill ${pillClass}" style="font-size:10px;font-weight:700;letter-spacing:0.3px;">${status || 'UNKNOWN'}</span>`;
+  const pillClass = TRUST_PILLS[status] || 'z-pill-dark';
+  return `<span class="z-pill ${pillClass}" style="font-size:10px;font-weight:700;letter-spacing:0.3px;">${status || 'UNKNOWN'}</span>`;
 }
 
 function buildFilterQueryString(subtab = null) {
@@ -266,14 +266,14 @@ function renderReportMetadataCard(r) {
   const filtersList = Array.isArray(r.supportedFilters) ? r.supportedFilters.slice(0, 3).join(', ') : 'Period, Café';
 
   return `
-    <div class="card report-metadata-card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+    <div class="z-card report-metadata-card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
       <div>
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-          <span class="badge" style="font-size:10px;font-weight:700;background:var(--surface-sunken);">${r.categoryLabel || r.category}</span>
+          <span class="z-badge" style="font-size:10px;font-weight:700;background:var(--surface-sunken);">${r.categoryLabel || r.category}</span>
           <div style="display:flex;gap:4px;flex-wrap:wrap;">
             ${renderTrustPill(r.trustStatus)}
-            <span class="pill ${r.actuality === 'ACTUAL' ? 'pill-mint' : 'pill-amber'}" style="font-size:9.5px;font-weight:700;">${r.actuality || 'ACTUAL'}</span>
-            <span class="pill ${r.classification === 'INTERNAL' ? 'pill-sky' : 'pill-amber'}" style="font-size:9.5px;font-weight:700;">${r.classification || 'INTERNAL'}</span>
+            <span class="z-pill ${r.actuality === 'ACTUAL' ? 'z-pill-mint' : 'z-pill-amber'}" style="font-size:9.5px;font-weight:700;">${r.actuality || 'ACTUAL'}</span>
+            <span class="z-pill ${r.classification === 'INTERNAL' ? 'z-pill-sky' : 'z-pill-amber'}" style="font-size:9.5px;font-weight:700;">${r.classification || 'INTERNAL'}</span>
           </div>
         </div>
         <h3 style="font-size:15px;font-weight:800;color:var(--ink);margin:0 0 6px 0;">${r.title}</h3>
@@ -287,13 +287,13 @@ function renderReportMetadataCard(r) {
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--line);">
-        <button class="btn btn-sm btn-ghost" data-about-report="${r.reportId}" style="font-size:11px;padding:4px 8px;" type="button">Info ℹ️</button>
+        <button class="z-btn z-btn-sm z-btn-ghost" data-about-report="${r.reportId}" style="font-size:11px;padding:4px 8px;" type="button">Info ℹ️</button>
         <div style="display:flex;gap:6px;align-items:center;">
           ${r.runnable !== false && r.availability !== 'NOT_IMPLEMENTED' ? `
-            <button class="btn btn-sm btn-primary" data-run-report="${r.reportId}" style="font-size:12px;font-weight:700;padding:5px 12px;" type="button">Run Report →</button>
-            <button class="btn btn-sm btn-secondary" data-export-report="${r.reportId}" style="font-size:12px;padding:5px 10px;" type="button">Export</button>
+            <button class="z-btn z-btn-sm z-btn-primary" data-run-report="${r.reportId}" style="font-size:12px;font-weight:700;padding:5px 12px;" type="button">Run Report →</button>
+            <button class="z-btn z-btn-sm z-btn-secondary" data-export-report="${r.reportId}" style="font-size:12px;padding:5px 10px;" type="button">Export</button>
           ` : `
-            <span class="badge" style="font-size:10px;padding:3px 8px;background:var(--surface-sunken);color:var(--muted);border:1px solid var(--line);">Reserved for PM-02E</span>
+            <span class="z-badge" style="font-size:10px;padding:3px 8px;background:var(--surface-sunken);color:var(--muted);border:1px solid var(--line);">Reserved for PM-02E</span>
           `}
         </div>
       </div>
@@ -367,13 +367,13 @@ function renderCommonFilterBar(reportDef, curFilters) {
   const scopeSummary = `${curFilters.cafeId === 'ALL' ? 'All Authorized Cafés' : curFilters.cafeId} · ${curFilters.period.replace(/_/g, ' ').toUpperCase()}${curFilters.comparison !== 'none' ? ' · vs ' + curFilters.comparison.replace(/_/g, ' ') : ''}`;
 
   return `
-    <div class="card report-filter-bar" style="padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);display:flex;flex-direction:column;gap:10px;">
+    <div class="z-card report-filter-bar" style="padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);display:flex;flex-direction:column;gap:10px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
           <!-- Café Scope -->
           <div style="display:flex;flex-direction:column;gap:3px;">
             <label style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;">Café Scope</label>
-            <select id="filter-cafe-select" class="glass-input" style="font-size:12px;padding:4px 8px;min-width:180px;">
+            <select id="filter-cafe-select" class="z-input" style="font-size:12px;padding:4px 8px;min-width:180px;">
               ${cafeOptions}
             </select>
           </div>
@@ -381,7 +381,7 @@ function renderCommonFilterBar(reportDef, curFilters) {
           <!-- Reporting Period -->
           <div style="display:flex;flex-direction:column;gap:3px;">
             <label style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;">Period</label>
-            <select id="filter-period-select" class="glass-input" style="font-size:12px;padding:4px 8px;min-width:140px;">
+            <select id="filter-period-select" class="z-input" style="font-size:12px;padding:4px 8px;min-width:140px;">
               ${periodOptions}
             </select>
           </div>
@@ -390,26 +390,26 @@ function renderCommonFilterBar(reportDef, curFilters) {
           <div id="filter-custom-dates" style="display:${curFilters.period === 'custom' ? 'flex' : 'none'};gap:8px;align-items:center;">
             <div style="display:flex;flex-direction:column;gap:3px;">
               <label style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;">From</label>
-              <input type="date" id="filter-date-from" class="glass-input" value="${curFilters.dateFrom || ''}" style="font-size:12px;padding:3px 6px;" />
+              <input type="date" id="filter-date-from" class="z-input" value="${curFilters.dateFrom || ''}" style="font-size:12px;padding:3px 6px;" />
             </div>
             <div style="display:flex;flex-direction:column;gap:3px;">
               <label style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;">To</label>
-              <input type="date" id="filter-date-to" class="glass-input" value="${curFilters.dateTo || ''}" style="font-size:12px;padding:3px 6px;" />
+              <input type="date" id="filter-date-to" class="z-input" value="${curFilters.dateTo || ''}" style="font-size:12px;padding:3px 6px;" />
             </div>
           </div>
 
           <!-- Comparison Period -->
           <div style="display:flex;flex-direction:column;gap:3px;">
             <label style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;">Comparison</label>
-            <select id="filter-comparison-select" class="glass-input" style="font-size:12px;padding:4px 8px;min-width:120px;">
+            <select id="filter-comparison-select" class="z-input" style="font-size:12px;padding:4px 8px;min-width:120px;">
               ${comparisonOptions}
             </select>
           </div>
         </div>
 
         <div style="display:flex;gap:8px;align-items:center;">
-          <button class="btn btn-sm btn-ghost" id="report-reset-btn" style="font-size:12px;padding:5px 10px;" type="button" title="Reset to default filters">↺ Reset</button>
-          <button class="btn btn-sm btn-primary" id="report-refresh-btn" style="font-size:12px;font-weight:700;padding:5px 12px;" type="button" title="Refresh live report data">🔄 Refresh</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" id="report-reset-btn" style="font-size:12px;padding:5px 10px;" type="button" title="Reset to default filters">↺ Reset</button>
+          <button class="z-btn z-btn-sm z-btn-primary" id="report-refresh-btn" style="font-size:12px;font-weight:700;padding:5px 12px;" type="button" title="Refresh live report data">🔄 Refresh</button>
         </div>
       </div>
 
@@ -439,25 +439,25 @@ function renderReportHeader(reportDef, dataQuality, actuality) {
   const classification = reportDef.classification || 'INTERNAL';
 
   return `
-    <div class="card report-header" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);display:flex;flex-direction:column;gap:12px;">
+    <div class="z-card report-header" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);display:flex;flex-direction:column;gap:12px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
         <div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-            <span class="badge" style="font-size:11px;font-weight:700;background:var(--surface-sunken);">${reportDef.categoryLabel || reportDef.category}</span>
+            <span class="z-badge" style="font-size:11px;font-weight:700;background:var(--surface-sunken);">${reportDef.categoryLabel || reportDef.category}</span>
             ${renderTrustPill(trustStatus)}
-            <span class="pill ${actStatus === 'ACTUAL' ? 'pill-mint' : 'pill-amber'}" style="font-size:10px;font-weight:700;">${actStatus}</span>
-            <span class="pill ${classification === 'INTERNAL' ? 'pill-sky' : 'pill-amber'}" style="font-size:10px;font-weight:700;">${classification}</span>
-            <span class="pill ${dqStatus === 'COMPLETE' ? 'pill-mint' : (dqStatus === 'PARTIAL' ? 'pill-amber' : 'pill-dark')}" style="font-size:10px;font-weight:700;">${dqStatus}</span>
+            <span class="z-pill ${actStatus === 'ACTUAL' ? 'z-pill-mint' : 'z-pill-amber'}" style="font-size:10px;font-weight:700;">${actStatus}</span>
+            <span class="z-pill ${classification === 'INTERNAL' ? 'z-pill-sky' : 'z-pill-amber'}" style="font-size:10px;font-weight:700;">${classification}</span>
+            <span class="z-pill ${dqStatus === 'COMPLETE' ? 'z-pill-mint' : (dqStatus === 'PARTIAL' ? 'z-pill-amber' : 'z-pill-dark')}" style="font-size:10px;font-weight:700;">${dqStatus}</span>
           </div>
           <h1 style="font-size:20px;font-weight:800;color:var(--ink);margin:0 0 4px 0;">${reportDef.title}</h1>
           <p style="font-size:12.5px;color:var(--muted);margin:0;line-height:1.4;">${reportDef.description}</p>
         </div>
 
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <button class="btn btn-sm btn-ghost" id="report-provenance-btn" data-report-id="${reportDef.reportId}" style="font-size:12px;font-weight:600;" type="button">
+          <button class="z-btn z-btn-sm z-btn-ghost" id="report-provenance-btn" data-report-id="${reportDef.reportId}" style="font-size:12px;font-weight:600;" type="button">
             ℹ️ Report Information
           </button>
-          <button class="btn btn-sm btn-primary" data-export-report="${reportDef.reportId}" style="font-size:12px;font-weight:700;" type="button">
+          <button class="z-btn z-btn-sm z-btn-primary" data-export-report="${reportDef.reportId}" style="font-size:12px;font-weight:700;" type="button">
             📑 ZURF Export
           </button>
         </div>
@@ -529,20 +529,20 @@ export function renderReports(subroute) {
         <div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <h1 class="page-title" style="font-size:26px; font-weight:700; color:var(--ink); margin:0;">Reports &amp; Analytics Control Centre</h1>
-            <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-015 BI</span>
+            <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-015 BI</span>
           </div>
           <p class="page-subtitle" style="font-size:14px; color:var(--muted); margin:4px 0 0;">Governed Business Intelligence, Decision Insights &amp; Universal Corporate Exports (ZURF v1)</p>
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
           ${canExport ? `
-            <button class="btn btn-primary" id="open-zurf-export-btn" style="font-weight:700;" type="button">
+            <button class="z-btn z-btn-primary" id="open-zurf-export-btn" style="font-weight:700;" type="button">
               📑 ZURF Corporate Export
             </button>
           ` : ''}
-          <button class="btn btn-secondary" id="view-analytics-health-btn" style="font-weight:600;" type="button">
+          <button class="z-btn z-btn-secondary" id="view-analytics-health-btn" style="font-weight:600;" type="button">
             🩺 Analytics Health
           </button>
-          <button class="btn btn-ghost" id="view-metrics-dict-btn" style="font-weight:600;" type="button">
+          <button class="z-btn z-btn-ghost" id="view-metrics-dict-btn" style="font-weight:600;" type="button">
             📖 Metric Dictionary
           </button>
         </div>
@@ -553,22 +553,22 @@ export function renderReports(subroute) {
 
       <!-- 4 Primary Headline KPIs (Responsive Auto-fit) -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px;min-width:0;max-width:100%;box-sizing:border-box;margin-bottom:20px;">
-        <div class="card" style="padding:14px 16px;background:var(--surface);">
+        <div class="z-card" style="padding:14px 16px;background:var(--surface);">
           <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Net Sales (MTD)</div>
           <div id="kpi-net-sales" style="font-size:22px;font-weight:800;color:var(--ink);margin-top:4px;">—</div>
           <div style="font-size:11px;color:var(--muted);margin-top:2px;">Live MTD Reconciled</div>
         </div>
-        <div class="card" style="padding:14px 16px;background:var(--surface);">
+        <div class="z-card" style="padding:14px 16px;background:var(--surface);">
           <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Total Orders (MTD)</div>
           <div id="kpi-total-orders" style="font-size:22px;font-weight:800;color:var(--ink);margin-top:4px;">—</div>
           <div style="font-size:11px;color:var(--muted);margin-top:2px;">Completed Orders MTD</div>
         </div>
-        <div class="card" style="padding:14px 16px;background:var(--surface);">
+        <div class="z-card" style="padding:14px 16px;background:var(--surface);">
           <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Gross Operating Margin</div>
           <div id="kpi-gross-margin" style="font-size:22px;font-weight:800;color:var(--muted);margin-top:4px;">Unavailable</div>
           <div style="font-size:11px;color:var(--muted);margin-top:2px;">COGS ledger unposted</div>
         </div>
-        <div class="card" style="padding:14px 16px;background:var(--surface);">
+        <div class="z-card" style="padding:14px 16px;background:var(--surface);">
           <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Exceptions Requiring Attention</div>
           <div id="kpi-attention-count" style="font-size:22px;font-weight:800;color:var(--ink);margin-top:4px;">—</div>
           <div style="font-size:11px;color:var(--muted);margin-top:2px;">Active Operational Exceptions</div>
@@ -867,7 +867,7 @@ async function loadAnalyticsOverview(root) {
   if (actionWrap && actionCentreItems?.length > 0) {
     actionWrap.style.display = 'block';
     actionWrap.innerHTML = `
-      <div class="card" style="padding:12px 16px;background:var(--surface-sunken);border-left:4px solid var(--coral, #ef4444);">
+      <div class="z-card" style="padding:12px 16px;background:var(--surface-sunken);border-left:4px solid var(--coral, #ef4444);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <span style="font-size:12px;font-weight:700;color:var(--ink);">⚠️ Requires Attention (${actionCentreItems.length})</span>
           <span style="font-size:11px;color:var(--muted);">Factual Business Exceptions</span>
@@ -878,7 +878,7 @@ async function loadAnalyticsOverview(root) {
               <div>
                 <strong style="color:var(--ink);">${item.title}</strong> — <span style="color:var(--muted);">${item.description}</span>
               </div>
-              <button class="btn btn-xs btn-ghost" data-deep-tab="${item.deepTab}" style="font-size:11px;padding:2px 8px;" type="button">Review →</button>
+              <button class="z-btn z-btn-xs z-btn-ghost" data-deep-tab="${item.deepTab}" style="font-size:11px;padding:2px 8px;" type="button">Review →</button>
             </div>
           `).join('')}
         </div>
@@ -900,7 +900,7 @@ function openAboutReportModal(root, reportId) {
     <div style="display:flex;flex-direction:column;gap:14px;width:100%;max-width:540px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;">
         <div>
-          <span class="badge" style="font-size:10px;margin-bottom:4px;">${r.categoryLabel || r.category}</span>
+          <span class="z-badge" style="font-size:10px;margin-bottom:4px;">${r.categoryLabel || r.category}</span>
           <h2 style="font-size:16px;font-weight:800;color:var(--ink);margin:0;">${r.title}</h2>
         </div>
       </div>
@@ -917,11 +917,11 @@ function openAboutReportModal(root, reportId) {
         </div>
         <div style="display:flex;justify-content:space-between;padding-bottom:4px;border-bottom:1px solid var(--line);">
           <span style="color:var(--muted);">Actuality Classification:</span>
-          <span class="pill ${r.actuality === 'ACTUAL' ? 'pill-mint' : 'pill-amber'}" style="font-size:10px;">${r.actuality || 'ACTUAL'}</span>
+          <span class="z-pill ${r.actuality === 'ACTUAL' ? 'z-pill-mint' : 'z-pill-amber'}" style="font-size:10px;">${r.actuality || 'ACTUAL'}</span>
         </div>
         <div style="display:flex;justify-content:space-between;padding-bottom:4px;border-bottom:1px solid var(--line);">
           <span style="color:var(--muted);">Security Classification:</span>
-          <span class="pill ${r.classification === 'INTERNAL' ? 'pill-sky' : 'pill-amber'}" style="font-size:10px;">${r.classification || 'INTERNAL'}</span>
+          <span class="z-pill ${r.classification === 'INTERNAL' ? 'z-pill-sky' : 'z-pill-amber'}" style="font-size:10px;">${r.classification || 'INTERNAL'}</span>
         </div>
         <div style="display:flex;justify-content:space-between;padding-bottom:4px;border-bottom:1px solid var(--line);">
           <span style="color:var(--muted);">Supported Roles:</span>
@@ -938,9 +938,9 @@ function openAboutReportModal(root, reportId) {
       </div>
 
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
-        <button class="btn btn-ghost" id="modal-report-close" style="font-size:12px;" type="button">Close</button>
+        <button class="z-btn z-btn-ghost" id="modal-report-close" style="font-size:12px;" type="button">Close</button>
         ${r.runnable !== false && r.availability !== 'NOT_IMPLEMENTED' ? `
-          <button class="btn btn-primary" data-run-report="${r.reportId}" style="font-size:12px;font-weight:700;" type="button">Run Report →</button>
+          <button class="z-btn z-btn-primary" data-run-report="${r.reportId}" style="font-size:12px;font-weight:700;" type="button">Run Report →</button>
         ` : ''}
       </div>
     </div>
@@ -965,7 +965,7 @@ function renderCategoryDetailView(root, container, categoryId) {
     <div style="display:flex;flex-direction:column;gap:16px;">
       ${renderBreadcrumbs([{ label: category.label }])}
 
-      <div class="card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+      <div class="z-card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
           <div style="display:flex;align-items:center;gap:12px;">
             <div style="font-size:28px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:var(--surface-sunken);border-radius:10px;border:1px solid var(--line);">
@@ -974,27 +974,27 @@ function renderCategoryDetailView(root, container, categoryId) {
             <div>
               <div style="display:flex;align-items:center;gap:8px;">
                 <h1 style="font-size:18px;font-weight:800;color:var(--ink);margin:0;">${category.label}</h1>
-                <span class="badge ${reports.length > 0 ? 'success' : 'muted'}" style="font-size:11px;font-weight:700;">
+                <span class="z-badge ${reports.length > 0 ? 'success' : 'muted'}" style="font-size:11px;font-weight:700;">
                   ${reports.length} ${reports.length === 1 ? 'Governed Report' : 'Governed Reports'}
                 </span>
               </div>
               <p style="font-size:12.5px;color:var(--muted);margin:4px 0 0 0;">${category.description}</p>
             </div>
           </div>
-          <button class="btn btn-sm btn-ghost" id="analytics-back-to-hub-btn" type="button">
+          <button class="z-btn z-btn-sm z-btn-ghost" id="analytics-back-to-hub-btn" type="button">
             ← Back to All Categories
           </button>
         </div>
       </div>
 
       ${reports.length === 0 ? `
-        <div class="empty-state card" style="padding:48px 24px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+        <div class="empty-state z-card" style="padding:48px 24px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
           <div style="font-size:36px;margin-bottom:10px;">📋</div>
           <h3 style="font-size:16px;font-weight:700;color:var(--ink);margin:0 0 6px 0;">No governed reports are currently available in this category.</h3>
           <p style="font-size:12.5px;color:var(--muted);max-width:520px;margin:0 auto 16px auto;line-height:1.5;">
             This category is reserved in the canonical Zamorin reporting governance framework. Future stages of the consolidated reports programme will introduce authorized operational and financial reports here.
           </p>
-          <button class="btn btn-sm btn-primary" id="analytics-back-to-hub-btn" type="button">
+          <button class="z-btn z-btn-sm z-btn-primary" id="analytics-back-to-hub-btn" type="button">
             Browse All Categories
           </button>
         </div>
@@ -1013,13 +1013,13 @@ async function renderReportExecutionView(root, container, reportId) {
     container.innerHTML = `
       <div style="display:flex;flex-direction:column;gap:16px;">
         ${renderBreadcrumbs([{ label: 'Report Execution' }])}
-        <div class="empty-state card" style="padding:48px 24px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+        <div class="empty-state z-card" style="padding:48px 24px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
           <div style="font-size:36px;margin-bottom:10px;">🔒</div>
           <h3 style="font-size:16px;font-weight:700;color:var(--coral, #ef4444);margin:0 0 6px 0;">You do not have access to this report.</h3>
           <p style="font-size:12.5px;color:var(--muted);max-width:480px;margin:0 auto 16px auto;">
             This report does not exist or your authenticated role is not permitted to access it under the canonical reporting governance policy.
           </p>
-          <button class="btn btn-sm btn-primary" id="analytics-back-to-hub-btn" type="button">
+          <button class="z-btn z-btn-sm z-btn-primary" id="analytics-back-to-hub-btn" type="button">
             Return to Report Catalogue
           </button>
         </div>
@@ -1232,13 +1232,13 @@ function renderOverviewSubtab(root, container) {
   container.innerHTML = `
     <div style="display:flex;flex-direction:column;gap:24px;">
       <!-- Search & Discovery Command Bar -->
-      <div class="card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);display:flex;flex-direction:column;gap:10px;">
+      <div class="z-card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);display:flex;flex-direction:column;gap:10px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
           <div style="flex:1 1 300px;min-width:240px;position:relative;">
             <input
               type="text"
               id="report-search-input"
-              class="glass-input"
+              class="z-input"
               placeholder="🔍 Search reports by title, description or keyword..."
               value="${currentSearchTerm}"
               style="width:100%;font-size:13px;padding:8px 12px;box-sizing:border-box;"
@@ -1246,18 +1246,18 @@ function renderOverviewSubtab(root, container) {
             />
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <select id="report-search-category" class="glass-input" style="font-size:12px;padding:6px 10px;min-width:180px;" aria-label="Filter by Category">
+            <select id="report-search-category" class="z-input" style="font-size:12px;padding:6px 10px;min-width:180px;" aria-label="Filter by Category">
               <option value="ALL" ${currentCategoryFilter === 'ALL' ? 'selected' : ''}>All 25 Categories</option>
               ${(cachedCategories || []).map((c) => `<option value="${c.id}" ${currentCategoryFilter === c.id ? 'selected' : ''}>${c.label} (${c.reportCount || 0})</option>`).join('')}
             </select>
-            <select id="report-search-trust" class="glass-input" style="font-size:12px;padding:6px 10px;min-width:130px;" aria-label="Filter by Trust Level">
+            <select id="report-search-trust" class="z-input" style="font-size:12px;padding:6px 10px;min-width:130px;" aria-label="Filter by Trust Level">
               <option value="ALL" ${currentTrustFilter === 'ALL' ? 'selected' : ''}>All Trust Levels</option>
               <option value="CERTIFIED" ${currentTrustFilter === 'CERTIFIED' ? 'selected' : ''}>Certified Only</option>
               <option value="OPERATIONAL" ${currentTrustFilter === 'OPERATIONAL' ? 'selected' : ''}>Operational</option>
               <option value="ESTIMATED" ${currentTrustFilter === 'ESTIMATED' ? 'selected' : ''}>Estimated</option>
             </select>
             ${isSearchActive ? `
-              <button class="btn btn-sm btn-ghost" id="report-clear-search-btn" type="button" style="font-size:12px;padding:5px 10px;">
+              <button class="z-btn z-btn-sm z-btn-ghost" id="report-clear-search-btn" type="button" style="font-size:12px;padding:5px 10px;">
                 ✕ Clear
               </button>
             ` : ''}
@@ -1280,13 +1280,13 @@ function renderOverviewSubtab(root, container) {
           </div>
 
           ${filteredReports.length === 0 ? `
-            <div class="empty-state card" style="padding:40px 20px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+            <div class="empty-state z-card" style="padding:40px 20px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
               <div style="font-size:32px;margin-bottom:8px;">🔍</div>
               <h4 style="font-size:15px;font-weight:700;color:var(--ink);margin:0 0 4px 0;">No matching governed reports found</h4>
               <p style="font-size:12px;color:var(--muted);max-width:440px;margin:0 auto 12px auto;">
                 No report matching "${currentSearchTerm}" was found for your selected category and trust filters.
               </p>
-              <button class="btn btn-sm btn-primary" id="report-clear-search-btn" type="button">
+              <button class="z-btn z-btn-sm z-btn-primary" id="report-clear-search-btn" type="button">
                 Clear Search &amp; Show All Categories
               </button>
             </div>
@@ -1309,11 +1309,11 @@ function renderOverviewSubtab(root, container) {
 
           <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:14px;">
             ${(cachedCategories || []).map((c) => `
-              <div class="card category-card" data-nav-category="${c.id}" role="button" tabindex="0" aria-label="Open ${c.label} Category" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:10px;transition:transform 0.15s ease, border-color 0.15s ease;">
+              <div class="z-card category-card" data-nav-category="${c.id}" role="button" tabindex="0" aria-label="Open ${c.label} Category" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:10px;transition:transform 0.15s ease, border-color 0.15s ease;">
                 <div>
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                     <span style="font-size:24px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--surface-sunken);border-radius:8px;border:1px solid var(--line);">${c.icon || '📁'}</span>
-                    <span class="badge ${c.reportCount > 0 ? 'success' : 'muted'}" style="font-size:10px;font-weight:700;">
+                    <span class="z-badge ${c.reportCount > 0 ? 'success' : 'muted'}" style="font-size:10px;font-weight:700;">
                       ${c.reportCount > 0 ? `${c.reportCount} ${c.reportCount === 1 ? 'Report' : 'Reports'}` : '0 Reports'}
                     </span>
                   </div>
@@ -1352,7 +1352,7 @@ function renderOverviewSubtab(root, container) {
 
         <!-- Bottom Overview Grid: Frequently Accessed Reports & Scheduled Deliveries -->
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:16px;">
-          <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:12px;">
+          <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:12px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Frequently Accessed Governed Reports</h3>
               <span style="font-size:11px;color:var(--muted);">Governed Library</span>
@@ -1369,15 +1369,15 @@ function renderOverviewSubtab(root, container) {
                     <div style="font-size:11px;color:var(--muted);margin-top:2px;">Domain: ${r.domain} · ${renderTrustPill(r.trust)}</div>
                   </div>
                   <div style="display:flex;gap:6px;flex-shrink:0;">
-                    <button class="btn btn-xs btn-ghost" data-run-report="${r.id}" style="font-size:11px;padding:3px 8px;" type="button">View</button>
-                    <button class="btn btn-xs btn-primary" data-export-report="${r.id}" style="font-size:11px;padding:3px 8px;" type="button">ZURF Export</button>
+                    <button class="z-btn z-btn-xs z-btn-ghost" data-run-report="${r.id}" style="font-size:11px;padding:3px 8px;" type="button">View</button>
+                    <button class="z-btn z-btn-xs z-btn-primary" data-export-report="${r.id}" style="font-size:11px;padding:3px 8px;" type="button">ZURF Export</button>
                   </div>
                 </div>
               `).join('')}
             </div>
           </div>
 
-          <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:12px;">
+          <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:12px;">
             <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Scheduled Corporate Deliveries</h3>
             <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
               ${(cachedOverview?.scheduledDeliveries || [
@@ -1387,7 +1387,7 @@ function renderOverviewSubtab(root, container) {
                 <div style="padding:8px 10px;background:var(--surface-sunken);border-radius:4px;border:1px solid var(--line);">
                   <div style="display:flex;justify-content:space-between;align-items:center;">
                     <strong style="color:var(--ink);">${s.name}</strong>
-                    <span class="badge success" style="font-size:9px;">${s.status}</span>
+                    <span class="z-badge success" style="font-size:9px;">${s.status}</span>
                   </div>
                   <div style="font-size:11px;color:var(--muted);margin-top:2px;">${s.frequency} · Automated Dispatch</div>
                 </div>
@@ -1425,15 +1425,15 @@ async function renderLibrarySubtab(root, container) {
   });
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:12px;min-width:0;max-width:100%;box-sizing:border-box;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:12px;min-width:0;max-width:100%;box-sizing:border-box;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
           <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Governed Report Library</h3>
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Official certified and governed business intelligence reports across all domains</p>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <input type="text" id="lib-search-input" class="glass-input" placeholder="Search reports..." value="${librarySearchTerm}" style="padding:4px 10px;font-size:12px;width:180px;" />
-          <select id="lib-domain-select" class="glass-input" style="padding:4px 8px;font-size:12px;">
+          <input type="text" id="lib-search-input" class="z-input" placeholder="Search reports..." value="${librarySearchTerm}" style="padding:4px 10px;font-size:12px;width:180px;" />
+          <select id="lib-domain-select" class="z-input" style="padding:4px 8px;font-size:12px;">
             <option value="ALL" ${selectedDomainFilter === 'ALL' ? 'selected' : ''}>All Domains</option>
             <option value="Sales & POS" ${selectedDomainFilter === 'Sales & POS' ? 'selected' : ''}>Sales & POS</option>
             <option value="Finance" ${selectedDomainFilter === 'Finance' ? 'selected' : ''}>Finance</option>
@@ -1450,7 +1450,7 @@ async function renderLibrarySubtab(root, container) {
       </div>
 
       <div style="width:100%;overflow-x:auto;min-width:0;box-sizing:border-box;">
-        <table class="glass-table" style="width:100%;font-size:12px;">
+        <table class="z-data-table" style="width:100%;font-size:12px;">
           <thead>
             <tr>
               <th>Report Title</th>
@@ -1468,15 +1468,15 @@ async function renderLibrarySubtab(root, container) {
             ` : filtered.map((r) => `
               <tr>
                 <td><strong>${r.title}</strong></td>
-                <td><span class="badge" style="font-size:9px;">${r.category}</span></td>
+                <td><span class="z-badge" style="font-size:9px;">${r.category}</span></td>
                 <td style="color:var(--muted);font-size:11px;max-width:240px;">${r.description}</td>
                 <td style="color:var(--muted);">${r.owner}</td>
-                <td><span class="badge" style="font-size:9px;">${r.version}</span></td>
+                <td><span class="z-badge" style="font-size:9px;">${r.version}</span></td>
                 <td>${renderTrustPill(r.trustStatus)}</td>
                 <td>
                   <div style="display:flex;gap:4px;">
-                    <button class="btn btn-xs btn-ghost" data-view-lib="${r.reportId}" style="font-size:11px;padding:2px 6px;" type="button">View</button>
-                    <button class="btn btn-xs btn-primary" data-export-lib="${r.reportId}" style="font-size:11px;padding:2px 6px;" type="button">ZURF</button>
+                    <button class="z-btn z-btn-xs z-btn-ghost" data-view-lib="${r.reportId}" style="font-size:11px;padding:2px 6px;" type="button">View</button>
+                    <button class="z-btn z-btn-xs z-btn-primary" data-export-lib="${r.reportId}" style="font-size:11px;padding:2px 6px;" type="button">ZURF</button>
                   </div>
                 </td>
               </tr>
@@ -1586,7 +1586,7 @@ async function renderSalesSubtab(root, container) {
   const aov = (summary.aovPaise || 0) / 100;
   const orders = summary.transactionCount || summary.orderCount || 0;
 
-  const dqPillClass = dataQuality.state === 'CLEAN' ? 'pill-mint' : dataQuality.state === 'PARTIAL' ? 'pill-amber' : 'pill-coral';
+  const dqPillClass = dataQuality.state === 'CLEAN' ? 'z-pill-mint' : dataQuality.state === 'PARTIAL' ? 'z-pill-amber' : 'z-pill-coral';
 
   let viewHtml = '';
 
@@ -1602,11 +1602,11 @@ async function renderSalesSubtab(root, container) {
           <strong style="color:var(--ink);">Daypart Status: NOT_CONFIGURED</strong>
           <span style="color:var(--muted);margin-left:6px;">Configurable operational meal dayparts are not configured in system settings; <strong>Hourly Analysis (00:00 — 23:00 IST)</strong> is authoritative.</span>
         </div>
-        <span class="badge warning" style="font-size:10px;">HOURLY AUTHORITATIVE</span>
+        <span class="z-badge warning" style="font-size:10px;">HOURLY AUTHORITATIVE</span>
       </div>
 
       <!-- VISUAL 1: Sales Trend Line & Trading Velocity -->
-      <div class="card" style="padding:14px;background:var(--surface-sunken);">
+      <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
           <div>
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0;">Hourly Trading Trend &amp; Velocity (00:00 — 23:00 IST)</h4>
@@ -1614,7 +1614,7 @@ async function renderSalesSubtab(root, container) {
           </div>
           <div style="display:flex;align-items:center;gap:10px;">
             ${comparison?.growthRates?.netSalesGrowthPercent !== null && comparison?.growthRates?.netSalesGrowthPercent !== undefined ? `
-              <span class="pill ${comparison.growthRates.netSalesGrowthPercent >= 0 ? 'pill-mint' : 'pill-coral'}" style="font-size:10px;font-weight:700;">
+              <span class="z-pill ${comparison.growthRates.netSalesGrowthPercent >= 0 ? 'z-pill-mint' : 'z-pill-coral'}" style="font-size:10px;font-weight:700;">
                 ${comparison.growthRates.netSalesGrowthPercent >= 0 ? '▲ +' : '▼ '}${comparison.growthRates.netSalesGrowthPercent}% vs Prior
               </span>
             ` : ''}
@@ -1643,7 +1643,7 @@ async function renderSalesSubtab(root, container) {
 
       <!-- VISUAL 3: Weekday & 7×24 Heatmap Grid -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:12px;">
-        <div class="card" style="padding:12px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
           <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">Day of Week Performance</h4>
           <div style="display:flex;flex-direction:column;gap:6px;font-size:11px;">
             ${dayOfWeekTrends.map(d => `
@@ -1659,7 +1659,7 @@ async function renderSalesSubtab(root, container) {
         </div>
 
         <!-- Authoritative 7 Days × 24 Hours Heatmap -->
-        <div class="card" style="padding:12px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0;">7×24 Trading Heatmap (7 Days × 24 Hours)</h4>
             <span style="font-size:9.5px;color:var(--muted);">168 Trading Cells</span>
@@ -1701,10 +1701,10 @@ async function renderSalesSubtab(root, container) {
 
       <!-- Café Sales Portfolio Breakdown -->
       ${cafeSales.length > 1 ? `
-        <div class="card" style="padding:12px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
           <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">Café Sales Portfolio Contribution</h4>
           <div style="overflow-x:auto;">
-            <table class="glass-table" style="width:100%;font-size:11px;">
+            <table class="z-data-table" style="width:100%;font-size:11px;">
               <thead>
                 <tr>
                   <th>Café ID / Name</th>
@@ -1727,7 +1727,7 @@ async function renderSalesSubtab(root, container) {
                     <td>₹${((c.aovPaise || c.aovPaisa || 0) / 100).toFixed(2)}</td>
                     <td style="color:var(--coral, #ef4444);">-₹${((c.discountPaise || c.discountPaisa || 0) / 100).toFixed(2)}</td>
                     <td style="color:var(--coral, #ef4444);">-₹${((c.refundPaise || c.refundPaisa || 0) / 100).toFixed(2)}</td>
-                    <td><span class="badge" style="font-size:10px;">${c.contributionPercent || c.portfolioContributionPercent || 0}%</span></td>
+                    <td><span class="z-badge" style="font-size:10px;">${c.contributionPercent || c.portfolioContributionPercent || 0}%</span></td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -1745,7 +1745,7 @@ async function renderSalesSubtab(root, container) {
 
     viewHtml = `
       <!-- VISUAL 2: Category Contribution Proportional Horizontal Bar Visual -->
-      <div class="card" style="padding:14px;background:var(--surface-sunken);">
+      <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <div>
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0;">Category Sales Share Contribution</h4>
@@ -1776,10 +1776,10 @@ async function renderSalesSubtab(root, container) {
       </div>
 
       <!-- Sales by Category Table -->
-      <div class="card" style="padding:14px;background:var(--surface-sunken);">
+      <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
         <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Sales Performance by Menu Category</h4>
         <div style="overflow-x:auto;">
-          <table class="glass-table" style="width:100%;font-size:11px;">
+          <table class="z-data-table" style="width:100%;font-size:11px;">
             <thead>
               <tr>
                 <th>Category</th>
@@ -1812,7 +1812,7 @@ async function renderSalesSubtab(root, container) {
                     </div>
                   </td>
                   <td>
-                    <button class="btn btn-xs btn-ghost" data-category-drill="${c.category}" type="button">Drill →</button>
+                    <button class="z-btn z-btn-xs z-btn-ghost" data-category-drill="${c.category}" type="button">Drill →</button>
                   </td>
                 </tr>
               `).join('') : `
@@ -1825,7 +1825,7 @@ async function renderSalesSubtab(root, container) {
 
       <!-- Top / Bottom Items Rankings -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:12px;">
-        <div class="card" style="padding:12px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
           <h4 style="font-size:12px;font-weight:700;color:var(--mint, #10b981);margin:0 0 8px 0;">Top 5 Items by Net Sales</h4>
           <div style="display:flex;flex-direction:column;gap:6px;font-size:11px;">
             ${(topRankings.topByNetSales || []).slice(0, 5).map(i => `
@@ -1837,7 +1837,7 @@ async function renderSalesSubtab(root, container) {
           </div>
         </div>
 
-        <div class="card" style="padding:12px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
           <h4 style="font-size:12px;font-weight:700;color:var(--sky, #0284c7);margin:0 0 8px 0;">Top 5 Items by Quantity Sold</h4>
           <div style="display:flex;flex-direction:column;gap:6px;font-size:11px;">
             ${(topRankings.topByQuantity || []).slice(0, 5).map(i => `
@@ -1884,8 +1884,8 @@ async function renderSalesSubtab(root, container) {
       <!-- PMIX Filtering & Search Controls -->
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <input type="text" id="sales-pmix-search" class="input" placeholder="Search menu item..." value="${salesSearchTerm}" style="font-size:11px;padding:4px 8px;width:180px;" />
-          <select id="sales-pmix-cat-select" class="input" style="font-size:11px;padding:4px 8px;">
+          <input type="text" id="sales-pmix-search" class="z-input" placeholder="Search menu item..." value="${salesSearchTerm}" style="font-size:11px;padding:4px 8px;width:180px;" />
+          <select id="sales-pmix-cat-select" class="z-input" style="font-size:11px;padding:4px 8px;">
             <option value="ALL">All Categories</option>
             ${categories.map(c => `<option value="${c}" ${c === salesCategoryFilter ? 'selected' : ''}>${c}</option>`).join('')}
           </select>
@@ -1895,13 +1895,13 @@ async function renderSalesSubtab(root, container) {
 
       <!-- VISUAL 5: Cumulative Net Sales Pareto ABC Curve Visual -->
       ${paretoItems.length > 0 ? `
-        <div class="card" style="padding:14px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
             <div>
               <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0;">Pareto ABC Cumulative Distribution</h4>
               <p style="font-size:10px;color:var(--muted);margin:2px 0 0 0;">Item ranking vs cumulative Net Sales revenue contribution</p>
             </div>
-            <span class="pill pill-mint" style="font-size:10px;font-weight:700;">Top ${classAIndex} items generate ${classACumPct}% of revenue (Class A)</span>
+            <span class="z-pill z-pill-mint" style="font-size:10px;font-weight:700;">Top ${classAIndex} items generate ${classACumPct}% of revenue (Class A)</span>
           </div>
 
           <!-- Dual Pareto Visual: Top Items Net Sales Bars + Cumulative % Curve -->
@@ -1923,7 +1923,7 @@ async function renderSalesSubtab(root, container) {
           </div>
 
           <div style="overflow-x:auto;">
-            <table class="glass-table" style="width:100%;font-size:11px;">
+            <table class="z-data-table" style="width:100%;font-size:11px;">
               <thead>
                 <tr>
                   <th>Rank</th>
@@ -1944,12 +1944,12 @@ async function renderSalesSubtab(root, container) {
                     <td>${p.sharePercent || p.salesSharePercent || 0}%</td>
                     <td><strong>${p.cumulativePercent || 0}%</strong></td>
                     <td>
-                      <span class="badge ${(p.cumulativePercent || 0) <= 80 ? 'success' : (p.cumulativePercent || 0) <= 95 ? 'primary' : 'neutral'}" style="font-size:9px;">
+                      <span class="z-badge ${(p.cumulativePercent || 0) <= 80 ? 'success' : (p.cumulativePercent || 0) <= 95 ? 'primary' : 'neutral'}" style="font-size:9px;">
                         ${p.paretoClass ? `Class ${p.paretoClass}` : (p.cumulativePercent <= 80 ? 'Class A (80%)' : p.cumulativePercent <= 95 ? 'Class B (15%)' : 'Class C (5%)')}
                       </span>
                     </td>
                     <td>
-                      <button class="btn btn-xs btn-ghost" data-item-drill="${p.itemId || p.name}" data-item-name="${p.itemName || p.name}" type="button">Drill →</button>
+                      <button class="z-btn z-btn-xs z-btn-ghost" data-item-drill="${p.itemId || p.name}" data-item-name="${p.itemName || p.name}" type="button">Drill →</button>
                     </td>
                   </tr>
                 `).join('')}
@@ -1960,10 +1960,10 @@ async function renderSalesSubtab(root, container) {
       ` : ''}
 
       <!-- Multidimensional Product Mix Table -->
-      <div class="card" style="padding:14px;background:var(--surface-sunken);">
+      <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
         <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Product Mix (PMIX) Ledger</h4>
         <div style="overflow-x:auto;">
-          <table class="glass-table" style="width:100%;font-size:11px;">
+          <table class="z-data-table" style="width:100%;font-size:11px;">
             <thead>
               <tr>
                 <th>Menu Item</th>
@@ -1982,7 +1982,7 @@ async function renderSalesSubtab(root, container) {
               ${filteredPmix.length > 0 ? filteredPmix.map(i => `
                 <tr>
                   <td><strong>${i.itemName || i.name}</strong></td>
-                  <td><span class="badge" style="font-size:9px;">${i.category}</span></td>
+                  <td><span class="z-badge" style="font-size:9px;">${i.category}</span></td>
                   <td>${i.quantitySold || i.quantity || 0}</td>
                   <td>₹${((i.grossSalesPaise || i.grossSalesPaisa || (i.grossSales ? i.grossSales * 100 : 0)) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
                   <td style="color:var(--mint, #10b981);font-weight:700;">₹${((i.netSalesPaise || i.netSalesPaisa || (i.netSales ? i.netSales * 100 : 0)) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
@@ -1991,7 +1991,7 @@ async function renderSalesSubtab(root, container) {
                   <td style="color:var(--coral, #ef4444);">-₹${((i.discountPaise || i.discountPaisa || 0) / 100).toFixed(2)}</td>
                   <td style="color:var(--coral, #ef4444);">-₹${((i.refundPaise || i.refundPaisa || 0) / 100).toFixed(2)}</td>
                   <td>
-                    <button class="btn btn-xs btn-ghost" data-item-drill="${i.itemId || i.name}" data-item-name="${i.itemName || i.name}" type="button">Drill →</button>
+                    <button class="z-btn z-btn-xs z-btn-ghost" data-item-drill="${i.itemId || i.name}" data-item-name="${i.itemName || i.name}" type="button">Drill →</button>
                   </td>
                 </tr>
               `).join('') : `
@@ -2002,20 +2002,20 @@ async function renderSalesSubtab(root, container) {
         </div>
       </div>
       <!-- Basket / Item Co-occurrence Affinity Card -->
-      <div class="card" style="padding:14px;background:var(--surface-sunken);margin-top:14px;">
+      <div class="z-card" style="padding:14px;background:var(--surface-sunken);margin-top:14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
           <div>
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0;">Basket / Item Co-Occurrence Affinity</h4>
             <p style="font-size:10px;color:var(--muted);margin:2px 0 0 0;">Top item pairs frequently purchased together in the same ticket</p>
           </div>
-          <span class="pill pill-muted" style="font-size:10px;font-weight:700;">TOP_N_BY_VELOCITY (Limit: 50 items)</span>
+          <span class="z-pill z-pill-muted" style="font-size:10px;font-weight:700;">TOP_N_BY_VELOCITY (Limit: 50 items)</span>
         </div>
         <!-- Mandatory Explicit Disclosure Notice -->
         <div style="padding:6px 10px;background:var(--surface-raised);border-radius:4px;font-size:10.5px;color:var(--muted);margin-bottom:10px;border-left:3px solid var(--sky, #0284c7);">
           ℹ️ <strong>Coverage Disclosure:</strong> Affinity analysis covers the 50 highest-velocity items for the selected scope and period.
         </div>
         <div style="overflow-x:auto;">
-          <table class="glass-table" style="width:100%;font-size:11px;">
+          <table class="z-data-table" style="width:100%;font-size:11px;">
             <thead>
               <tr>
                 <th>Primary Item (A)</th>
@@ -2037,9 +2037,9 @@ async function renderSalesSubtab(root, container) {
                     <td><strong>${p.itemAName || p.itemAId}</strong></td>
                     <td><strong>${p.itemBName || p.itemBId}</strong></td>
                     <td>${p.coOccurrenceCount} tickets</td>
-                    <td><span class="badge success" style="font-size:9px;">${p.attachPercent}%</span></td>
+                    <td><span class="z-badge success" style="font-size:9px;">${p.attachPercent}%</span></td>
                     <td>
-                      <button class="btn btn-xs btn-ghost" data-item-drill="${p.itemAId}" data-item-name="${p.itemAName || p.itemAId}" type="button">Drill A →</button>
+                      <button class="z-btn z-btn-xs z-btn-ghost" data-item-drill="${p.itemAId}" data-item-name="${p.itemAName || p.itemAId}" type="button">Drill A →</button>
                     </td>
                   </tr>
                 `).join('');
@@ -2059,15 +2059,15 @@ async function renderSalesSubtab(root, container) {
     viewHtml = `
       <!-- Modifier Attach Rate Strip -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:10px;">
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Total Modifier Selections</div>
           <div style="font-size:16px;font-weight:800;color:var(--ink);margin-top:2px;">${modSummary.totalModifierSelections || 0}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Modifier Gross Sales</div>
           <div style="font-size:16px;font-weight:800;color:var(--mint, #10b981);margin-top:2px;">₹${((modSummary.totalModifierSalesPaisa || modSummary.totalModifierSalesPaise || 0) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Average Modifier Attach Rate</div>
           <div style="font-size:16px;font-weight:800;color:var(--sky, #0284c7);margin-top:2px;">${modSummary.overallAttachRatePercent || modSummary.averageAttachRatePercent || 0}%</div>
         </div>
@@ -2079,7 +2079,7 @@ async function renderSalesSubtab(root, container) {
       </div>
 
       <!-- Modifier Detail Table -->
-      <div class="card" style="padding:14px;background:var(--surface-sunken);">
+      <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <div>
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0;">Configured Modifier Attach Rates</h4>
@@ -2087,7 +2087,7 @@ async function renderSalesSubtab(root, container) {
           </div>
         </div>
         <div style="overflow-x:auto;">
-          <table class="glass-table" style="width:100%;font-size:11px;">
+          <table class="z-data-table" style="width:100%;font-size:11px;">
             <thead>
               <tr>
                 <th>Modifier / Option</th>
@@ -2137,13 +2137,13 @@ async function renderSalesSubtab(root, container) {
             <strong style="color:var(--ink);">Exact-Paise Split Tender Allocation:</strong>
             <span style="color:var(--muted);margin-left:6px;">${splitTenderSummary.count || 0} multi-tender transactions recorded totalling ₹${((splitTenderSummary.amountPaisa || (splitTenderSummary.amount * 100) || 0) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}.</span>
           </div>
-          <span class="badge success" style="font-size:10px;">SUM(tenders) = RECEIPT TOTAL (0 DOUBLE COUNT)</span>
+          <span class="z-badge success" style="font-size:10px;">SUM(tenders) = RECEIPT TOTAL (0 DOUBLE COUNT)</span>
         </div>
       </div>
 
       <!-- VISUAL 4: Payment Tender Mix Visual -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:12px;">
-        <div class="card" style="padding:14px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
           <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 6px 0;">Payment Tender Mix</h4>
           <p style="font-size:10px;color:var(--muted);margin:0 0 10px 0;">Allocated via exact-paise tender policy without duplicate totals</p>
           <div style="display:flex;flex-direction:column;gap:8px;font-size:11px;">
@@ -2164,7 +2164,7 @@ async function renderSalesSubtab(root, container) {
           </div>
         </div>
 
-        <div class="card" style="padding:14px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
           <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 6px 0;">Operational Exceptions &amp; Reversals</h4>
           <p style="font-size:10px;color:var(--muted);margin:0 0 10px 0;">Audited voids, tender reversals, and refunds isolated from valid sales</p>
           <div style="display:flex;flex-direction:column;gap:8px;font-size:11px;">
@@ -2190,10 +2190,10 @@ async function renderSalesSubtab(root, container) {
 
       <!-- Audited Exception Records List -->
       ${(voidAnalytics.records && voidAnalytics.records.length > 0) ? `
-        <div class="card" style="padding:12px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
           <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">Audited Void &amp; Reversal Bill Log</h4>
           <div style="overflow-x:auto;">
-            <table class="glass-table" style="width:100%;font-size:11px;">
+            <table class="z-data-table" style="width:100%;font-size:11px;">
               <thead>
                 <tr>
                   <th>Bill ID</th>
@@ -2210,12 +2210,12 @@ async function renderSalesSubtab(root, container) {
                   <tr>
                     <td><strong>${r.billId}</strong></td>
                     <td>${r.cafeId}</td>
-                    <td><span class="badge warning" style="font-size:9px;">${r.type}</span></td>
+                    <td><span class="z-badge warning" style="font-size:9px;">${r.type}</span></td>
                     <td>₹${((r.amountPaisa || r.amount * 100 || 0) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
                     <td>${r.operatorId || 'OPERATOR'}</td>
                     <td>${r.reason || 'Audit entry'}</td>
                     <td>
-                      <button class="btn btn-xs btn-ghost" data-bill-drill="${r.billId}" data-bill-cafe="${r.cafeId}" type="button">Audit Drill →</button>
+                      <button class="z-btn z-btn-xs z-btn-ghost" data-bill-drill="${r.billId}" data-bill-cafe="${r.cafeId}" type="button">Audit Drill →</button>
                     </td>
                   </tr>
                 `).join('')}
@@ -2228,19 +2228,19 @@ async function renderSalesSubtab(root, container) {
   }
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <!-- Report Header -->
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;">
         <div>
           <div style="display:flex;align-items:center;gap:8px;">
             <h3 style="font-size:15px;font-weight:700;color:var(--ink);margin:0;">Sales &amp; POS Commercial Intelligence</h3>
-            <span class="pill ${dqPillClass}" style="font-size:10px;">${dataQuality.state}</span>
+            <span class="z-pill ${dqPillClass}" style="font-size:10px;">${dataQuality.state}</span>
           </div>
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Multi-angle sales, category mix, velocity, modifier attach rates, and tender allocation</p>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <button class="btn btn-sm btn-ghost" id="sales-refresh-btn" style="font-size:12px;" type="button">↻ Refresh</button>
-          <button class="btn btn-sm btn-primary" id="sales-zurf-btn" data-export-report="daily-sales" style="font-size:12px;" type="button">ZURF Export</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" id="sales-refresh-btn" style="font-size:12px;" type="button">↻ Refresh</button>
+          <button class="z-btn z-btn-sm z-btn-primary" id="sales-zurf-btn" data-export-report="daily-sales" style="font-size:12px;" type="button">ZURF Export</button>
         </div>
       </div>
 
@@ -2248,7 +2248,7 @@ async function renderSalesSubtab(root, container) {
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--surface-sunken);padding:8px 12px;border-radius:6px;font-size:11px;">
         <div style="display:flex;align-items:center;gap:4px;">
           <span style="color:var(--muted);font-weight:700;">Service Mode:</span>
-          <select id="sales-servicemode-select" class="glass-input" style="font-size:11px;padding:3px 6px;">
+          <select id="sales-servicemode-select" class="z-input" style="font-size:11px;padding:3px 6px;">
             <option value="ALL">All Modes</option>
             <option value="QUICK_SALE" ${salesServiceModeFilter === 'QUICK_SALE' ? 'selected' : ''}>Quick Sale</option>
             <option value="DINE_IN" ${salesServiceModeFilter === 'DINE_IN' ? 'selected' : ''}>Dine In</option>
@@ -2259,7 +2259,7 @@ async function renderSalesSubtab(root, container) {
         </div>
         <div style="display:flex;align-items:center;gap:4px;">
           <span style="color:var(--muted);font-weight:700;">Tender:</span>
-          <select id="sales-tender-select" class="glass-input" style="font-size:11px;padding:3px 6px;">
+          <select id="sales-tender-select" class="z-input" style="font-size:11px;padding:3px 6px;">
             <option value="ALL">All Tenders</option>
             <option value="CASH" ${salesTenderFilter === 'CASH' ? 'selected' : ''}>Cash</option>
             <option value="UPI" ${salesTenderFilter === 'UPI' ? 'selected' : ''}>UPI</option>
@@ -2270,7 +2270,7 @@ async function renderSalesSubtab(root, container) {
         </div>
         <div style="display:flex;align-items:center;gap:4px;">
           <span style="color:var(--muted);font-weight:700;">Order Source:</span>
-          <select id="sales-ordersource-select" class="glass-input" style="font-size:11px;padding:3px 6px;">
+          <select id="sales-ordersource-select" class="z-input" style="font-size:11px;padding:3px 6px;">
             <option value="ALL">All Sources</option>
             <option value="POS" ${salesOrderSourceFilter === 'POS' ? 'selected' : ''}>POS Register</option>
             <option value="KIOSK" ${salesOrderSourceFilter === 'KIOSK' ? 'selected' : ''}>Self-Service Kiosk</option>
@@ -2279,50 +2279,50 @@ async function renderSalesSubtab(root, container) {
             <option value="UNKNOWN" ${salesOrderSourceFilter === 'UNKNOWN' ? 'selected' : ''}>Unknown / Unspecified</option>
           </select>
         </div>
-        <button class="btn btn-ghost btn-xs" id="sales-reset-filters-btn" type="button">↺ Reset Filters</button>
+        <button class="z-btn z-btn-ghost z-btn-xs" id="sales-reset-filters-btn" type="button">↺ Reset Filters</button>
       </div>
 
       <!-- View Navigation Pills -->
       <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;border-bottom:1px solid var(--line);">
-        <button class="btn btn-xs ${salesActiveView === 'overview' ? 'btn-primary' : 'btn-ghost'}" data-sales-view="overview" type="button">Overview &amp; Trends</button>
-        <button class="btn btn-xs ${salesActiveView === 'categories' ? 'btn-primary' : 'btn-ghost'}" data-sales-view="categories" type="button">Categories &amp; Items</button>
-        <button class="btn btn-xs ${salesActiveView === 'pmix' ? 'btn-primary' : 'btn-ghost'}" data-sales-view="pmix" type="button">Product Mix (PMIX) &amp; Pareto</button>
-        <button class="btn btn-xs ${salesActiveView === 'modifiers' ? 'btn-primary' : 'btn-ghost'}" data-sales-view="modifiers" type="button">Modifiers &amp; Variants</button>
-        <button class="btn btn-xs ${salesActiveView === 'tenders' ? 'btn-primary' : 'btn-ghost'}" data-sales-view="tenders" type="button">Tenders &amp; Exceptions</button>
+        <button class="z-btn z-btn-xs ${salesActiveView === 'overview' ? 'z-btn-primary' : 'z-btn-ghost'}" data-sales-view="overview" type="button">Overview &amp; Trends</button>
+        <button class="z-btn z-btn-xs ${salesActiveView === 'categories' ? 'z-btn-primary' : 'z-btn-ghost'}" data-sales-view="categories" type="button">Categories &amp; Items</button>
+        <button class="z-btn z-btn-xs ${salesActiveView === 'pmix' ? 'z-btn-primary' : 'z-btn-ghost'}" data-sales-view="pmix" type="button">Product Mix (PMIX) &amp; Pareto</button>
+        <button class="z-btn z-btn-xs ${salesActiveView === 'modifiers' ? 'z-btn-primary' : 'z-btn-ghost'}" data-sales-view="modifiers" type="button">Modifiers &amp; Variants</button>
+        <button class="z-btn z-btn-xs ${salesActiveView === 'tenders' ? 'z-btn-primary' : 'z-btn-ghost'}" data-sales-view="tenders" type="button">Tenders &amp; Exceptions</button>
       </div>
 
       <!-- KPI Strip -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:8px;">
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;">Gross Sales</div>
           <div style="font-size:15px;font-weight:800;color:var(--ink);margin-top:2px;">₹${gross.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;">Sales Before Tax</div>
           <div style="font-size:15px;font-weight:800;color:var(--ink);margin-top:2px;">₹${sbt.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;">Discounts</div>
           <div style="font-size:15px;font-weight:800;color:var(--coral, #ef4444);margin-top:2px;">-₹${discount.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;">Refunds</div>
           <div style="font-size:15px;font-weight:800;color:var(--coral, #ef4444);margin-top:2px;">-₹${refund.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</div>
           ${summary.preTaxRefundAvailability === 'PARTIAL_SOURCE' ? `<div style="font-size:9px;color:var(--coral, #ef4444);margin-top:2px;font-weight:600;">Pre-tax refund allocation unavailable (Partial)</div>` : ''}
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;">Net Sales</div>
-          <div style="font-size:15px;font-weight:800;color:var(--mint, #10b981);margin-top:2px;">₹${net.toLocaleString('en-IN', { minimumFractionDigits: 2 })} ${summary.preTaxRefundAvailability === 'PARTIAL_SOURCE' || summary.netSalesAvailability === 'PARTIAL_SOURCE' ? '<span class="pill pill-amber" style="font-size:9px;vertical-align:middle;">Partial</span>' : ''}</div>
+          <div style="font-size:15px;font-weight:800;color:var(--mint, #10b981);margin-top:2px;">₹${net.toLocaleString('en-IN', { minimumFractionDigits: 2 })} ${summary.preTaxRefundAvailability === 'PARTIAL_SOURCE' || summary.netSalesAvailability === 'PARTIAL_SOURCE' ? '<span class="z-pill z-pill-amber" style="font-size:9px;vertical-align:middle;">Partial</span>' : ''}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;">Tax Charged</div>
           <div style="font-size:15px;font-weight:800;color:var(--ink);margin-top:2px;">₹${tax.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;">Orders</div>
           <div style="font-size:15px;font-weight:800;color:var(--ink);margin-top:2px;">${orders.toLocaleString('en-IN')}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;">Average Order (AOV)</div>
           <div style="font-size:15px;font-weight:800;color:var(--ink);margin-top:2px;">₹${aov.toFixed(2)}</div>
         </div>
@@ -2446,13 +2446,13 @@ async function renderCashSubtab(root, container) {
   const varColor = totalTillVariance < 0 ? 'var(--coral, #ef4444)' : totalTillVariance > 0 ? 'var(--mint, #10b981)' : 'var(--ink)';
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
           <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Operational Cash Movement &amp; Till Reconciliation</h3>
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Basis: Posted cash transactions, register sessions, and authoritative till blind counts. Not a Statement of Cash Flows.</p>
         </div>
-        <button class="btn btn-sm btn-primary" data-export-report="cash-book-variance" style="font-size:12px;" type="button">ZURF Export</button>
+        <button class="z-btn z-btn-sm z-btn-primary" data-export-report="cash-book-variance" style="font-size:12px;" type="button">ZURF Export</button>
       </div>
 
       <div style="padding:8px 14px;background:rgba(14,165,233,0.07);border:1px solid rgba(14,165,233,0.3);border-radius:6px;font-size:11px;color:var(--muted);">
@@ -2461,23 +2461,23 @@ async function renderCashSubtab(root, container) {
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:10px;">
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Register Sessions</div>
           <div style="font-size:18px;font-weight:800;color:var(--ink);margin-top:2px;">${totalSessions}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Opening Float</div>
           <div style="font-size:16px;font-weight:800;color:var(--ink);margin-top:2px;">₹${fmt(totalOpeningFloat)}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Expected Cash</div>
           <div style="font-size:16px;font-weight:800;color:var(--ink);margin-top:2px;">₹${fmt(totalExpectedCash)}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Counted Cash</div>
           <div style="font-size:16px;font-weight:800;color:var(--ink);margin-top:2px;">₹${fmt(totalCountedCash)}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Net Variance</div>
           <div style="font-size:16px;font-weight:800;color:${varColor};margin-top:2px;">
             ${totalTillVariance < 0 ? '−' : totalTillVariance > 0 ? '+' : ''}₹${fmt(Math.abs(totalTillVariance))}
@@ -2486,10 +2486,10 @@ async function renderCashSubtab(root, container) {
         </div>
       </div>
 
-      <div class="card" style="padding:14px;background:var(--surface-sunken);">
+      <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
         <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Till Register Sessions — Expected vs Counted vs Variance</h4>
         <div style="width:100%;overflow-x:auto;min-width:0;box-sizing:border-box;">
-          <table class="glass-table" style="width:100%;font-size:12px;">
+          <table class="z-data-table" style="width:100%;font-size:12px;">
             <thead>
               <tr>
                 <th>Session ID</th>
@@ -2524,8 +2524,8 @@ async function renderCashSubtab(root, container) {
                   <td>₹${fmt(expP / 100)}</td>
                   <td>₹${fmt(cntP / 100)}</td>
                   <td style="font-weight:700;color:${vCol};">${vInr < 0 ? '−' : vInr > 0 ? '+' : ''}₹${fmt(Math.abs(vInr))}</td>
-                  <td><span class="pill ${vDir === 'OVERAGE' ? 'pill-mint' : vDir === 'SHORTAGE' ? 'pill-coral' : 'pill-sky'}" style="font-size:10px;font-weight:700;">${vDir}</span></td>
-                  <td><span class="pill ${s.status === 'CLOSED' ? 'pill-sky' : 'pill-amber'}" style="font-size:10px;font-weight:700;">${s.status || 'CLOSED'}</span></td>
+                  <td><span class="z-pill ${vDir === 'OVERAGE' ? 'z-pill-mint' : vDir === 'SHORTAGE' ? 'z-pill-coral' : 'z-pill-sky'}" style="font-size:10px;font-weight:700;">${vDir}</span></td>
+                  <td><span class="z-pill ${s.status === 'CLOSED' ? 'z-pill-sky' : 'z-pill-amber'}" style="font-size:10px;font-weight:700;">${s.status || 'CLOSED'}</span></td>
                 </tr>`;
               }).join('') : `
                 <tr><td colspan="10" style="text-align:center;padding:16px;color:var(--muted);">No register sessions recorded for the selected period and café scope.</td></tr>
@@ -2536,7 +2536,7 @@ async function renderCashSubtab(root, container) {
       </div>
 
       ${cashMovements.length > 0 ? `
-      <div class="card" style="padding:14px;background:var(--surface-sunken);">
+      <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
         <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Cash Movement Breakdown by Transaction Type</h4>
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:8px;">
           ${cashMovements.map((m) => `
@@ -2553,7 +2553,7 @@ async function renderCashSubtab(root, container) {
       ` : ''}
 
       ${(marketplace.settlements && marketplace.settlements.length > 0) || marketplace.grossSales ? `
-      <div class="card" style="padding:14px;background:var(--surface-sunken);">
+      <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
         <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 6px 0;">Delivery Aggregator Settlement Bridge (Zomato / Swiggy)</h4>
         <p style="font-size:11px;color:var(--muted);margin:0 0 10px 0;">Gross platform sales vs net settlement received vs bank credit. Direct POS gateway settlements: <strong style="color:var(--amber,#d97706);">UNAVAILABLE</strong>.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:8px;">
@@ -2631,7 +2631,7 @@ async function renderFinanceSubtab(root, container) {
     if (view === 'pl') {
       viewContainer.innerHTML = `
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:14px;">
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 2px 0;">P&amp;L Statement — Partial Operational View</h4>
             <p style="font-size:10px;color:var(--muted);margin:0 0 10px 0;">Waterfall terminates at Known Operating Result Components. COGS and EBITDA are <strong>UNAVAILABLE</strong>.</p>
             <div style="display:flex;flex-direction:column;gap:4px;font-size:12px;">
@@ -2651,7 +2651,7 @@ async function renderFinanceSubtab(root, container) {
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:10px;">
-            <div class="card" style="padding:14px;background:var(--surface-sunken);">
+            <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
               <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Profitability Availability</h4>
               <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
                 ${[['Gross Margin %', plStatement.grossMarginPct, 'UNAVAILABLE'],
@@ -2667,11 +2667,11 @@ async function renderFinanceSubtab(root, container) {
                   </div>`).join('')}
               </div>
             </div>
-            <div class="card" style="padding:12px;background:rgba(217,119,6,0.07);border:1px solid rgba(217,119,6,0.3);border-radius:6px;">
+            <div class="z-card" style="padding:12px;background:rgba(217,119,6,0.07);border:1px solid rgba(217,119,6,0.3);border-radius:6px;">
               <p style="font-size:11px;color:var(--amber,#d97706);margin:0;font-weight:600;">⚠️ Partial Statement Disclosure</p>
               <p style="font-size:11px;color:var(--muted);margin:4px 0 0 0;">${plStatement.statementSubtitle || 'Authoritative COGS and employer statutory overheads are not posted. Gross Profit, EBITDA, and Gross Margin remain UNAVAILABLE.'}</p>
             </div>
-            ${payIntel.disclosureNotice ? `<div class="card" style="padding:10px;background:rgba(14,165,233,0.05);border:1px solid rgba(14,165,233,0.2);border-radius:6px;font-size:11px;color:var(--muted);">ℹ️ <strong>Labour Cost:</strong> ${payIntel.disclosureNotice}</div>` : ''}
+            ${payIntel.disclosureNotice ? `<div class="z-card" style="padding:10px;background:rgba(14,165,233,0.05);border:1px solid rgba(14,165,233,0.2);border-radius:6px;font-size:11px;color:var(--muted);">ℹ️ <strong>Labour Cost:</strong> ${payIntel.disclosureNotice}</div>` : ''}
           </div>
         </div>`;
     } else if (view === 'bridge') {
@@ -2686,7 +2686,7 @@ async function renderFinanceSubtab(root, container) {
         { label: 'Customer Receipt Total', val: rb.customerReceiptTotal || 0, isAdd: true, isTotal: true },
       ];
       viewContainer.innerHTML = `
-        <div class="card" style="padding:14px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
           <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 6px 0;">Revenue Bridge Waterfall</h4>
           <p style="font-size:11px;color:var(--muted);margin:0 0 12px 0;">Formula: Gross Sales − Discounts − Pre-Tax Refunds = Net Sales; Net Sales + Tax = Customer Receipt Total</p>
           <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;">
@@ -2708,7 +2708,7 @@ async function renderFinanceSubtab(root, container) {
       const largest = expIntel.largestExpenses || [];
       viewContainer.innerHTML = `
         <div style="display:flex;flex-direction:column;gap:14px;">
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 6px 0;">Operating Expense Breakdown &amp; Pareto</h4>
             <p style="font-size:11px;color:var(--muted);margin:0 0 10px 0;">Basis: APPROVED / PAID / CLOSED status only. Inventory, Payroll, CapEx, and Tax categories are strictly excluded to prevent double-counting. CapEx classification: <strong style="color:var(--amber,#d97706);">UNAVAILABLE</strong>.</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px;">
@@ -2724,7 +2724,7 @@ async function renderFinanceSubtab(root, container) {
                 <div style="font-size:14px;font-weight:800;color:var(--ink);margin-top:2px;">₹${fmt(val)}</div>
               </div>`).join('')}
             </div>
-            <table class="glass-table" style="width:100%;font-size:11px;">
+            <table class="z-data-table" style="width:100%;font-size:11px;">
               <thead><tr><th>Rank</th><th>Category</th><th>Amount</th><th>Share %</th><th>Cumulative %</th></tr></thead>
               <tbody>
                 ${pareto.length > 0 ? pareto.map((p, i) => `
@@ -2739,9 +2739,9 @@ async function renderFinanceSubtab(root, container) {
             </table>
           </div>
           ${largest.length > 0 ? `
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Largest Individual Expenses</h4>
-            <table class="glass-table" style="width:100%;font-size:11px;">
+            <table class="z-data-table" style="width:100%;font-size:11px;">
               <thead><tr><th>Date</th><th>Category</th><th>Vendor</th><th>Café</th><th>Amount</th></tr></thead>
               <tbody>
                 ${largest.slice(0, 10).map((e) => `
@@ -2760,7 +2760,7 @@ async function renderFinanceSubtab(root, container) {
       const bva = budgetVsActual;
       const hasB = bva.hasBudget;
       viewContainer.innerHTML = `
-        <div class="card" style="padding:14px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
           <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 6px 0;">Budget vs Actual — Sales &amp; Expenses</h4>
           ${!hasB ? `<div style="padding:10px 14px;background:rgba(217,119,6,0.07);border:1px solid rgba(217,119,6,0.3);border-radius:6px;font-size:12px;color:var(--amber,#d97706);font-weight:600;">No authoritative budget targets found for the selected period and café scope.</div>` : `
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
@@ -2787,23 +2787,23 @@ async function renderFinanceSubtab(root, container) {
       const ex = exceptions;
       viewContainer.innerHTML = `
         <div style="display:flex;flex-direction:column;gap:12px;">
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Financial Exception Centre</h4>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:14px;">
-              ${[['Till Variances', ex.tillVarianceCount || 0, ex.tillVarianceCount > 0 ? 'pill-coral' : 'pill-mint'],
-                 ['Settlement Discrepancies', ex.settlementDiscrepancyCount || 0, ex.settlementDiscrepancyCount > 0 ? 'pill-coral' : 'pill-mint'],
-                 ['Unapproved Expenses', ex.unapprovedExpenseCount || 0, ex.unapprovedExpenseCount > 0 ? 'pill-amber' : 'pill-mint'],
-                 ['Partial Refunds', ex.unallocatedRefundCount || 0, ex.unallocatedRefundCount > 0 ? 'pill-amber' : 'pill-mint']
+              ${[['Till Variances', ex.tillVarianceCount || 0, ex.tillVarianceCount > 0 ? 'z-pill-coral' : 'z-pill-mint'],
+                 ['Settlement Discrepancies', ex.settlementDiscrepancyCount || 0, ex.settlementDiscrepancyCount > 0 ? 'z-pill-coral' : 'z-pill-mint'],
+                 ['Unapproved Expenses', ex.unapprovedExpenseCount || 0, ex.unapprovedExpenseCount > 0 ? 'z-pill-amber' : 'z-pill-mint'],
+                 ['Partial Refunds', ex.unallocatedRefundCount || 0, ex.unallocatedRefundCount > 0 ? 'z-pill-amber' : 'z-pill-mint']
                 ].map(([label, count, pill]) => `
               <div style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;text-align:center;">
                 <div style="font-size:10px;color:var(--muted);">${label}</div>
                 <div style="font-size:20px;font-weight:800;margin:4px 0;">${count}</div>
-                <span class="pill ${pill}" style="font-size:9px;font-weight:700;">${count > 0 ? 'ATTENTION' : 'CLEAR'}</span>
+                <span class="z-pill ${pill}" style="font-size:9px;font-weight:700;">${count > 0 ? 'ATTENTION' : 'CLEAR'}</span>
               </div>`).join('')}
             </div>
             ${ex.tillVariances && ex.tillVariances.length > 0 ? `
             <h5 style="font-size:11px;font-weight:700;color:var(--ink);margin:0 0 6px 0;">Till Variance Detail</h5>
-            <table class="glass-table" style="width:100%;font-size:11px;margin-bottom:10px;">
+            <table class="z-data-table" style="width:100%;font-size:11px;margin-bottom:10px;">
               <thead><tr><th>Session</th><th>Café</th><th>Date</th><th>Expected</th><th>Counted</th><th>Variance</th><th>Direction</th></tr></thead>
               <tbody>
                 ${ex.tillVariances.slice(0, 10).map((t) => {
@@ -2815,21 +2815,21 @@ async function renderFinanceSubtab(root, container) {
                     <td>₹${fmt(Number(t.expectedCashPaisa || 0) / 100)}</td>
                     <td>₹${fmt(Number(t.countedCashPaisa || 0) / 100)}</td>
                     <td style="font-weight:700;color:${v < 0 ? 'var(--coral,#ef4444)' : 'var(--mint,#10b981);'}">${v < 0 ? '−' : '+'}₹${fmt(Math.abs(v))}</td>
-                    <td><span class="pill ${dir === 'OVERAGE' ? 'pill-mint' : 'pill-coral'}" style="font-size:9px;font-weight:700;">${dir}</span></td>
+                    <td><span class="z-pill ${dir === 'OVERAGE' ? 'z-pill-mint' : 'z-pill-coral'}" style="font-size:9px;font-weight:700;">${dir}</span></td>
                   </tr>`;
                 }).join('')}
               </tbody>
             </table>` : ''}
             ${ex.unapprovedExpenses && ex.unapprovedExpenses.length > 0 ? `
             <h5 style="font-size:11px;font-weight:700;color:var(--ink);margin:0 0 6px 0;">Unapproved Expense Backlog</h5>
-            <table class="glass-table" style="width:100%;font-size:11px;">
+            <table class="z-data-table" style="width:100%;font-size:11px;">
               <thead><tr><th>Date</th><th>Category</th><th>Vendor</th><th>Café</th><th>Amount</th><th>Status</th></tr></thead>
               <tbody>
                 ${ex.unapprovedExpenses.slice(0, 10).map((e) => `<tr>
                   <td>${e.businessDate || '—'}</td><td>${e.category || '—'}</td>
                   <td>${e.vendorName || '—'}</td><td>${e.cafeId || '—'}</td>
                   <td style="font-weight:700;">₹${fmt(e.amount)}</td>
-                  <td><span class="pill pill-amber" style="font-size:9px;font-weight:700;">${e.status}</span></td>
+                  <td><span class="z-pill z-pill-amber" style="font-size:9px;font-weight:700;">${e.status}</span></td>
                 </tr>`).join('')}
               </tbody>
             </table>` : ''}
@@ -2844,13 +2844,13 @@ async function renderFinanceSubtab(root, container) {
   };
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
           <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Finance, Expense &amp; Profitability Intelligence</h3>
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Basis: Operational Sales (Bills) · Approved Expenses · Gross Payroll · Data Quality: ${dq.status || 'PARTIAL_SOURCE'}</p>
         </div>
-        <button class="btn btn-sm btn-primary" id="finance-zurf-btn" data-export-report="pl-statement" style="font-size:12px;" type="button">ZURF Export</button>
+        <button class="z-btn z-btn-sm z-btn-primary" id="finance-zurf-btn" data-export-report="pl-statement" style="font-size:12px;" type="button">ZURF Export</button>
       </div>
 
       <div style="padding:8px 14px;background:rgba(217,119,6,0.07);border:1px solid rgba(217,119,6,0.3);border-radius:6px;font-size:11px;color:var(--amber,#d97706);font-weight:600;">
@@ -2868,7 +2868,7 @@ async function renderFinanceSubtab(root, container) {
           ['Till Variance', (tillVariance < 0 ? '−' : tillVariance > 0 ? '+' : '') + '₹' + fmt(Math.abs(tillVariance)), tillVariance < 0 ? 'var(--coral,#ef4444)' : tillVariance > 0 ? 'var(--mint,#10b981)' : 'var(--ink)'],
           ['Exceptions', String(exceptionCount), exceptionCount > 0 ? 'var(--coral,#ef4444)' : 'var(--mint,#10b981)'],
         ].map(([label, val, color]) => `
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;">${label}</div>
           <div style="font-size:15px;font-weight:800;color:${color};margin-top:2px;">${val}</div>
         </div>`).join('')}
@@ -2979,10 +2979,10 @@ async function renderWorkforceSubtab(root, container) {
       body.innerHTML = `
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:14px;">
           <!-- Headcount Preview Card -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0;">Headcount Distribution</h4>
-              <button class="btn btn-xs btn-ghost" data-wf-switch="headcount" style="font-size:11px;" type="button">Details →</button>
+              <button class="z-btn z-btn-xs z-btn-ghost" data-wf-switch="headcount" style="font-size:11px;" type="button">Details →</button>
             </div>
             <p style="font-size:11px;color:var(--muted);margin:0 0 10px 0;">Active employees vs total provisioned across operational locations.</p>
             <div style="display:flex;flex-direction:column;gap:6px;">
@@ -2999,10 +2999,10 @@ async function renderWorkforceSubtab(root, container) {
           </div>
 
           <!-- Attendance & Shift Summary Card -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0;">Shift Coverage & Punctuality</h4>
-              <button class="btn btn-xs btn-ghost" data-wf-switch="attendance" style="font-size:11px;" type="button">Details →</button>
+              <button class="z-btn z-btn-xs z-btn-ghost" data-wf-switch="attendance" style="font-size:11px;" type="button">Details →</button>
             </div>
             <p style="font-size:11px;color:var(--muted);margin:0 0 10px 0;">Punctuality against scheduled shift rosters with 15-min grace period.</p>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;">
@@ -3026,10 +3026,10 @@ async function renderWorkforceSubtab(root, container) {
           </div>
 
           <!-- Exception Preview Card -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0;">Attendance Exceptions</h4>
-              <button class="btn btn-xs btn-ghost" data-wf-switch="exceptions" style="font-size:11px;" type="button">All Exceptions →</button>
+              <button class="z-btn z-btn-xs z-btn-ghost" data-wf-switch="exceptions" style="font-size:11px;" type="button">All Exceptions →</button>
             </div>
             <p style="font-size:11px;color:var(--muted);margin:0 0 10px 0;">Punches requiring review, late starts, and missing clock-outs.</p>
             <div style="display:flex;flex-direction:column;gap:6px;">
@@ -3039,7 +3039,7 @@ async function renderWorkforceSubtab(root, container) {
                     <strong style="color:var(--ink);">${e.employeeName}</strong>
                     <div style="font-size:10px;color:var(--muted);">${e.cafe} · ${e.type}</div>
                   </div>
-                  <span class="pill ${e.status === 'RESOLVED' ? 'pill-mint' : 'pill-amber'}" style="font-size:9px;">${e.status}</span>
+                  <span class="z-pill ${e.status === 'RESOLVED' ? 'z-pill-mint' : 'z-pill-amber'}" style="font-size:9px;">${e.status}</span>
                 </div>
               `).join('') || '<div style="font-size:11px;color:var(--muted);text-align:center;padding:12px;">No active attendance exceptions recorded</div>'}
             </div>
@@ -3050,10 +3050,10 @@ async function renderWorkforceSubtab(root, container) {
       body.innerHTML = `
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:14px;">
           <!-- By Cafe -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 4px 0;">Headcount by Café Location</h4>
             <p style="font-size:10.5px;color:var(--muted);margin:0 0 10px 0;">Active employees vs inactive accounts by operational unit.</p>
-            <table class="glass-table" style="width:100%;font-size:11.5px;">
+            <table class="z-data-table" style="width:100%;font-size:11.5px;">
               <thead><tr><th>Café ID</th><th>Total Assigned</th><th>Active</th><th>Inactive</th><th>Share %</th></tr></thead>
               <tbody>
                 ${headcountCafe.map(c => `
@@ -3070,10 +3070,10 @@ async function renderWorkforceSubtab(root, container) {
           </div>
 
           <!-- By Role -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 4px 0;">Headcount by Role & Designation</h4>
             <p style="font-size:10.5px;color:var(--muted);margin:0 0 10px 0;">Workforce allocation across primary job roles.</p>
-            <table class="glass-table" style="width:100%;font-size:11.5px;">
+            <table class="z-data-table" style="width:100%;font-size:11.5px;">
               <thead><tr><th>Role</th><th>Total</th><th>Active</th><th>Inactive</th><th>Share %</th></tr></thead>
               <tbody>
                 ${headcountRole.map(r => `
@@ -3092,10 +3092,10 @@ async function renderWorkforceSubtab(root, container) {
       `;
     } else if (view === 'schedules') {
       body.innerHTML = `
-        <div class="card" style="padding:14px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
           <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 4px 0;">Scheduled vs Actual Hours & Roster Compliance</h4>
           <p style="font-size:10.5px;color:var(--muted);margin:0 0 10px 0;">Comparison between published weekly roster hours and completed attendance hours.</p>
-          <table class="glass-table" style="width:100%;font-size:11.5px;">
+          <table class="z-data-table" style="width:100%;font-size:11.5px;">
             <thead><tr><th>Café Location</th><th>Scheduled (hrs)</th><th>Actual Worked (hrs)</th><th>Variance (hrs)</th><th>Roster Compliance %</th></tr></thead>
             <tbody>
               ${schedVsActual.map(s => {
@@ -3106,7 +3106,7 @@ async function renderWorkforceSubtab(root, container) {
                     <td>${fmt(s.scheduledHours)}</td>
                     <td>${fmt(s.actualHours)}</td>
                     <td style="color:${varColor};font-weight:700;">${s.varianceHours > 0 ? '+' : ''}${fmt(s.varianceHours)}</td>
-                    <td><span class="pill ${s.rosterCompliancePct >= 90 ? 'pill-mint' : 'pill-amber'}" style="font-size:9.5px;font-weight:700;">${s.rosterCompliancePct}%</span></td>
+                    <td><span class="z-pill ${s.rosterCompliancePct >= 90 ? 'z-pill-mint' : 'z-pill-amber'}" style="font-size:9.5px;font-weight:700;">${s.rosterCompliancePct}%</span></td>
                   </tr>
                 `;
               }).join('') || '<tr><td colspan="5" style="text-align:center;padding:12px;color:var(--muted);">No schedule comparison records found</td></tr>'}
@@ -3118,7 +3118,7 @@ async function renderWorkforceSubtab(root, container) {
       body.innerHTML = `
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:14px;">
           <!-- Punctuality Breakdown -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 4px 0;">Punctuality & Timekeeping Performance</h4>
             <p style="font-size:10.5px;color:var(--muted);margin:0 0 10px 0;">Attendance events evaluated against published shift slot start times (15-min grace period).</p>
             <div style="display:flex;flex-direction:column;gap:6px;font-size:11.5px;">
@@ -3150,17 +3150,17 @@ async function renderWorkforceSubtab(root, container) {
           </div>
 
           <!-- Leave Breakdown -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 4px 0;">Approved Leave Days</h4>
             <p style="font-size:10.5px;color:var(--muted);margin:0 0 10px 0;">Authoritative leave days approved within reporting period.</p>
-            <table class="glass-table" style="width:100%;font-size:11.5px;">
+            <table class="z-data-table" style="width:100%;font-size:11.5px;">
               <thead><tr><th>Leave Category</th><th>Approved Days</th><th>Status</th></tr></thead>
               <tbody>
                 ${(att.leaveBreakdown || []).map(l => `
                   <tr>
                     <td><strong>${l.leaveType}</strong></td>
                     <td style="font-weight:700;">${l.daysApproved}</td>
-                    <td><span class="pill pill-mint" style="font-size:9px;">APPROVED</span></td>
+                    <td><span class="z-pill z-pill-mint" style="font-size:9px;">APPROVED</span></td>
                   </tr>
                 `).join('') || '<tr><td colspan="3" style="text-align:center;padding:12px;color:var(--muted);">No approved leave records in selected period</td></tr>'}
               </tbody>
@@ -3172,7 +3172,7 @@ async function renderWorkforceSubtab(root, container) {
       body.innerHTML = `
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:14px;">
           <!-- Payroll by Cafe -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 4px 0;">Gross Payroll Allocation by Café</h4>
             <p style="font-size:10.5px;color:var(--muted);margin:0 0 10px 0;">Precedence: Authoritative PayrollRun. Falls back to Payslips if unfinalized.</p>
             ${pay.wagePrivacyRedacted ? `
@@ -3180,7 +3180,7 @@ async function renderWorkforceSubtab(root, container) {
                 🔒 Individual wage amounts redacted. Salary information is restricted to Master and Owner roles.
               </div>
             ` : ''}
-            <table class="glass-table" style="width:100%;font-size:11.5px;">
+            <table class="z-data-table" style="width:100%;font-size:11.5px;">
               <thead><tr><th>Café</th><th>Gross Payroll (₹)</th><th>Employees</th><th>Share %</th></tr></thead>
               <tbody>
                 ${(pay.byCafe || []).map(p => `
@@ -3196,15 +3196,15 @@ async function renderWorkforceSubtab(root, container) {
           </div>
 
           <!-- Payroll by Historical Role -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
               <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0;">Gross Payroll Allocation by Historical Role</h4>
               ${pay.byRoleAvailability === 'PARTIAL_SOURCE' ? `
-                <span class="pill pill-amber" style="font-size:9.5px;font-weight:700;" title="Some historical payslips do not contain an issuance-time job-title snapshot.">Partial</span>
+                <span class="z-pill z-pill-amber" style="font-size:9.5px;font-weight:700;" title="Some historical payslips do not contain an issuance-time job-title snapshot.">Partial</span>
               ` : pay.byRoleAvailability === 'UNAVAILABLE' ? `
-                <span class="pill pill-coral" style="font-size:9.5px;font-weight:700;">Unavailable</span>
+                <span class="z-pill z-pill-coral" style="font-size:9.5px;font-weight:700;">Unavailable</span>
               ` : `
-                <span class="pill pill-mint" style="font-size:9.5px;font-weight:700;">Authoritative</span>
+                <span class="z-pill z-pill-mint" style="font-size:9.5px;font-weight:700;">Authoritative</span>
               `}
             </div>
             <p style="font-size:10.5px;color:var(--muted);margin:0 0 10px 0;">
@@ -3219,14 +3219,14 @@ async function renderWorkforceSubtab(root, container) {
                 🔒 Individual wage amounts redacted. Salary information is restricted to Master and Owner roles.
               </div>
             ` : ''}
-            <table class="glass-table" style="width:100%;font-size:11.5px;">
+            <table class="z-data-table" style="width:100%;font-size:11.5px;">
               <thead><tr><th>Historical Job Title / Role</th><th>Gross Payroll (₹)</th><th>Share %</th></tr></thead>
               <tbody>
                 ${(pay.byRole || []).map(r => `
                   <tr>
                     <td>
                       <strong>${r.role === 'UNKNOWN_HISTORICAL_JOB_TITLE' ? 'UNKNOWN_HISTORICAL_JOB_TITLE (Unclassified)' : r.role}</strong>
-                      ${r.role === 'UNKNOWN_HISTORICAL_JOB_TITLE' ? '<span class="pill pill-amber" style="font-size:8.5px;margin-left:6px;">Missing Snapshot</span>' : ''}
+                      ${r.role === 'UNKNOWN_HISTORICAL_JOB_TITLE' ? '<span class="z-pill z-pill-amber" style="font-size:8.5px;margin-left:6px;">Missing Snapshot</span>' : ''}
                     </td>
                     <td style="font-weight:700;">${pay.wagePrivacyRedacted ? 'REDACTED' : (r.grossPayroll === null ? 'Unavailable' : ('₹' + fmt(r.grossPayroll) + (pay.byRoleAvailability === 'PARTIAL_SOURCE' && r.role === 'UNKNOWN_HISTORICAL_JOB_TITLE' ? ' (Unclassified)' : '')))}</td>
                     <td>${r.sharePercent ? r.sharePercent + '%' : 'N/A'}</td>
@@ -3237,7 +3237,7 @@ async function renderWorkforceSubtab(root, container) {
           </div>
 
           <!-- Overtime & Productivity -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 4px 0;">Overtime & Productivity Intelligence</h4>
             <p style="font-size:10.5px;color:var(--muted);margin:0 0 10px 0;">Overtime tracking and sales per labour hour (SPLH).</p>
             <div style="display:flex;flex-direction:column;gap:6px;font-size:11.5px;">
@@ -3271,25 +3271,25 @@ async function renderWorkforceSubtab(root, container) {
       });
 
       body.innerHTML = `
-        <div class="card" style="padding:14px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
             <div>
               <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0;">Workforce & Attendance Exception Centre</h4>
               <p style="font-size:10.5px;color:var(--muted);margin:2px 0 0 0;">Missing punch-outs, late arrivals, overtime, and roster discrepancies.</p>
             </div>
-            <input type="text" id="wf-search-input" class="glass-input" placeholder="Search exceptions..." value="${workforceSearchTerm}" style="padding:4px 8px;font-size:11px;width:180px;" />
+            <input type="text" id="wf-search-input" class="z-input" placeholder="Search exceptions..." value="${workforceSearchTerm}" style="padding:4px 8px;font-size:11px;width:180px;" />
           </div>
 
-          <table class="glass-table" style="width:100%;font-size:11.5px;">
+          <table class="z-data-table" style="width:100%;font-size:11.5px;">
             <thead><tr><th>Employee</th><th>Café</th><th>Exception Type</th><th>Duration</th><th>Resolution Status</th></tr></thead>
             <tbody>
               ${filteredEx.map(e => `
                 <tr>
                   <td><strong>${e.employeeName}</strong></td>
                   <td style="color:var(--muted);">${e.cafe}</td>
-                  <td><span class="badge warning" style="font-size:9px;">${e.type}</span></td>
+                  <td><span class="z-badge warning" style="font-size:9px;">${e.type}</span></td>
                   <td>${e.minutes ? `${e.minutes} mins` : '—'}</td>
-                  <td><span class="pill ${e.status === 'RESOLVED' ? 'pill-mint' : 'pill-amber'}" style="font-size:9.5px;font-weight:700;">${e.status}</span></td>
+                  <td><span class="z-pill ${e.status === 'RESOLVED' ? 'z-pill-mint' : 'z-pill-amber'}" style="font-size:9.5px;font-weight:700;">${e.status}</span></td>
                 </tr>
               `).join('') || '<tr><td colspan="5" style="text-align:center;padding:16px;color:var(--muted);">No attendance exceptions match criteria</td></tr>'}
             </tbody>
@@ -3305,13 +3305,13 @@ async function renderWorkforceSubtab(root, container) {
 
     if (view === 'assignees') {
       body.innerHTML = `
-        <div class="card" style="padding:14px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
             <div>
               <h4 style="font-size:13px;font-weight:700;color:var(--ink);margin:0;">Staff Assignee Performance Ledger (A017)</h4>
               <p style="font-size:11px;color:var(--muted);margin:2px 0 0;">Sales revenue, check volume, and average bill sizes attributed to compulsory/optional order assignees.</p>
             </div>
-            <button id="btn-refresh-assignees" class="btn btn-xs btn-primary" type="button" style="font-size:11px;">↻ Refresh Assignees</button>
+            <button id="btn-refresh-assignees" class="z-btn z-btn-xs z-btn-primary" type="button" style="font-size:11px;">↻ Refresh Assignees</button>
           </div>
           <div id="assignee-table-box">${skeleton('180px')}</div>
           <div style="margin-top:12px;padding:8px 12px;background:rgba(14,165,233,0.06);border:1px solid rgba(14,165,233,0.2);border-radius:6px;font-size:10.5px;color:var(--primary,#0ea5e9);">
@@ -3331,7 +3331,7 @@ async function renderWorkforceSubtab(root, container) {
             return;
           }
           box.innerHTML = `
-            <table class="glass-table" style="width:100%;font-size:11.5px;">
+            <table class="z-data-table" style="width:100%;font-size:11.5px;">
               <thead>
                 <tr>
                   <th>Assignee Name</th>
@@ -3378,7 +3378,7 @@ async function renderWorkforceSubtab(root, container) {
   };
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <!-- Header -->
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
@@ -3386,9 +3386,9 @@ async function renderWorkforceSubtab(root, container) {
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Governed labour analytics · Single source of truth across Roster, Attendance &amp; Payroll</p>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <button class="btn btn-sm btn-primary" data-export-report="workforce-overview" style="font-size:11.5px;" type="button">📑 Workforce ZURF</button>
-          <button class="btn btn-sm btn-secondary" data-export-report="attendance-exceptions" style="font-size:11.5px;" type="button">📑 Attendance ZURF</button>
-          <button class="btn btn-sm btn-secondary" data-export-report="payroll-summary" style="font-size:11.5px;" type="button">📑 Payroll ZURF</button>
+          <button class="z-btn z-btn-sm z-btn-primary" data-export-report="workforce-overview" style="font-size:11.5px;" type="button">📑 Workforce ZURF</button>
+          <button class="z-btn z-btn-sm z-btn-secondary" data-export-report="attendance-exceptions" style="font-size:11.5px;" type="button">📑 Attendance ZURF</button>
+          <button class="z-btn z-btn-sm z-btn-secondary" data-export-report="payroll-summary" style="font-size:11.5px;" type="button">📑 Payroll ZURF</button>
         </div>
       </div>
 
@@ -3417,7 +3417,7 @@ async function renderWorkforceSubtab(root, container) {
           ['On-Time Rate', (att.onTimeRatePct ?? 0) + '%', (att.onTimeRatePct || 0) >= 90 ? 'var(--mint,#10b981)' : 'var(--amber,#d97706)'],
           ['Exceptions', fmtInt(allExceptions.length), allExceptions.length > 0 ? 'var(--coral,#ef4444)' : 'var(--mint,#10b981)'],
         ].map(([label, val, color]) => `
-          <div class="card" style="padding:10px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
             <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;">${label}</div>
             <div style="font-size:15px;font-weight:800;color:${color};margin-top:2px;">${val}</div>
           </div>
@@ -3567,7 +3567,7 @@ async function renderCustomersSubtab(root, container) {
       body.innerHTML = `
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:14px;">
           <!-- Customer Identity Card -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Guest Volume &amp; Identity Structure</h4>
             <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
               <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border-subtle);padding-bottom:4px;">
@@ -3594,7 +3594,7 @@ async function renderCustomersSubtab(root, container) {
           </div>
 
           <!-- Anonymous vs Identified Checks Card -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Check Attribution &amp; Guest Covers</h4>
             <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
               <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border-subtle);padding-bottom:4px;">
@@ -3621,7 +3621,7 @@ async function renderCustomersSubtab(root, container) {
           </div>
 
           <!-- Spend Metrics Card -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Unit Spend Economics</h4>
             <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
               <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border-subtle);padding-bottom:4px;">
@@ -3638,16 +3638,16 @@ async function renderCustomersSubtab(root, container) {
               </div>
               <div style="display:flex;justify-content:space-between;">
                 <span style="color:var(--muted);">Overall Customer Score:</span>
-                <span class="badge secondary" style="font-size:10px;">NOT_CONFIGURED</span>
+                <span class="z-badge secondary" style="font-size:10px;">NOT_CONFIGURED</span>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Service Modes Preview Table -->
-        <div class="card" style="padding:14px;background:var(--surface-sunken);margin-top:14px;">
+        <div class="z-card" style="padding:14px;background:var(--surface-sunken);margin-top:14px;">
           <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">POS Service Mode Distribution</h4>
-          <table class="glass-table" style="width:100%;font-size:12px;">
+          <table class="z-data-table" style="width:100%;font-size:12px;">
             <thead>
               <tr>
                 <th>Service Mode</th>
@@ -3666,7 +3666,7 @@ async function renderCustomersSubtab(root, container) {
                   <td>${fmtPaise(m.netSalesPaise)}</td>
                   <td>${fmtInt(m.guestCount)}</td>
                   <td>${fmtPaise(m.avgCheckPaise)}</td>
-                  <td><span class="badge ${m.salesSharePct > 25 ? 'success' : 'secondary'}" style="font-size:10px;">${m.salesSharePct}%</span></td>
+                  <td><span class="z-badge ${m.salesSharePct > 25 ? 'success' : 'secondary'}" style="font-size:10px;">${m.salesSharePct}%</span></td>
                 </tr>
               `).join('')}
             </tbody>
@@ -3678,19 +3678,19 @@ async function renderCustomersSubtab(root, container) {
       const mComp = loy.memberVsNonMemberComparison || {};
       body.innerHTML = `
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:12px;margin-bottom:14px;">
-          <div class="card" style="padding:12px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
             <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Enrolled Members</div>
             <div style="font-size:18px;font-weight:800;color:var(--ink);margin-top:2px;">${fmtInt(loy.totalMembers)}</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
             <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Active in Period</div>
             <div style="font-size:18px;font-weight:800;color:var(--primary);margin-top:2px;">${fmtInt(loy.activeMembers)}</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
             <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Points Earned</div>
             <div style="font-size:18px;font-weight:800;color:var(--mint,#10b981);margin-top:2px;">${fmtInt(loy.pointsEarned)}</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
             <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Points Burned (Redeemed)</div>
             <div style="font-size:18px;font-weight:800;color:var(--amber,#f59e0b);margin-top:2px;">${fmtInt(loy.pointsRedeemed)} (${loy.redemptionRatePct || 0}%)</div>
           </div>
@@ -3698,9 +3698,9 @@ async function renderCustomersSubtab(root, container) {
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:14px;">
           <!-- Tiers Table -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Loyalty Tier Distribution</h4>
-            <table class="glass-table" style="width:100%;font-size:12px;">
+            <table class="z-data-table" style="width:100%;font-size:12px;">
               <thead>
                 <tr>
                   <th>Tier</th>
@@ -3721,9 +3721,9 @@ async function renderCustomersSubtab(root, container) {
           </div>
 
           <!-- Member vs Non-Member Comparison -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Member vs. Non-Member Spend Velocity</h4>
-            <table class="glass-table" style="width:100%;font-size:12px;">
+            <table class="z-data-table" style="width:100%;font-size:12px;">
               <thead>
                 <tr>
                   <th>Group</th>
@@ -3759,15 +3759,15 @@ async function renderCustomersSubtab(root, container) {
       const sBreakdown = fbk.statusBreakdown || {};
       body.innerHTML = `
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px;margin-bottom:14px;">
-          <div class="card" style="padding:12px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
             <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Feedback Submissions</div>
             <div style="font-size:18px;font-weight:800;color:var(--ink);margin-top:2px;">${fmtInt(fbk.feedbackCount)}</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
             <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Average Star Rating</div>
             <div style="font-size:18px;font-weight:800;color:var(--mint,#10b981);margin-top:2px;">★ ${(fbk.averageRating || 0).toFixed(2)} / 5.00</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
             <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Net Promoter Score (NPS)</div>
             <div style="font-size:12px;font-weight:700;color:var(--muted);margin-top:6px;">UNAVAILABLE (No 0–10 Question)</div>
           </div>
@@ -3775,7 +3775,7 @@ async function renderCustomersSubtab(root, container) {
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:14px;">
           <!-- Star Ratings Distribution -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Star Rating Breakdown</h4>
             <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
               ${[5, 4, 3, 2, 1].map(star => {
@@ -3795,9 +3795,9 @@ async function renderCustomersSubtab(root, container) {
           </div>
 
           <!-- Category Breakdown -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Feedback by Operational Category</h4>
-            <table class="glass-table" style="width:100%;font-size:12px;">
+            <table class="z-data-table" style="width:100%;font-size:12px;">
               <thead>
                 <tr>
                   <th>Category</th>
@@ -3824,19 +3824,19 @@ async function renderCustomersSubtab(root, container) {
       const tbl = pos.tablePerformance || {};
       body.innerHTML = `
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;margin-bottom:14px;">
-          <div class="card" style="padding:12px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
             <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">KDS Tickets Completed</div>
             <div style="font-size:18px;font-weight:800;color:var(--ink);margin-top:2px;">${fmtInt(spd.completedTickets)}</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
             <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Mean Prep Duration</div>
             <div style="font-size:18px;font-weight:800;color:var(--primary);margin-top:2px;">${Math.round(spd.meanPrepTimeSeconds || 0)}s</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
             <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Median (P50) Prep</div>
             <div style="font-size:18px;font-weight:800;color:var(--mint,#10b981);margin-top:2px;">${Math.round(spd.medianPrepTimeSeconds || 0)}s</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
             <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">90th Percentile (P90)</div>
             <div style="font-size:18px;font-weight:800;color:var(--amber,#f59e0b);margin-top:2px;">${Math.round(spd.p90PrepTimeSeconds || 0)}s</div>
           </div>
@@ -3844,9 +3844,9 @@ async function renderCustomersSubtab(root, container) {
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:14px;">
           <!-- Station Performance -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Kitchen Station Performance</h4>
-            <table class="glass-table" style="width:100%;font-size:12px;">
+            <table class="z-data-table" style="width:100%;font-size:12px;">
               <thead>
                 <tr>
                   <th>Station</th>
@@ -3869,7 +3869,7 @@ async function renderCustomersSubtab(root, container) {
           </div>
 
           <!-- Table & Dining Service -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Table Turns &amp; Dining Capacity</h4>
             <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
               <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border-subtle);padding-bottom:4px;">
@@ -3882,11 +3882,11 @@ async function renderCustomersSubtab(root, container) {
               </div>
               <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border-subtle);padding-bottom:4px;">
                 <span style="color:var(--muted);">Dining Time Audit:</span>
-                <span class="badge secondary" style="font-size:10px;">PARTIAL_SOURCE (Check duration)</span>
+                <span class="z-badge secondary" style="font-size:10px;">PARTIAL_SOURCE (Check duration)</span>
               </div>
               <div style="display:flex;justify-content:space-between;">
                 <span style="color:var(--muted);">Table Reservations:</span>
-                <span class="badge danger" style="font-size:10px;">UNAVAILABLE_SOURCE</span>
+                <span class="z-badge danger" style="font-size:10px;">UNAVAILABLE_SOURCE</span>
               </div>
             </div>
           </div>
@@ -3895,27 +3895,27 @@ async function renderCustomersSubtab(root, container) {
     } else if (view === 'exceptions') {
       body.innerHTML = `
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;margin-bottom:14px;">
-          <div class="card" style="padding:12px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
             <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Audited Bill Voids</div>
             <div style="font-size:18px;font-weight:800;color:var(--danger,#ef4444);margin-top:2px;">${fmtInt(exc.voids?.count)} (${fmtPaise(exc.voids?.totalAmountPaise)})</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
             <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Customer Refunds</div>
             <div style="font-size:18px;font-weight:800;color:var(--amber,#f59e0b);margin-top:2px;">${fmtInt(exc.refunds?.count)} (${fmtPaise(exc.refunds?.totalAmountPaise)})</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
             <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">High Discounts (&gt; 20%)</div>
             <div style="font-size:18px;font-weight:800;color:var(--ink);margin-top:2px;">${fmtInt(exc.highDiscounts?.count)} incidents</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
             <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Complimentary Bills</div>
             <div style="font-size:18px;font-weight:800;color:var(--primary);margin-top:2px;">${fmtInt(exc.complimentaryBills?.count)} (${fmtPaise(exc.complimentaryBills?.totalAmountPaise)})</div>
           </div>
         </div>
 
-        <div class="card" style="padding:14px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
           <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Cashier Exception Register &amp; Operational Hygiene</h4>
-          <table class="glass-table" style="width:100%;font-size:12px;">
+          <table class="z-data-table" style="width:100%;font-size:12px;">
             <thead>
               <tr>
                 <th>Audit Category</th>
@@ -3978,9 +3978,9 @@ async function renderCustomersSubtab(root, container) {
       body.innerHTML = `
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:14px;">
           <!-- RFM Segments -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Deterministic RFM Guest Segments</h4>
-            <table class="glass-table" style="width:100%;font-size:12px;">
+            <table class="z-data-table" style="width:100%;font-size:12px;">
               <thead>
                 <tr>
                   <th>Segment Name</th>
@@ -4001,9 +4001,9 @@ async function renderCustomersSubtab(root, container) {
           </div>
 
           <!-- Frequency Brackets -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Visit Frequency Distribution</h4>
-            <table class="glass-table" style="width:100%;font-size:12px;">
+            <table class="z-data-table" style="width:100%;font-size:12px;">
               <thead>
                 <tr>
                   <th>Visit Bracket</th>
@@ -4024,9 +4024,9 @@ async function renderCustomersSubtab(root, container) {
           </div>
 
           <!-- Spend Presentation Buckets -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Spend Tier Presentation</h4>
-            <table class="glass-table" style="width:100%;font-size:12px;">
+            <table class="z-data-table" style="width:100%;font-size:12px;">
               <thead>
                 <tr>
                   <th>Spend Range</th>
@@ -4047,9 +4047,9 @@ async function renderCustomersSubtab(root, container) {
           </div>
 
           <!-- Recency Brackets -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Visit Recency Horizon</h4>
-            <table class="glass-table" style="width:100%;font-size:12px;">
+            <table class="z-data-table" style="width:100%;font-size:12px;">
               <thead>
                 <tr>
                   <th>Recency Interval</th>
@@ -4080,7 +4080,7 @@ async function renderCustomersSubtab(root, container) {
   };
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <!-- Header with Badges and ZURF Export Actions -->
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
@@ -4088,36 +4088,36 @@ async function renderCustomersSubtab(root, container) {
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Anonymized customer identity, guest covers, speed of service, and POS exception audit</p>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="badge success" style="font-size:10px;">Privacy Mode Active (Zero PII)</span>
-          <button class="btn btn-sm btn-primary" data-export-report="customer-retention" style="font-size:11px;padding:4px 10px;" type="button">📑 Customer ZURF</button>
-          <button class="btn btn-sm btn-secondary" data-export-report="pos-exceptions" style="font-size:11px;padding:4px 10px;" type="button">📑 Exceptions ZURF</button>
-          <button class="btn btn-sm btn-secondary" data-export-report="service-speed" style="font-size:11px;padding:4px 10px;" type="button">📑 Speed ZURF</button>
+          <span class="z-badge success" style="font-size:10px;">Privacy Mode Active (Zero PII)</span>
+          <button class="z-btn z-btn-sm z-btn-primary" data-export-report="customer-retention" style="font-size:11px;padding:4px 10px;" type="button">📑 Customer ZURF</button>
+          <button class="z-btn z-btn-sm z-btn-secondary" data-export-report="pos-exceptions" style="font-size:11px;padding:4px 10px;" type="button">📑 Exceptions ZURF</button>
+          <button class="z-btn z-btn-sm z-btn-secondary" data-export-report="service-speed" style="font-size:11px;padding:4px 10px;" type="button">📑 Speed ZURF</button>
         </div>
       </div>
 
       <!-- Top Executive KPI Grid -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:10px;">
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Identified Guests</div>
           <div style="font-size:16px;font-weight:800;color:var(--primary);margin-top:2px;">${fmtInt(cSum.activeIdentifiedCustomers)}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Total Customer Visits</div>
           <div style="font-size:16px;font-weight:800;color:var(--ink);margin-top:2px;">${fmtInt(cSum.totalCustomerVisits)}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Repeat Customer Rate</div>
           <div style="font-size:16px;font-weight:800;color:var(--mint,#10b981);margin-top:2px;">${cSum.repeatCustomerRatePct || 0}%</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Average Check Size</div>
           <div style="font-size:16px;font-weight:800;color:var(--ink);margin-top:2px;">${fmtPaise(cSum.averageCheckPaise)}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Guest Covers</div>
           <div style="font-size:16px;font-weight:800;color:var(--ink);margin-top:2px;">${fmtInt(cSum.guestCount)}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Anonymous Checks</div>
           <div style="font-size:16px;font-weight:800;color:var(--amber,#f59e0b);margin-top:2px;">${cSum.anonymousCheckSharePct || 0}%</div>
         </div>
@@ -4133,7 +4133,7 @@ async function renderCustomersSubtab(root, container) {
           { id: 'exceptions', label: 'POS Exception Centre' },
           { id: 'segmentation', label: 'RFM & Frequency' },
         ].map(v => `
-          <button class="btn btn-xs" data-cust-view="${v.id}" style="font-size:11px;padding:4px 10px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--muted);" type="button">
+          <button class="z-btn z-btn-xs" data-cust-view="${v.id}" style="font-size:11px;padding:4px 10px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--muted);" type="button">
             ${v.label}
           </button>
         `).join('')}
@@ -4220,7 +4220,7 @@ async function renderInventorySubtab(root, container) {
   const wasteReasons = Array.from(new Set((wasteIntelligence.byReason || []).map((r) => r.reason)));
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <!-- Title & Headline -->
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
         <div>
@@ -4228,9 +4228,9 @@ async function renderInventorySubtab(root, container) {
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Authoritative batch lot tracking, stock movement waterfall, expiry alerts, and waste Pareto analysis</p>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
-          <span class="pill pill-sky" style="font-size:10px;font-weight:700;">OPERATIONAL VALUATION</span>
-          <span class="pill pill-coral" style="font-size:10px;font-weight:700;">ACTUAL COGS UNAVAILABLE</span>
-          <button class="btn btn-sm btn-primary" data-export-report="inventory-valuation" style="font-size:12px;" type="button">ZURF Export</button>
+          <span class="z-pill z-pill-sky" style="font-size:10px;font-weight:700;">OPERATIONAL VALUATION</span>
+          <span class="z-pill z-pill-coral" style="font-size:10px;font-weight:700;">ACTUAL COGS UNAVAILABLE</span>
+          <button class="z-btn z-btn-sm z-btn-primary" data-export-report="inventory-valuation" style="font-size:12px;" type="button">ZURF Export</button>
         </div>
       </div>
 
@@ -4244,37 +4244,37 @@ async function renderInventorySubtab(root, container) {
 
       <!-- Live KPI Cards & Restricted Stock Valuation Breakdown (PM-02E-R3) -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:10px;">
-        <div class="card" style="padding:10px;background:var(--surface-sunken);border-left:3px solid var(--sky, #0284c7);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);border-left:3px solid var(--sky, #0284c7);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Physical On-Hand Value</div>
           <div style="font-size:18px;font-weight:800;color:var(--ink);margin-top:2px;">₹${(summary.physicalOnHandStandardValue || summary.operationalValuation || 0).toLocaleString('en-IN')}</div>
           <div style="font-size:10px;color:var(--muted);margin-top:2px;">${(summary.physicalOnHandQuantity || summary.stockOnHandQuantity || 0).toLocaleString('en-IN')} physical units across ${summary.activeSkuCount || 0} SKUs</div>
         </div>
 
-        <div class="card" style="padding:10px;background:var(--surface-sunken);border-left:3px solid var(--mint, #10b981);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);border-left:3px solid var(--mint, #10b981);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Available-for-Use Value</div>
           <div style="font-size:18px;font-weight:800;color:var(--mint, #10b981);margin-top:2px;">₹${(summary.availableForUseStandardValue || 0).toLocaleString('en-IN')}</div>
           <div style="font-size:10px;color:var(--muted);margin-top:2px;">${(summary.availableForUseQuantity || 0).toLocaleString('en-IN')} usable units &bull; ${summary.availableLotCount || 0} active lots</div>
         </div>
 
-        <div class="card" style="padding:10px;background:var(--surface-sunken);border-left:3px solid var(--amber, #f59e0b);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);border-left:3px solid var(--amber, #f59e0b);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Quarantine Value</div>
           <div style="font-size:18px;font-weight:800;color:var(--amber, #f59e0b);margin-top:2px;">₹${(summary.quarantineStandardValue || 0).toLocaleString('en-IN')}</div>
           <div style="font-size:10px;color:var(--muted);margin-top:2px;">${(summary.quarantineQuantity || 0).toLocaleString('en-IN')} quarantined units (${summary.quarantineLotCount || 0} lots)</div>
         </div>
 
-        <div class="card" style="padding:10px;background:var(--surface-sunken);border-left:3px solid var(--amber, #f59e0b);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);border-left:3px solid var(--amber, #f59e0b);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Recall-Hold Value</div>
           <div style="font-size:18px;font-weight:800;color:var(--amber, #f59e0b);margin-top:2px;">₹${(summary.recallHoldStandardValue || 0).toLocaleString('en-IN')}</div>
           <div style="font-size:10px;color:var(--muted);margin-top:2px;">${(summary.recallHoldQuantity || 0).toLocaleString('en-IN')} locked units (${summary.onHoldLotCount || 0} lots)</div>
         </div>
 
-        <div class="card" style="padding:10px;background:var(--surface-sunken);border-left:3px solid var(--coral, #ef4444);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);border-left:3px solid var(--coral, #ef4444);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Expired Stock Exposure</div>
           <div style="font-size:18px;font-weight:800;color:var(--coral, #ef4444);margin-top:2px;">₹${(summary.expiredStandardCostExposure || 0).toLocaleString('en-IN')}</div>
           <div style="font-size:10px;color:var(--muted);margin-top:2px;">${(summary.expiredQuantity || 0).toLocaleString('en-IN')} expired units (${summary.expiredLotCount || 0} lots)</div>
         </div>
 
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Wastage &amp; Spoilage Loss</div>
           <div style="font-size:18px;font-weight:800;color:var(--coral, #ef4444);margin-top:2px;">₹${(summary.totalWasteValue || 0).toLocaleString('en-IN')}</div>
           <div style="font-size:10px;color:var(--muted);margin-top:2px;">
@@ -4286,30 +4286,30 @@ async function renderInventorySubtab(root, container) {
       <!-- Subtab View Navigation & Filter Toolbar -->
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);">
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn btn-xs ${invActiveView === 'overview' ? 'btn-primary' : 'btn-secondary'}" id="inv-view-overview-btn" type="button">Overview</button>
-          <button class="btn btn-xs ${invActiveView === 'categories' ? 'btn-primary' : 'btn-secondary'}" id="inv-view-categories-btn" type="button">Categories</button>
-          <button class="btn btn-xs ${invActiveView === 'items' ? 'btn-primary' : 'btn-secondary'}" id="inv-view-items-btn" type="button">Items (${byItem.length})</button>
-          <button class="btn btn-xs ${invActiveView === 'lots' ? 'btn-primary' : 'btn-secondary'}" id="inv-view-lots-btn" type="button">Lots &amp; Expiry</button>
-          <button class="btn btn-xs ${invActiveView === 'transfers' ? 'btn-primary' : 'btn-secondary'}" id="inv-view-transfers-btn" type="button">Transfers</button>
-          <button class="btn btn-xs ${invActiveView === 'waste' ? 'btn-primary' : 'btn-secondary'}" id="inv-view-waste-btn" type="button">Waste Pareto</button>
+          <button class="z-btn z-btn-xs ${invActiveView === 'overview' ? 'z-btn-primary' : 'z-btn-secondary'}" id="inv-view-overview-btn" type="button">Overview</button>
+          <button class="z-btn z-btn-xs ${invActiveView === 'categories' ? 'z-btn-primary' : 'z-btn-secondary'}" id="inv-view-categories-btn" type="button">Categories</button>
+          <button class="z-btn z-btn-xs ${invActiveView === 'items' ? 'z-btn-primary' : 'z-btn-secondary'}" id="inv-view-items-btn" type="button">Items (${byItem.length})</button>
+          <button class="z-btn z-btn-xs ${invActiveView === 'lots' ? 'z-btn-primary' : 'z-btn-secondary'}" id="inv-view-lots-btn" type="button">Lots &amp; Expiry</button>
+          <button class="z-btn z-btn-xs ${invActiveView === 'transfers' ? 'z-btn-primary' : 'z-btn-secondary'}" id="inv-view-transfers-btn" type="button">Transfers</button>
+          <button class="z-btn z-btn-xs ${invActiveView === 'waste' ? 'z-btn-primary' : 'z-btn-secondary'}" id="inv-view-waste-btn" type="button">Waste Pareto</button>
         </div>
 
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <select id="inv-category-filter" class="form-control" style="font-size:11px;padding:4px 8px;height:28px;">
+          <select id="inv-category-filter" class="z-input" style="font-size:11px;padding:4px 8px;height:28px;">
             <option value="ALL" ${invCategoryFilter === 'ALL' ? 'selected' : ''}>All Categories</option>
             ${categories.map((c) => `<option value="${c}" ${invCategoryFilter === c ? 'selected' : ''}>${c}</option>`).join('')}
           </select>
 
-          <select id="inv-expiry-window" class="form-control" style="font-size:11px;padding:4px 8px;height:28px;">
+          <select id="inv-expiry-window" class="z-input" style="font-size:11px;padding:4px 8px;height:28px;">
             <option value="7" ${invExpiryWindowFilter === '7' ? 'selected' : ''}>Expiring in 7 Days</option>
             <option value="15" ${invExpiryWindowFilter === '15' ? 'selected' : ''}>Expiring in 15 Days</option>
             <option value="30" ${invExpiryWindowFilter === '30' ? 'selected' : ''}>Expiring in 30 Days</option>
             <option value="60" ${invExpiryWindowFilter === '60' ? 'selected' : ''}>Expiring in 60 Days</option>
           </select>
 
-          <input type="text" id="inv-search-input" placeholder="Search SKU / Item..." value="${invSearchTerm}" class="form-control" style="font-size:11px;padding:4px 8px;height:28px;width:140px;" />
+          <input type="text" id="inv-search-input" placeholder="Search SKU / Item..." value="${invSearchTerm}" class="z-input" style="font-size:11px;padding:4px 8px;height:28px;width:140px;" />
 
-          <button class="btn btn-xs btn-outline" id="inv-reset-btn" type="button">Reset</button>
+          <button class="z-btn z-btn-xs z-btn-outline" id="inv-reset-btn" type="button">Reset</button>
         </div>
       </div>
 
@@ -4318,7 +4318,7 @@ async function renderInventorySubtab(root, container) {
         <!-- Visuals Grid: Category Valuation & Waterfall -->
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:14px;">
           <!-- Category Stock Valuation Bars -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Category Stock Valuation</h4>
             <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
               ${byCategory.slice(0, 6).map((cat) => `
@@ -4336,10 +4336,10 @@ async function renderInventorySubtab(root, container) {
           </div>
 
           <!-- Inventory Ageing Presentation Buckets -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
               <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0;">Inventory Ageing Bands</h4>
-              <span class="pill pill-slate" style="font-size:9px;">REPORT PRESENTATION BUCKET</span>
+              <span class="z-pill z-pill-slate" style="font-size:9px;">REPORT PRESENTATION BUCKET</span>
             </div>
             <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
               ${(ageing.buckets || []).map((b) => `
@@ -4352,7 +4352,7 @@ async function renderInventorySubtab(root, container) {
           </div>
 
           <!-- Stock Movement Waterfall -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Stock Movement Waterfall</h4>
             <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
               <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line);">
@@ -4379,9 +4379,9 @@ async function renderInventorySubtab(root, container) {
       ` : ''}
 
       ${invActiveView === 'categories' ? `
-        <div class="card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
           <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">Valuation by Category</h4>
-          <table class="glass-table" style="width:100%;font-size:12px;">
+          <table class="z-data-table" style="width:100%;font-size:12px;">
             <thead>
               <tr>
                 <th>Category</th>
@@ -4407,9 +4407,9 @@ async function renderInventorySubtab(root, container) {
       ` : ''}
 
       ${invActiveView === 'items' ? `
-        <div class="card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
           <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">Valuation by Inventory SKU / Item (${filteredItems.length})</h4>
-          <table class="glass-table" style="width:100%;font-size:12px;">
+          <table class="z-data-table" style="width:100%;font-size:12px;">
             <thead>
               <tr>
                 <th>SKU</th>
@@ -4432,7 +4432,7 @@ async function renderInventorySubtab(root, container) {
                   <td>${i.quantity.toLocaleString('en-IN')} ${i.baseUnit}</td>
                   <td>₹${i.valuation.toLocaleString('en-IN')}</td>
                   <td>${i.nearestExpiry ? i.nearestExpiry.substring(0, 10) : 'N/A'}</td>
-                  <td><span class="pill ${i.criticality === 'CRITICAL' ? 'pill-coral' : 'pill-slate'}" style="font-size:9px;">${i.criticality}</span></td>
+                  <td><span class="z-pill ${i.criticality === 'CRITICAL' ? 'z-pill-coral' : 'z-pill-slate'}" style="font-size:9px;">${i.criticality}</span></td>
                 </tr>
               `).join('') : '<tr><td colspan="8" style="text-align:center;padding:16px;">No inventory items match filter.</td></tr>'}
             </tbody>
@@ -4441,9 +4441,9 @@ async function renderInventorySubtab(root, container) {
       ` : ''}
 
       ${invActiveView === 'lots' ? `
-        <div class="card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
           <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">Expiring Soon &amp; Expired Batches</h4>
-          <table class="glass-table" style="width:100%;font-size:12px;">
+          <table class="z-data-table" style="width:100%;font-size:12px;">
             <thead>
               <tr>
                 <th>Lot ID</th>
@@ -4464,7 +4464,7 @@ async function renderInventorySubtab(root, container) {
                   <td>${l.remainingQuantity}</td>
                   <td>₹${(l.valuationPaisa / 100).toFixed(2)}</td>
                   <td><strong style="color:var(--coral, #ef4444);">${l.expiryDate ? l.expiryDate.substring(0, 10) : 'N/A'}</strong></td>
-                  <td><span class="pill pill-coral" style="font-size:9px;">EXPIRED</span></td>
+                  <td><span class="z-pill z-pill-coral" style="font-size:9px;">EXPIRED</span></td>
                 </tr>
               `).concat((expiry.expiringSoonLots || []).map((l) => `
                 <tr style="background:rgba(245, 158, 11, 0.04);">
@@ -4474,7 +4474,7 @@ async function renderInventorySubtab(root, container) {
                   <td>${l.remainingQuantity}</td>
                   <td>₹${(l.valuationPaisa / 100).toFixed(2)}</td>
                   <td><strong style="color:var(--amber, #f59e0b);">${l.expiryDate ? l.expiryDate.substring(0, 10) : 'N/A'}</strong></td>
-                  <td><span class="pill pill-amber" style="font-size:9px;">EXPIRING SOON</span></td>
+                  <td><span class="z-pill z-pill-amber" style="font-size:9px;">EXPIRING SOON</span></td>
                 </tr>
               `)).join('') || '<tr><td colspan="7" style="text-align:center;padding:16px;">No expired or expiring lots found.</td></tr>'}
             </tbody>
@@ -4483,9 +4483,9 @@ async function renderInventorySubtab(root, container) {
       ` : ''}
 
       ${invActiveView === 'transfers' ? `
-        <div class="card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
           <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">Inter-Café Stock Transfers</h4>
-          <table class="glass-table" style="width:100%;font-size:12px;">
+          <table class="z-data-table" style="width:100%;font-size:12px;">
             <thead>
               <tr>
                 <th>Transfer ID</th>
@@ -4508,7 +4508,7 @@ async function renderInventorySubtab(root, container) {
                   <td>${t.requestedQty}</td>
                   <td>${t.dispatchedQty}</td>
                   <td>${t.receivedQty}</td>
-                  <td><span class="pill ${t.status === 'COMPLETED' ? 'pill-mint' : 'pill-amber'}" style="font-size:9px;">${t.status}</span></td>
+                  <td><span class="z-pill ${t.status === 'COMPLETED' ? 'z-pill-mint' : 'z-pill-amber'}" style="font-size:9px;">${t.status}</span></td>
                 </tr>
               `).join('') : '<tr><td colspan="8" style="text-align:center;padding:16px;">No stock transfers recorded.</td></tr>'}
             </tbody>
@@ -4517,9 +4517,9 @@ async function renderInventorySubtab(root, container) {
       ` : ''}
 
       ${invActiveView === 'waste' ? `
-        <div class="card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
           <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">Wastage Pareto Ranking (Cumulative Loss)</h4>
-          <table class="glass-table" style="width:100%;font-size:12px;">
+          <table class="z-data-table" style="width:100%;font-size:12px;">
             <thead>
               <tr>
                 <th>Rank</th>
@@ -4627,7 +4627,7 @@ async function renderProcurementSubtab(root, container) {
   const vendorNames = Array.from(new Set(vendorList.map((v) => v.supplier)));
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <!-- Title & Headline -->
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
         <div>
@@ -4635,8 +4635,8 @@ async function renderProcurementSubtab(root, container) {
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Lifecycle commitments, delivery reliability, vendor price history, fill rate, dock inspections &amp; payables</p>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
-          <span class="pill pill-sky" style="font-size:10px;font-weight:700;">PM-02E ACTIVATED</span>
-          <button class="btn btn-sm btn-primary" data-export-report="procurement-spend" style="font-size:12px;" type="button">ZURF Export</button>
+          <span class="z-pill z-pill-sky" style="font-size:10px;font-weight:700;">PM-02E ACTIVATED</span>
+          <button class="z-btn z-btn-sm z-btn-primary" data-export-report="procurement-spend" style="font-size:12px;" type="button">ZURF Export</button>
         </div>
       </div>
 
@@ -4650,37 +4650,37 @@ async function renderProcurementSubtab(root, container) {
 
       <!-- Live KPI Cards -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:10px;">
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Ordered Commitments</div>
           <div style="font-size:18px;font-weight:800;color:var(--ink);margin-top:2px;">₹${(spendSummary.totalPoCommitments || 0).toLocaleString('en-IN')}</div>
           <div style="font-size:10px;color:var(--muted);margin-top:2px;">${spendSummary.totalPoCount || 0} POs &bull; ${spendSummary.openPoCount || 0} Open POs</div>
         </div>
 
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Received Value (PO-Priced)</div>
           <div style="font-size:18px;font-weight:800;color:var(--mint, #10b981);margin-top:2px;">₹${(spendSummary.grnReceivedValue || 0).toLocaleString('en-IN')}</div>
           <div style="font-size:10px;color:var(--muted);margin-top:2px;">Operational trust (PO unit price)</div>
         </div>
 
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Invoiced Value (AP)</div>
           <div style="font-size:18px;font-weight:800;color:var(--ink);margin-top:2px;">₹${(spendSummary.invoicedValue || 0).toLocaleString('en-IN')}</div>
           <div style="font-size:10px;color:var(--muted);margin-top:2px;">Posted &amp; partially paid AP</div>
         </div>
 
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Paid Value</div>
           <div style="font-size:18px;font-weight:800;color:var(--slate, #64748b);margin-top:2px;">Unavailable</div>
           <div style="font-size:10px;color:var(--muted);margin-top:2px;">AP-to-bank linkage unposted</div>
         </div>
 
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Outstanding Payables</div>
           <div style="font-size:18px;font-weight:800;color:var(--amber, #f59e0b);margin-top:2px;">₹${(spendSummary.outstandingPayable || 0).toLocaleString('en-IN')}</div>
           <div style="font-size:10px;color:var(--muted);margin-top:2px;">Authoritative invoice remaining</div>
         </div>
 
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">On-Time Delivery %</div>
           <div style="font-size:18px;font-weight:800;color:${(spendSummary.onTimeDeliveryPercent || 100) >= 90 ? 'var(--mint, #10b981)' : 'var(--coral, #ef4444)'};margin-top:2px;">
             ${spendSummary.onTimeDeliveryPercent || 100}%
@@ -4692,20 +4692,20 @@ async function renderProcurementSubtab(root, container) {
       <!-- Subtab View Navigation & Filter Toolbar -->
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);">
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn btn-xs ${procActiveView === 'overview' ? 'btn-primary' : 'btn-secondary'}" id="proc-view-overview-btn" type="button">Scorecard (${vendorList.length})</button>
-          <button class="btn btn-xs ${procActiveView === 'orders' ? 'btn-primary' : 'btn-secondary'}" id="proc-view-orders-btn" type="button">Purchase Orders</button>
-          <button class="btn btn-xs ${procActiveView === 'prices' ? 'btn-primary' : 'btn-secondary'}" id="proc-view-prices-btn" type="button">Price Trends</button>
-          <button class="btn btn-xs ${procActiveView === 'delivery' ? 'btn-primary' : 'btn-secondary'}" id="proc-view-delivery-btn" type="button">Delivery &amp; Quality</button>
-          <button class="btn btn-xs ${procActiveView === 'exceptions' ? 'btn-primary' : 'btn-secondary'}" id="proc-view-exceptions-btn" type="button">Exceptions (${(vendorIntelligence.exceptions || []).length})</button>
+          <button class="z-btn z-btn-xs ${procActiveView === 'overview' ? 'z-btn-primary' : 'z-btn-secondary'}" id="proc-view-overview-btn" type="button">Scorecard (${vendorList.length})</button>
+          <button class="z-btn z-btn-xs ${procActiveView === 'orders' ? 'z-btn-primary' : 'z-btn-secondary'}" id="proc-view-orders-btn" type="button">Purchase Orders</button>
+          <button class="z-btn z-btn-xs ${procActiveView === 'prices' ? 'z-btn-primary' : 'z-btn-secondary'}" id="proc-view-prices-btn" type="button">Price Trends</button>
+          <button class="z-btn z-btn-xs ${procActiveView === 'delivery' ? 'z-btn-primary' : 'z-btn-secondary'}" id="proc-view-delivery-btn" type="button">Delivery &amp; Quality</button>
+          <button class="z-btn z-btn-xs ${procActiveView === 'exceptions' ? 'z-btn-primary' : 'z-btn-secondary'}" id="proc-view-exceptions-btn" type="button">Exceptions (${(vendorIntelligence.exceptions || []).length})</button>
         </div>
 
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <select id="proc-vendor-filter" class="form-control" style="font-size:11px;padding:4px 8px;height:28px;">
+          <select id="proc-vendor-filter" class="z-input" style="font-size:11px;padding:4px 8px;height:28px;">
             <option value="ALL" ${procVendorFilter === 'ALL' ? 'selected' : ''}>All Vendors</option>
             ${vendorList.map((v) => `<option value="${v.vendorId}" ${procVendorFilter === v.vendorId ? 'selected' : ''}>${v.supplier}</option>`).join('')}
           </select>
 
-          <select id="proc-vendor-status-filter" class="form-control" style="font-size:11px;padding:4px 8px;height:28px;">
+          <select id="proc-vendor-status-filter" class="z-input" style="font-size:11px;padding:4px 8px;height:28px;">
             <option value="ALL" ${procVendorStatusFilter === 'ALL' ? 'selected' : ''}>All Vendor Statuses</option>
             <option value="ACTIVE" ${procVendorStatusFilter === 'ACTIVE' ? 'selected' : ''}>Active</option>
             <option value="SUSPENDED" ${procVendorStatusFilter === 'SUSPENDED' ? 'selected' : ''}>Suspended</option>
@@ -4715,7 +4715,7 @@ async function renderProcurementSubtab(root, container) {
             <option value="ONBOARDING" ${procVendorStatusFilter === 'ONBOARDING' ? 'selected' : ''}>Onboarding</option>
           </select>
 
-          <select id="proc-status-filter" class="form-control" style="font-size:11px;padding:4px 8px;height:28px;">
+          <select id="proc-status-filter" class="z-input" style="font-size:11px;padding:4px 8px;height:28px;">
             <option value="ALL" ${procPoStatusFilter === 'ALL' ? 'selected' : ''}>All PO Statuses</option>
             <option value="APPROVED" ${procPoStatusFilter === 'APPROVED' ? 'selected' : ''}>Approved</option>
             <option value="ORDER_PLACED" ${procPoStatusFilter === 'ORDER_PLACED' ? 'selected' : ''}>Order Placed</option>
@@ -4725,9 +4725,9 @@ async function renderProcurementSubtab(root, container) {
             <option value="CANCELLED" ${procPoStatusFilter === 'CANCELLED' ? 'selected' : ''}>Cancelled</option>
           </select>
 
-          <input type="text" id="proc-search-input" placeholder="Search Vendor..." value="${procSearchTerm}" class="form-control" style="font-size:11px;padding:4px 8px;height:28px;width:140px;" />
+          <input type="text" id="proc-search-input" placeholder="Search Vendor..." value="${procSearchTerm}" class="z-input" style="font-size:11px;padding:4px 8px;height:28px;width:140px;" />
 
-          <button class="btn btn-xs btn-outline" id="proc-reset-btn" type="button">Reset</button>
+          <button class="z-btn z-btn-xs z-btn-outline" id="proc-reset-btn" type="button">Reset</button>
         </div>
       </div>
 
@@ -4736,7 +4736,7 @@ async function renderProcurementSubtab(root, container) {
         <!-- Visuals Grid: Ordered vs Received & Spend Concentration -->
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:14px;">
           <!-- Ordered vs Received Comparison -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Ordered vs Received Value by Vendor</h4>
             <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
               ${vendorList.slice(0, 5).map((v) => `
@@ -4755,7 +4755,7 @@ async function renderProcurementSubtab(root, container) {
           </div>
 
           <!-- Vendor Spend Concentration -->
-          <div class="card" style="padding:14px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Vendor Spend Concentration (Pareto)</h4>
             <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
               ${vendorList.slice(0, 5).map((v) => `
@@ -4769,12 +4769,12 @@ async function renderProcurementSubtab(root, container) {
         </div>
 
         <!-- Vendor Component Scorecard Table -->
-        <div class="card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0;">Vendor Performance Component Scorecard</h4>
-            <span class="pill pill-slate" style="font-size:9px;">OVERALL SCORE: NOT_CONFIGURED</span>
+            <span class="z-pill z-pill-slate" style="font-size:9px;">OVERALL SCORE: NOT_CONFIGURED</span>
           </div>
-          <table class="glass-table" style="width:100%;font-size:12px;">
+          <table class="z-data-table" style="width:100%;font-size:12px;">
             <thead>
               <tr>
                 <th>Vendor / Supplier</th>
@@ -4798,7 +4798,7 @@ async function renderProcurementSubtab(root, container) {
                   <td>₹${v.orderedValue.toLocaleString('en-IN')}</td>
                   <td>₹${v.receivedValue.toLocaleString('en-IN')}</td>
                   <td>₹${v.invoicedValue.toLocaleString('en-IN')}</td>
-                  <td><span class="pill pill-slate" style="font-size:9px;">Unavailable</span></td>
+                  <td><span class="z-pill z-pill-slate" style="font-size:9px;">Unavailable</span></td>
                   <td>${v.leadTimeDays !== null ? v.leadTimeDays + ' days' : 'N/A'}</td>
                   <td>${v.onTimeDeliveryPercent !== null ? v.onTimeDeliveryPercent + '%' : 'N/A'}</td>
                   <td>${v.fillRatePercent !== null ? v.fillRatePercent + '%' : 'N/A'}</td>
@@ -4814,19 +4814,19 @@ async function renderProcurementSubtab(root, container) {
       ${procActiveView === 'orders' ? `
         <!-- Overdue POs Alert & PO Status Breakdown -->
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:14px;">
-          <div class="card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">Purchase Order Lifecycle Distribution</h4>
             <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
               ${poStatusBreakdown.map((p) => `
                 <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line);">
-                  <span><span class="pill pill-sky" style="font-size:9px;">${p.status}</span></span>
+                  <span><span class="z-pill z-pill-sky" style="font-size:9px;">${p.status}</span></span>
                   <span><strong>${p.count}</strong> POs &bull; ₹${(p.totalPaisa / 100).toLocaleString('en-IN')}</span>
                 </div>
               `).join('') || '<div style="color:var(--muted);padding:8px;">No POs logged.</div>'}
             </div>
           </div>
 
-          <div class="card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
             <h4 style="font-size:12px;font-weight:700;color:var(--coral, #ef4444);margin:0 0 8px 0;">Overdue Purchase Orders (${overduePOs.length})</h4>
             <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
               ${overduePOs.map((o) => `
@@ -4846,9 +4846,9 @@ async function renderProcurementSubtab(root, container) {
       ` : ''}
 
       ${procActiveView === 'prices' ? `
-        <div class="card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
           <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">Vendor Purchase Price Trends &amp; History</h4>
-          <table class="glass-table" style="width:100%;font-size:12px;">
+          <table class="z-data-table" style="width:100%;font-size:12px;">
             <thead>
               <tr>
                 <th>Item Name</th>
@@ -4877,7 +4877,7 @@ async function renderProcurementSubtab(root, container) {
 
       ${procActiveView === 'delivery' ? `
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:14px;">
-          <div class="card" style="padding:12px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">Delivery Reliability Summary</h4>
             <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
               <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line);">
@@ -4895,7 +4895,7 @@ async function renderProcurementSubtab(root, container) {
             </div>
           </div>
 
-          <div class="card" style="padding:12px;background:var(--surface-sunken);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">Dock Quality &amp; Inspection Rejections</h4>
             <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
               <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line);">
@@ -4910,7 +4910,7 @@ async function renderProcurementSubtab(root, container) {
               <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line);">
                 <span>Temperature Compliance</span>
                 <strong>${vendorIntelligence.qualityAnalytics?.temperatureFailureAvailability === 'UNAVAILABLE'
-                  ? '<span class="pill pill-slate" style="font-size:9px;">UNAVAILABLE</span>'
+                  ? '<span class="z-pill z-pill-slate" style="font-size:9px;">UNAVAILABLE</span>'
                   : `${vendorIntelligence.qualityAnalytics?.temperatureFailureCount || 0} Excursions (${vendorIntelligence.qualityAnalytics?.temperatureFailureAvailability || 'COMPLETE'})`
                 }</strong>
               </div>
@@ -4925,9 +4925,9 @@ async function renderProcurementSubtab(root, container) {
       ${procActiveView === 'exceptions' ? `
         <div style="display:flex;flex-direction:column;gap:14px;">
           <!-- Exception Centre -->
-          <div class="card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
             <h4 style="font-size:12px;font-weight:700;color:var(--coral, #ef4444);margin:0 0 8px 0;">Vendor Exception Centre</h4>
-            <table class="glass-table" style="width:100%;font-size:12px;">
+            <table class="z-data-table" style="width:100%;font-size:12px;">
               <thead>
                 <tr>
                   <th>Type</th>
@@ -4940,7 +4940,7 @@ async function renderProcurementSubtab(root, container) {
               <tbody>
                 ${(vendorIntelligence.exceptions || []).length > 0 ? (vendorIntelligence.exceptions || []).map((e) => `
                   <tr>
-                    <td><span class="pill ${e.severity === 'HIGH' ? 'pill-coral' : 'pill-amber'}" style="font-size:9px;">${e.type}</span></td>
+                    <td><span class="z-pill ${e.severity === 'HIGH' ? 'z-pill-coral' : 'z-pill-amber'}" style="font-size:9px;">${e.type}</span></td>
                     <td><code>${e.referenceId}</code></td>
                     <td><strong>${e.vendorName}</strong></td>
                     <td>${e.detail}</td>
@@ -4952,9 +4952,9 @@ async function renderProcurementSubtab(root, container) {
           </div>
 
           <!-- Single Source & Critical Supplier Dependency -->
-          <div class="card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">Single-Source &amp; Critical Supplier Dependencies</h4>
-            <table class="glass-table" style="width:100%;font-size:12px;">
+            <table class="z-data-table" style="width:100%;font-size:12px;">
               <thead>
                 <tr>
                   <th>Item Name</th>
@@ -4969,7 +4969,7 @@ async function renderProcurementSubtab(root, container) {
                     <td><strong>${s.itemName}</strong></td>
                     <td>${s.category}</td>
                     <td>${s.vendorName}</td>
-                    <td><span class="pill ${s.criticality === 'CRITICAL' ? 'pill-coral' : 'pill-slate'}" style="font-size:9px;">${s.criticality}</span></td>
+                    <td><span class="z-pill ${s.criticality === 'CRITICAL' ? 'z-pill-coral' : 'z-pill-slate'}" style="font-size:9px;">${s.criticality}</span></td>
                   </tr>
                 `).join('') : '<tr><td colspan="4" style="text-align:center;padding:16px;">No single-source dependencies detected.</td></tr>'}
               </tbody>
@@ -4977,10 +4977,10 @@ async function renderProcurementSubtab(root, container) {
           </div>
 
           <!-- Payables Aging Bands -->
-          <div class="card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);overflow-x:auto;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0;">Payables Aging Schedule (AP Invoices)</h4>
-              <span class="pill pill-slate" style="font-size:9px;">REPORT PRESENTATION BUCKET</span>
+              <span class="z-pill z-pill-slate" style="font-size:9px;">REPORT PRESENTATION BUCKET</span>
             </div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:8px;font-size:12px;">
               ${(vendorIntelligence.payablesAging || []).map((b) => `
@@ -5069,7 +5069,7 @@ async function renderMenuSubtab(root, container) {
     UNCLASSIFIED: (quadrants.UNCLASSIFIED || []).length,
   };
 
-  const dqPillClass = dataQuality.state === 'CLEAN' ? 'pill-mint' : dataQuality.state === 'PARTIAL' ? 'pill-amber' : 'pill-coral';
+  const dqPillClass = dataQuality.state === 'CLEAN' ? 'z-pill-mint' : dataQuality.state === 'PARTIAL' ? 'z-pill-amber' : 'z-pill-coral';
 
   const categories = Array.from(new Set(engItems.map(i => i.category).filter(Boolean)));
   const filteredItems = engItems.filter(i => {
@@ -5100,20 +5100,20 @@ async function renderMenuSubtab(root, container) {
             <strong style="color:var(--ink);">THEORETICAL_COGS_CURRENT_STANDARD (Actuality: ESTIMATED):</strong>
             <span style="color:var(--muted);margin-left:6px;">${theoreticalCostingNotice}</span>
           </div>
-          <span class="pill pill-amber" style="font-size:10px;font-weight:700;">CURRENT_RECIPE_ESTIMATE</span>
+          <span class="z-pill z-pill-amber" style="font-size:10px;font-weight:700;">CURRENT_RECIPE_ESTIMATE</span>
         </div>
       </div>
 
       <!-- VISUAL 6: # MENU ENGINEERING MATRIX (Scatter/Bubble Plot) -->
-      <div class="card" style="padding:16px;background:var(--surface-sunken);">
+      <div class="z-card" style="padding:16px;background:var(--surface-sunken);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
           <div>
             <h4 style="font-size:14px;font-weight:800;color:var(--ink);margin:0;"># MENU ENGINEERING MATRIX</h4>
             <p style="font-size:10.5px;color:var(--muted);margin:2px 0 0 0;">Volume (Units Sold) × Estimated Unit Contribution (₹) · Bubble Size: Net Sales</p>
           </div>
           <div style="display:flex;gap:6px;align-items:center;">
-            <span class="pill pill-amber" style="font-size:10px;font-weight:700;">ESTIMATED</span>
-            <span class="badge" style="font-size:10px;">${engItems.length} items mapped</span>
+            <span class="z-pill z-pill-amber" style="font-size:10px;font-weight:700;">ESTIMATED</span>
+            <span class="z-badge" style="font-size:10px;">${engItems.length} items mapped</span>
           </div>
         </div>
 
@@ -5167,13 +5167,13 @@ async function renderMenuSubtab(root, container) {
       <!-- 4 Quadrant Summaries Grid -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:12px;">
         <!-- PUZZLE -->
-        <div class="card" style="padding:12px;background:var(--surface-sunken);border-top:3px solid var(--amber, #f59e0b);">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);border-top:3px solid var(--amber, #f59e0b);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
             <div>
               <span style="font-size:12px;font-weight:700;color:var(--amber, #f59e0b);">🧩 PUZZLE</span>
               <div style="font-size:10px;color:var(--muted);">Low Volume / High Est. Contribution</div>
             </div>
-            <span class="badge warning" style="font-size:10px;">${(quadrants.PUZZLE || []).length} items</span>
+            <span class="z-badge warning" style="font-size:10px;">${(quadrants.PUZZLE || []).length} items</span>
           </div>
           <div style="display:flex;flex-direction:column;gap:4px;font-size:11px;max-height:140px;overflow-y:auto;">
             ${(quadrants.PUZZLE || []).length > 0 ? (quadrants.PUZZLE || []).map(i => `
@@ -5186,13 +5186,13 @@ async function renderMenuSubtab(root, container) {
         </div>
 
         <!-- STAR -->
-        <div class="card" style="padding:12px;background:var(--surface-sunken);border-top:3px solid var(--mint, #10b981);">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);border-top:3px solid var(--mint, #10b981);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
             <div>
               <span style="font-size:12px;font-weight:700;color:var(--mint, #10b981);">⭐ STAR</span>
               <div style="font-size:10px;color:var(--muted);">High Volume / High Est. Contribution</div>
             </div>
-            <span class="badge success" style="font-size:10px;">${(quadrants.STAR || []).length} items</span>
+            <span class="z-badge success" style="font-size:10px;">${(quadrants.STAR || []).length} items</span>
           </div>
           <div style="display:flex;flex-direction:column;gap:4px;font-size:11px;max-height:140px;overflow-y:auto;">
             ${(quadrants.STAR || []).length > 0 ? (quadrants.STAR || []).map(i => `
@@ -5205,13 +5205,13 @@ async function renderMenuSubtab(root, container) {
         </div>
 
         <!-- DOG -->
-        <div class="card" style="padding:12px;background:var(--surface-sunken);border-top:3px solid var(--coral, #ef4444);">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);border-top:3px solid var(--coral, #ef4444);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
             <div>
               <span style="font-size:12px;font-weight:700;color:var(--coral, #ef4444);">🐕 DOG</span>
               <div style="font-size:10px;color:var(--muted);">Low Volume / Low Est. Contribution</div>
             </div>
-            <span class="badge neutral" style="font-size:10px;">${(quadrants.DOG || []).length} items</span>
+            <span class="z-badge neutral" style="font-size:10px;">${(quadrants.DOG || []).length} items</span>
           </div>
           <div style="display:flex;flex-direction:column;gap:4px;font-size:11px;max-height:140px;overflow-y:auto;">
             ${(quadrants.DOG || []).length > 0 ? (quadrants.DOG || []).map(i => `
@@ -5224,13 +5224,13 @@ async function renderMenuSubtab(root, container) {
         </div>
 
         <!-- PLOWHORSE -->
-        <div class="card" style="padding:12px;background:var(--surface-sunken);border-top:3px solid var(--sky, #0284c7);">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);border-top:3px solid var(--sky, #0284c7);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
             <div>
               <span style="font-size:12px;font-weight:700;color:var(--sky, #0284c7);">🐎 PLOWHORSE</span>
               <div style="font-size:10px;color:var(--muted);">High Volume / Low Est. Contribution</div>
             </div>
-            <span class="badge" style="font-size:10px;">${(quadrants.PLOWHORSE || []).length} items</span>
+            <span class="z-badge" style="font-size:10px;">${(quadrants.PLOWHORSE || []).length} items</span>
           </div>
           <div style="display:flex;flex-direction:column;gap:4px;font-size:11px;max-height:140px;overflow-y:auto;">
             ${(quadrants.PLOWHORSE || []).length > 0 ? (quadrants.PLOWHORSE || []).map(i => `
@@ -5248,16 +5248,16 @@ async function renderMenuSubtab(root, container) {
   // 2. THEORETICAL COSTING VIEW
   else if (menuActiveView === 'costing') {
     viewHtml = `
-      <div class="card" style="padding:14px;background:var(--surface-sunken);">
+      <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
           <div>
             <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0;">Theoretical Recipe BOM Costing &amp; Contribution</h4>
             <p style="font-size:10px;color:var(--muted);margin:2px 0 0 0;">Derived from inventory ingredient standard unit costs and recipe batch formulas</p>
           </div>
-          <span class="pill pill-amber" style="font-size:10px;font-weight:700;">ESTIMATED</span>
+          <span class="z-pill z-pill-amber" style="font-size:10px;font-weight:700;">ESTIMATED</span>
         </div>
         <div style="overflow-x:auto;">
-          <table class="glass-table" style="width:100%;font-size:11px;">
+          <table class="z-data-table" style="width:100%;font-size:11px;">
             <thead>
               <tr>
                 <th>Menu Item</th>
@@ -5279,7 +5279,7 @@ async function renderMenuSubtab(root, container) {
                 return `
                   <tr>
                     <td><strong>${i.itemName || i.item || i.name}</strong></td>
-                    <td><span class="badge" style="font-size:9px;">${i.category}</span></td>
+                    <td><span class="z-badge" style="font-size:9px;">${i.category}</span></td>
                     <td>${i.quantitySold || i.quantity || i.unitsSold || 0}</td>
                     <td>₹${((i.netSalesPaise || i.netSalesPaisa || (i.revenue ? i.revenue * 100 : 0)) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
                     <td style="color:var(--muted);">
@@ -5292,10 +5292,10 @@ async function renderMenuSubtab(root, container) {
                       ${i.estimatedContributionPercent !== null && i.estimatedContributionPercent !== undefined ? `<strong style="color:var(--mint, #10b981);">${i.estimatedContributionPercent}%</strong>` : 'Unavailable'}
                     </td>
                     <td>
-                      <span class="badge ${qClass}" style="font-size:9px;">${i.quadrant}</span>
+                      <span class="z-badge ${qClass}" style="font-size:9px;">${i.quadrant}</span>
                     </td>
                     <td>
-                      <button class="btn btn-xs btn-ghost" data-item-drill="${i.itemId || i.item || i.name}" data-item-name="${i.itemName || i.item || i.name}" type="button">Drill →</button>
+                      <button class="z-btn z-btn-xs z-btn-ghost" data-item-drill="${i.itemId || i.item || i.name}" data-item-name="${i.itemName || i.item || i.name}" type="button">Drill →</button>
                     </td>
                   </tr>
                 `;
@@ -5312,10 +5312,10 @@ async function renderMenuSubtab(root, container) {
   // 3. PRICE HISTORY VIEW
   else if (menuActiveView === 'price_history') {
     viewHtml = `
-      <div class="card" style="padding:14px;background:var(--surface-sunken);">
+      <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
         <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Price History &amp; Menu Elasticity Audit</h4>
         <div style="overflow-x:auto;">
-          <table class="glass-table" style="width:100%;font-size:11px;">
+          <table class="z-data-table" style="width:100%;font-size:11px;">
             <thead>
               <tr>
                 <th>Menu Item</th>
@@ -5349,10 +5349,10 @@ async function renderMenuSubtab(root, container) {
   // 4. SALES VELOCITY VIEW
   else if (menuActiveView === 'velocity') {
     viewHtml = `
-      <div class="card" style="padding:14px;background:var(--surface-sunken);">
+      <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
         <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Sales Velocity (Daily Depletion Rate)</h4>
         <div style="overflow-x:auto;">
-          <table class="glass-table" style="width:100%;font-size:11px;">
+          <table class="z-data-table" style="width:100%;font-size:11px;">
             <thead>
               <tr>
                 <th>Menu Item</th>
@@ -5367,11 +5367,11 @@ async function renderMenuSubtab(root, container) {
               ${salesVelocity.length > 0 ? salesVelocity.map(v => `
                 <tr>
                   <td><strong>${v.name || v.itemName}</strong></td>
-                  <td><span class="badge" style="font-size:9px;">${v.category}</span></td>
+                  <td><span class="z-badge" style="font-size:9px;">${v.category}</span></td>
                   <td>${v.totalUnits || v.quantity || 0}</td>
                   <td><strong style="color:var(--sky, #0284c7);">${v.unitsPerDay || 0} / day</strong></td>
                   <td>₹${((v.netSalesPaisa || (v.netSales ? v.netSales * 100 : 0)) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
-                  <td><span class="badge" style="font-size:9px;">${v.quadrant || 'UNCLASSIFIED'}</span></td>
+                  <td><span class="z-badge" style="font-size:9px;">${v.quadrant || 'UNCLASSIFIED'}</span></td>
                 </tr>
               `).join('') : `
                 <tr><td colspan="6" style="text-align:center;padding:14px;color:var(--muted);">No velocity records available for selected period.</td></tr>
@@ -5384,19 +5384,19 @@ async function renderMenuSubtab(root, container) {
   }
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <!-- Report Header -->
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;">
         <div>
           <div style="display:flex;align-items:center;gap:8px;">
             <h3 style="font-size:15px;font-weight:700;color:var(--ink);margin:0;">Menu Engineering &amp; Contribution Intelligence</h3>
-            <span class="pill ${dqPillClass}" style="font-size:10px;">${dataQuality.state}</span>
+            <span class="z-pill ${dqPillClass}" style="font-size:10px;">${dataQuality.state}</span>
           </div>
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Theoretical COGS, estimated contribution margins, and menu quadrant optimization</p>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <button class="btn btn-sm btn-ghost" id="menu-refresh-btn" style="font-size:12px;" type="button">↻ Refresh</button>
-          <button class="btn btn-sm btn-primary" id="menu-zurf-btn" data-export-report="menu-engineering" style="font-size:12px;" type="button">ZURF Export</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" id="menu-refresh-btn" style="font-size:12px;" type="button">↻ Refresh</button>
+          <button class="z-btn z-btn-sm z-btn-primary" id="menu-zurf-btn" data-export-report="menu-engineering" style="font-size:12px;" type="button">ZURF Export</button>
         </div>
       </div>
 
@@ -5404,7 +5404,7 @@ async function renderMenuSubtab(root, container) {
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--surface-sunken);padding:8px 12px;border-radius:6px;font-size:11px;">
         <div style="display:flex;align-items:center;gap:4px;">
           <span style="color:var(--muted);font-weight:700;">Quadrant:</span>
-          <select id="menu-quadrant-select" class="glass-input" style="font-size:11px;padding:3px 6px;">
+          <select id="menu-quadrant-select" class="z-input" style="font-size:11px;padding:3px 6px;">
             <option value="ALL">All Quadrants</option>
             <option value="STAR" ${menuQuadrantFilter === 'STAR' ? 'selected' : ''}>⭐ Stars</option>
             <option value="PLOWHORSE" ${menuQuadrantFilter === 'PLOWHORSE' ? 'selected' : ''}>🐎 Plowhorses</option>
@@ -5415,48 +5415,48 @@ async function renderMenuSubtab(root, container) {
         </div>
         <div style="display:flex;align-items:center;gap:4px;">
           <span style="color:var(--muted);font-weight:700;">Category:</span>
-          <select id="menu-cat-select" class="glass-input" style="font-size:11px;padding:3px 6px;">
+          <select id="menu-cat-select" class="z-input" style="font-size:11px;padding:3px 6px;">
             <option value="ALL">All Categories</option>
             ${categories.map(c => `<option value="${c}" ${c === menuCategoryFilter ? 'selected' : ''}>${c}</option>`).join('')}
           </select>
         </div>
         <div style="display:flex;align-items:center;gap:4px;">
-          <input type="text" id="menu-search-input" class="input" placeholder="Search menu item..." value="${menuSearchTerm}" style="font-size:11px;padding:3px 6px;width:150px;" />
+          <input type="text" id="menu-search-input" class="z-input" placeholder="Search menu item..." value="${menuSearchTerm}" style="font-size:11px;padding:3px 6px;width:150px;" />
         </div>
-        <button class="btn btn-ghost btn-xs" id="menu-reset-btn" type="button">↺ Reset Filters</button>
+        <button class="z-btn z-btn-ghost z-btn-xs" id="menu-reset-btn" type="button">↺ Reset Filters</button>
       </div>
 
       <!-- View Navigation Pills -->
       <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;border-bottom:1px solid var(--line);">
-        <button class="btn btn-xs ${menuActiveView === 'matrix' ? 'btn-primary' : 'btn-ghost'}" data-menu-view="matrix" type="button"># Menu Engineering Matrix</button>
-        <button class="btn btn-xs ${menuActiveView === 'costing' ? 'btn-primary' : 'btn-ghost'}" data-menu-view="costing" type="button">Theoretical Recipe Costing (ESTIMATED)</button>
-        <button class="btn btn-xs ${menuActiveView === 'price_history' ? 'btn-primary' : 'btn-ghost'}" data-menu-view="price_history" type="button">Price History &amp; Elasticity</button>
-        <button class="btn btn-xs ${menuActiveView === 'velocity' ? 'btn-primary' : 'btn-ghost'}" data-menu-view="velocity" type="button">Sales Velocity</button>
+        <button class="z-btn z-btn-xs ${menuActiveView === 'matrix' ? 'z-btn-primary' : 'z-btn-ghost'}" data-menu-view="matrix" type="button"># Menu Engineering Matrix</button>
+        <button class="z-btn z-btn-xs ${menuActiveView === 'costing' ? 'z-btn-primary' : 'z-btn-ghost'}" data-menu-view="costing" type="button">Theoretical Recipe Costing (ESTIMATED)</button>
+        <button class="z-btn z-btn-xs ${menuActiveView === 'price_history' ? 'z-btn-primary' : 'z-btn-ghost'}" data-menu-view="price_history" type="button">Price History &amp; Elasticity</button>
+        <button class="z-btn z-btn-xs ${menuActiveView === 'velocity' ? 'z-btn-primary' : 'z-btn-ghost'}" data-menu-view="velocity" type="button">Sales Velocity</button>
       </div>
 
       <!-- KPI Strip -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:8px;">
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;">Tracked Items</div>
           <div style="font-size:15px;font-weight:800;color:var(--ink);margin-top:2px;">${engItems.length}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;">⭐ Stars</div>
           <div style="font-size:15px;font-weight:800;color:var(--mint, #10b981);margin-top:2px;">${qCounts.STAR || 0}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;">🐎 Plowhorses</div>
           <div style="font-size:15px;font-weight:800;color:var(--sky, #0284c7);margin-top:2px;">${qCounts.PLOWHORSE || 0}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;">🧩 Puzzles</div>
           <div style="font-size:15px;font-weight:800;color:var(--amber, #f59e0b);margin-top:2px;">${qCounts.PUZZLE || 0}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;">🐕 Dogs</div>
           <div style="font-size:15px;font-weight:800;color:var(--coral, #ef4444);margin-top:2px;">${qCounts.DOG || 0}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;">⚪ Missing Recipe</div>
           <div style="font-size:15px;font-weight:800;color:var(--muted);margin-top:2px;">${qCounts.UNCLASSIFIED || 0}</div>
         </div>
@@ -5537,31 +5537,31 @@ async function renderQualitySubtab(root, container) {
   const { qualityMetrics, recentIncidents } = cachedQuality;
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <div>
         <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Quality &amp; Food Safety Management Log</h3>
         <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Checklist completion rates, cold-chain temperature excursions, and open CAPA audits</p>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:10px;">
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Checklist Compliance</div>
           <div style="font-size:16px;font-weight:800;color:var(--mint, #10b981);margin-top:2px;">${qualityMetrics?.checklistCompletionRatePct ?? 0}%</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Temperature Excursions</div>
           <div style="font-size:16px;font-weight:800;color:var(--mint, #10b981);margin-top:2px;">${qualityMetrics?.temperatureExcursionsCount ?? 0}</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Active Quality Holds</div>
           <div style="font-size:16px;font-weight:800;color:var(--ink);margin-top:2px;">${qualityMetrics?.activeQualityHoldsCount ?? 0}</div>
         </div>
       </div>
 
-      <div class="card" style="padding:12px;background:var(--surface-sunken);min-width:0;box-sizing:border-box;">
+      <div class="z-card" style="padding:12px;background:var(--surface-sunken);min-width:0;box-sizing:border-box;">
         <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">Active CAPA &amp; Non-Conformance Logs</h4>
         <div style="width:100%;overflow-x:auto;min-width:0;box-sizing:border-box;">
-          <table class="glass-table" style="width:100%;font-size:12px;">
+          <table class="z-data-table" style="width:100%;font-size:12px;">
             <thead>
               <tr>
                 <th>Reference</th>
@@ -5576,7 +5576,7 @@ async function renderQualitySubtab(root, container) {
                   <td><strong>${i.ref}</strong></td>
                   <td style="color:var(--muted);">${i.cafe}</td>
                   <td>${i.title}</td>
-                  <td><span class="badge ${i.status === 'RESOLVED' ? 'success' : 'warning'}" style="font-size:9px;">${i.status}</span></td>
+                  <td><span class="z-badge ${i.status === 'RESOLVED' ? 'success' : 'warning'}" style="font-size:9px;">${i.status}</span></td>
                 </tr>
               `).join('') : `
                 <tr>
@@ -5611,22 +5611,22 @@ async function renderAssetsSubtab(root, container) {
   const { assetMetrics } = cachedAssets;
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <div>
         <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Assets &amp; Maintenance Downtime</h3>
         <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Espresso equipment availability rate, preventative maintenance, and repair expenditure</p>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:10px;">
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Asset Availability</div>
           <div style="font-size:16px;font-weight:800;color:var(--mint, #10b981);margin-top:2px;">${assetMetrics?.availabilityRatePct ?? 0}%</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Breakdown Downtime</div>
           <div style="font-size:16px;font-weight:800;color:var(--ink);margin-top:2px;">${assetMetrics?.totalDowntimeMinutes ?? 0} mins</div>
         </div>
-        <div class="card" style="padding:10px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:10px;background:var(--surface-sunken);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;">PM Compliance</div>
           <div style="font-size:16px;font-weight:800;color:var(--mint, #10b981);margin-top:2px;">${assetMetrics?.preventativeServiceCompliancePct ?? 0}%</div>
         </div>
@@ -5698,37 +5698,37 @@ async function renderPortfolioSubtab(root, container) {
     <div style="display:flex;flex-direction:column;gap:16px;">
       <!-- KPI Metric Header Strip -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));gap:12px;">
-        <div class="card" style="padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);">
+        <div class="z-card" style="padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Active Cafés</div>
           <div style="font-size:18px;font-weight:800;color:var(--ink);margin-top:2px;" id="kpi-portfolio-active-cafes">${summary.activeCafesCount ?? 0} <span style="font-size:11px;font-weight:400;color:var(--muted);">/ ${summary.totalCafesCount ?? 0}</span></div>
           <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">${summary.comparableCafesCount ?? 0} mature (>= 12m)</div>
         </div>
 
-        <div class="card" style="padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);">
+        <div class="z-card" style="padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Portfolio Net Sales</div>
           <div style="font-size:18px;font-weight:800;color:var(--ink);margin-top:2px;" id="kpi-portfolio-net-sales">₹${Math.round(summary.totalNetSales || 0).toLocaleString('en-IN')}</div>
           <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">${(summary.totalOrders || 0).toLocaleString('en-IN')} orders</div>
         </div>
 
-        <div class="card" style="padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);">
+        <div class="z-card" style="padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Weighted AOV</div>
           <div style="font-size:18px;font-weight:800;color:var(--ink);margin-top:2px;" id="kpi-portfolio-aov">₹${summary.portfolioAov ? Math.round(summary.portfolioAov).toLocaleString('en-IN') : 'N/A'}</div>
           <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">Net Sales / Orders</div>
         </div>
 
-        <div class="card" style="padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);">
+        <div class="z-card" style="padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Weighted Labour %</div>
           <div style="font-size:18px;font-weight:800;color:var(--ink);margin-top:2px;" id="kpi-portfolio-payroll-pct">${summary.portfolioPayrollPct !== null && summary.portfolioPayrollPct !== undefined ? summary.portfolioPayrollPct + '%' : 'N/A'}</div>
           <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">₹${Math.round(summary.totalGrossPayroll || 0).toLocaleString('en-IN')} gross wages</div>
         </div>
 
-        <div class="card" style="padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);">
+        <div class="z-card" style="padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Weighted SPLH</div>
           <div style="font-size:18px;font-weight:800;color:var(--ink);margin-top:2px;" id="kpi-portfolio-splh">₹${summary.portfolioSplh ? Math.round(summary.portfolioSplh).toLocaleString('en-IN') : 'N/A'}</div>
           <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">${Math.round(summary.totalWorkedHours || 0).toLocaleString('en-IN')} clock hrs</div>
         </div>
 
-        <div class="card" style="padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);">
+        <div class="z-card" style="padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Same-Store (LFL) Growth</div>
           <div style="font-size:18px;font-weight:800;color:${overallLikeForLikeGrowthPct > 0 ? 'var(--mint, #10b981)' : (overallLikeForLikeGrowthPct < 0 ? 'var(--coral, #ef4444)' : 'var(--ink)')};margin-top:2px;" id="kpi-portfolio-lfl">
             ${overallLikeForLikeGrowthPct !== null && overallLikeForLikeGrowthPct !== undefined ? (overallLikeForLikeGrowthPct >= 0 ? '+' : '') + overallLikeForLikeGrowthPct + '%' : 'Unavailable'}
@@ -5738,40 +5738,40 @@ async function renderPortfolioSubtab(root, container) {
       </div>
 
       <!-- Controls & Filter Toolbar -->
-      <div class="card" style="padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);display:flex;flex-direction:column;gap:12px;">
+      <div class="z-card" style="padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);display:flex;flex-direction:column;gap:12px;">
         <!-- Top Toolbar: View Switcher & Action Buttons -->
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <!-- View Navigation Buttons -->
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <button class="btn btn-sm ${portfolioActiveView === 'comparison' ? 'btn-primary' : 'btn-ghost'}" id="btn-portfolio-view-grid" type="button">
+            <button class="z-btn z-btn-sm ${portfolioActiveView === 'comparison' ? 'z-btn-primary' : 'z-btn-ghost'}" id="btn-portfolio-view-grid" type="button">
               📊 Comparison Grid
             </button>
-            <button class="btn btn-sm ${portfolioActiveView === 'rankings' ? 'btn-primary' : 'btn-ghost'}" id="btn-portfolio-view-rankings" type="button">
+            <button class="z-btn z-btn-sm ${portfolioActiveView === 'rankings' ? 'z-btn-primary' : 'z-btn-ghost'}" id="btn-portfolio-view-rankings" type="button">
               🏆 Metric Rankings
             </button>
-            <button class="btn btn-sm ${portfolioActiveView === 'same_store' ? 'btn-primary' : 'btn-ghost'}" id="btn-portfolio-view-same-store" type="button">
+            <button class="z-btn z-btn-sm ${portfolioActiveView === 'same_store' ? 'z-btn-primary' : 'z-btn-ghost'}" id="btn-portfolio-view-same-store" type="button">
               🏪 Same-Store (LFL)
             </button>
-            <button class="btn btn-sm ${portfolioActiveView === 'scatter' ? 'btn-primary' : 'btn-ghost'}" id="btn-portfolio-view-scatter" type="button">
+            <button class="z-btn z-btn-sm ${portfolioActiveView === 'scatter' ? 'z-btn-primary' : 'z-btn-ghost'}" id="btn-portfolio-view-scatter" type="button">
               📈 Productivity Plot
             </button>
-            <button class="btn btn-sm ${portfolioActiveView === 'concentration' ? 'btn-primary' : 'btn-ghost'}" id="btn-portfolio-view-concentration" type="button">
+            <button class="z-btn z-btn-sm ${portfolioActiveView === 'concentration' ? 'z-btn-primary' : 'z-btn-ghost'}" id="btn-portfolio-view-concentration" type="button">
               🎯 Concentration
             </button>
           </div>
 
           <!-- Actions: Export & Reset -->
           <div style="display:flex;align-items:center;gap:8px;">
-            <button class="btn btn-sm btn-outline" id="portfolio-export-pdf-btn" type="button">
+            <button class="z-btn z-btn-sm z-btn-outline" id="portfolio-export-pdf-btn" type="button">
               📄 PDF Pack
             </button>
-            <button class="btn btn-sm btn-outline" id="portfolio-export-xlsx-btn" type="button">
+            <button class="z-btn z-btn-sm z-btn-outline" id="portfolio-export-xlsx-btn" type="button">
               📑 Multi-Sheet XLSX
             </button>
-            <button class="btn btn-sm btn-ghost" id="portfolio-reset-btn" type="button" title="Reset all portfolio filters">
+            <button class="z-btn z-btn-sm z-btn-ghost" id="portfolio-reset-btn" type="button" title="Reset all portfolio filters">
               ↺ Reset
             </button>
-            <button class="btn btn-sm btn-ghost" id="portfolio-refresh-btn" type="button" title="Refresh data">
+            <button class="z-btn z-btn-sm z-btn-ghost" id="portfolio-refresh-btn" type="button" title="Refresh data">
               🔄 Refresh
             </button>
           </div>
@@ -5782,7 +5782,7 @@ async function renderPortfolioSubtab(root, container) {
           <!-- Metric to Rank On -->
           <div style="display:flex;align-items:center;gap:6px;">
             <label for="portfolio-metric-select" style="font-size:11px;font-weight:600;color:var(--muted);">Rank Metric:</label>
-            <select class="form-select form-select-sm" id="portfolio-metric-select" style="font-size:11.5px;padding:4px 8px;min-width:140px;">
+            <select class="z-input z-select z-input-sm" id="portfolio-metric-select" style="font-size:11.5px;padding:4px 8px;min-width:140px;">
               <option value="NET_SALES" ${portfolioMetricFilter === 'NET_SALES' ? 'selected' : ''}>Net Sales Revenue</option>
               <option value="SALES_GROWTH" ${portfolioMetricFilter === 'SALES_GROWTH' ? 'selected' : ''}>Sales Growth %</option>
               <option value="SPLH" ${portfolioMetricFilter === 'SPLH' ? 'selected' : ''}>Sales Per Labour Hour (SPLH)</option>
@@ -5797,7 +5797,7 @@ async function renderPortfolioSubtab(root, container) {
           <!-- Rank Direction -->
           <div style="display:flex;align-items:center;gap:6px;">
             <label for="portfolio-direction-select" style="font-size:11px;font-weight:600;color:var(--muted);">Direction:</label>
-            <select class="form-select form-select-sm" id="portfolio-direction-select" style="font-size:11.5px;padding:4px 8px;">
+            <select class="z-input z-select z-input-sm" id="portfolio-direction-select" style="font-size:11.5px;padding:4px 8px;">
               <option value="HIGH_TO_LOW" ${portfolioRankDirection === 'HIGH_TO_LOW' ? 'selected' : ''}>High to Low (Desc)</option>
               <option value="LOW_TO_HIGH" ${portfolioRankDirection === 'LOW_TO_HIGH' ? 'selected' : ''}>Low to High (Asc)</option>
             </select>
@@ -5806,7 +5806,7 @@ async function renderPortfolioSubtab(root, container) {
           <!-- Peer Group Filter -->
           <div style="display:flex;align-items:center;gap:6px;">
             <label for="portfolio-peer-group-select" style="font-size:11px;font-weight:600;color:var(--muted);">Peer Group:</label>
-            <select class="form-select form-select-sm" id="portfolio-peer-group-select" style="font-size:11.5px;padding:4px 8px;min-width:130px;">
+            <select class="z-input z-select z-input-sm" id="portfolio-peer-group-select" style="font-size:11.5px;padding:4px 8px;min-width:130px;">
               <option value="ALL" ${portfolioPeerGroupFilter === 'ALL' ? 'selected' : ''}>All Locations</option>
               ${(peerGroups.types || []).map(t => `<option value="${t}" ${portfolioPeerGroupFilter === t ? 'selected' : ''}>Type: ${t}</option>`).join('')}
               ${(peerGroups.cities || []).map(c => `<option value="${c}" ${portfolioPeerGroupFilter === c ? 'selected' : ''}>City: ${c}</option>`).join('')}
@@ -5821,7 +5821,7 @@ async function renderPortfolioSubtab(root, container) {
 
           <!-- Search Filter -->
           <div style="display:flex;align-items:center;gap:6px;margin-left:auto;">
-            <input type="text" class="form-control form-control-sm" id="portfolio-search-input" placeholder="Search café, code, city..." value="${portfolioSearchTerm}" style="font-size:11.5px;padding:4px 8px;width:180px;" />
+            <input type="text" class="z-input z-input-sm" id="portfolio-search-input" placeholder="Search café, code, city..." value="${portfolioSearchTerm}" style="font-size:11.5px;padding:4px 8px;width:180px;" />
           </div>
         </div>
       </div>
@@ -5829,7 +5829,7 @@ async function renderPortfolioSubtab(root, container) {
       <!-- Main Body View Area -->
       ${portfolioActiveView === 'comparison' ? `
         <!-- VIEW 1: COMPARISON GRID -->
-        <div class="card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);display:flex;flex-direction:column;gap:12px;">
+        <div class="z-card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);display:flex;flex-direction:column;gap:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <div>
               <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Multi-Café Cross-Module Performance Grid</h3>
@@ -5841,7 +5841,7 @@ async function renderPortfolioSubtab(root, container) {
           </div>
 
           <div style="width:100%;overflow-x:auto;min-width:0;box-sizing:border-box;">
-            <table class="glass-table" style="width:100%;font-size:11.5px;">
+            <table class="z-data-table" style="width:100%;font-size:11.5px;">
               <thead>
                 <tr>
                   <th style="min-width:140px;">Branch Location</th>
@@ -5868,7 +5868,7 @@ async function renderPortfolioSubtab(root, container) {
                       <div style="font-size:10px;color:var(--muted);font-family:var(--font-mono);">${r.cafeId} • ${r.city}</div>
                     </td>
                     <td>
-                      <span class="badge ${r.comparabilityStatus === 'COMPARABLE' ? 'success' : 'warning'}" style="font-size:9px;" title="${r.comparabilityReason || ''}">
+                      <span class="z-badge ${r.comparabilityStatus === 'COMPARABLE' ? 'success' : 'warning'}" style="font-size:9px;" title="${r.comparabilityReason || ''}">
                         ${r.category}
                       </span>
                     </td>
@@ -5876,7 +5876,7 @@ async function renderPortfolioSubtab(root, container) {
                       ₹${(r.netSales || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                     </td>
                     <td style="text-align:center;">
-                      <span class="badge ${r.netSalesRank === 1 ? 'gold' : ''}" style="font-size:10px;font-family:var(--font-mono);">
+                      <span class="z-badge ${r.netSalesRank === 1 ? 'gold' : ''}" style="font-size:10px;font-family:var(--font-mono);">
                         #${r.netSalesRank ?? '—'}
                       </span>
                     </td>
@@ -5930,7 +5930,7 @@ async function renderPortfolioSubtab(root, container) {
 
       ${portfolioActiveView === 'rankings' ? `
         <!-- VIEW 2: METRIC RANKINGS -->
-        <div class="card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);display:flex;flex-direction:column;gap:14px;">
+        <div class="z-card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);display:flex;flex-direction:column;gap:14px;">
           <div>
             <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Authoritative Metric Rankings: ${portfolioMetricFilter}</h3>
             <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Standard competition ranking (1224). Identical values share equal ranks without arbitrary tie-breaks. Factual variance from portfolio median.</p>
@@ -5966,7 +5966,7 @@ async function renderPortfolioSubtab(root, container) {
                       <span style="font-weight:800;font-family:var(--font-mono);font-size:13px;color:var(--ink);">${displayVal}</span>
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--muted);margin-top:3px;">
-                      <span>${r.cafeId} • ${r.city} • <span class="badge" style="font-size:9px;">${r.category}</span></span>
+                      <span>${r.cafeId} • ${r.city} • <span class="z-badge" style="font-size:9px;">${r.category}</span></span>
                       <span>${r.netSalesVarianceFromMedian !== null ? `Variance from Median: ${r.netSalesVarianceFromMedian >= 0 ? '+' : ''}₹${Math.round(r.netSalesVarianceFromMedian).toLocaleString('en-IN')}` : ''}</span>
                     </div>
                   </div>
@@ -5984,19 +5984,19 @@ async function renderPortfolioSubtab(root, container) {
       ${portfolioActiveView === 'same_store' ? `
         <!-- VIEW 3: SAME-STORE (LIKE-FOR-LIKE) ANALYSIS -->
         <div style="display:flex;flex-direction:column;gap:14px;">
-          <div class="card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);">
+          <div class="z-card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
               <div>
                 <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Mature Store Like-for-Like (LFL) Sales Growth</h3>
                 <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Normalized comparative revenue growth strictly isolating mature locations operating >= 12 months with prior year baselines.</p>
               </div>
-              <div class="badge ${overallLikeForLikeGrowthPct > 0 ? 'success' : 'warning'}" style="font-size:12px;font-weight:800;">
+              <div class="z-badge ${overallLikeForLikeGrowthPct > 0 ? 'success' : 'warning'}" style="font-size:12px;font-weight:800;">
                 Overall LFL Growth: ${overallLikeForLikeGrowthPct !== null ? (overallLikeForLikeGrowthPct >= 0 ? '+' : '') + overallLikeForLikeGrowthPct + '%' : 'Unavailable'}
               </div>
             </div>
 
             <div style="width:100%;overflow-x:auto;min-width:0;box-sizing:border-box;">
-              <table class="glass-table" style="width:100%;font-size:11.5px;">
+              <table class="z-data-table" style="width:100%;font-size:11.5px;">
                 <thead>
                   <tr>
                     <th>Mature Café Location</th>
@@ -6030,7 +6030,7 @@ async function renderPortfolioSubtab(root, container) {
           </div>
 
           <!-- Non-Comparable Excluded Panel -->
-          <div class="card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);">
+          <div class="z-card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);">
             <h4 style="font-size:13px;font-weight:700;color:var(--ink);margin:0 0 4px 0;">Excluded / Non-Comparable Locations (${(sameStoreAnalysis.nonComparablePanels || []).length})</h4>
             <p style="font-size:11px;color:var(--muted);margin:0 0 10px 0;">Stores excluded from Like-for-Like calculation under strict canonical comparability rules.</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:10px;">
@@ -6038,7 +6038,7 @@ async function renderPortfolioSubtab(root, container) {
                 <div style="padding:10px 12px;background:var(--surface-hover);border:1px solid var(--line);border-radius:6px;">
                   <div style="display:flex;justify-content:space-between;align-items:center;">
                     <strong style="font-size:12px;color:var(--ink);">${p.name}</strong>
-                    <span class="badge warning" style="font-size:9px;">${p.reason}</span>
+                    <span class="z-badge warning" style="font-size:9px;">${p.reason}</span>
                   </div>
                   <p style="font-size:10.5px;color:var(--muted);margin:4px 0 0 0;line-height:1.4;">${p.detail}</p>
                 </div>
@@ -6050,7 +6050,7 @@ async function renderPortfolioSubtab(root, container) {
 
       ${portfolioActiveView === 'scatter' ? `
         <!-- VIEW 4: PRODUCTIVITY PLOT (SCATTER) -->
-        <div class="card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);display:flex;flex-direction:column;gap:14px;">
+        <div class="z-card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);display:flex;flex-direction:column;gap:14px;">
           <div>
             <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Labour Productivity Plot: Net Sales vs Worked Hours</h3>
             <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Visualizing branch sales efficiency against labour clock hours. Evaluates Sales Per Labour Hour (SPLH) distribution without arbitrary performance quadrants.</p>
@@ -6061,7 +6061,7 @@ async function renderPortfolioSubtab(root, container) {
               <div style="padding:12px;background:var(--surface-hover);border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;gap:6px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <strong style="font-size:12.5px;color:var(--ink);">${r.name}</strong>
-                  <span class="badge" style="font-size:9px;font-family:var(--font-mono);">SPLH: ₹${r.splh ? Math.round(r.splh) : 'N/A'}</span>
+                  <span class="z-badge" style="font-size:9px;font-family:var(--font-mono);">SPLH: ₹${r.splh ? Math.round(r.splh) : 'N/A'}</span>
                 </div>
                 <div style="font-size:11px;color:var(--muted);">
                   Worked Hours: <strong style="color:var(--ink);">${(r.workedHours || 0).toLocaleString('en-IN')} hrs</strong>
@@ -6083,7 +6083,7 @@ async function renderPortfolioSubtab(root, container) {
 
       ${portfolioActiveView === 'concentration' ? `
         <!-- VIEW 5: PORTFOLIO CONCENTRATION -->
-        <div class="card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);display:flex;flex-direction:column;gap:14px;">
+        <div class="z-card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 8px);display:flex;flex-direction:column;gap:14px;">
           <div>
             <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Portfolio Revenue Concentration</h3>
             <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Factual top-store contribution share across total organization turnover.</p>
@@ -6247,14 +6247,14 @@ async function renderGoalsSubtab(root, container) {
   const { scorecards } = cachedGoals;
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <div>
         <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Goals &amp; Strategic Scorecards</h3>
         <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Automatic derivation of target achievements from authoritative governed metrics</p>
       </div>
 
       <div style="width:100%;overflow-x:auto;min-width:0;box-sizing:border-box;">
-        <table class="glass-table" style="width:100%;font-size:12px;">
+        <table class="z-data-table" style="width:100%;font-size:12px;">
           <thead>
             <tr>
               <th>Goal Code</th>
@@ -6272,7 +6272,7 @@ async function renderGoalsSubtab(root, container) {
                 <td><strong>${s.metric}</strong></td>
                 <td style="font-family:var(--font-mono);">${s.target}</td>
                 <td><strong style="color:var(--mint, #10b981);">${s.actual}</strong></td>
-                <td><span class="badge ${s.status === 'ON_TRACK' ? 'success' : 'warning'}" style="font-size:9px;">${s.status}</span></td>
+                <td><span class="z-badge ${s.status === 'ON_TRACK' ? 'success' : 'warning'}" style="font-size:9px;">${s.status}</span></td>
                 <td style="color:var(--muted);">${s.owner}</td>
               </tr>
             `).join('') : `
@@ -6302,21 +6302,21 @@ async function renderScheduledAlertsSubtab(root, container) {
   const { subscriptions, alerts } = cachedScheduledAlerts;
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <div>
         <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Scheduled Deliveries &amp; Metric Alerts</h3>
         <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Automated MailOps subscriptions with delivery permission revalidation</p>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:14px;">
-        <div class="card" style="padding:12px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
           <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">Active Subscriptions</h4>
           <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
             ${(subscriptions || []).length > 0 ? (subscriptions || []).map((s) => `
               <div style="padding:6px 0;border-bottom:1px solid var(--line);">
                 <div style="display:flex;justify-content:space-between;">
                   <strong>${s.report}</strong>
-                  <span class="badge success" style="font-size:9px;">${s.status}</span>
+                  <span class="z-badge success" style="font-size:9px;">${s.status}</span>
                 </div>
                 <div style="font-size:11px;color:var(--muted);margin-top:2px;">${s.frequency} · Next: ${s.nextRun}</div>
               </div>
@@ -6326,14 +6326,14 @@ async function renderScheduledAlertsSubtab(root, container) {
           </div>
         </div>
 
-        <div class="card" style="padding:12px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
           <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">Analytical Metric Alerts</h4>
           <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
             ${(alerts || []).length > 0 ? (alerts || []).map((a) => `
               <div style="padding:6px 0;border-bottom:1px solid var(--line);">
                 <div style="display:flex;justify-content:space-between;">
                   <strong>${a.name}</strong>
-                  <span class="badge success" style="font-size:9px;">${a.status}</span>
+                  <span class="z-badge success" style="font-size:9px;">${a.status}</span>
                 </div>
                 <div style="font-size:11px;color:var(--muted);margin-top:2px;">Condition: ${a.condition}</div>
               </div>
@@ -6408,16 +6408,16 @@ async function renderExplorerSubtab(root, container) {
       <div style="display:flex;flex-direction:column;gap:16px;">
         <!-- Parent Metric Card & Reconciliation Banner -->
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:12px;">
-          <div class="card" style="padding:16px;background:var(--surface-sunken);border-left:4px solid var(--accent, #6366f1);border-radius:6px;">
+          <div class="z-card" style="padding:16px;background:var(--surface-sunken);border-left:4px solid var(--accent, #6366f1);border-radius:6px;">
             <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Root Measure Total (${dData.dimension})</div>
             <div style="font-size:24px;font-weight:800;color:var(--ink);margin:4px 0;">${parentDisplay}</div>
             <div style="font-size:11px;color:var(--muted);">Scope: ${dData.parent.scope} · Records: ${dData.parent.recordCount}</div>
           </div>
-          <div class="card" style="padding:16px;background:var(--surface-sunken);border-radius:6px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div class="z-card" style="padding:16px;background:var(--surface-sunken);border-radius:6px;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Arithmetic Reconciliation</span>
-                <span class="badge ${dData.reconciliation?.status === 'RECONCILED' ? 'success' : 'warning'}" style="font-size:10px;font-weight:700;">
+                <span class="z-badge ${dData.reconciliation?.status === 'RECONCILED' ? 'success' : 'warning'}" style="font-size:10px;font-weight:700;">
                   ${dData.reconciliation?.status || 'GOVERNED'}
                 </span>
               </div>
@@ -6432,12 +6432,12 @@ async function renderExplorerSubtab(root, container) {
         </div>
 
         <!-- Decomposition Branch Table -->
-        <div class="card" style="padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;">
+        <div class="z-card" style="padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <h4 style="font-size:13px;font-weight:700;color:var(--ink);margin:0;">Dimensional Decomposition Breakdown</h4>
             <span style="font-size:11px;color:var(--muted);">${dData.children.length} Components Observed</span>
           </div>
-          <table class="glass-table" style="width:100%;font-size:12px;">
+          <table class="z-data-table" style="width:100%;font-size:12px;">
             <thead>
               <tr style="text-align:left;border-bottom:1px solid var(--line);">
                 <th style="padding:8px;">${dData.dimension}</th>
@@ -6464,7 +6464,7 @@ async function renderExplorerSubtab(root, container) {
                     </td>
                     <td style="padding:8px;text-align:right;font-weight:700;color:var(--ink);">${valDisplay}</td>
                     <td style="padding:8px;text-align:right;">
-                      <button class="btn btn-xs btn-ghost drill-node-btn" data-node-label="${c.label || c.dimensionValue}" style="font-size:10.5px;padding:2px 8px;" type="button">Drill</button>
+                      <button class="z-btn z-btn-xs z-btn-ghost drill-node-btn" data-node-label="${c.label || c.dimensionValue}" style="font-size:10.5px;padding:2px 8px;" type="button">Drill</button>
                     </td>
                   </tr>
                 `;
@@ -6490,21 +6490,21 @@ async function renderExplorerSubtab(root, container) {
       <div style="display:flex;flex-direction:column;gap:16px;">
         <!-- Waterfall Summary Cards -->
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px;">
-          <div class="card" style="padding:14px;background:var(--surface-sunken);border-radius:6px;">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);border-radius:6px;">
             <div style="font-size:11px;color:var(--muted);font-weight:700;">PRIOR PERIOD BASE</div>
             <div style="font-size:20px;font-weight:800;color:var(--ink);">${formatDiagnosticCurrency(wData.priorTotalPaisa)}</div>
           </div>
-          <div class="card" style="padding:14px;background:var(--surface-sunken);border-radius:6px;">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);border-radius:6px;">
             <div style="font-size:11px;color:var(--muted);font-weight:700;">NET PERIOD VARIANCE</div>
             <div style="font-size:20px;font-weight:800;color:${wData.netVariancePaisa >= 0 ? 'var(--emerald, #10b981)' : 'var(--rose, #f43f5e)'};">
               ${wData.netVariancePaisa >= 0 ? '+' : ''}${formatDiagnosticCurrency(wData.netVariancePaisa)}
             </div>
           </div>
-          <div class="card" style="padding:14px;background:var(--surface-sunken);border-radius:6px;">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);border-radius:6px;">
             <div style="font-size:11px;color:var(--muted);font-weight:700;">CURRENT PERIOD RESULT</div>
             <div style="font-size:20px;font-weight:800;color:var(--ink);">${formatDiagnosticCurrency(wData.currentTotalPaisa)}</div>
           </div>
-          <div class="card" style="padding:14px;background:var(--surface-sunken);border-radius:6px;">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);border-radius:6px;">
             <div style="font-size:11px;color:var(--muted);font-weight:700;">RECONCILIATION INTEGRITY</div>
             <div style="font-size:12px;font-weight:700;color:${wData.reconciliation?.isReconciled ? 'var(--emerald, #10b981)' : 'var(--rose, #f43f5e)'};margin-top:6px;">
               ${wData.reconciliation?.isReconciled ? '✓ Exact (0 Discrepancy)' : '⚠ Discrepancy Detected'}
@@ -6513,9 +6513,9 @@ async function renderExplorerSubtab(root, container) {
         </div>
 
         <!-- Waterfall Steps Ledger -->
-        <div class="card" style="padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;">
+        <div class="z-card" style="padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;">
           <h4 style="font-size:13px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Period-over-Period Waterfall Bridge Steps</h4>
-          <table class="glass-table" style="width:100%;font-size:12px;">
+          <table class="z-data-table" style="width:100%;font-size:12px;">
             <thead>
               <tr style="text-align:left;border-bottom:1px solid var(--line);">
                 <th style="padding:8px;">Step / Dimension Component</th>
@@ -6532,7 +6532,7 @@ async function renderExplorerSubtab(root, container) {
                 <tr style="border-bottom:1px solid var(--line-light, rgba(255,255,255,0.05));">
                   <td style="padding:8px;font-weight:600;color:var(--ink);">${s.label}</td>
                   <td style="padding:8px;">
-                    <span class="badge ${s.direction === 'POSITIVE' ? 'success' : 'danger'}" style="font-size:10px;">${s.direction}</span>
+                    <span class="z-badge ${s.direction === 'POSITIVE' ? 'success' : 'danger'}" style="font-size:10px;">${s.direction}</span>
                   </td>
                   <td style="padding:8px;text-align:right;color:var(--muted);">${formatDiagnosticCurrency(s.priorPaisa)}</td>
                   <td style="padding:8px;text-align:right;color:var(--ink);">${formatDiagnosticCurrency(s.currentPaisa)}</td>
@@ -6556,7 +6556,7 @@ async function renderExplorerSubtab(root, container) {
 
     viewContentHtml = `
       <div style="display:flex;flex-direction:column;gap:16px;">
-        <div class="card" style="padding:14px;background:var(--surface-sunken);border-radius:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div class="z-card" style="padding:14px;background:var(--surface-sunken);border-radius:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div>
             <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Pareto 80/20 Rule Analysis</div>
             <div style="font-size:18px;font-weight:800;color:var(--ink);margin:2px 0;">
@@ -6568,9 +6568,9 @@ async function renderExplorerSubtab(root, container) {
           </div>
         </div>
 
-        <div class="card" style="padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;">
+        <div class="z-card" style="padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;">
           <h4 style="font-size:13px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Descending Contributor &amp; Cumulative Share Ledger</h4>
-          <table class="glass-table" style="width:100%;font-size:12px;">
+          <table class="z-data-table" style="width:100%;font-size:12px;">
             <thead>
               <tr style="text-align:left;border-bottom:1px solid var(--line);">
                 <th style="padding:8px;">Contributor</th>
@@ -6590,7 +6590,7 @@ async function renderExplorerSubtab(root, container) {
                   <td style="padding:8px;text-align:right;color:var(--muted);">${itm.sharePct !== null ? `${itm.sharePct}%` : 'N/A'}</td>
                   <td style="padding:8px;text-align:right;font-weight:600;color:var(--accent, #6366f1);">${itm.cumulativeSharePct !== null ? `${itm.cumulativeSharePct}%` : 'N/A'}</td>
                   <td style="padding:8px;text-align:center;">
-                    <span class="badge ${itm.isWithin80PctGuide ? 'success' : 'muted'}" style="font-size:9.5px;">
+                    <span class="z-badge ${itm.isWithin80PctGuide ? 'success' : 'muted'}" style="font-size:9.5px;">
                       ${itm.isWithin80PctGuide ? 'Top 80%' : 'Tail 20%'}
                     </span>
                   </td>
@@ -6614,30 +6614,30 @@ async function renderExplorerSubtab(root, container) {
       <div style="display:flex;flex-direction:column;gap:16px;">
         <!-- Box Plot & Quartile Summary Cards -->
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:10px;">
-          <div class="card" style="padding:12px;background:var(--surface-sunken);border-radius:6px;">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);border-radius:6px;">
             <div style="font-size:10.5px;color:var(--muted);font-weight:700;">OBSERVATION COUNT</div>
             <div style="font-size:18px;font-weight:800;color:var(--ink);">${distData.sampleCount}</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);border-radius:6px;">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);border-radius:6px;">
             <div style="font-size:10.5px;color:var(--muted);font-weight:700;">Q1 (25TH PERCENTILE)</div>
             <div style="font-size:18px;font-weight:800;color:var(--ink);">${distData.boxPlot?.q1 !== null ? formatDiagnosticCurrency(distData.boxPlot.q1) : 'N/A'}</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);border-radius:6px;">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);border-radius:6px;">
             <div style="font-size:10.5px;color:var(--muted);font-weight:700;">MEDIAN (P50)</div>
             <div style="font-size:18px;font-weight:800;color:var(--accent, #6366f1);">${distData.boxPlot?.median !== null ? formatDiagnosticCurrency(distData.boxPlot.median) : 'N/A'}</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);border-radius:6px;">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);border-radius:6px;">
             <div style="font-size:10.5px;color:var(--muted);font-weight:700;">Q3 (75TH PERCENTILE)</div>
             <div style="font-size:18px;font-weight:800;color:var(--ink);">${distData.boxPlot?.q3 !== null ? formatDiagnosticCurrency(distData.boxPlot.q3) : 'N/A'}</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);border-radius:6px;">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);border-radius:6px;">
             <div style="font-size:10.5px;color:var(--muted);font-weight:700;">IQR SPREAD</div>
             <div style="font-size:18px;font-weight:800;color:var(--ink);">${distData.boxPlot?.iqr !== null ? formatDiagnosticCurrency(distData.boxPlot.iqr) : 'N/A'}</div>
           </div>
         </div>
 
         <!-- Histogram Frequency Bins -->
-        <div class="card" style="padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;">
+        <div class="z-card" style="padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;">
           <h4 style="font-size:13px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Histogram Presentation Buckets (${distData.buckets.length} Bins)</h4>
           <div style="display:flex;flex-direction:column;gap:8px;">
             ${distData.buckets.length === 0 ? `
@@ -6679,7 +6679,7 @@ async function renderExplorerSubtab(root, container) {
 
         <!-- Correlation Stats & Quadrants -->
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:12px;">
-          <div class="card" style="padding:14px;background:var(--surface-sunken);border-radius:6px;">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);border-radius:6px;">
             <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Statistical Association</div>
             <div style="font-size:22px;font-weight:800;color:var(--ink);margin:4px 0;">
               r = ${cData.pearsonCoefficient !== null ? cData.pearsonCoefficient : 'N/A'}
@@ -6688,7 +6688,7 @@ async function renderExplorerSubtab(root, container) {
               Spearman Rank (ρ): <strong>${cData.spearmanCoefficient !== null ? cData.spearmanCoefficient : 'N/A'}</strong> · Sample Size N = ${cData.sampleCount}
             </div>
           </div>
-          <div class="card" style="padding:14px;background:var(--surface-sunken);border-radius:6px;">
+          <div class="z-card" style="padding:14px;background:var(--surface-sunken);border-radius:6px;">
             <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Neutral Scatter Quadrants</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;font-size:11.5px;">
               <div style="padding:4px 8px;background:var(--surface);border-radius:4px;">Q1 (High X, High Y): <strong>${cData.quadrants?.q1?.count || 0}</strong></div>
@@ -6700,9 +6700,9 @@ async function renderExplorerSubtab(root, container) {
         </div>
 
         <!-- Scatter Points Table -->
-        <div class="card" style="padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;">
+        <div class="z-card" style="padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;">
           <h4 style="font-size:13px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Paired Observation Points (${cData.scatterPoints.length} Units)</h4>
-          <table class="glass-table" style="width:100%;font-size:12px;">
+          <table class="z-data-table" style="width:100%;font-size:12px;">
             <thead>
               <tr style="text-align:left;border-bottom:1px solid var(--line);">
                 <th style="padding:8px;">Entity / Label</th>
@@ -6720,7 +6720,7 @@ async function renderExplorerSubtab(root, container) {
                   <td style="padding:8px;text-align:right;color:var(--ink);">${pt.x}</td>
                   <td style="padding:8px;text-align:right;color:var(--ink);">${pt.y}</td>
                   <td style="padding:8px;text-align:center;">
-                    <span class="badge muted" style="font-size:10px;">${pt.quadrant}</span>
+                    <span class="z-badge muted" style="font-size:10px;">${pt.quadrant}</span>
                   </td>
                 </tr>
               `).join('')}
@@ -6739,27 +6739,27 @@ async function renderExplorerSubtab(root, container) {
     viewContentHtml = `
       <div style="display:flex;flex-direction:column;gap:16px;">
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;">
-          <div class="card" style="padding:12px;background:var(--surface-sunken);border-radius:6px;">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);border-radius:6px;">
             <div style="font-size:10.5px;color:var(--muted);font-weight:700;">TOTAL EXCEPTIONS</div>
             <div style="font-size:20px;font-weight:800;color:var(--ink);">${eData.totalExceptions}</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);border-radius:6px;">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);border-radius:6px;">
             <div style="font-size:10.5px;color:var(--rose, #f43f5e);font-weight:700;">HIGH SEVERITY</div>
             <div style="font-size:20px;font-weight:800;color:var(--rose, #f43f5e);">${eData.bySeverity?.HIGH || 0}</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);border-radius:6px;">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);border-radius:6px;">
             <div style="font-size:10.5px;color:var(--amber, #d97706);font-weight:700;">MEDIUM SEVERITY</div>
             <div style="font-size:20px;font-weight:800;color:var(--amber, #d97706);">${eData.bySeverity?.MEDIUM || 0}</div>
           </div>
-          <div class="card" style="padding:12px;background:var(--surface-sunken);border-radius:6px;">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);border-radius:6px;">
             <div style="font-size:10.5px;color:var(--muted);font-weight:700;">LOW / ROUTINE</div>
             <div style="font-size:20px;font-weight:800;color:var(--ink);">${eData.bySeverity?.LOW || 0}</div>
           </div>
         </div>
 
-        <div class="card" style="padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;">
+        <div class="z-card" style="padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;">
           <h4 style="font-size:13px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Cross-Domain Operational Exceptions Ledger</h4>
-          <table class="glass-table" style="width:100%;font-size:12px;">
+          <table class="z-data-table" style="width:100%;font-size:12px;">
             <thead>
               <tr style="text-align:left;border-bottom:1px solid var(--line);">
                 <th style="padding:8px;">Exception ID</th>
@@ -6779,12 +6779,12 @@ async function renderExplorerSubtab(root, container) {
                   <td style="padding:8px;font-size:11px;color:var(--muted);">${exc.domain}</td>
                   <td style="padding:8px;font-weight:600;">${exc.cafeId}</td>
                   <td style="padding:8px;">
-                    <span class="badge ${exc.severity === 'HIGH' ? 'danger' : exc.severity === 'MEDIUM' ? 'warning' : 'muted'}" style="font-size:9.5px;">
+                    <span class="z-badge ${exc.severity === 'HIGH' ? 'danger' : exc.severity === 'MEDIUM' ? 'warning' : 'muted'}" style="font-size:9.5px;">
                       ${exc.severity}
                     </span>
                   </td>
                   <td style="padding:8px;color:var(--ink);">${exc.description}</td>
-                  <td style="padding:8px;"><span class="badge success" style="font-size:9.5px;">${exc.status}</span></td>
+                  <td style="padding:8px;"><span class="z-badge success" style="font-size:9.5px;">${exc.status}</span></td>
                 </tr>
               `).join('')}
             </tbody>
@@ -6796,13 +6796,13 @@ async function renderExplorerSubtab(root, container) {
 
   // Render Full Workspace Shell
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <!-- Diagnostic Workspace Header & Breadcrumbs -->
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
         <div>
           <div style="display:flex;align-items:center;gap:8px;">
             <h3 style="font-size:15px;font-weight:800;color:var(--ink);margin:0;">Advanced Graphical, Diagnostic &amp; Exploratory Analytics</h3>
-            <span class="badge success" style="font-size:10px;font-weight:700;">PM-02J</span>
+            <span class="z-badge success" style="font-size:10px;font-weight:700;">PM-02J</span>
           </div>
           <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin-top:4px;">
             <span>Path:</span>
@@ -6816,10 +6816,10 @@ async function renderExplorerSubtab(root, container) {
         </div>
 
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <button class="btn btn-xs btn-ghost" id="refresh-diagnostic-btn" style="font-size:11px;" type="button">↻ Refresh</button>
-          <button class="btn btn-xs btn-ghost" id="reset-diagnostic-btn" style="font-size:11px;" type="button">Reset Filters</button>
-          <button class="btn btn-xs btn-primary" id="export-diagnostic-pdf-btn" style="font-size:11px;" type="button">PDF Export</button>
-          <button class="btn btn-xs btn-primary" id="export-diagnostic-xlsx-btn" style="font-size:11px;" type="button">XLSX Export</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" id="refresh-diagnostic-btn" style="font-size:11px;" type="button">↻ Refresh</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" id="reset-diagnostic-btn" style="font-size:11px;" type="button">Reset Filters</button>
+          <button class="z-btn z-btn-xs z-btn-primary" id="export-diagnostic-pdf-btn" style="font-size:11px;" type="button">PDF Export</button>
+          <button class="z-btn z-btn-xs z-btn-primary" id="export-diagnostic-xlsx-btn" style="font-size:11px;" type="button">XLSX Export</button>
         </div>
       </div>
 
@@ -6827,7 +6827,7 @@ async function renderExplorerSubtab(root, container) {
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:10px;padding:12px;background:var(--surface-sunken);border-radius:6px;border:1px solid var(--line);">
         <div>
           <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Measure / Metric</label>
-          <select class="glass-input" id="diag-metric-select" style="width:100%;font-size:12px;padding:4px 8px;">
+          <select class="z-input" id="diag-metric-select" style="width:100%;font-size:12px;padding:4px 8px;">
             <option value="NET_SALES" ${diagnosticMetric === 'NET_SALES' ? 'selected' : ''}>Net Sales (₹)</option>
             <option value="GROSS_SALES" ${diagnosticMetric === 'GROSS_SALES' ? 'selected' : ''}>Gross Sales (₹)</option>
             <option value="ORDERS" ${diagnosticMetric === 'ORDERS' ? 'selected' : ''}>Order Count</option>
@@ -6839,7 +6839,7 @@ async function renderExplorerSubtab(root, container) {
         </div>
         <div>
           <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Primary Dimension</label>
-          <select class="glass-input" id="diag-dimension-select" style="width:100%;font-size:12px;padding:4px 8px;">
+          <select class="z-input" id="diag-dimension-select" style="width:100%;font-size:12px;padding:4px 8px;">
             <option value="CAFE" ${diagnosticDimension === 'CAFE' ? 'selected' : ''}>Café Location</option>
             <option value="SERVICE_MODE" ${diagnosticDimension === 'SERVICE_MODE' ? 'selected' : ''}>Service Mode</option>
             <option value="ORDER_SOURCE" ${diagnosticDimension === 'ORDER_SOURCE' ? 'selected' : ''}>Order Source</option>
@@ -6851,7 +6851,7 @@ async function renderExplorerSubtab(root, container) {
         </div>
         <div>
           <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Distribution Bins</label>
-          <select class="glass-input" id="diag-bucket-select" style="width:100%;font-size:12px;padding:4px 8px;">
+          <select class="z-input" id="diag-bucket-select" style="width:100%;font-size:12px;padding:4px 8px;">
             <option value="5" ${diagnosticBucketCount === '5' ? 'selected' : ''}>5 Bins</option>
             <option value="10" ${diagnosticBucketCount === '10' ? 'selected' : ''}>10 Bins</option>
             <option value="15" ${diagnosticBucketCount === '15' ? 'selected' : ''}>15 Bins</option>
@@ -6860,18 +6860,18 @@ async function renderExplorerSubtab(root, container) {
         </div>
         <div>
           <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Search Filter</label>
-          <input type="text" id="diag-search-input" class="glass-input" placeholder="Search diagnostic..." value="${diagnosticSearchTerm}" style="width:100%;font-size:12px;padding:4px 8px;" />
+          <input type="text" id="diag-search-input" class="z-input" placeholder="Search diagnostic..." value="${diagnosticSearchTerm}" style="width:100%;font-size:12px;padding:4px 8px;" />
         </div>
       </div>
 
       <!-- View Switcher Tabs (Section 7) -->
       <div style="display:flex;gap:4px;border-bottom:1px solid var(--line);padding-bottom:4px;overflow-x:auto;">
-        <button class="btn btn-xs ${diagnosticActiveView === 'decomposition' ? 'btn-primary' : 'btn-ghost'}" id="tab-view-decomposition" type="button">Decomposition Tree</button>
-        <button class="btn btn-xs ${diagnosticActiveView === 'waterfall' ? 'btn-primary' : 'btn-ghost'}" id="tab-view-waterfall" type="button">Variance Waterfall</button>
-        <button class="btn btn-xs ${diagnosticActiveView === 'pareto' ? 'btn-primary' : 'btn-ghost'}" id="tab-view-pareto" type="button">Pareto (80/20)</button>
-        <button class="btn btn-xs ${diagnosticActiveView === 'distribution' ? 'btn-primary' : 'btn-ghost'}" id="tab-view-distribution" type="button">Distributions &amp; Box Plots</button>
-        <button class="btn btn-xs ${diagnosticActiveView === 'correlation' ? 'btn-primary' : 'btn-ghost'}" id="tab-view-correlation" type="button">Correlation &amp; Scatter</button>
-        <button class="btn btn-xs ${diagnosticActiveView === 'exceptions' ? 'btn-primary' : 'btn-ghost'}" id="tab-view-exceptions" type="button">Exception Centre</button>
+        <button class="z-btn z-btn-xs ${diagnosticActiveView === 'decomposition' ? 'z-btn-primary' : 'z-btn-ghost'}" id="tab-view-decomposition" type="button">Decomposition Tree</button>
+        <button class="z-btn z-btn-xs ${diagnosticActiveView === 'waterfall' ? 'z-btn-primary' : 'z-btn-ghost'}" id="tab-view-waterfall" type="button">Variance Waterfall</button>
+        <button class="z-btn z-btn-xs ${diagnosticActiveView === 'pareto' ? 'z-btn-primary' : 'z-btn-ghost'}" id="tab-view-pareto" type="button">Pareto (80/20)</button>
+        <button class="z-btn z-btn-xs ${diagnosticActiveView === 'distribution' ? 'z-btn-primary' : 'z-btn-ghost'}" id="tab-view-distribution" type="button">Distributions &amp; Box Plots</button>
+        <button class="z-btn z-btn-xs ${diagnosticActiveView === 'correlation' ? 'z-btn-primary' : 'z-btn-ghost'}" id="tab-view-correlation" type="button">Correlation &amp; Scatter</button>
+        <button class="z-btn z-btn-xs ${diagnosticActiveView === 'exceptions' ? 'z-btn-primary' : 'z-btn-ghost'}" id="tab-view-exceptions" type="button">Exception Centre</button>
       </div>
 
       <!-- Active View Body -->
@@ -7032,40 +7032,40 @@ async function renderForecastingSubtab(root, container) {
       <div style="display:flex;flex-direction:column;gap:16px;">
         <!-- KPI Row -->
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:12px;">
-          <div class="card" style="padding:14px;background:var(--surface);">
+          <div class="z-card" style="padding:14px;background:var(--surface);">
             <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Point Forecast Total</div>
             <div style="font-size:20px;font-weight:800;color:var(--ink);margin-top:4px;">${formattedTotal}</div>
             <div style="font-size:11px;color:var(--muted);margin-top:2px;">Horizon: Next ${fcData.horizon || forecastHorizon} Periods</div>
           </div>
-          <div class="card" style="padding:14px;background:var(--surface);">
+          <div class="z-card" style="padding:14px;background:var(--surface);">
             <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Selected Model</div>
             <div style="font-size:16px;font-weight:800;color:var(--primary);margin-top:4px;">${fcData.selectedModel || 'NAIVE_LAST_VALUE'}</div>
             <div style="font-size:11px;color:var(--muted);margin-top:2px;">Methodology: PM02K Governed</div>
           </div>
-          <div class="card" style="padding:14px;background:var(--surface);">
+          <div class="z-card" style="padding:14px;background:var(--surface);">
             <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Backtest WAPE / Accuracy</div>
             <div style="font-size:20px;font-weight:800;color:${fcData.backtestMetrics?.wape !== null && fcData.backtestMetrics?.wape < 0.2 ? 'var(--success, #16a34a)' : 'var(--ink)'};margin-top:4px;">
               ${fcData.backtestMetrics?.wape !== null && fcData.backtestMetrics?.wape !== undefined ? (fcData.backtestMetrics.wape * 100).toFixed(1) + '%' : 'N/A'}
             </div>
             <div style="font-size:11px;color:var(--muted);margin-top:2px;">Bias: ${fcData.backtestMetrics?.bias ?? '0'} (${fcData.backtestMetrics?.bias > 0 ? 'Overforecast' : 'Underforecast'})</div>
           </div>
-          <div class="card" style="padding:14px;background:var(--surface);">
+          <div class="z-card" style="padding:14px;background:var(--surface);">
             <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Actuality Classification</div>
             <div style="font-size:16px;font-weight:800;color:var(--ink);margin-top:4px;">
-              <span class="badge" style="background:#e0f2fe;color:#0369a1;font-weight:700;">FORECAST</span>
+              <span class="z-badge" style="background:#e0f2fe;color:#0369a1;font-weight:700;">FORECAST</span>
             </div>
             <div style="font-size:11px;color:var(--muted);margin-top:2px;">Data through: ${fcData.forecastOrigin || 'Today'}</div>
           </div>
         </div>
 
         <!-- Table of Forecast Points & Intervals -->
-        <div class="card" style="padding:16px;background:var(--surface);">
+        <div class="z-card" style="padding:16px;background:var(--surface);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <h4 style="margin:0;font-size:14px;font-weight:700;color:var(--ink);">Forecast Horizon Steps & Prediction Intervals (95%)</h4>
             <span style="font-size:11px;color:var(--muted);">Origin Cutoff: ${fcData.forecastOrigin || 'Current'}</span>
           </div>
           <div class="table-responsive">
-            <table class="table" style="width:100%;font-size:12px;">
+            <table class="z-data-table" style="width:100%;font-size:12px;">
               <thead>
                 <tr style="background:var(--surface-hover, #f8fafc);">
                   <th style="padding:8px;">Period / Date</th>
@@ -7093,7 +7093,7 @@ async function renderForecastingSubtab(root, container) {
                       <td style="padding:8px;text-align:right;font-weight:700;color:var(--primary);">${ptStr}</td>
                       <td style="padding:8px;text-align:right;color:var(--muted);">${upStr}</td>
                       <td style="padding:8px;text-align:center;">
-                        <span class="badge ${isAvail ? 'info' : 'warning'}" style="font-size:10px;">
+                        <span class="z-badge ${isAvail ? 'info' : 'warning'}" style="font-size:10px;">
                           ${isAvail ? 'FORECAST' : 'INSUFFICIENT_HISTORY'}
                         </span>
                       </td>
@@ -7107,16 +7107,16 @@ async function renderForecastingSubtab(root, container) {
         </div>
 
         ${forecastTarget === 'THEORETICAL_INGREDIENT_REQUIREMENT' && fcData.ingredientRequirements ? `
-          <div class="card" style="padding:16px;background:var(--surface);">
+          <div class="z-card" style="padding:16px;background:var(--surface);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
               <div>
                 <h4 style="margin:0;font-size:14px;font-weight:700;color:var(--ink);">Theoretical BOM Ingredient Requirements</h4>
                 <div style="font-size:11px;color:var(--muted);margin-top:2px;">Snapshot of current usable lots only; open POs & scheduled receipts not included.</div>
               </div>
-              <span class="badge" style="background:#fef3c7;color:#92400e;font-size:10px;">RECIPE BOM DERIVED</span>
+              <span class="z-badge" style="background:#fef3c7;color:#92400e;font-size:10px;">RECIPE BOM DERIVED</span>
             </div>
             <div class="table-responsive">
-              <table class="table" style="width:100%;font-size:12px;">
+              <table class="z-data-table" style="width:100%;font-size:12px;">
                 <thead>
                   <tr style="background:var(--surface-hover, #f8fafc);">
                     <th style="padding:8px;">Ingredient</th>
@@ -7136,7 +7136,7 @@ async function renderForecastingSubtab(root, container) {
                       <td style="padding:8px;text-align:right;">${ing.availableStockSnapshot}</td>
                       <td style="padding:8px;text-align:right;color:${(ing.hasProjectedStockGap || ing.hasShortfall) ? 'var(--danger, #dc2626)' : 'var(--ink)'};">${ing.projectedStockGap ?? ing.projectedGap}</td>
                       <td style="padding:8px;text-align:center;">
-                        <span class="badge ${(ing.hasProjectedStockGap || ing.hasShortfall) ? 'danger' : 'success'}" style="font-size:10px;">
+                        <span class="z-badge ${(ing.hasProjectedStockGap || ing.hasShortfall) ? 'danger' : 'success'}" style="font-size:10px;">
                           ${(ing.hasProjectedStockGap || ing.hasShortfall) ? 'PROJECTED GAP' : 'COVERED'}
                         </span>
                       </td>
@@ -7153,7 +7153,7 @@ async function renderForecastingSubtab(root, container) {
     // What-If Scenario Studio
     viewHtml = `
       <div style="display:flex;flex-direction:column;gap:16px;">
-        <div class="card" style="padding:16px;background:var(--surface);">
+        <div class="z-card" style="padding:16px;background:var(--surface);">
           <h4 style="margin:0 0 8px 0;font-size:14px;font-weight:700;color:var(--ink);">What-If Scenario Assumption Controls</h4>
           <p style="margin:0 0 16px 0;font-size:12px;color:var(--muted);">Adjust forward assumptions to evaluate deterministic operational impacts. Actuality is tagged as SIMULATED.</p>
 
@@ -7162,40 +7162,40 @@ async function renderForecastingSubtab(root, container) {
           <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:14px;">
             <div>
               <label style="display:block;font-size:11px;font-weight:700;color:var(--ink);margin-bottom:4px;">Sales Revenue Change (%)</label>
-              <input type="number" id="scenario-sales-input" class="form-input" value="${scenarioSalesPercent}" step="1" min="-50" max="100" style="width:100%;font-size:12px;padding:6px 10px;" />
+              <input type="number" id="scenario-sales-input" class="z-input" value="${scenarioSalesPercent}" step="1" min="-50" max="100" style="width:100%;font-size:12px;padding:6px 10px;" />
             </div>
             <div>
               <label style="display:block;font-size:11px;font-weight:700;color:var(--ink);margin-bottom:4px;">Order Volume Change (%)</label>
-              <input type="number" id="scenario-orders-input" class="form-input" value="${scenarioOrdersPercent}" step="1" min="-50" max="100" style="width:100%;font-size:12px;padding:6px 10px;" />
+              <input type="number" id="scenario-orders-input" class="z-input" value="${scenarioOrdersPercent}" step="1" min="-50" max="100" style="width:100%;font-size:12px;padding:6px 10px;" />
             </div>
             <div>
               <label style="display:block;font-size:11px;font-weight:700;color:var(--ink);margin-bottom:4px;">Average Check (AOV) Change (%)</label>
-              <input type="number" id="scenario-aov-input" class="form-input" value="${scenarioAovPercent}" step="1" min="-50" max="100" style="width:100%;font-size:12px;padding:6px 10px;" />
+              <input type="number" id="scenario-aov-input" class="z-input" value="${scenarioAovPercent}" step="1" min="-50" max="100" style="width:100%;font-size:12px;padding:6px 10px;" />
             </div>
             <div>
               <label style="display:block;font-size:11px;font-weight:700;color:var(--ink);margin-bottom:4px;">Gross Payroll Change (%)</label>
-              <input type="number" id="scenario-payroll-input" class="form-input" value="${scenarioPayrollPercent}" step="1" min="-50" max="100" style="width:100%;font-size:12px;padding:6px 10px;" />
+              <input type="number" id="scenario-payroll-input" class="z-input" value="${scenarioPayrollPercent}" step="1" min="-50" max="100" style="width:100%;font-size:12px;padding:6px 10px;" />
             </div>
             <div>
               <label style="display:block;font-size:11px;font-weight:700;color:var(--ink);margin-bottom:4px;">Operating Expense Change (%)</label>
-              <input type="number" id="scenario-opex-input" class="form-input" value="${scenarioOpexPercent}" step="1" min="-50" max="100" style="width:100%;font-size:12px;padding:6px 10px;" />
+              <input type="number" id="scenario-opex-input" class="z-input" value="${scenarioOpexPercent}" step="1" min="-50" max="100" style="width:100%;font-size:12px;padding:6px 10px;" />
             </div>
           </div>
 
           <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
-            <button id="scenario-reset-btn" class="btn btn-secondary" style="font-size:12px;padding:6px 14px;">Reset Assumptions</button>
-            <button id="scenario-execute-btn" class="btn btn-primary" style="font-size:12px;padding:6px 16px;">Compute Scenario Simulation</button>
+            <button id="scenario-reset-btn" class="z-btn z-btn-secondary" style="font-size:12px;padding:6px 14px;">Reset Assumptions</button>
+            <button id="scenario-execute-btn" class="z-btn z-btn-primary" style="font-size:12px;padding:6px 16px;">Compute Scenario Simulation</button>
           </div>
         </div>
 
         <div id="scenario-results-container">
-          <div class="card" style="padding:16px;background:var(--surface);">
+          <div class="z-card" style="padding:16px;background:var(--surface);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
               <h4 style="margin:0;font-size:14px;font-weight:700;color:var(--ink);">Scenario Simulation Comparison</h4>
-              <span class="badge" style="background:#fef3c7;color:#92400e;font-size:10px;font-weight:700;">ACTUALITY: SIMULATED</span>
+              <span class="z-badge" style="background:#fef3c7;color:#92400e;font-size:10px;font-weight:700;">ACTUALITY: SIMULATED</span>
             </div>
             <div class="table-responsive">
-              <table class="table" style="width:100%;font-size:12px;">
+              <table class="z-data-table" style="width:100%;font-size:12px;">
                 <thead>
                   <tr style="background:var(--surface-hover, #f8fafc);">
                     <th style="padding:8px;">Period / Date</th>
@@ -7217,7 +7217,7 @@ async function renderForecastingSubtab(root, container) {
                         <td style="padding:8px;text-align:right;font-weight:700;color:var(--primary);">${baseStr}</td>
                         <td style="padding:8px;text-align:right;color:var(--muted);">0.00</td>
                         <td style="padding:8px;text-align:right;color:var(--muted);">0.0%</td>
-                        <td style="padding:8px;text-align:center;"><span class="badge" style="background:#fef3c7;color:#92400e;font-size:9px;">SIMULATED</span></td>
+                        <td style="padding:8px;text-align:center;"><span class="z-badge" style="background:#fef3c7;color:#92400e;font-size:9px;">SIMULATED</span></td>
                       </tr>
                     `;
                   }).join('')}
@@ -7236,16 +7236,16 @@ async function renderForecastingSubtab(root, container) {
 
     viewHtml = `
       <div style="display:flex;flex-direction:column;gap:16px;">
-        <div class="card" style="padding:16px;background:var(--surface);">
+        <div class="z-card" style="padding:16px;background:var(--surface);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
             <h4 style="margin:0;font-size:14px;font-weight:700;color:var(--ink);">Two-Variable Sensitivity Matrix (Sales Growth % × Payroll Change %)</h4>
-            <span class="badge" style="background:#fef3c7;color:#92400e;font-size:10px;">SIMULATED MATRIX</span>
+            <span class="z-badge" style="background:#fef3c7;color:#92400e;font-size:10px;">SIMULATED MATRIX</span>
           </div>
           <p style="margin:0 0 14px 0;font-size:12px;color:var(--muted);">
             Evaluates Simulated Sales against Payroll adjustments to estimate Known Operating Components (Sales minus Payroll). Actual COGS and EBITDA are strictly UNAVAILABLE.
           </p>
           <div class="table-responsive">
-            <table class="table" style="width:100%;font-size:11.5px;text-align:center;">
+            <table class="z-data-table" style="width:100%;font-size:11.5px;text-align:center;">
               <thead>
                 <tr style="background:var(--surface-hover, #f8fafc);">
                   <th style="padding:8px;">Payroll Change ↓ \\ Sales Growth →</th>
@@ -7277,13 +7277,13 @@ async function renderForecastingSubtab(root, container) {
     // Model Comparison View
     viewHtml = `
       <div style="display:flex;flex-direction:column;gap:16px;">
-        <div class="card" style="padding:16px;background:var(--surface);">
+        <div class="z-card" style="padding:16px;background:var(--surface);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <h4 style="margin:0;font-size:14px;font-weight:700;color:var(--ink);">Candidate Model Rolling-Origin Backtest Evaluation</h4>
             <span style="font-size:11px;color:var(--muted);">Walk-Forward Validation (Zero Leakage)</span>
           </div>
           <div class="table-responsive">
-            <table class="table" style="width:100%;font-size:12px;">
+            <table class="z-data-table" style="width:100%;font-size:12px;">
               <thead>
                 <tr style="background:var(--surface-hover, #f8fafc);">
                   <th style="padding:8px;">Statistical Model</th>
@@ -7303,12 +7303,12 @@ async function renderForecastingSubtab(root, container) {
                       ${m.isBaseline ? '<span style="font-size:10px;color:var(--muted);margin-left:6px;">(Baseline)</span>' : ''}
                     </td>
                     <td style="padding:8px;text-align:center;">
-                      <span class="badge ${m.eligible ? 'success' : 'warning'}" style="font-size:10px;">
+                      <span class="z-badge ${m.eligible ? 'success' : 'warning'}" style="font-size:10px;">
                         ${m.eligible ? 'ELIGIBLE' : 'INSUFFICIENT_HISTORY'}
                       </span>
                     </td>
                     <td style="padding:8px;text-align:center;">
-                      ${m.selected ? '<span class="badge success" style="font-size:10px;font-weight:700;">SELECTED</span>' : '<span style="color:var(--muted);font-size:11px;">Candidate</span>'}
+                      ${m.selected ? '<span class="z-badge success" style="font-size:10px;font-weight:700;">SELECTED</span>' : '<span style="color:var(--muted);font-size:11px;">Candidate</span>'}
                     </td>
                     <td style="padding:8px;text-align:right;font-family:ui-monospace, monospace;">${m.mae ?? '—'}</td>
                     <td style="padding:8px;text-align:right;font-family:ui-monospace, monospace;">${m.rmse ?? '—'}</td>
@@ -7331,11 +7331,11 @@ async function renderForecastingSubtab(root, container) {
   container.innerHTML = `
     <div style="display:flex;flex-direction:column;gap:16px;">
       <!-- Controls Toolbar -->
-      <div class="card" style="padding:14px;background:var(--surface);">
+      <div class="z-card" style="padding:14px;background:var(--surface);">
         <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;">
           <div>
             <label style="display:block;font-size:11px;font-weight:700;color:var(--ink);margin-bottom:4px;">Forecast Target Metric</label>
-            <select id="forecast-target-select" class="form-select" style="font-size:12px;padding:6px 10px;">
+            <select id="forecast-target-select" class="z-input z-select" style="font-size:12px;padding:6px 10px;">
               <option value="NET_SALES" ${forecastTarget === 'NET_SALES' ? 'selected' : ''}>Net Sales Revenue</option>
               <option value="ORDERS" ${forecastTarget === 'ORDERS' ? 'selected' : ''}>Orders & Bill Volume</option>
               <option value="MENU_ITEM_QUANTITY" ${forecastTarget === 'MENU_ITEM_QUANTITY' ? 'selected' : ''}>Menu Item Demand</option>
@@ -7348,7 +7348,7 @@ async function renderForecastingSubtab(root, container) {
 
           <div>
             <label style="display:block;font-size:11px;font-weight:700;color:var(--ink);margin-bottom:4px;">Horizon</label>
-            <select id="forecast-horizon-select" class="form-select" style="font-size:12px;padding:6px 10px;">
+            <select id="forecast-horizon-select" class="z-input z-select" style="font-size:12px;padding:6px 10px;">
               <option value="7" ${forecastHorizon === '7' ? 'selected' : ''}>Next 7 Days</option>
               <option value="14" ${forecastHorizon === '14' ? 'selected' : ''}>Next 14 Days</option>
               <option value="30" ${forecastHorizon === '30' ? 'selected' : ''}>Next 30 Days</option>
@@ -7357,7 +7357,7 @@ async function renderForecastingSubtab(root, container) {
 
           <div>
             <label style="display:block;font-size:11px;font-weight:700;color:var(--ink);margin-bottom:4px;">Forecast Method</label>
-            <select id="forecast-method-select" class="form-select" style="font-size:12px;padding:6px 10px;">
+            <select id="forecast-method-select" class="z-input z-select" style="font-size:12px;padding:6px 10px;">
               <option value="AUTO" ${forecastMethod === 'AUTO' ? 'selected' : ''}>Auto (Backtest Selected)</option>
               <option value="NAIVE_LAST_VALUE" ${forecastMethod === 'NAIVE_LAST_VALUE' ? 'selected' : ''}>Naïve Baseline</option>
               <option value="SEASONAL_NAIVE" ${forecastMethod === 'SEASONAL_NAIVE' ? 'selected' : ''}>Seasonal Naïve (Weekly)</option>
@@ -7369,11 +7369,11 @@ async function renderForecastingSubtab(root, container) {
           </div>
 
           <div style="margin-left:auto;display:flex;gap:8px;align-items:center;">
-            <button id="forecast-reset-btn" class="btn btn-secondary" style="font-size:12px;padding:6px 12px;">Reset</button>
-            <button id="forecast-refresh-btn" class="btn btn-primary" style="font-size:12px;padding:6px 14px;">Refresh</button>
+            <button id="forecast-reset-btn" class="z-btn z-btn-secondary" style="font-size:12px;padding:6px 12px;">Reset</button>
+            <button id="forecast-refresh-btn" class="z-btn z-btn-primary" style="font-size:12px;padding:6px 14px;">Refresh</button>
             <div style="border-left:1px solid var(--line);padding-left:8px;display:flex;gap:6px;">
-              <button id="export-forecast-pdf-btn" class="btn btn-secondary" style="font-size:12px;padding:6px 10px;">PDF</button>
-              <button id="export-forecast-xlsx-btn" class="btn btn-secondary" style="font-size:12px;padding:6px 10px;">XLSX</button>
+              <button id="export-forecast-pdf-btn" class="z-btn z-btn-secondary" style="font-size:12px;padding:6px 10px;">PDF</button>
+              <button id="export-forecast-xlsx-btn" class="z-btn z-btn-secondary" style="font-size:12px;padding:6px 10px;">XLSX</button>
             </div>
           </div>
         </div>
@@ -7381,7 +7381,7 @@ async function renderForecastingSubtab(root, container) {
         <!-- Subview Navigation Buttons -->
         <div style="display:flex;gap:8px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px;">
           ${views.map((v) => `
-            <button class="btn forecast-view-tab-btn ${forecastActiveView === v.id ? 'btn-primary' : 'btn-secondary'}" data-view-id="${v.id}" style="font-size:11.5px;padding:4px 12px;">
+            <button class="z-btn forecast-view-tab-btn ${forecastActiveView === v.id ? 'z-btn-primary' : 'z-btn-secondary'}" data-view-id="${v.id}" style="font-size:11.5px;padding:4px 12px;">
               ${v.label}
             </button>
           `).join('')}
@@ -7392,7 +7392,7 @@ async function renderForecastingSubtab(root, container) {
       ${viewHtml}
 
       <!-- Provenance & Governance Note -->
-      <div class="card" style="padding:12px 16px;background:var(--surface-hover, #f8fafc);border-left:4px solid var(--primary);">
+      <div class="z-card" style="padding:12px 16px;background:var(--surface-hover, #f8fafc);border-left:4px solid var(--primary);">
         <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:2px;">Explain This Forecast (PM-02K Provenance & Safety Guarantee)</div>
         <div style="font-size:11px;color:var(--muted);line-height:1.5;">
           Projections derive from verified statistical algorithms calibrated strictly against historical training data prior to cutoff date (${fcData.forecastOrigin || 'Today'}). Zero future data leakage. Out-of-sample walk-forward backtesting governs model selection. Actual COGS and EBITDA are strictly UNAVAILABLE.
@@ -7525,7 +7525,7 @@ async function renderForecastingSubtab(root, container) {
                   <td style="padding:8px;text-align:right;font-weight:700;color:var(--primary);">${simStr}</td>
                   <td style="padding:8px;text-align:right;color:${row.variance >= 0 ? 'var(--success, #16a34a)' : 'var(--danger, #dc2626)'};">${row.variance >= 0 ? '+' : ''}${deltaStr}</td>
                   <td style="padding:8px;text-align:right;font-weight:600;">${row.variancePercent >= 0 ? '+' : ''}${row.variancePercent}%</td>
-                  <td style="padding:8px;text-align:center;"><span class="badge" style="background:#fef3c7;color:#92400e;font-size:9px;">SIMULATED</span></td>
+                  <td style="padding:8px;text-align:center;"><span class="z-badge" style="background:#fef3c7;color:#92400e;font-size:9px;">SIMULATED</span></td>
                 </tr>
               `;
             }).join('');
@@ -7617,13 +7617,13 @@ async function renderReconciliationsSubtab(root, container) {
   const summaryBadgeText = `PARTIAL (${unavailableCount} controls unavailable, ${availableCount} control available)`;
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
           <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Cross-Module Reconciliations &amp; Control Integrity</h3>
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Cross-subsystem reconciliation ledger audits (Partial Coverage)</p>
         </div>
-        <span class="badge ${summaryBadgeClass}" style="font-size:11px;font-weight:700;">${summaryBadgeText}</span>
+        <span class="z-badge ${summaryBadgeClass}" style="font-size:11px;font-weight:700;">${summaryBadgeText}</span>
       </div>
 
       <div style="padding:10px 14px;background:rgba(217, 119, 6, 0.08);border:1px solid var(--amber, #d97706);border-radius:6px;font-size:12px;color:var(--amber, #d97706);font-weight:600;display:flex;align-items:center;gap:8px;">
@@ -7632,7 +7632,7 @@ async function renderReconciliationsSubtab(root, container) {
       </div>
 
       <div style="width:100%;overflow-x:auto;min-width:0;box-sizing:border-box;">
-        <table class="glass-table" style="width:100%;font-size:12px;">
+        <table class="z-data-table" style="width:100%;font-size:12px;">
           <thead>
             <tr>
               <th>Control Check</th>
@@ -7653,7 +7653,7 @@ async function renderReconciliationsSubtab(root, container) {
                 <td><strong>${c.amountA}</strong></td>
                 <td><strong>${c.amountB}</strong></td>
                 <td><strong style="color:${c.status?.includes('MATCHED') || c.status === 'BALANCED' ? 'var(--mint, #10b981)' : 'var(--coral, #ef4444)'};">${c.variance}</strong></td>
-                <td><span class="badge ${c.status?.includes('MATCHED') || c.status === 'BALANCED' ? 'success' : 'warning'}" style="font-size:10px;">${c.status}</span></td>
+                <td><span class="z-badge ${c.status?.includes('MATCHED') || c.status === 'BALANCED' ? 'success' : 'warning'}" style="font-size:10px;">${c.status}</span></td>
               </tr>
             `).join('') : `
               <tr><td colspan="7" style="text-align:center;padding:16px;color:var(--muted);">No reconciliation control records available for this period.</td></tr>
@@ -7682,7 +7682,7 @@ async function renderMetricsSubtab(root, container) {
   }
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);">
+    <div class="z-card" style="padding:16px;background:var(--surface);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
         <div>
           <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Governed Semantic &amp; Metrics Dictionary</h3>
@@ -7691,7 +7691,7 @@ async function renderMetricsSubtab(root, container) {
       </div>
 
       <div style="width:100%;overflow-x:auto;min-width:0;box-sizing:border-box;">
-        <table class="glass-table" style="width:100%;font-size:12px;">
+        <table class="z-data-table" style="width:100%;font-size:12px;">
           <thead>
             <tr>
               <th>Metric Code</th>
@@ -7709,13 +7709,13 @@ async function renderMetricsSubtab(root, container) {
               <tr>
                 <td style="font-family:var(--font-mono);font-weight:700;">${m.metricId}</td>
                 <td><strong>${m.name}</strong></td>
-                <td><span class="badge" style="font-size:9px;">${m.category}</span></td>
+                <td><span class="z-badge" style="font-size:9px;">${m.category}</span></td>
                 <td style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">${m.formula}</td>
                 <td style="color:var(--muted);font-size:11px;">${m.sourceDomain}</td>
                 <td>${m.owner}</td>
-                <td><span class="badge" style="font-size:9px;">${m.version}</span></td>
+                <td><span class="z-badge" style="font-size:9px;">${m.version}</span></td>
                 <td>
-                  <button class="btn btn-xs btn-ghost" data-about-metric="${m.metricId}" style="font-size:11px;padding:2px 6px;" type="button">About →</button>
+                  <button class="z-btn z-btn-xs z-btn-ghost" data-about-metric="${m.metricId}" style="font-size:11px;padding:2px 6px;" type="button">About →</button>
                 </td>
               </tr>
             `).join('')}
@@ -7750,19 +7750,19 @@ async function renderDataQualitySubtab(root, container) {
   const { lineageNodes, qualityStatus } = cachedDataQuality;
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
           <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Data Quality, Lineage &amp; Freshness Traceability</h3>
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Continuous pipeline integrity verification and end-to-end lineage mapping</p>
         </div>
-        <span class="badge ${qualityStatus?.includes('HEALTHY') ? 'success' : 'warning'}" style="font-size:11px;font-weight:700;">${qualityStatus || 'GOVERNED'}</span>
+        <span class="z-badge ${qualityStatus?.includes('HEALTHY') ? 'success' : 'warning'}" style="font-size:11px;font-weight:700;">${qualityStatus || 'GOVERNED'}</span>
       </div>
 
-      <div class="card" style="padding:12px;background:var(--surface-sunken);min-width:0;box-sizing:border-box;">
+      <div class="z-card" style="padding:12px;background:var(--surface-sunken);min-width:0;box-sizing:border-box;">
         <h4 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">Analytical Data Lineage Nodes</h4>
         <div style="width:100%;overflow-x:auto;min-width:0;box-sizing:border-box;">
-          <table class="glass-table" style="width:100%;font-size:12px;">
+          <table class="z-data-table" style="width:100%;font-size:12px;">
             <thead>
               <tr>
                 <th>Source Domain</th>
@@ -7778,7 +7778,7 @@ async function renderDataQualitySubtab(root, container) {
                   <td><strong>${n.domain}</strong></td>
                   <td style="font-family:var(--font-mono);font-size:11px;">${n.sourceTable}</td>
                   <td style="color:var(--muted);font-size:11px;">${n.readModel}</td>
-                  <td><span class="badge success" style="font-size:9px;">${n.governedMetric}</span></td>
+                  <td><span class="z-badge success" style="font-size:9px;">${n.governedMetric}</span></td>
                   <td>${Array.isArray(n.destinationReports) ? n.destinationReports.join(', ') : n.destinationReports}</td>
                 </tr>
               `).join('') : `
@@ -7804,17 +7804,17 @@ async function renderExportsSubtab(root, container) {
   }
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
           <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">ZURF Exports &amp; Download Queue</h3>
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Zamorin Universal Report &amp; Export Format (ZURF v1) artifacts</p>
         </div>
-        <button class="btn btn-sm btn-primary" id="subtab-new-export-btn" style="font-size:12px;" type="button">+ New Export</button>
+        <button class="z-btn z-btn-sm z-btn-primary" id="subtab-new-export-btn" style="font-size:12px;" type="button">+ New Export</button>
       </div>
 
       <div style="width:100%;overflow-x:auto;min-width:0;box-sizing:border-box;">
-        <table class="glass-table" style="width:100%;font-size:12px;">
+        <table class="z-data-table" style="width:100%;font-size:12px;">
           <thead>
             <tr>
               <th>Job ID</th>
@@ -7831,12 +7831,12 @@ async function renderExportsSubtab(root, container) {
               <tr>
                 <td style="font-family:var(--font-mono);font-weight:700;">${j.jobId}</td>
                 <td><strong>${j.reportId}</strong></td>
-                <td><span class="badge" style="font-size:9px;">${j.format}</span></td>
+                <td><span class="z-badge" style="font-size:9px;">${j.format}</span></td>
                 <td style="color:var(--muted);">${j.scope}</td>
                 <td>${(j.createdAt || '').split('T')[0]}</td>
-                <td><span class="badge success" style="font-size:10px;">${j.status}</span></td>
+                <td><span class="z-badge success" style="font-size:10px;">${j.status}</span></td>
                 <td>
-                  <button class="btn btn-xs btn-primary" data-download-job="${j.jobId}" style="font-size:11px;padding:3px 8px;" type="button">
+                  <button class="z-btn z-btn-xs z-btn-primary" data-download-job="${j.jobId}" style="font-size:11px;padding:3px 8px;" type="button">
                     Download
                   </button>
                 </td>
@@ -7882,20 +7882,20 @@ function openExportModal(root, reportId = 'daily-sales') {
       <div style="display:grid;grid-template-columns:1fr;gap:10px;font-size:12px;">
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Report *</label>
-          <select id="modal-exp-rep" class="glass-input" style="width:100%;">
+          <select id="modal-exp-rep" class="z-input" style="width:100%;">
             ${reportOptions}
           </select>
         </div>
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Export Format *</label>
-          <select id="modal-exp-fmt" class="glass-input" style="width:100%;">
+          <select id="modal-exp-fmt" class="z-input" style="width:100%;">
             <option value="PDF">PDF</option>
             <option value="XLSX">Excel</option>
           </select>
         </div>
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Document Classification *</label>
-          <select id="modal-exp-cls" class="glass-input" style="width:100%;">
+          <select id="modal-exp-cls" class="z-input" style="width:100%;">
             <option value="INTERNAL">INTERNAL — General management use</option>
             <option value="CONFIDENTIAL">CONFIDENTIAL — Restricted executive distribution</option>
             <option value="RESTRICTED">RESTRICTED — Board &amp; Statutory only</option>
@@ -7904,13 +7904,13 @@ function openExportModal(root, reportId = 'daily-sales') {
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
-        <button class="btn btn-ghost" id="modal-exp-preview" style="font-size:12px;display:flex;align-items:center;gap:6px;" type="button">
+        <button class="z-btn z-btn-ghost" id="modal-exp-preview" style="font-size:12px;display:flex;align-items:center;gap:6px;" type="button">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11-8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           Live 8K Preview
         </button>
         <div style="display:flex;gap:8px;">
-          <button class="btn btn-ghost" id="modal-exp-cancel" style="font-size:12px;" type="button">Cancel</button>
-          <button class="btn btn-primary" id="modal-exp-gen" style="font-size:12px;font-weight:700;" type="button">Generate Export</button>
+          <button class="z-btn z-btn-ghost" id="modal-exp-cancel" style="font-size:12px;" type="button">Cancel</button>
+          <button class="z-btn z-btn-primary" id="modal-exp-gen" style="font-size:12px;font-weight:700;" type="button">Generate Export</button>
         </div>
       </div>
     </div>
@@ -8052,7 +8052,7 @@ function openViewReportModal(root, reportId) {
           <span>Report Identifier:</span> <strong>${reportId}</strong>
         </div>
         <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line);">
-          <span>Trust Classification:</span> <span class="badge success" style="font-size:9px;">CERTIFIED</span>
+          <span>Trust Classification:</span> <span class="z-badge success" style="font-size:9px;">CERTIFIED</span>
         </div>
         <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line);">
           <span>Data Freshness:</span> <strong style="color:var(--mint, #10b981);">Live Real-time</strong>
@@ -8063,13 +8063,13 @@ function openViewReportModal(root, reportId) {
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
-        <button class="btn btn-ghost" id="modal-view-preview" style="font-size:12px;display:flex;align-items:center;gap:6px;" type="button">
+        <button class="z-btn z-btn-ghost" id="modal-view-preview" style="font-size:12px;display:flex;align-items:center;gap:6px;" type="button">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           Live 8K Preview
         </button>
         <div style="display:flex;gap:8px;">
-          <button class="btn btn-ghost" id="modal-view-close" style="font-size:12px;" type="button">Close</button>
-          <button class="btn btn-primary" id="modal-view-export" style="font-size:12px;font-weight:700;" type="button">Export Report</button>
+          <button class="z-btn z-btn-ghost" id="modal-view-close" style="font-size:12px;" type="button">Close</button>
+          <button class="z-btn z-btn-primary" id="modal-view-export" style="font-size:12px;font-weight:700;" type="button">Export Report</button>
         </div>
       </div>
     </div>
@@ -8140,7 +8140,7 @@ function openAboutMetricModal(root, metric) {
       </div>
 
       <div style="display:flex;justify-content:flex-end;margin-top:8px;">
-        <button class="btn btn-ghost" id="modal-metric-close" style="font-size:12px;" type="button">Close</button>
+        <button class="z-btn z-btn-ghost" id="modal-metric-close" style="font-size:12px;" type="button">Close</button>
       </div>
     </div>
   `;
@@ -8178,14 +8178,14 @@ function openHealthModal(root) {
             <span>${h.label}</span>
             <div style="display:flex;align-items:center;gap:6px;">
               <span style="font-weight:700;color:var(--ink);">${h.count}</span>
-              <span class="badge success" style="font-size:9px;">${h.status}</span>
+              <span class="z-badge success" style="font-size:9px;">${h.status}</span>
             </div>
           </div>
         `).join('')}
       </div>
 
       <div style="display:flex;justify-content:flex-end;margin-top:10px;">
-        <button class="btn btn-ghost" id="modal-health-close" style="font-size:12px;" type="button">Close</button>
+        <button class="z-btn z-btn-ghost" id="modal-health-close" style="font-size:12px;" type="button">Close</button>
       </div>
     </div>
   `;
@@ -8207,11 +8207,11 @@ function openItemDrilldownModal(itemId, itemName) {
     <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;">
         <div>
-          <span class="badge" style="font-size:10px;">${item.category || 'COMMERCIAL'}</span>
+          <span class="z-badge" style="font-size:10px;">${item.category || 'COMMERCIAL'}</span>
           <h3 style="font-size:16px;font-weight:800;color:var(--ink);margin:4px 0 0 0;">${item.name || item.itemName || itemId}</h3>
           <span style="font-size:11px;color:var(--muted);">ID: ${item.itemId || 'N/A'}</span>
         </div>
-        <span class="pill ${item.quadrant === 'STAR' ? 'pill-mint' : item.quadrant === 'PLOWHORSE' ? 'pill-sky' : item.quadrant === 'PUZZLE' ? 'pill-amber' : item.quadrant === 'DOG' ? 'pill-coral' : 'pill-dark'}" style="font-size:10px;font-weight:700;">
+        <span class="z-pill ${item.quadrant === 'STAR' ? 'z-pill-mint' : item.quadrant === 'PLOWHORSE' ? 'z-pill-sky' : item.quadrant === 'PUZZLE' ? 'z-pill-amber' : item.quadrant === 'DOG' ? 'z-pill-coral' : 'z-pill-dark'}" style="font-size:10px;font-weight:700;">
           ${item.quadrant || 'UNCLASSIFIED'}
         </span>
       </div>
@@ -8240,7 +8240,7 @@ function openItemDrilldownModal(itemId, itemName) {
       </div>
 
       <div style="display:flex;justify-content:flex-end;margin-top:6px;">
-        <button class="btn btn-ghost" id="modal-drilldown-close" type="button">Close</button>
+        <button class="z-btn z-btn-ghost" id="modal-drilldown-close" type="button">Close</button>
       </div>
     </div>
   `;
@@ -8270,7 +8270,7 @@ function openBillDrilldownModal(billId, cafeId) {
           Bill <strong>${billId}</strong> belongs to branch <strong>${cafeId}</strong>, which is outside your authorized café assignment.
         </p>
         <div style="display:flex;justify-content:flex-end;margin-top:8px;">
-          <button class="btn btn-ghost" id="modal-scope-denied-close" type="button">Close</button>
+          <button class="z-btn z-btn-ghost" id="modal-scope-denied-close" type="button">Close</button>
         </div>
       </div>
     `);
@@ -8286,11 +8286,11 @@ function openBillDrilldownModal(billId, cafeId) {
     <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:480px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;">
         <div>
-          <span class="badge" style="font-size:10px;">${billRecord.type || 'BILL AUDIT'}</span>
+          <span class="z-badge" style="font-size:10px;">${billRecord.type || 'BILL AUDIT'}</span>
           <h3 style="font-size:16px;font-weight:800;color:var(--ink);margin:4px 0 0 0;">Bill #${billRecord.billId || billId}</h3>
           <span style="font-size:11px;color:var(--muted);">Branch: ${billRecord.cafeId || cafeId}</span>
         </div>
-        <span class="badge warning" style="font-size:10px;">AUDITED</span>
+        <span class="z-badge warning" style="font-size:10px;">AUDITED</span>
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;">
@@ -8314,7 +8314,7 @@ function openBillDrilldownModal(billId, cafeId) {
       </div>
 
       <div style="display:flex;justify-content:flex-end;margin-top:6px;">
-        <button class="btn btn-ghost" id="modal-bill-drill-close" type="button">Close</button>
+        <button class="z-btn z-btn-ghost" id="modal-bill-drill-close" type="button">Close</button>
       </div>
     </div>
   `);
@@ -8355,24 +8355,24 @@ async function renderTrustCentreSubtab(root, container) {
 
       <!-- Summary Cards -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;">
-        <div class="card" style="padding:14px;background:var(--surface);border-left:3px solid var(--mint,#10b981);">
+        <div class="z-card" style="padding:14px;background:var(--surface);border-left:3px solid var(--mint,#10b981);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Total Controls</div>
           <div style="font-size:24px;font-weight:800;color:var(--ink);">${summary.totalControls ?? '—'}</div>
           <div style="font-size:10px;color:var(--muted);">${summary.availableControls ?? 0} available · ${summary.unavailableControls ?? 0} unavailable</div>
         </div>
-        <div class="card" style="padding:14px;background:var(--surface);border-left:3px solid ${statusColor(summary.allAvailableMatched)};">
+        <div class="z-card" style="padding:14px;background:var(--surface);border-left:3px solid ${statusColor(summary.allAvailableMatched)};">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Match Rate</div>
           <div style="font-size:24px;font-weight:800;color:var(--ink);">${matchRate}%</div>
           <div style="font-size:10px;color:var(--muted);">${summary.matchedControls ?? 0} / ${summary.availableControls ?? 0} controls matched</div>
         </div>
-        <div class="card" style="padding:14px;background:var(--surface);border-left:3px solid ${invariantsHealthy ? 'var(--mint,#10b981)' : 'var(--coral,#ef4444)'};">
+        <div class="z-card" style="padding:14px;background:var(--surface);border-left:3px solid ${invariantsHealthy ? 'var(--mint,#10b981)' : 'var(--coral,#ef4444)'};">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Invariant Health</div>
           <div style="font-size:18px;font-weight:800;color:${invariantsHealthy ? 'var(--mint,#10b981)' : 'var(--coral,#ef4444)'};">
             ${invariantsHealthy ? '✓ ALL ZERO' : `⚠ ${invariantViolations.length} VIOLATION${invariantViolations.length > 1 ? 'S' : ''}`}
           </div>
           <div style="font-size:10px;color:var(--muted);">PM-02L-R3 gate invariants</div>
         </div>
-        <div class="card" style="padding:14px;background:var(--surface);border-left:3px solid var(--sky,#0ea5e9);">
+        <div class="z-card" style="padding:14px;background:var(--surface);border-left:3px solid var(--sky,#0ea5e9);">
           <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Data Quality</div>
           <div style="font-size:18px;font-weight:800;color:var(--ink);">${dq.overallStatus || 'UNAVAILABLE'}</div>
           <div style="font-size:10px;color:var(--muted);">${dq.lineageNodeCount ?? 0} lineage nodes registered</div>
@@ -8381,7 +8381,7 @@ async function renderTrustCentreSubtab(root, container) {
 
       ${invariantViolations.length > 0 ? `
       <!-- Invariant Violations Alert -->
-      <div class="card" style="padding:12px 16px;background:rgba(239,68,68,0.08);border:1px solid var(--coral,#ef4444);border-radius:8px;">
+      <div class="z-card" style="padding:12px 16px;background:rgba(239,68,68,0.08);border:1px solid var(--coral,#ef4444);border-radius:8px;">
         <div style="font-size:12px;font-weight:700;color:var(--coral,#ef4444);margin-bottom:6px;">⚠️ INVARIANT VIOLATIONS DETECTED — PM-02L-R3 GATE BLOCKED</div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           ${invariantViolations.map((v) => `<span style="font-family:var(--font-mono);font-size:10px;background:rgba(239,68,68,0.15);padding:2px 6px;border-radius:4px;color:var(--coral,#ef4444);">${v}</span>`).join('')}
@@ -8395,10 +8395,10 @@ async function renderTrustCentreSubtab(root, container) {
       `}
 
       <!-- Reconciliation Controls Table -->
-      <div class="card" style="padding:16px;background:var(--surface);">
+      <div class="z-card" style="padding:16px;background:var(--surface);">
         <h4 style="font-size:13px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">Cross-Module Reconciliation Controls</h4>
         <div style="width:100%;overflow-x:auto;">
-          <table class="glass-table" id="tc-rec-table" style="width:100%;font-size:12px;">
+          <table class="z-data-table" id="tc-rec-table" style="width:100%;font-size:12px;">
             <thead>
               <tr>
                 <th>Control ID</th><th>Domain</th><th>Left Source</th><th>Right Source</th>
@@ -8413,8 +8413,8 @@ async function renderTrustCentreSubtab(root, container) {
                   <td style="font-size:11px;color:var(--muted);">${r.leftSource || '—'}</td>
                   <td style="font-size:11px;color:var(--muted);">${r.rightSource || '—'}</td>
                   <td style="font-size:11px;"><strong>${r.tolerancePolicy?.toleranceType || r.toleranceType || 'ZERO'}</strong></td>
-                  <td><span class="badge ${r.availability === 'UNAVAILABLE' ? 'warning' : 'success'}" style="font-size:10px;">${r.availability || 'AVAILABLE'}</span></td>
-                  <td><span class="badge ${(r.status === 'EXACT_MATCH' || r.matchStatus === 'EXACT_MATCH') ? 'success' : (r.availability === 'UNAVAILABLE' ? 'warning' : 'danger')}" style="font-size:10px;">${r.matchStatus || r.status || 'PENDING'}</span></td>
+                  <td><span class="z-badge ${r.availability === 'UNAVAILABLE' ? 'warning' : 'success'}" style="font-size:10px;">${r.availability || 'AVAILABLE'}</span></td>
+                  <td><span class="z-badge ${(r.status === 'EXACT_MATCH' || r.matchStatus === 'EXACT_MATCH') ? 'success' : (r.availability === 'UNAVAILABLE' ? 'warning' : 'danger')}" style="font-size:10px;">${r.matchStatus || r.status || 'PENDING'}</span></td>
                 </tr>
               `).join('') : `
                 <tr><td colspan="7" style="text-align:center;padding:20px;color:var(--muted);">No reconciliation records for this period.</td></tr>
@@ -8432,7 +8432,7 @@ async function renderTrustCentreSubtab(root, container) {
           { label: 'Trust Statuses', key: 'trustStatus', icon: '🏷️' },
           { label: 'Canonical Tenders', key: 'tenders', icon: '💳' },
         ].map(({ label, key, icon }) => `
-          <div class="card" style="padding:12px;background:var(--surface);">
+          <div class="z-card" style="padding:12px;background:var(--surface);">
             <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:8px;">${icon} ${label}</div>
             <div style="display:flex;flex-wrap:wrap;gap:4px;">
               ${(taxonomies[key] || []).map((v) => `<span style="font-size:10px;font-family:var(--font-mono);background:var(--surface-sunken);padding:2px 6px;border-radius:4px;color:var(--ink);">${v}</span>`).join('')}
@@ -8443,7 +8443,7 @@ async function renderTrustCentreSubtab(root, container) {
 
       <!-- Certification Dimensions -->
       ${Object.keys(certDims).length > 0 ? `
-      <div class="card" style="padding:14px;background:var(--surface);">
+      <div class="z-card" style="padding:14px;background:var(--surface);">
         <h4 style="font-size:13px;font-weight:700;color:var(--ink);margin:0 0 10px 0;">🏅 Certification Dimensions (PM-02L Section 54)</h4>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">
           ${Object.values(certDims).map((dim) => `
@@ -8495,16 +8495,16 @@ async function renderSavedViewsSubtab(root, container) {
     container.innerHTML = `
       <div style="display:flex;flex-direction:column;gap:20px;">
         <!-- Action Header -->
-        <div class="card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div class="z-card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
           <div style="display:flex;align-items:center;gap:12px;flex:1 1 300px;">
             <input
               type="text"
               id="saved-views-search-input"
-              class="glass-input"
+              class="z-input"
               placeholder="🔍 Filter saved views by name or metric..."
               style="font-size:12.5px;padding:8px 12px;width:100%;max-width:320px;"
             />
-            <select id="saved-views-visibility-filter" class="glass-input" style="font-size:12.5px;padding:8px 12px;">
+            <select id="saved-views-visibility-filter" class="z-input" style="font-size:12.5px;padding:8px 12px;">
               <option value="ALL">All Visibilities</option>
               <option value="PERSONAL">Personal</option>
               <option value="SHARED_CAFE">Shared (Café)</option>
@@ -8517,7 +8517,7 @@ async function renderSavedViewsSubtab(root, container) {
             </div>
           ` : `
           <div>
-            <button id="saved-views-create-btn" class="btn btn-primary" type="button" style="display:flex;align-items:center;gap:6px;">
+            <button id="saved-views-create-btn" class="z-btn z-btn-primary" type="button" style="display:flex;align-items:center;gap:6px;">
               <span>+</span> <span>Create Saved View</span>
             </button>
           </div>
@@ -8525,7 +8525,7 @@ async function renderSavedViewsSubtab(root, container) {
         </div>
 
         <!-- Custom Reports List -->
-        <div class="card" style="padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);overflow:hidden;">
+        <div class="z-card" style="padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);overflow:hidden;">
           <div style="padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
             <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Governed Custom Reports (${reports.length})</h3>
             <span style="font-size:11px;color:var(--muted);">All metrics & dimensions source-verified against Canonical Registries</span>
@@ -8556,7 +8556,7 @@ async function renderSavedViewsSubtab(root, container) {
                       <div style="font-size:11px;color:var(--muted);margin-top:2px;">${escapeHtml(r.description || 'No description provided')}</div>
                     </td>
                     <td style="padding:12px 14px;">
-                      <span class="badge ${r.visibility === 'PERSONAL' ? 'badge-neutral' : r.visibility === 'SHARED_CAFE' ? 'badge-accent' : 'badge-success'}">
+                      <span class="z-badge ${r.visibility === 'PERSONAL' ? 'z-badge-neutral' : r.visibility === 'SHARED_CAFE' ? 'z-badge-accent' : 'z-badge-success'}">
                         ${escapeHtml(r.visibility)}
                       </span>
                     </td>
@@ -8565,13 +8565,13 @@ async function renderSavedViewsSubtab(root, container) {
                     <td style="padding:12px 14px;color:var(--muted);font-size:11px;">${r.updatedAt ? new Date(r.updatedAt).toLocaleDateString('en-IN') : '—'}</td>
                     <td style="padding:12px 14px;text-align:right;">
                       <div style="display:inline-flex;gap:6px;justify-content:flex-end;">
-                        <button class="btn btn-xs btn-outline btn-run-saved-view" data-id="${escapeHtml(r.customReportId)}" title="Run View">▶ Run</button>
-                        <button class="btn btn-xs btn-outline btn-edit-saved-view" data-id="${escapeHtml(r.customReportId)}" title="Edit Configuration">✏ Edit</button>
-                        <button class="btn btn-xs btn-outline btn-clone-saved-view" data-id="${escapeHtml(r.customReportId)}" title="Clone View">📋 Clone</button>
-                        <button class="btn btn-xs btn-outline btn-signoff-saved-view" data-id="${escapeHtml(r.customReportId)}" title="Governance Sign-Off">✍ Sign-Off</button>
-                        <button class="btn btn-xs btn-outline btn-pdf-saved-view" data-id="${escapeHtml(r.customReportId)}" title="Export PDF">📄 PDF</button>
-                        <button class="btn btn-xs btn-outline btn-xlsx-saved-view" data-id="${escapeHtml(r.customReportId)}" title="Export Excel">📊 XLSX</button>
-                        <button class="btn btn-xs btn-danger btn-delete-saved-view" data-id="${escapeHtml(r.customReportId)}" title="Archive">🗑</button>
+                        <button class="z-btn z-btn-xs z-btn-outline btn-run-saved-view" data-id="${escapeHtml(r.customReportId)}" title="Run View">▶ Run</button>
+                        <button class="z-btn z-btn-xs z-btn-outline btn-edit-saved-view" data-id="${escapeHtml(r.customReportId)}" title="Edit Configuration">✏ Edit</button>
+                        <button class="z-btn z-btn-xs z-btn-outline btn-clone-saved-view" data-id="${escapeHtml(r.customReportId)}" title="Clone View">📋 Clone</button>
+                        <button class="z-btn z-btn-xs z-btn-outline btn-signoff-saved-view" data-id="${escapeHtml(r.customReportId)}" title="Governance Sign-Off">✍ Sign-Off</button>
+                        <button class="z-btn z-btn-xs z-btn-outline btn-pdf-saved-view" data-id="${escapeHtml(r.customReportId)}" title="Export PDF">📄 PDF</button>
+                        <button class="z-btn z-btn-xs z-btn-outline btn-xlsx-saved-view" data-id="${escapeHtml(r.customReportId)}" title="Export Excel">📊 XLSX</button>
+                        <button class="z-btn z-btn-xs z-btn-danger btn-delete-saved-view" data-id="${escapeHtml(r.customReportId)}" title="Archive">🗑</button>
                       </div>
                     </td>
                   </tr>
@@ -8733,18 +8733,18 @@ function openSavedViewModal(root, reportDoc = null, onSaved = null) {
       <!-- Row 1: Name & Description -->
       <div>
         <label style="display:block;font-weight:600;margin-bottom:4px;color:var(--ink);">Report Name *</label>
-        <input type="text" id="saved-view-name-input" class="glass-input" style="width:100%;box-sizing:border-box;padding:8px;" value="${escapeHtml(reportDoc?.name || '')}" placeholder="e.g. Daily Executive Sales & Gross Margins" maxlength="120" required />
+        <input type="text" id="saved-view-name-input" class="z-input" style="width:100%;box-sizing:border-box;padding:8px;" value="${escapeHtml(reportDoc?.name || '')}" placeholder="e.g. Daily Executive Sales & Gross Margins" maxlength="120" required />
       </div>
       <div>
         <label style="display:block;font-weight:600;margin-bottom:4px;color:var(--ink);">Description</label>
-        <textarea id="saved-view-desc-input" class="glass-input" style="width:100%;box-sizing:border-box;padding:8px;height:52px;" placeholder="Optional business context or summary" maxlength="500">${escapeHtml(reportDoc?.description || '')}</textarea>
+        <textarea id="saved-view-desc-input" class="z-input" style="width:100%;box-sizing:border-box;padding:8px;height:52px;" placeholder="Optional business context or summary" maxlength="500">${escapeHtml(reportDoc?.description || '')}</textarea>
       </div>
 
       <!-- Row 2: Base Report & Category -->
       <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:12px;">
         <div>
           <label style="display:block;font-weight:600;margin-bottom:4px;color:var(--ink);">Base Canonical Report *</label>
-          <select id="saved-view-base-report-select" class="glass-input" style="width:100%;padding:8px;">
+          <select id="saved-view-base-report-select" class="z-input" style="width:100%;padding:8px;">
             <option value="daily-sales" ${currentBase === 'daily-sales' ? 'selected' : ''}>Daily Sales & Operations Summary</option>
             <option value="pl-statement" ${currentBase === 'pl-statement' ? 'selected' : ''}>Profit & Loss Statement & Waterfall</option>
             <option value="workforce-attendance" ${currentBase === 'workforce-attendance' ? 'selected' : ''}>Workforce, Shifts & Attendance Summary</option>
@@ -8756,7 +8756,7 @@ function openSavedViewModal(root, reportDoc = null, onSaved = null) {
         </div>
         <div>
           <label style="display:block;font-weight:600;margin-bottom:4px;color:var(--ink);">Category</label>
-          <select id="saved-view-category-select" class="glass-input" style="width:100%;padding:8px;">
+          <select id="saved-view-category-select" class="z-input" style="width:100%;padding:8px;">
             <option value="SALES" ${reportDoc?.categoryId === 'SALES' ? 'selected' : ''}>Sales & POS</option>
             <option value="FINANCE" ${reportDoc?.categoryId === 'FINANCE' ? 'selected' : ''}>Finance & P&L</option>
             <option value="WORKFORCE" ${reportDoc?.categoryId === 'WORKFORCE' ? 'selected' : ''}>Workforce & Attendance</option>
@@ -8771,7 +8771,7 @@ function openSavedViewModal(root, reportDoc = null, onSaved = null) {
       <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:12px;">
         <div>
           <label style="display:block;font-weight:600;margin-bottom:4px;color:var(--ink);">Governed Metrics (Hold Ctrl/Cmd to select multiple) *</label>
-          <select id="saved-view-metrics-select" class="glass-input" multiple size="4" style="width:100%;padding:6px;font-size:12px;">
+          <select id="saved-view-metrics-select" class="z-input" multiple size="4" style="width:100%;padding:6px;font-size:12px;">
             <option value="NET_SALES" ${currentMetrics.includes('NET_SALES') ? 'selected' : ''}>NET_SALES — Net Sales Revenue</option>
             <option value="GROSS_SALES" ${currentMetrics.includes('GROSS_SALES') ? 'selected' : ''}>GROSS_SALES — Gross Sales Revenue</option>
             <option value="ORDER_COUNT" ${currentMetrics.includes('ORDER_COUNT') ? 'selected' : ''}>ORDER_COUNT — Completed Order Count</option>
@@ -8783,7 +8783,7 @@ function openSavedViewModal(root, reportDoc = null, onSaved = null) {
         </div>
         <div>
           <label style="display:block;font-weight:600;margin-bottom:4px;color:var(--ink);">Breakdown Dimension</label>
-          <select id="saved-view-dimension-select" class="glass-input" style="width:100%;padding:8px;">
+          <select id="saved-view-dimension-select" class="z-input" style="width:100%;padding:8px;">
             <option value="CAFE" ${currentDim === 'CAFE' ? 'selected' : ''}>CAFE — Store Location</option>
             <option value="BUSINESS_DATE" ${currentDim === 'BUSINESS_DATE' ? 'selected' : ''}>BUSINESS_DATE — Date</option>
             <option value="HOUR" ${currentDim === 'HOUR' ? 'selected' : ''}>HOUR — Hour of Day (Daypart)</option>
@@ -8799,7 +8799,7 @@ function openSavedViewModal(root, reportDoc = null, onSaved = null) {
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <div>
           <label style="display:block;font-weight:600;margin-bottom:4px;color:var(--ink);">Café Scope Configuration</label>
-          <select id="saved-view-cafe-select" class="glass-input" style="width:100%;padding:8px;">
+          <select id="saved-view-cafe-select" class="z-input" style="width:100%;padding:8px;">
             <option value="ALL_CAFES" ${currentCafe === 'ALL_CAFES' ? 'selected' : ''}>All Authorized Cafés (Scoped)</option>
             <option value="cafe-01" ${currentCafe === 'cafe-01' ? 'selected' : ''}>Zamorin Beach Road (Cafe A)</option>
             <option value="cafe-02" ${currentCafe === 'cafe-02' ? 'selected' : ''}>Zamorin Calicut Airport (Cafe B)</option>
@@ -8808,7 +8808,7 @@ function openSavedViewModal(root, reportDoc = null, onSaved = null) {
         </div>
         <div>
           <label style="display:block;font-weight:600;margin-bottom:4px;color:var(--ink);">Visibility & Sharing</label>
-          <select id="saved-view-visibility-select" class="glass-input" style="width:100%;padding:8px;">
+          <select id="saved-view-visibility-select" class="z-input" style="width:100%;padding:8px;">
             <option value="PERSONAL" ${reportDoc?.visibility === 'PERSONAL' ? 'selected' : ''}>Personal (Only Me)</option>
             <option value="SHARED_CAFE" ${reportDoc?.visibility === 'SHARED_CAFE' ? 'selected' : ''}>Shared (My Assigned Café)</option>
             <option value="SHARED_ORGANISATION" ${reportDoc?.visibility === 'SHARED_ORGANISATION' ? 'selected' : ''}>Shared (Organisation-Wide)</option>
@@ -8820,7 +8820,7 @@ function openSavedViewModal(root, reportDoc = null, onSaved = null) {
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <div>
           <label style="display:block;font-weight:600;margin-bottom:4px;color:var(--ink);">Period Semantic</label>
-          <select id="saved-view-period-select" class="glass-input" style="width:100%;padding:8px;">
+          <select id="saved-view-period-select" class="z-input" style="width:100%;padding:8px;">
             <option value="THIS_MONTH" ${currentPeriod === 'THIS_MONTH' ? 'selected' : ''}>THIS_MONTH — This Month (MTD)</option>
             <option value="LAST_MONTH" ${currentPeriod === 'LAST_MONTH' ? 'selected' : ''}>LAST_MONTH — Last Month</option>
             <option value="TODAY" ${currentPeriod === 'TODAY' ? 'selected' : ''}>TODAY — Today</option>
@@ -8834,7 +8834,7 @@ function openSavedViewModal(root, reportDoc = null, onSaved = null) {
         </div>
         <div>
           <label style="display:block;font-weight:600;margin-bottom:4px;color:var(--ink);">Comparison Mode</label>
-          <select id="saved-view-comparison-select" class="glass-input" style="width:100%;padding:8px;">
+          <select id="saved-view-comparison-select" class="z-input" style="width:100%;padding:8px;">
             <option value="NONE" ${currentComp === 'NONE' ? 'selected' : ''}>NONE — No Comparison</option>
             <option value="PRIOR_PERIOD" ${currentComp === 'PRIOR_PERIOD' || currentComp === 'PREVIOUS_PERIOD' ? 'selected' : ''}>PRIOR_PERIOD — Prior Period</option>
             <option value="PRIOR_YEAR" ${currentComp === 'PRIOR_YEAR' || currentComp === 'PREVIOUS_YEAR' ? 'selected' : ''}>PRIOR_YEAR — Prior Year (YoY)</option>
@@ -8848,11 +8848,11 @@ function openSavedViewModal(root, reportDoc = null, onSaved = null) {
       <div id="saved-view-custom-date-container" style="display:${currentPeriod === 'CUSTOM' || currentPeriod === 'CUSTOM_ABSOLUTE' ? 'grid' : 'none'};grid-template-columns:1fr 1fr;gap:12px;">
         <div>
           <label style="display:block;font-weight:600;margin-bottom:4px;color:var(--ink);">Date From (YYYY-MM-DD)</label>
-          <input type="date" id="saved-view-date-from" class="glass-input" style="width:100%;box-sizing:border-box;padding:8px;" value="${escapeHtml(currentCustomFrom)}" />
+          <input type="date" id="saved-view-date-from" class="z-input" style="width:100%;box-sizing:border-box;padding:8px;" value="${escapeHtml(currentCustomFrom)}" />
         </div>
         <div>
           <label style="display:block;font-weight:600;margin-bottom:4px;color:var(--ink);">Date To (YYYY-MM-DD)</label>
-          <input type="date" id="saved-view-date-to" class="glass-input" style="width:100%;box-sizing:border-box;padding:8px;" value="${escapeHtml(currentCustomTo)}" />
+          <input type="date" id="saved-view-date-to" class="z-input" style="width:100%;box-sizing:border-box;padding:8px;" value="${escapeHtml(currentCustomTo)}" />
         </div>
       </div>
 
@@ -8860,7 +8860,7 @@ function openSavedViewModal(root, reportDoc = null, onSaved = null) {
       <div style="display:grid;grid-template-columns:1fr 1fr 0.8fr 0.7fr;gap:10px;">
         <div>
           <label style="display:block;font-weight:600;margin-bottom:4px;color:var(--ink);">Visual Type</label>
-          <select id="saved-view-visual-select" class="glass-input" style="width:100%;padding:8px;">
+          <select id="saved-view-visual-select" class="z-input" style="width:100%;padding:8px;">
             <option value="TABLE" ${currentVisual === 'TABLE' ? 'selected' : ''}>TABLE — Grid View</option>
             <option value="KPI" ${currentVisual === 'KPI' ? 'selected' : ''}>KPI — Metric Summary</option>
             <option value="LINE" ${currentVisual === 'LINE' ? 'selected' : ''}>LINE — Time Series</option>
@@ -8869,7 +8869,7 @@ function openSavedViewModal(root, reportDoc = null, onSaved = null) {
         </div>
         <div>
           <label style="display:block;font-weight:600;margin-bottom:4px;color:var(--ink);">Sort Field</label>
-          <select id="saved-view-sort-field-select" class="glass-input" style="width:100%;padding:8px;">
+          <select id="saved-view-sort-field-select" class="z-input" style="width:100%;padding:8px;">
             <option value="NET_SALES" ${currentSortField === 'NET_SALES' ? 'selected' : ''}>Net Sales</option>
             <option value="ORDER_COUNT" ${currentSortField === 'ORDER_COUNT' ? 'selected' : ''}>Order Count</option>
             <option value="GROSS_SALES" ${currentSortField === 'GROSS_SALES' ? 'selected' : ''}>Gross Sales</option>
@@ -8877,21 +8877,21 @@ function openSavedViewModal(root, reportDoc = null, onSaved = null) {
         </div>
         <div>
           <label style="display:block;font-weight:600;margin-bottom:4px;color:var(--ink);">Sort Dir</label>
-          <select id="saved-view-sort-dir-select" class="glass-input" style="width:100%;padding:8px;">
+          <select id="saved-view-sort-dir-select" class="z-input" style="width:100%;padding:8px;">
             <option value="DESC" ${currentSortDir === 'DESC' ? 'selected' : ''}>Descending</option>
             <option value="ASC" ${currentSortDir === 'ASC' ? 'selected' : ''}>Ascending</option>
           </select>
         </div>
         <div>
           <label style="display:block;font-weight:600;margin-bottom:4px;color:var(--ink);">Top N</label>
-          <input type="number" id="saved-view-top-n-input" class="glass-input" style="width:100%;box-sizing:border-box;padding:8px;" min="1" max="1000" placeholder="All" value="${escapeHtml(String(currentTopN))}" />
+          <input type="number" id="saved-view-top-n-input" class="z-input" style="width:100%;box-sizing:border-box;padding:8px;" min="1" max="1000" placeholder="All" value="${escapeHtml(String(currentTopN))}" />
         </div>
       </div>
 
       <!-- Row 7: Export Format -->
       <div>
         <label style="display:block;font-weight:600;margin-bottom:4px;color:var(--ink);">Preferred Export Format</label>
-        <select id="saved-view-format-select" class="glass-input" style="width:100%;padding:8px;">
+        <select id="saved-view-format-select" class="z-input" style="width:100%;padding:8px;">
           <option value="PDF" ${reportDoc?.preferredExportFormat === 'PDF' ? 'selected' : ''}>Standard Binary PDF</option>
           <option value="XLSX" ${reportDoc?.preferredExportFormat === 'XLSX' ? 'selected' : ''}>OpenXML Excel (.xlsx)</option>
         </select>
@@ -8899,9 +8899,9 @@ function openSavedViewModal(root, reportDoc = null, onSaved = null) {
 
       <!-- Action Buttons -->
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);">
-        <button id="saved-view-cancel-btn" class="btn btn-outline" type="button">Cancel</button>
-        ${isEdit ? `<button id="saved-view-save-as-btn" class="btn btn-outline" type="button">Save As Copy</button>` : ''}
-        <button id="saved-view-save-btn" class="btn btn-primary" type="button">${isEdit ? 'Save Changes' : 'Create View'}</button>
+        <button id="saved-view-cancel-btn" class="z-btn z-btn-outline" type="button">Cancel</button>
+        ${isEdit ? `<button id="saved-view-save-as-btn" class="z-btn z-btn-outline" type="button">Save As Copy</button>` : ''}
+        <button id="saved-view-save-btn" class="z-btn z-btn-primary" type="button">${isEdit ? 'Save Changes' : 'Create View'}</button>
       </div>
     </div>
   `;
@@ -9045,15 +9045,15 @@ async function renderFavouritesSubtab(root, container) {
 
     container.innerHTML = `
       <div style="display:flex;flex-direction:column;gap:20px;">
-        <div class="card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div class="z-card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
           <div>
             <h3 style="font-size:15px;font-weight:700;color:var(--ink);margin:0;">Pinned & Bookmarked Reports</h3>
             <p style="font-size:12px;color:var(--muted);margin:3px 0 0 0;">Favouriting retains instant navigation shortcuts; live security scope is re-evaluated on every run.</p>
           </div>
-          <button id="fav-add-btn" class="btn btn-primary btn-sm" type="button">+ Bookmark Report</button>
+          <button id="fav-add-btn" class="z-btn z-btn-primary z-btn-sm" type="button">+ Bookmark Report</button>
         </div>
 
-        <div class="card" style="padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);overflow:hidden;">
+        <div class="z-card" style="padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);overflow:hidden;">
           <table style="width:100%;border-collapse:collapse;font-size:12px;text-align:left;">
             <thead>
               <tr style="background:var(--surface-sunken);border-bottom:1px solid var(--line);color:var(--muted);font-weight:600;">
@@ -9074,15 +9074,15 @@ async function renderFavouritesSubtab(root, container) {
               ` : favs.map(f => `
                 <tr style="border-bottom:1px solid var(--line);">
                   <td style="padding:12px 14px;">
-                    ${f.isPinned ? '<span class="badge badge-accent">📌 Pinned</span>' : '<span class="badge badge-neutral">⭐ Starred</span>'}
+                    ${f.isPinned ? '<span class="z-badge z-badge-accent">📌 Pinned</span>' : '<span class="z-badge z-badge-neutral">⭐ Starred</span>'}
                   </td>
                   <td style="padding:12px 14px;font-weight:600;color:var(--ink);">${escapeHtml(f.itemType)}</td>
                   <td style="padding:12px 14px;font-family:var(--font-mono);">${escapeHtml(f.itemId)}</td>
                   <td style="padding:12px 14px;color:var(--muted);font-size:11px;">${f.createdAt ? new Date(f.createdAt).toLocaleDateString('en-IN') : '—'}</td>
                   <td style="padding:12px 14px;text-align:right;">
                     <div style="display:inline-flex;gap:6px;">
-                      <button class="btn btn-xs btn-outline btn-open-fav" data-type="${escapeHtml(f.itemType)}" data-id="${escapeHtml(f.itemId)}">Open</button>
-                      <button class="btn btn-xs btn-danger btn-remove-fav" data-id="${escapeHtml(f.favouriteId)}">Remove</button>
+                      <button class="z-btn z-btn-xs z-btn-outline btn-open-fav" data-type="${escapeHtml(f.itemType)}" data-id="${escapeHtml(f.itemId)}">Open</button>
+                      <button class="z-btn z-btn-xs z-btn-danger btn-remove-fav" data-id="${escapeHtml(f.favouriteId)}">Remove</button>
                     </div>
                   </td>
                 </tr>
@@ -9118,7 +9118,7 @@ async function renderFavouritesSubtab(root, container) {
         <div style="display:flex;flex-direction:column;gap:12px;font-size:12.5px;">
           <div>
             <label style="display:block;font-weight:600;margin-bottom:4px;">Item Type</label>
-            <select id="fav-modal-type" class="glass-input" style="width:100%;padding:8px;">
+            <select id="fav-modal-type" class="z-input" style="width:100%;padding:8px;">
               <option value="CANONICAL_REPORT">Canonical Report</option>
               <option value="CUSTOM_REPORT">Saved Custom View</option>
               <option value="REPORT_PACK">Executive Report Pack</option>
@@ -9126,15 +9126,15 @@ async function renderFavouritesSubtab(root, container) {
           </div>
           <div>
             <label style="display:block;font-weight:600;margin-bottom:4px;">Report Reference ID</label>
-            <input type="text" id="fav-modal-id" class="glass-input" style="width:100%;padding:8px;box-sizing:border-box;" placeholder="e.g. sales-hourly or CR-ORG-..." required />
+            <input type="text" id="fav-modal-id" class="z-input" style="width:100%;padding:8px;box-sizing:border-box;" placeholder="e.g. sales-hourly or CR-ORG-..." required />
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
             <input type="checkbox" id="fav-modal-pin" />
             <label for="fav-modal-pin" style="font-weight:600;">Pin to top of list</label>
           </div>
           <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
-            <button id="fav-modal-cancel" class="btn btn-outline" type="button">Cancel</button>
-            <button id="fav-modal-submit" class="btn btn-primary" type="button">Save Bookmark</button>
+            <button id="fav-modal-cancel" class="z-btn z-btn-outline" type="button">Cancel</button>
+            <button id="fav-modal-submit" class="z-btn z-btn-primary" type="button">Save Bookmark</button>
           </div>
         </div>
       `;
@@ -9178,24 +9178,24 @@ async function renderReportPacksSubtab(root, container) {
 
     container.innerHTML = `
       <div style="display:flex;flex-direction:column;gap:20px;">
-        <div class="card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div class="z-card" style="padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
           <div style="display:flex;align-items:center;gap:12px;flex:1 1 300px;">
             <input
               type="text"
               id="report-packs-search-input"
-              class="glass-input"
+              class="z-input"
               placeholder="🔍 Search report packs..."
               style="font-size:12.5px;padding:8px 12px;width:100%;max-width:320px;"
             />
           </div>
           <div>
-            <button id="report-packs-create-btn" class="btn btn-primary" type="button" style="display:flex;align-items:center;gap:6px;">
+            <button id="report-packs-create-btn" class="z-btn z-btn-primary" type="button" style="display:flex;align-items:center;gap:6px;">
               <span>+</span> <span>Assemble New Pack</span>
             </button>
           </div>
         </div>
 
-        <div class="card" style="padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);overflow:hidden;">
+        <div class="z-card" style="padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);overflow:hidden;">
           <div style="padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
             <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Executive Multi-Report Packs (${packs.length})</h3>
             <span style="font-size:11px;color:var(--muted);">Strict guardrail: Maximum 20 reports per pack · Strongest classification wins</span>
@@ -9225,7 +9225,7 @@ async function renderReportPacksSubtab(root, container) {
                     <div style="font-size:11px;color:var(--muted);margin-top:2px;">${escapeHtml(p.description || 'No description')}</div>
                   </td>
                   <td style="padding:12px 14px;">
-                    <span class="badge ${p.effectiveClassification === 'HIGHLY_CONFIDENTIAL' ? 'badge-danger' : p.effectiveClassification === 'CONFIDENTIAL' ? 'badge-accent' : 'badge-neutral'}">
+                    <span class="z-badge ${p.effectiveClassification === 'HIGHLY_CONFIDENTIAL' ? 'z-badge-danger' : p.effectiveClassification === 'CONFIDENTIAL' ? 'z-badge-accent' : 'z-badge-neutral'}">
                       ${escapeHtml(p.effectiveClassification || 'INTERNAL')}
                     </span>
                   </td>
@@ -9234,10 +9234,10 @@ async function renderReportPacksSubtab(root, container) {
                   <td style="padding:12px 14px;">${Array.isArray(p.items) ? p.items.length : 0} / 20</td>
                   <td style="padding:12px 14px;text-align:right;">
                     <div style="display:inline-flex;gap:6px;justify-content:flex-end;">
-                      <button class="btn btn-xs btn-outline btn-preview-pack" data-id="${escapeHtml(p.reportPackId)}">👁 Preview</button>
-                      <button class="btn btn-xs btn-outline btn-pdf-pack" data-id="${escapeHtml(p.reportPackId)}">📄 PDF</button>
-                      <button class="btn btn-xs btn-outline btn-xlsx-pack" data-id="${escapeHtml(p.reportPackId)}">📊 XLSX</button>
-                      <button class="btn btn-xs btn-danger btn-archive-pack" data-id="${escapeHtml(p.reportPackId)}">🗑</button>
+                      <button class="z-btn z-btn-xs z-btn-outline btn-preview-pack" data-id="${escapeHtml(p.reportPackId)}">👁 Preview</button>
+                      <button class="z-btn z-btn-xs z-btn-outline btn-pdf-pack" data-id="${escapeHtml(p.reportPackId)}">📄 PDF</button>
+                      <button class="z-btn z-btn-xs z-btn-outline btn-xlsx-pack" data-id="${escapeHtml(p.reportPackId)}">📊 XLSX</button>
+                      <button class="z-btn z-btn-xs z-btn-danger btn-archive-pack" data-id="${escapeHtml(p.reportPackId)}">🗑</button>
                     </div>
                   </td>
                 </tr>
@@ -9312,7 +9312,7 @@ async function openPackPreviewModal(root, reportPackId) {
             <strong style="color:var(--ink);">${escapeHtml(res.name)}</strong> (${res.reportPackId})
           </div>
           <div>
-            Classification: <span class="badge badge-accent">${escapeHtml(res.effectiveClassification)}</span>
+            Classification: <span class="z-badge z-badge-accent">${escapeHtml(res.effectiveClassification)}</span>
           </div>
         </div>
 
@@ -9340,7 +9340,7 @@ async function openPackPreviewModal(root, reportPackId) {
                   </td>
                   <td style="padding:8px 10px;">${escapeHtml(it.classification || 'INTERNAL')}</td>
                   <td style="padding:8px 10px;text-align:right;">
-                    <span class="badge ${it.availabilityStatus === 'AVAILABLE' ? 'badge-success' : 'badge-danger'}">
+                    <span class="z-badge ${it.availabilityStatus === 'AVAILABLE' ? 'z-badge-success' : 'z-badge-danger'}">
                       ${escapeHtml(it.availabilityStatus)}
                     </span>
                   </td>
@@ -9351,7 +9351,7 @@ async function openPackPreviewModal(root, reportPackId) {
         </div>
 
         <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
-          <button id="pack-modal-close-btn" class="btn btn-outline" type="button">Close</button>
+          <button id="pack-modal-close-btn" class="z-btn z-btn-outline" type="button">Close</button>
         </div>
       </div>
     `;
@@ -9381,15 +9381,15 @@ function openReportPackModal(root, packDoc = null, onSaved = null) {
     <div style="display:flex;flex-direction:column;gap:14px;font-size:12.5px;">
       <div>
         <label style="display:block;font-weight:600;margin-bottom:4px;">Pack Name *</label>
-        <input type="text" id="pack-name-input" class="glass-input" style="width:100%;box-sizing:border-box;padding:8px;" value="${escapeHtml(packDoc?.name || '')}" placeholder="e.g. Weekly Management Brief" maxlength="120" required />
+        <input type="text" id="pack-name-input" class="z-input" style="width:100%;box-sizing:border-box;padding:8px;" value="${escapeHtml(packDoc?.name || '')}" placeholder="e.g. Weekly Management Brief" maxlength="120" required />
       </div>
       <div>
         <label style="display:block;font-weight:600;margin-bottom:4px;">Description</label>
-        <textarea id="pack-desc-input" class="glass-input" style="width:100%;box-sizing:border-box;padding:8px;height:50px;" placeholder="Optional executive summary" maxlength="500">${escapeHtml(packDoc?.description || '')}</textarea>
+        <textarea id="pack-desc-input" class="z-input" style="width:100%;box-sizing:border-box;padding:8px;height:50px;" placeholder="Optional executive summary" maxlength="500">${escapeHtml(packDoc?.description || '')}</textarea>
       </div>
       <div>
         <label style="display:block;font-weight:600;margin-bottom:4px;">Visibility</label>
-        <select id="pack-visibility-select" class="glass-input" style="width:100%;padding:8px;">
+        <select id="pack-visibility-select" class="z-input" style="width:100%;padding:8px;">
           <option value="PERSONAL" ${packDoc?.visibility === 'PERSONAL' ? 'selected' : ''}>Personal</option>
           <option value="SHARED_CAFE" ${packDoc?.visibility === 'SHARED_CAFE' ? 'selected' : ''}>Shared (Café)</option>
           <option value="SHARED_ORGANISATION" ${packDoc?.visibility === 'SHARED_ORGANISATION' ? 'selected' : ''}>Shared (Organisation-Wide)</option>
@@ -9398,15 +9398,15 @@ function openReportPackModal(root, packDoc = null, onSaved = null) {
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
           <label style="font-weight:600;margin:0;">Pack Items (<span id="pack-items-count">${items.length}</span> / 20)</label>
-          <button type="button" id="pack-add-item-btn" class="btn btn-xs btn-outline">+ Add Report</button>
+          <button type="button" id="pack-add-item-btn" class="z-btn z-btn-xs z-btn-outline">+ Add Report</button>
         </div>
         <div id="pack-items-list" style="max-height:200px;overflow-y:auto;border:1px solid var(--line);border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:6px;">
           <!-- Dynamically populated -->
         </div>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
-        <button id="pack-cancel-btn" class="btn btn-outline" type="button">Cancel</button>
-        <button id="pack-save-btn" class="btn btn-primary" type="button">${isEdit ? 'Save Changes' : 'Assemble Pack'}</button>
+        <button id="pack-cancel-btn" class="z-btn z-btn-outline" type="button">Cancel</button>
+        <button id="pack-save-btn" class="z-btn z-btn-primary" type="button">${isEdit ? 'Save Changes' : 'Assemble Pack'}</button>
       </div>
     </div>
   `;
@@ -9426,9 +9426,9 @@ function openReportPackModal(root, packDoc = null, onSaved = null) {
           <span style="font-size:10px;color:var(--muted);margin-left:6px;">(${it.classification})</span>
         </div>
         <div style="display:flex;gap:4px;">
-          <button type="button" class="btn btn-xs btn-ghost btn-pack-move-up" data-index="${idx}" ${idx === 0 ? 'disabled' : ''}>▲</button>
-          <button type="button" class="btn btn-xs btn-ghost btn-pack-move-down" data-index="${idx}" ${idx === items.length - 1 ? 'disabled' : ''}>▼</button>
-          <button type="button" class="btn btn-xs btn-danger btn-pack-remove-item" data-index="${idx}">✕</button>
+          <button type="button" class="z-btn z-btn-xs z-btn-ghost btn-pack-move-up" data-index="${idx}" ${idx === 0 ? 'disabled' : ''}>▲</button>
+          <button type="button" class="z-btn z-btn-xs z-btn-ghost btn-pack-move-down" data-index="${idx}" ${idx === items.length - 1 ? 'disabled' : ''}>▼</button>
+          <button type="button" class="z-btn z-btn-xs z-btn-danger btn-pack-remove-item" data-index="${idx}">✕</button>
         </div>
       </div>
     `).join('');
@@ -9539,13 +9539,13 @@ async function renderSubscriptionsSubtab(root, container) {
     container.innerHTML = `
       <div style="display:flex;flex-direction:column;gap:20px;">
         <!-- Status Banner -->
-        <div class="card" style="padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+        <div class="z-card" style="padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
             <span style="font-size:24px;">📬</span>
             <div>
               <h3 style="font-size:16px;font-weight:700;color:var(--ink);margin:0;">Automated Report Subscriptions Governance</h3>
               <div style="margin-top:4px;">
-                <span class="badge badge-danger">STATUS: NOT_IMPLEMENTED_SOURCE_MISSING</span>
+                <span class="z-badge z-badge-danger">STATUS: NOT_IMPLEMENTED_SOURCE_MISSING</span>
               </div>
             </div>
           </div>
@@ -9561,7 +9561,7 @@ async function renderSubscriptionsSubtab(root, container) {
         </div>
 
         <!-- Capability Audit Matrix -->
-        <div class="card" style="padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);overflow:hidden;">
+        <div class="z-card" style="padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);overflow:hidden;">
           <div style="padding:14px 18px;border-bottom:1px solid var(--line);">
             <h4 style="font-size:13px;font-weight:700;color:var(--ink);margin:0;">Infrastructure Capability Audit Register</h4>
           </div>
@@ -9576,27 +9576,27 @@ async function renderSubscriptionsSubtab(root, container) {
             <tbody>
               <tr style="border-bottom:1px solid var(--line);">
                 <td style="padding:10px 14px;font-weight:600;">Durable Job Persistence</td>
-                <td style="padding:10px 14px;"><span class="badge badge-neutral">NOT_IMPLEMENTED_SOURCE_MISSING</span></td>
+                <td style="padding:10px 14px;"><span class="z-badge z-badge-neutral">NOT_IMPLEMENTED_SOURCE_MISSING</span></td>
                 <td style="padding:10px 14px;color:var(--muted);font-size:11px;">No unpersisted queue state masquerading as durable</td>
               </tr>
               <tr style="border-bottom:1px solid var(--line);">
                 <td style="padding:10px 14px;font-weight:600;">Recurring Background Scheduler</td>
-                <td style="padding:10px 14px;"><span class="badge badge-neutral">NOT_IMPLEMENTED_SOURCE_MISSING</span></td>
+                <td style="padding:10px 14px;"><span class="z-badge z-badge-neutral">NOT_IMPLEMENTED_SOURCE_MISSING</span></td>
                 <td style="padding:10px 14px;color:var(--muted);font-size:11px;"><code>IN_MEMORY_TIMER_PRESENTED_AS_DURABLE_REPORT_SUBSCRIPTION = 0</code></td>
               </tr>
               <tr style="border-bottom:1px solid var(--line);">
                 <td style="padding:10px 14px;font-weight:600;">Outbound Mail Gateway</td>
-                <td style="padding:10px 14px;"><span class="badge badge-neutral">NOT_IMPLEMENTED_SOURCE_MISSING</span></td>
+                <td style="padding:10px 14px;"><span class="z-badge z-badge-neutral">NOT_IMPLEMENTED_SOURCE_MISSING</span></td>
                 <td style="padding:10px 14px;color:var(--muted);font-size:11px;"><code>FAKE_REPORT_SUBSCRIPTION_DELIVERY_SUCCESS = 0</code></td>
               </tr>
               <tr style="border-bottom:1px solid var(--line);">
                 <td style="padding:10px 14px;font-weight:600;">Permission Re-check at Execution</td>
-                <td style="padding:10px 14px;"><span class="badge badge-neutral">MANDATORY_UPON_IMPLEMENTATION</span></td>
+                <td style="padding:10px 14px;"><span class="z-badge z-badge-neutral">MANDATORY_UPON_IMPLEMENTATION</span></td>
                 <td style="padding:10px 14px;color:var(--muted);font-size:11px;"><code>SCHEDULED_REPORT_USES_STALE_CREATION_TIME_AUTHORITY = 0</code> (upon deploy)</td>
               </tr>
               <tr>
                 <td style="padding:10px 14px;font-weight:600;">Audit Logging</td>
-                <td style="padding:10px 14px;"><span class="badge badge-success">ACTIVE (AuditEvent)</span></td>
+                <td style="padding:10px 14px;"><span class="z-badge z-badge-success">ACTIVE (AuditEvent)</span></td>
                 <td style="padding:10px 14px;color:var(--muted);font-size:11px;">All mutation attempts logged to immutable audit ledger</td>
               </tr>
             </tbody>

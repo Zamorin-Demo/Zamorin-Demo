@@ -65,7 +65,7 @@ export function renderForecastsInsights() {
               ? `<div style="background:var(--surface-card,var(--surface,#ffffff));padding:8px 12px;border:1px solid var(--border-color,var(--line,#e2e8f0));border-radius:8px;font-size:13px;font-weight:600;color:var(--text-primary,var(--ink,#0f172a));">
                   Outlet: <strong>${assignedCafes[0] || 'ASSIGNED CAFÉ'}</strong>
                 </div>`
-              : `<select id="fcst-cafe-filter" class="form-select" style="background:var(--surface-card,var(--surface,#ffffff));color:var(--text-primary,var(--ink,#0f172a));border:1px solid var(--border-color,var(--line,#e2e8f0));padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;">
+              : `<select id="fcst-cafe-filter" class="z-input z-select" style="background:var(--surface-card,var(--surface,#ffffff));color:var(--text-primary,var(--ink,#0f172a));border:1px solid var(--border-color,var(--line,#e2e8f0));padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;">
                   <option value="ALL" ${selectedCafe === 'ALL' ? 'selected' : ''} style="color:var(--text-primary,var(--ink,#0f172a));background:var(--surface-card,var(--surface,#ffffff));">Enterprise (All Outlets)</option>
                   ${assignedCafes
                     .map((c) => `<option value="${c}" ${selectedCafe === c ? 'selected' : ''} style="color:var(--text-primary,var(--ink,#0f172a));background:var(--surface-card,var(--surface,#ffffff));">${c}</option>`)
@@ -74,14 +74,14 @@ export function renderForecastsInsights() {
           }
 
           <!-- Horizon Selector -->
-          <select id="fcst-horizon-select" class="form-select" style="background:var(--surface-card,var(--surface,#ffffff));color:var(--text-primary,var(--ink,#0f172a));border:1px solid var(--border-color,var(--line,#e2e8f0));padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;">
+          <select id="fcst-horizon-select" class="z-input z-select" style="background:var(--surface-card,var(--surface,#ffffff));color:var(--text-primary,var(--ink,#0f172a));border:1px solid var(--border-color,var(--line,#e2e8f0));padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;">
             <option value="7" ${selectedHorizon === 7 ? 'selected' : ''} style="color:var(--text-primary,var(--ink,#0f172a));background:var(--surface-card,var(--surface,#ffffff));">Horizon: 7 Days</option>
             <option value="14" ${selectedHorizon === 14 ? 'selected' : ''} style="color:var(--text-primary,var(--ink,#0f172a));background:var(--surface-card,var(--surface,#ffffff));">Horizon: 14 Days</option>
             <option value="30" ${selectedHorizon === 30 ? 'selected' : ''} style="color:var(--text-primary,var(--ink,#0f172a));background:var(--surface-card,var(--surface,#ffffff));">Horizon: 30 Days</option>
           </select>
 
           <!-- Method Selector -->
-          <select id="fcst-method-select" class="form-select" style="background:var(--surface-card,var(--surface,#ffffff));color:var(--text-primary,var(--ink,#0f172a));border:1px solid var(--border-color,var(--line,#e2e8f0));padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;">
+          <select id="fcst-method-select" class="z-input z-select" style="background:var(--surface-card,var(--surface,#ffffff));color:var(--text-primary,var(--ink,#0f172a));border:1px solid var(--border-color,var(--line,#e2e8f0));padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;">
             <option value="DAY_OF_WEEK_SEASONAL" ${selectedMethod === 'DAY_OF_WEEK_SEASONAL' ? 'selected' : ''} style="color:var(--text-primary,var(--ink,#0f172a));background:var(--surface-card,var(--surface,#ffffff));">Day-of-Week Seasonal</option>
             <option value="MOVING_AVERAGE" ${selectedMethod === 'MOVING_AVERAGE' ? 'selected' : ''} style="color:var(--text-primary,var(--ink,#0f172a));background:var(--surface-card,var(--surface,#ffffff));">7-Day Moving Average</option>
           </select>
@@ -92,10 +92,10 @@ export function renderForecastsInsights() {
               ? `<span style="font-size:12px;color:var(--text-secondary,var(--mute,#64748b));background:var(--surface-2,#f1f5f9);padding:8px 12px;border-radius:8px;border:1px solid var(--border-color,var(--line,#e2e8f0));">
                   ${icon('shield')} Owner: Read-Only Insight
                 </span>`
-              : `<button id="fcst-btn-generate" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
+              : `<button id="fcst-btn-generate" class="z-btn z-btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
                   ${icon('refresh')} Generate Forecast
                 </button>
-                <button id="fcst-btn-evaluate" class="btn btn-secondary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--surface,#ffffff);color:var(--text-primary,var(--ink,#0f172a));border:1px solid var(--border-color,var(--line,#cbd5e1));border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">
+                <button id="fcst-btn-evaluate" class="z-btn z-btn-secondary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--surface,#ffffff);color:var(--text-primary,var(--ink,#0f172a));border:1px solid var(--border-color,var(--line,#cbd5e1));border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">
                   ${icon('tasks')} Evaluate Accuracy
                 </button>`
           }
@@ -309,7 +309,7 @@ function renderStockoutRiskTab() {
         <p style="font-size:14px;color:var(--text-muted,var(--mute,#64748b));max-width:500px;margin:0 auto 20px auto;">
           Click to load forward-looking stockout risk intelligence for the selected café.
         </p>
-        <button id="fcst-btn-load-risk" class="btn btn-primary" style="padding:8px 16px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;">
+        <button id="fcst-btn-load-risk" class="z-btn z-btn-primary" style="padding:8px 16px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;">
           Load Stockout Risks
         </button>
       </div>
@@ -432,7 +432,7 @@ function renderPriceVarianceTab() {
         <p style="font-size:14px;color:var(--text-muted,var(--mute,#64748b));max-width:500px;margin:0 auto 20px auto;">
           Click below to analyze recent purchase order unit rates against contracted vendor catalogue baselines.
         </p>
-        <button id="fcst-btn-load-variance" class="btn btn-primary" style="padding:8px 16px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;">
+        <button id="fcst-btn-load-variance" class="z-btn z-btn-primary" style="padding:8px 16px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;">
           Analyze Supplier Prices
         </button>
       </div>
@@ -533,7 +533,7 @@ function renderAccuracyEvalTab() {
         <p style="font-size:14px;color:var(--text-muted,var(--mute,#64748b));max-width:500px;margin:0 auto 20px auto;">
           Run historical holdout evaluation to compare model predictions against observed actuals without data leakage.
         </p>
-        <button id="fcst-btn-run-eval" class="btn btn-primary" style="padding:8px 16px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;">
+        <button id="fcst-btn-run-eval" class="z-btn z-btn-primary" style="padding:8px 16px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;">
           Run Holdout Evaluation
         </button>
       </div>
@@ -639,7 +639,7 @@ function renderAssistedAnalysisTab() {
           ${quickQuestions
             .map(
               (q) => `
-            <button class="fcst-btn-ask btn" data-key="${q.key}" style="padding:8px 14px;border-radius:8px;background:var(--surface-2,#f8fafc);color:var(--text-primary,var(--ink,#0f172a));border:1px solid var(--border-color,var(--line,#cbd5e1));font-size:13px;font-weight:600;cursor:pointer;">
+            <button class="fcst-btn-ask z-btn" data-key="${q.key}" style="padding:8px 14px;border-radius:8px;background:var(--surface-2,#f8fafc);color:var(--text-primary,var(--ink,#0f172a));border:1px solid var(--border-color,var(--line,#cbd5e1));font-size:13px;font-weight:600;cursor:pointer;">
               ${icon('tasks')} ${q.label}
             </button>
           `

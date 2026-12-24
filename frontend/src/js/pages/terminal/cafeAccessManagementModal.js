@@ -40,7 +40,7 @@ export function openCafeAccessManagementModal(mountParent = document.body, cafeI
 async function loadAndRenderAccessModal(container, cafeId) {
   container.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(18,17,16,0.8);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px);">
-      <div class="modal-card card" style="width:780px;max-width:96vw;max-height:90vh;overflow-y:auto;padding:28px;background:var(--surface-raised, #242220);border:1px solid var(--line-strong, #3d3935);box-shadow:var(--shadow-xl);border-radius:12px;color:var(--ink, #ede8e1);">
+      <div class="modal-card z-card" style="width:780px;max-width:96vw;max-height:90vh;overflow-y:auto;padding:28px;background:var(--surface-raised, #242220);border:1px solid var(--line-strong, #3d3935);box-shadow:var(--shadow-xl);border-radius:12px;color:var(--ink, #ede8e1);">
         <div style="display:flex;justify-content:center;align-items:center;min-height:220px;flex-direction:column;gap:12px;">
           <span class="spinner" style="display:inline-block;width:24px;height:24px;border:3px solid var(--bronze-500, #b17d38);border-right-color:transparent;border-radius:50%;animation:spin 0.6s linear infinite;"></span>
           <span style="font-size:13px;color:var(--muted, #9e978e);">Loading Café Operations Access status...</span>
@@ -61,11 +61,11 @@ async function loadAndRenderAccessModal(container, cafeId) {
   } catch (err) {
     container.innerHTML = `
       <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(18,17,16,0.8);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;">
-        <div class="modal-card card" style="width:480px;max-width:95vw;padding:24px;background:var(--surface-raised, #242220);border:1px solid var(--danger, #dc2626);border-radius:12px;text-align:center;">
+        <div class="modal-card z-card" style="width:480px;max-width:95vw;padding:24px;background:var(--surface-raised, #242220);border:1px solid var(--danger, #dc2626);border-radius:12px;text-align:center;">
           <div style="font-size:32px;margin-bottom:8px;">⚠️</div>
           <h3 style="margin:0 0 8px;font-size:18px;color:var(--ink);">Access Governance Unavailable</h3>
           <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">${escHtml(err.message || 'Café access record not found.')}</p>
-          <button class="btn btn-sm btn-secondary" id="cafe-acc-err-close-btn" type="button">Close</button>
+          <button class="z-btn z-btn-sm z-btn-secondary" id="cafe-acc-err-close-btn" type="button">Close</button>
         </div>
       </div>
     `;
@@ -78,14 +78,14 @@ async function loadAndRenderAccessModal(container, cafeId) {
 function renderAccessModalContent(container, data) {
   const isEmergencyLocked = Boolean(data.emergencyLocked);
   const statusBadge = isEmergencyLocked
-    ? `<span class="status danger" style="font-size:11px;font-weight:700;">LOCKED (EMERGENCY)</span>`
+    ? `<span class="z-badge danger" style="font-size:11px;font-weight:700;">LOCKED (EMERGENCY)</span>`
     : data.accessStatus === 'ACTIVE'
-    ? `<span class="status success" style="font-size:11px;font-weight:700;">ACTIVE</span>`
-    : `<span class="status warning" style="font-size:11px;font-weight:700;">${escHtml(data.accessStatus)}</span>`;
+    ? `<span class="z-badge success" style="font-size:11px;font-weight:700;">ACTIVE</span>`
+    : `<span class="z-badge warning" style="font-size:11px;font-weight:700;">${escHtml(data.accessStatus)}</span>`;
 
   container.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(18,17,16,0.82);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px);">
-      <div class="modal-card card" style="width:820px;max-width:96vw;max-height:92vh;overflow-y:auto;padding:28px;background:var(--surface-raised, #242220);border:1px solid var(--line-strong, #3d3935);box-shadow:var(--shadow-2xl);border-radius:12px;color:var(--ink, #ede8e1);">
+      <div class="modal-card z-card" style="width:820px;max-width:96vw;max-height:92vh;overflow-y:auto;padding:28px;background:var(--surface-raised, #242220);border:1px solid var(--line-strong, #3d3935);box-shadow:var(--shadow-2xl);border-radius:12px;color:var(--ink, #ede8e1);">
 
         <!-- Header -->
         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;border-bottom:1px solid var(--line, #33302c);padding-bottom:16px;">
@@ -102,7 +102,7 @@ function renderAccessModalContent(container, data) {
               Manage permanent identification PIN, rotate high-entropy QR / Link credentials, and monitor fleet security.
             </p>
           </div>
-          <button class="btn btn-xs btn-ghost" id="cafe-acc-close-btn" type="button" style="font-size:16px;cursor:pointer;">✕</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" id="cafe-acc-close-btn" type="button" style="font-size:16px;cursor:pointer;">✕</button>
         </div>
 
         <!-- Real Fleet Health Strip (Zero Manufactured Metrics) -->
@@ -140,7 +140,7 @@ function renderAccessModalContent(container, data) {
                   ⚠️ Permanent identifier. Cannot be edited or regenerated. Reserved indefinitely.
                 </div>
               </div>
-              <span class="status success" style="font-size:10px;font-weight:700;">ACTIVE</span>
+              <span class="z-badge success" style="font-size:10px;font-weight:700;">ACTIVE</span>
             </div>
 
             <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-sunken, #121110);border:1px solid var(--line-strong, #3d3935);border-radius:8px;padding:12px 18px;">
@@ -148,8 +148,8 @@ function renderAccessModalContent(container, data) {
                 ••••••
               </div>
               <div style="display:flex;gap:8px;" id="acc-pin-actions">
-                <button class="btn btn-xs btn-secondary" id="acc-reveal-pin-btn" type="button">Reveal PIN</button>
-                <button class="btn btn-xs btn-ghost" id="acc-copy-pin-btn" type="button" style="display:none;">Copy PIN</button>
+                <button class="z-btn z-btn-xs z-btn-secondary" id="acc-reveal-pin-btn" type="button">Reveal PIN</button>
+                <button class="z-btn z-btn-xs z-btn-ghost" id="acc-copy-pin-btn" type="button" style="display:none;">Copy PIN</button>
               </div>
             </div>
           </div>
@@ -166,8 +166,8 @@ function renderAccessModalContent(container, data) {
                 </div>
               </div>
               ${data.qrEnabled
-                ? `<span class="status info" style="font-size:10px;font-weight:700;">v${data.qrVersion || 1} ACTIVE</span>`
-                : `<span class="status danger" style="font-size:10px;font-weight:700;">v${data.qrVersion || 1} REVOKED</span>`
+                ? `<span class="z-badge info" style="font-size:10px;font-weight:700;">v${data.qrVersion || 1} ACTIVE</span>`
+                : `<span class="z-badge danger" style="font-size:10px;font-weight:700;">v${data.qrVersion || 1} REVOKED</span>`
               }
             </div>
 
@@ -186,14 +186,14 @@ function renderAccessModalContent(container, data) {
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 ${data.qrUrl && data.qrEnabled ? `
-                  <button class="btn btn-xs btn-primary" id="acc-view-qr-btn" type="button">View QR</button>
-                  <button class="btn btn-xs btn-secondary" id="acc-copy-qr-link-btn" type="button">Copy Link</button>
-                  <button class="btn btn-xs btn-secondary" id="acc-dl-qr-btn" type="button">SVG</button>
-                  <button class="btn btn-xs btn-secondary" id="acc-dl-png-btn" type="button">PNG</button>
-                  <button class="btn btn-xs btn-secondary" id="acc-print-qr-btn" type="button">Print Pack</button>
-                  <button class="btn btn-xs btn-secondary" id="acc-revoke-qr-btn" type="button" style="color:var(--danger, #ef4444);">Revoke QR</button>
+                  <button class="z-btn z-btn-xs z-btn-primary" id="acc-view-qr-btn" type="button">View QR</button>
+                  <button class="z-btn z-btn-xs z-btn-secondary" id="acc-copy-qr-link-btn" type="button">Copy Link</button>
+                  <button class="z-btn z-btn-xs z-btn-secondary" id="acc-dl-qr-btn" type="button">SVG</button>
+                  <button class="z-btn z-btn-xs z-btn-secondary" id="acc-dl-png-btn" type="button">PNG</button>
+                  <button class="z-btn z-btn-xs z-btn-secondary" id="acc-print-qr-btn" type="button">Print Pack</button>
+                  <button class="z-btn z-btn-xs z-btn-secondary" id="acc-revoke-qr-btn" type="button" style="color:var(--danger, #ef4444);">Revoke QR</button>
                 ` : ''}
-                <button class="btn btn-xs btn-secondary" id="acc-rotate-qr-btn" type="button" style="color:var(--bronze-400, #d4a359);">
+                <button class="z-btn z-btn-xs z-btn-secondary" id="acc-rotate-qr-btn" type="button" style="color:var(--bronze-400, #d4a359);">
                   ${data.qrEnabled ? '↻ Rotate QR' : '↻ Regenerate Active QR'}
                 </button>
               </div>
@@ -226,7 +226,7 @@ function renderAccessModalContent(container, data) {
                   Direct opaque gateway route for authorized browser terminals. Version: <strong>v${data.linkVersion || 1}</strong>
                 </div>
               </div>
-              <span class="status info" style="font-size:10px;font-weight:700;">v${data.linkVersion || 1} ACTIVE</span>
+              <span class="z-badge info" style="font-size:10px;font-weight:700;">v${data.linkVersion || 1} ACTIVE</span>
             </div>
 
             <div style="display:flex;justify-content:space-between;align-items:center;background:var(--surface-sunken, #121110);border:1px solid var(--line-strong, #3d3935);border-radius:8px;padding:12px 18px;gap:12px;flex-wrap:wrap;">
@@ -236,10 +236,10 @@ function renderAccessModalContent(container, data) {
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 ${data.linkUrl ? `
-                  <button class="btn btn-xs btn-secondary" id="acc-copy-link-btn" type="button">Copy Link</button>
-                  <a href="${escHtml(data.linkUrl)}" target="_blank" rel="noopener" class="btn btn-xs btn-ghost" style="text-decoration:none;">Open →</a>
+                  <button class="z-btn z-btn-xs z-btn-secondary" id="acc-copy-link-btn" type="button">Copy Link</button>
+                  <a href="${escHtml(data.linkUrl)}" target="_blank" rel="noopener" class="z-btn z-btn-xs z-btn-ghost" style="text-decoration:none;">Open →</a>
                 ` : ''}
-                <button class="btn btn-xs btn-secondary" id="acc-rotate-link-btn" type="button" style="color:var(--danger, #ef4444);">
+                <button class="z-btn z-btn-xs z-btn-secondary" id="acc-rotate-link-btn" type="button" style="color:var(--danger, #ef4444);">
                   ↻ Regenerate Link
                 </button>
               </div>
@@ -254,15 +254,15 @@ function renderAccessModalContent(container, data) {
         <!-- Governance Operations & Emergency Lock -->
         <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line, #33302c);padding-top:18px;flex-wrap:wrap;gap:12px;">
           <div style="display:flex;gap:10px;">
-            <button class="btn btn-sm btn-secondary" id="acc-run-test-btn" type="button" style="display:flex;align-items:center;gap:6px;">
+            <button class="z-btn z-btn-sm z-btn-secondary" id="acc-run-test-btn" type="button" style="display:flex;align-items:center;gap:6px;">
               <span>🧪</span> Run Access Diagnostic Test
             </button>
-            <button class="btn btn-sm ${isEmergencyLocked ? 'btn-primary' : 'btn-danger'}" id="acc-emergency-btn" type="button" style="display:flex;align-items:center;gap:6px;">
+            <button class="z-btn z-btn-sm ${isEmergencyLocked ? 'z-btn-primary' : 'z-btn-danger'}" id="acc-emergency-btn" type="button" style="display:flex;align-items:center;gap:6px;">
               <span>${isEmergencyLocked ? '🔓' : '🛑'}</span>
               ${isEmergencyLocked ? 'Release Emergency Lock' : 'Engage Emergency Lock'}
             </button>
           </div>
-          <button class="btn btn-sm btn-ghost" id="acc-done-btn" type="button">Close</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" id="acc-done-btn" type="button">Close</button>
         </div>
 
       </div>

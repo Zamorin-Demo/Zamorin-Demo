@@ -2652,7 +2652,11 @@ div[style*="overflow-x:auto"], div[style*="overflow-x: auto"] {
   .page-header .btn,
   .page-header a.btn,
   .page-header-standard .btn,
-  .page-actions-cluster .btn {
+  .page-actions-cluster .btn,
+  .page-header .z-btn,
+  .page-header a.z-btn,
+  .page-header-standard .z-btn,
+  .page-actions-cluster .z-btn {
     width: 100% !important;
     min-height: 42px !important;
     display: flex !important;
@@ -2780,7 +2784,8 @@ div[style*="overflow-x:auto"], div[style*="overflow-x: auto"] {
   .kpi-card,
   .cc-kpi-card,
   .stat-card,
-  .metric-card {
+  .metric-card,
+  .z-kpi-card {
     background: var(--surface) !important;
     border: 1px solid var(--line) !important;
     border-radius: var(--radius-card, 16px) !important;
@@ -2796,7 +2801,8 @@ div[style*="overflow-x:auto"], div[style*="overflow-x: auto"] {
 
   .kpi-card > div:first-child,
   .cc-kpi-card .kpi-label,
-  .kpi-label {
+  .kpi-label,
+  .z-kpi-label {
     font-size: 11.5px !important;
     color: var(--muted) !important;
     text-transform: uppercase !important;
@@ -2806,7 +2812,8 @@ div[style*="overflow-x:auto"], div[style*="overflow-x: auto"] {
 
   .kpi-card > div:nth-child(2),
   .cc-kpi-card .kpi-val,
-  .kpi-value {
+  .kpi-value,
+  .z-kpi-value {
     font-size: 28px !important;
     font-weight: 800 !important;
     color: var(--ink) !important;
@@ -2838,7 +2845,8 @@ div[style*="overflow-x:auto"], div[style*="overflow-x: auto"] {
     width: 100% !important;
   }
 
-  .card {
+  .card,
+  .z-card {
     border-radius: var(--radius-card, 16px) !important;
   }
 
@@ -2847,7 +2855,11 @@ div[style*="overflow-x:auto"], div[style*="overflow-x: auto"] {
   .card button[data-filter-cafe],
   .card button[data-quick-action],
   .card [data-quick-action].btn,
-  .card button[data-attention-route] {
+  .card button[data-attention-route],
+  .z-card button[data-filter-cafe],
+  .z-card button[data-quick-action],
+  .z-card [data-quick-action].btn,
+  .z-card button[data-attention-route] {
     width: 100% !important;
     min-height: 40px !important;
     display: flex !important;
@@ -2894,7 +2906,9 @@ div[style*="overflow-x:auto"], div[style*="overflow-x: auto"] {
   .table-container,
   .occ-table-responsive,
   .inv-table-wrap,
-  .bills-table-wrap {
+  .bills-table-wrap,
+  .z-table-wrap,
+  .z-data-table-wrap {
     width: 100% !important;
     max-width: 100% !important;
     overflow-x: auto !important;
@@ -3602,7 +3616,7 @@ div[style*="overflow-x:auto"], div[style*="overflow-x: auto"] {
 [data-theme="noir"] .select,
 [data-theme="noir"] .input,
 [data-theme="noir"] .textarea,
-[data-theme="noir"] .text-input { background: var(--surface-sunken); color: var(--ink); border-color: var(--line); }
+[data-theme="noir"] .text-input { background-color: var(--surface-sunken); color: var(--ink); border-color: var(--line); }
 
 [data-theme="midnight"] input::placeholder,
 [data-theme="midnight"] textarea::placeholder,
@@ -4886,10 +4900,10 @@ tr:last-child td { border-bottom: 0; }
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
     gap: 12px;
   }
-  .kpi-card { min-height: 96px; padding: 14px 16px; border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs); }
+  .kpi-card, .z-kpi-card { min-height: 96px; padding: 14px 16px; border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-xs); }
   .kpi-icon { width: 32px; height: 32px; border-radius: 8px; }
-  .kpi-value { font-size: 1.25rem; }
-  .kpi-label { font-size: 0.72rem; }
+  .kpi-value, .z-kpi-value { font-size: 1.25rem; }
+  .kpi-label, .z-kpi-label { font-size: 0.72rem; }
   .quick-actions {
     grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
     overflow-x: auto;
@@ -4953,7 +4967,7 @@ tr:last-child td { border-bottom: 0; }
   .chart { min-height: 180px; padding-inline: 4px; }
   .chart svg { height: 150px; }
   .card-head { padding: 12px 14px 10px; flex-wrap: wrap; gap: 8px; }
-  .card-head::after { left: 10px; right: 10px; }
+  .card-head::after, .z-card-head::after { left: 10px; right: 10px; }
   .bar-chart { gap: 4px; padding-inline: 6px; }
   .select-scope { max-width: 130px; }
   .topbar-inner { padding: 4px 6px; }

@@ -35,7 +35,7 @@ export function renderOwnerCustomerLoyalty() {
         </div>
 
         <div style="display:flex;gap:10px;align-items:center;">
-          <button id="ocl-btn-export" class="btn btn-secondary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(168,85,247,0.2);color:#d8b4fe;border:1px solid rgba(168,85,247,0.4);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
+          <button id="ocl-btn-export" class="z-btn z-btn-secondary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(168,85,247,0.2);color:var(--info);border:1px solid rgba(168,85,247,0.4);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
             ${icon('download')} Governed Masked Export
           </button>
         </div>

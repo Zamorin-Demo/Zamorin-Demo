@@ -43,10 +43,10 @@ export function renderOnboardingMigration() {
           </p>
         </div>
         <div style="display:flex;gap:10px;align-items:center;">
-          <button class="btn btn-sm btn-secondary" id="btn-export-template-csv" type="button" style="display:inline-flex;align-items:center;gap:6px;">
+          <button class="z-btn z-btn-sm z-btn-secondary" id="btn-export-template-csv" type="button" style="display:inline-flex;align-items:center;gap:6px;">
             <span>📥</span> Download Migration Template
           </button>
-          <button class="btn btn-sm btn-primary" id="btn-launch-onboarding-wiz" type="button" style="display:inline-flex;align-items:center;gap:6px;background:var(--gold,#b45309);border-color:var(--gold,#b45309);color:#fff;font-weight:700;">
+          <button class="z-btn z-btn-sm z-btn-primary" id="btn-launch-onboarding-wiz" type="button" style="display:inline-flex;align-items:center;gap:6px;background:var(--gold,#b45309);border-color:var(--gold,#b45309);color:#fff;font-weight:700;">
             <span>☕</span> + New Outlet Wizard
           </button>
         </div>
@@ -54,27 +54,27 @@ export function renderOnboardingMigration() {
 
       <!-- 5 Executive KPI Summary Cards -->
       <div style="display:grid;grid-template-columns:repeat(5, 1fr);gap:12px;margin-bottom:24px;">
-        <div class="card" style="padding:14px;background:var(--surface-raised,#242220);border:1px solid var(--line,#33302c);border-radius:8px;">
+        <div class="z-card" style="padding:14px;background:var(--surface-raised,#242220);border:1px solid var(--line,#33302c);border-radius:8px;">
           <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Readiness Engine</div>
           <div style="font-size:20px;font-weight:800;color:#10b981;margin-top:4px;" id="kpi-readiness-score">94% Ready</div>
           <div style="font-size:11px;color:var(--muted);margin-top:2px;">7-Stage State Machine Active</div>
         </div>
-        <div class="card" style="padding:14px;background:var(--surface-raised,#242220);border:1px solid var(--line,#33302c);border-radius:8px;">
+        <div class="z-card" style="padding:14px;background:var(--surface-raised,#242220);border:1px solid var(--line,#33302c);border-radius:8px;">
           <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Outlet Templates</div>
           <div style="font-size:20px;font-weight:800;color:var(--bronze-400,#d4a359);margin-top:4px;">3 Standardized</div>
           <div style="font-size:11px;color:var(--muted);margin-top:2px;">Café · Kiosk · Bakery</div>
         </div>
-        <div class="card" style="padding:14px;background:var(--surface-raised,#242220);border:1px solid var(--line,#33302c);border-radius:8px;">
+        <div class="z-card" style="padding:14px;background:var(--surface-raised,#242220);border:1px solid var(--line,#33302c);border-radius:8px;">
           <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Copy Protection</div>
           <div style="font-size:20px;font-weight:800;color:#60a5fa;margin-top:4px;">F193 Excluded</div>
           <div style="font-size:11px;color:var(--muted);margin-top:2px;">Gateways &amp; Tax IDs Locked</div>
         </div>
-        <div class="card" style="padding:14px;background:var(--surface-raised,#242220);border:1px solid var(--line,#33302c);border-radius:8px;">
+        <div class="z-card" style="padding:14px;background:var(--surface-raised,#242220);border:1px solid var(--line,#33302c);border-radius:8px;">
           <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Migration Ingestion</div>
           <div style="font-size:20px;font-weight:800;color:#a78bfa;margin-top:4px;">5 Domains</div>
           <div style="font-size:11px;color:var(--muted);margin-top:2px;">Suppliers, Batches, CRM, BOM</div>
         </div>
-        <div class="card" style="padding:14px;background:var(--surface-raised,#242220);border:1px solid var(--line,#33302c);border-radius:8px;">
+        <div class="z-card" style="padding:14px;background:var(--surface-raised,#242220);border:1px solid var(--line,#33302c);border-radius:8px;">
           <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Security Invariant</div>
           <div style="font-size:20px;font-weight:800;color:#34d399;margin-top:4px;">CWE-1236 Clean</div>
           <div style="font-size:11px;color:var(--muted);margin-top:2px;">Formula Sanitized</div>
@@ -83,16 +83,16 @@ export function renderOnboardingMigration() {
 
       <!-- Navigation Tabs -->
       <div style="display:flex;gap:8px;border-bottom:1px solid var(--line,#33302c);margin-bottom:20px;">
-        <button class="btn btn-sm ${activeTab === 'onboarding' ? 'btn-primary' : 'btn-ghost'}" id="tab-btn-onboarding" type="button" style="font-weight:700;">
+        <button class="z-btn z-btn-sm ${activeTab === 'onboarding' ? 'z-btn-primary' : 'z-btn-ghost'}" id="tab-btn-onboarding" type="button" style="font-weight:700;">
           1. Guided Onboarding &amp; Readiness
         </button>
-        <button class="btn btn-sm ${activeTab === 'templates' ? 'btn-primary' : 'btn-ghost'}" id="tab-btn-templates" type="button" style="font-weight:700;">
+        <button class="z-btn z-btn-sm ${activeTab === 'templates' ? 'z-btn-primary' : 'z-btn-ghost'}" id="tab-btn-templates" type="button" style="font-weight:700;">
           2. Templates &amp; Outlet Copy Settings
         </button>
-        <button class="btn btn-sm ${activeTab === 'migration' ? 'btn-primary' : 'btn-ghost'}" id="tab-btn-migration" type="button" style="font-weight:700;">
+        <button class="z-btn z-btn-sm ${activeTab === 'migration' ? 'z-btn-primary' : 'z-btn-ghost'}" id="tab-btn-migration" type="button" style="font-weight:700;">
           3. Controlled Data Migration (Dry-Run)
         </button>
-        <button class="btn btn-sm ${activeTab === 'audit' ? 'btn-primary' : 'btn-ghost'}" id="tab-btn-audit" type="button" style="font-weight:700;">
+        <button class="z-btn z-btn-sm ${activeTab === 'audit' ? 'z-btn-primary' : 'z-btn-ghost'}" id="tab-btn-audit" type="button" style="font-weight:700;">
           4. Audit Logs &amp; Provenance
         </button>
       </div>
@@ -201,9 +201,9 @@ function renderTemplatesTab() {
       
       <!-- Template Catalogue Overview -->
       <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:14px;">
-        <div class="card" style="padding:16px;background:var(--surface-raised,#242220);border:1px solid var(--bronze-500,#b17d38);border-radius:8px;">
+        <div class="z-card" style="padding:16px;background:var(--surface-raised,#242220);border:1px solid var(--bronze-500,#b17d38);border-radius:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="badge-tag" style="background:var(--bronze-500);color:#fff;font-weight:800;">CTPL-001</span>
+            <span class="z-badge" style="background:var(--bronze-500);color:#fff;font-weight:800;">CTPL-001</span>
             <span style="font-size:11px;color:#10b981;font-weight:700;">DEFAULT</span>
           </div>
           <h3 style="font-size:15px;font-weight:800;margin:8px 0 4px;color:var(--ink);">Standard Café Baseline</h3>
@@ -211,9 +211,9 @@ function renderTemplatesTab() {
           
         </div>
 
-        <div class="card" style="padding:16px;background:var(--surface-raised,#242220);border:1px solid var(--line,#33302c);border-radius:8px;">
+        <div class="z-card" style="padding:16px;background:var(--surface-raised,#242220);border:1px solid var(--line,#33302c);border-radius:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="badge-tag" style="background:#3b82f6;color:#fff;font-weight:800;">CTPL-002</span>
+            <span class="z-badge" style="background:#3b82f6;color:#fff;font-weight:800;">CTPL-002</span>
             <span style="font-size:11px;color:var(--muted);font-weight:600;">KIOSK</span>
           </div>
           <h3 style="font-size:15px;font-weight:800;margin:8px 0 4px;color:var(--ink);">Express Counter &amp; Kiosk</h3>
@@ -221,9 +221,9 @@ function renderTemplatesTab() {
           
         </div>
 
-        <div class="card" style="padding:16px;background:var(--surface-raised,#242220);border:1px solid var(--line,#33302c);border-radius:8px;">
+        <div class="z-card" style="padding:16px;background:var(--surface-raised,#242220);border:1px solid var(--line,#33302c);border-radius:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="badge-tag" style="background:#8b5cf6;color:#fff;font-weight:800;">CTPL-003</span>
+            <span class="z-badge" style="background:#8b5cf6;color:#fff;font-weight:800;">CTPL-003</span>
             <span style="font-size:11px;color:var(--muted);font-weight:600;">SPECIALTY</span>
           </div>
           <h3 style="font-size:15px;font-weight:800;margin:8px 0 4px;color:var(--ink);">Roastery &amp; Bakery Hub</h3>
@@ -276,10 +276,10 @@ function renderTemplatesTab() {
         </div>
 
         <div style="display:flex;gap:10px;">
-          <button class="btn btn-sm btn-secondary" id="btn-preview-copy-diff" type="button">
+          <button class="z-btn z-btn-sm z-btn-secondary" id="btn-preview-copy-diff" type="button">
             🔍 Preview Configuration Diff
           </button>
-          <button class="btn btn-sm btn-primary" id="btn-execute-copy-apply" type="button" style="background:#10b981;border-color:#10b981;color:#fff;font-weight:700;">
+          <button class="z-btn z-btn-sm z-btn-primary" id="btn-execute-copy-apply" type="button" style="background:#10b981;border-color:#10b981;color:#fff;font-weight:700;">
             ✓ Apply Configuration Copy
           </button>
         </div>
@@ -307,7 +307,7 @@ function renderMigrationTab() {
               Validates schema, foreign keys, units, and duplicates with zero mutation before authorized commit.
             </div>
           </div>
-          <button class="btn btn-xs btn-secondary" id="btn-load-sample-payload" type="button">
+          <button class="z-btn z-btn-xs z-btn-secondary" id="btn-load-sample-payload" type="button">
             Load Sample Valid Batch
           </button>
         </div>
@@ -335,17 +335,17 @@ function renderMigrationTab() {
           <div class="dropzone" style="margin-bottom:10px;">
             <div>Upload an Excel workbook (.xlsx, first sheet, header row, up to 5,000 rows, 10 MB).</div>
             <input type="file" id="mig-xlsx-file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Upload migration workbook (.xlsx)">
-            <div class="hint" id="mig-xlsx-status" role="status">No file chosen. You can also paste JSON rows below.</div>
+            <div class="z-hint" id="mig-xlsx-status" role="status">No file chosen. You can also paste JSON rows below.</div>
           </div>
           <label style="display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;">Batch Payload Data (JSON Record List):</label>
           <textarea id="txt-migration-records" rows="8" style="width:100%;font-family:var(--font-mono,monospace);font-size:12px;background:var(--surface,#1b1a18);color:var(--ink);border:1px solid var(--line,#33302c);border-radius:6px;padding:10px;resize:vertical;" placeholder='[{"supplierId":"VEND-0001","supplierName":"Malabar Roasters","materialId":"ING-0001","materialName":"Arabica Beans","uom":"kg","contractedRatePaisa":85000,"minimumOrderQuantity":5}]'></textarea>
         </div>
 
         <div style="display:flex;gap:10px;align-items:center;">
-          <button class="btn btn-sm btn-primary" id="btn-run-dryrun" type="button" style="background:var(--gold,#b45309);border-color:var(--gold,#b45309);color:#fff;font-weight:700;">
+          <button class="z-btn z-btn-sm z-btn-primary" id="btn-run-dryrun" type="button" style="background:var(--gold,#b45309);border-color:var(--gold,#b45309);color:#fff;font-weight:700;">
             🚀 Run Migration Dry-Run (Non-Mutating)
           </button>
-          <button class="btn btn-sm btn-success" id="btn-commit-migration" type="button" disabled style="background:#10b981;border-color:#10b981;color:#fff;font-weight:700;">
+          <button class="z-btn z-btn-sm z-btn-success" id="btn-commit-migration" type="button" disabled style="background:#10b981;border-color:#10b981;color:#fff;font-weight:700;">
             ✓ Confirm &amp; Commit Migration
           </button>
           <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;margin-left:12px;">

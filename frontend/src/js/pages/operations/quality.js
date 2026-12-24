@@ -25,25 +25,25 @@ let cachedTrace = null;
 let selectedCafe = 'ALL';
 
 const RESULT_PILLS = {
-  PASSED: 'pill-mint',
-  FAILED_WITH_ACTION: 'pill-amber',
-  CRITICAL_FAIL: 'pill-coral',
-  OPEN: 'pill-amber',
-  CONTAINED: 'pill-sky',
-  IN_PROGRESS: 'pill-amber',
-  IMPLEMENTED: 'pill-sky',
-  CLOSED: 'pill-mint',
-  ON_HOLD: 'pill-coral',
-  RELEASED: 'pill-mint',
-  DISPOSED: 'pill-dark',
-  CURRENT: 'pill-mint',
-  DUE_SOON: 'pill-amber',
-  EXPIRED: 'pill-coral',
+  PASSED: 'z-pill-mint',
+  FAILED_WITH_ACTION: 'z-pill-amber',
+  CRITICAL_FAIL: 'z-pill-coral',
+  OPEN: 'z-pill-amber',
+  CONTAINED: 'z-pill-sky',
+  IN_PROGRESS: 'z-pill-amber',
+  IMPLEMENTED: 'z-pill-sky',
+  CLOSED: 'z-pill-mint',
+  ON_HOLD: 'z-pill-coral',
+  RELEASED: 'z-pill-mint',
+  DISPOSED: 'z-pill-dark',
+  CURRENT: 'z-pill-mint',
+  DUE_SOON: 'z-pill-amber',
+  EXPIRED: 'z-pill-coral',
 };
 
 function renderResultPill(result) {
-  const pillClass = RESULT_PILLS[result] || 'pill-dark';
-  return `<span class="pill ${pillClass}" style="font-size:10px;font-weight:700;letter-spacing:0.3px;">${result || 'UNKNOWN'}</span>`;
+  const pillClass = RESULT_PILLS[result] || 'z-pill-dark';
+  return `<span class="z-pill ${pillClass}" style="font-size:10px;font-weight:700;letter-spacing:0.3px;">${result || 'UNKNOWN'}</span>`;
 }
 
 const DEFAULT_QUALITY_TEMPLATES = [];
@@ -93,16 +93,16 @@ export function renderQuality(subroute) {
         <div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <h1 class="page-title" style="font-size:26px; font-weight:700; color:var(--ink); margin:0;">Quality &amp; Compliance Control Centre</h1>
-            <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-021 QA</span>
+            <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-021 QA</span>
           </div>
           <p class="page-subtitle" style="font-size:14px; color:var(--muted); margin:4px 0 0;">Food Safety Management (FSMS), HACCP, PRP, Inspections, Quality Holds &amp; CAPA</p>
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <button class="btn btn-secondary" id="sync-quality-btn" style="font-weight:600; display:flex; align-items:center; gap:6px;" type="button">
+          <button class="z-btn z-btn-secondary" id="sync-quality-btn" style="font-weight:600; display:flex; align-items:center; gap:6px;" type="button">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             Sync Quality Logs
           </button>
-          <button class="btn btn-ghost" id="view-quality-health-btn" style="font-weight:600;" type="button">
+          <button class="z-btn z-btn-ghost" id="view-quality-health-btn" style="font-weight:600;" type="button">
             🩺 Quality Health
           </button>
         </div>
@@ -113,22 +113,22 @@ export function renderQuality(subroute) {
 
       <!-- 4 Primary Headline KPIs -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px;">
-        <div class="card" style="padding:14px 16px;background:var(--surface);">
+        <div class="z-card" style="padding:14px 16px;background:var(--surface);">
           <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Checks Due Today</div>
           <div id="kpi-checks-due" style="font-size:22px;font-weight:800;color:var(--ink);margin-top:4px;">18</div>
           <div style="font-size:11px;color:var(--muted);margin-top:2px;">Scheduled shift inspections</div>
         </div>
-        <div class="card" style="padding:14px 16px;background:var(--surface);">
+        <div class="z-card" style="padding:14px 16px;background:var(--surface);">
           <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Overdue Actions</div>
           <div id="kpi-overdue-actions" style="font-size:22px;font-weight:800;color:var(--mint, #10b981);margin-top:4px;">0</div>
           <div style="font-size:11px;color:var(--muted);margin-top:2px;">All hygiene tasks on schedule</div>
         </div>
-        <div class="card" style="padding:14px 16px;background:var(--surface);">
+        <div class="z-card" style="padding:14px 16px;background:var(--surface);">
           <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Open Non-Conformances</div>
           <div id="kpi-open-ncrs" style="font-size:22px;font-weight:800;color:var(--coral, #ef4444);margin-top:4px;">—</div>
           <div style="font-size:11px;color:var(--muted);margin-top:2px;">Active investigations / holds</div>
         </div>
-        <div class="card" style="padding:14px 16px;background:var(--surface);">
+        <div class="z-card" style="padding:14px 16px;background:var(--surface);">
           <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Compliance Items Due Soon</div>
           <div id="kpi-compliance-due" style="font-size:22px;font-weight:800;color:var(--amber, #f59e0b);margin-top:4px;">2</div>
           <div style="font-size:11px;color:var(--muted);margin-top:2px;">Licence &amp; calibration renewals</div>
@@ -178,7 +178,7 @@ function wireTabNavigation(root) {
     btn.addEventListener('click', async () => {
       activeTab = btn.dataset.qualityTab;
       root.querySelectorAll('[data-quality-tab]').forEach((b) => {
-        b.className = `btn btn-sm ${b.dataset.qualityTab === activeTab ? 'btn-primary' : 'btn-ghost'}`;
+        b.className = `z-btn z-btn-sm ${b.dataset.qualityTab === activeTab ? 'z-btn-primary' : 'z-btn-ghost'}`;
       });
       await renderActiveTab(root);
     });
@@ -236,7 +236,7 @@ async function loadQualityOverview(root) {
       if (actionWrap && actionCentreItems.length > 0) {
         actionWrap.style.display = 'block';
         actionWrap.innerHTML = `
-          <div class="card" style="padding:12px 16px;background:var(--surface);border-left:4px solid var(--amber, #f59e0b);">
+          <div class="z-card" style="padding:12px 16px;background:var(--surface);border-left:4px solid var(--amber, #f59e0b);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <span style="font-size:12px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;">
                 <span>⚠️</span> Action Centre Required
@@ -249,7 +249,7 @@ async function loadQualityOverview(root) {
                   <div>
                     <strong style="color:var(--ink);">${item.title}</strong> — <span style="color:var(--muted);">${item.description}</span>
                   </div>
-                  <button class="btn btn-xs btn-ghost" data-deep-tab="${item.deepTab}" style="font-size:11px;padding:2px 8px;" type="button">Review →</button>
+                  <button class="z-btn z-btn-xs z-btn-ghost" data-deep-tab="${item.deepTab}" style="font-size:11px;padding:2px 8px;" type="button">Review →</button>
                 </div>
               `).join('')}
             </div>
@@ -281,70 +281,70 @@ async function renderActiveTab(root) {
         title: 'My Checks & Checklists',
         icon: '📝',
         desc: 'Execute daily shift, opening and closing food safety inspections.',
-        actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-start-check" type="button">+ Start Check</button>`
+        actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-start-check" type="button">+ Start Check</button>`
       },
       'prp-fsms': {
         title: 'PRP & Food Safety Controls',
         icon: '🛡️',
         desc: 'Prerequisite programs, CCP limits, sanitation schedules and pest control logs.',
-        actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-new-prp" type="button">+ New PRP Schedule</button>`
+        actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-new-prp" type="button">+ New PRP Schedule</button>`
       },
       'temperatures': {
         title: 'Temperature & Cold Chain',
         icon: '🌡️',
         desc: 'Chiller, freezer, Bain-Marie and delivery probe temperature logs.',
-        actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-log-temp" type="button">+ Log Temperature</button>`
+        actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-log-temp" type="button">+ Log Temperature</button>`
       },
       'holds': {
         title: 'Quality Holds & Quarantine',
         icon: '🔒',
         desc: 'Isolate compromised batches, damaged goods and hold for QC disposition.',
-        actionsHtml: `<button class="btn btn-sm btn-danger" id="btn-child-place-hold" type="button">+ Place Quality Hold</button>`
+        actionsHtml: `<button class="z-btn z-btn-sm z-btn-danger" id="btn-child-place-hold" type="button">+ Place Quality Hold</button>`
       },
       'ncrs': {
         title: 'NCR & Non-Conformance Log',
         icon: '⚠️',
         desc: 'Log food safety deviations, ingredient rejects and supplier issues.',
-        actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-report-ncr" type="button">+ Report NCR Issue</button>`
+        actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-report-ncr" type="button">+ Report NCR Issue</button>`
       },
       'capas': {
         title: 'CAPA Corrective Actions',
         icon: '🔄',
         desc: 'Root cause analysis, corrective actions, preventive controls and signoffs.',
-        actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-new-capa" type="button">+ Initiate CAPA</button>`
+        actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-new-capa" type="button">+ Initiate CAPA</button>`
       },
       'traceability': {
         title: 'Traceability & Batch Recall',
         icon: '🔍',
         desc: 'Forward and backward batch tracking from supplier PO to guest bill.',
-        actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-mock-recall" type="button">Run Mock Recall</button>`
+        actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-mock-recall" type="button">Run Mock Recall</button>`
       },
       'audits': {
         title: 'Audits & Inspections',
         icon: '📋',
         desc: 'Internal hygiene scoring, third-party audits and FSSAI inspections.',
-        actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-record-audit" type="button">+ Record Audit</button>
-                      <button class="btn btn-sm btn-secondary" id="btn-child-upload-lab-cert" type="button">📤 Upload Audit / Lab Cert</button>`
+        actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-record-audit" type="button">+ Record Audit</button>
+                      <button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-upload-lab-cert" type="button">📤 Upload Audit / Lab Cert</button>`
       },
       'compliance': {
         title: 'Compliance & Licenses Register',
         icon: '📜',
         desc: 'FSSAI licenses, water test certs, medical fitness and calibration certs.',
-        actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-add-license" type="button">+ Add License</button>
-                      <button class="btn btn-sm btn-secondary" id="btn-child-upload-license-doc" type="button">📤 Upload License Document</button>`
+        actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-add-license" type="button">+ Add License</button>
+                      <button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-upload-license-doc" type="button">📤 Upload License Document</button>`
       },
       'history': {
         title: 'Quality History & Analytics',
         icon: '📈',
         desc: 'Historical compliance trends, defect Pareto analysis and export reports.',
-        actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-export-quality" type="button">Export Report (XLSX)</button>`
+        actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-export-quality" type="button">Export Report (XLSX)</button>`
       },
     };
 
     const cur = submodules[activeTab] || { title: 'Submodule', icon: '📁', desc: '', actionsHtml: '' };
     content.innerHTML = `
       <div style="display:flex;flex-direction:column;gap:16px;">
-        <div class="card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+        <div class="z-card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
             <div>
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:12.5px;color:var(--muted);">
@@ -454,7 +454,7 @@ function renderOverviewSubtab(root, container) {
 
       <!-- Overview Pulse & Logs Grid -->
       <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;">
-        <div class="card" style="padding:16px;background:var(--surface);">
+        <div class="z-card" style="padding:16px;background:var(--surface);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Recent Inspection &amp; Hygiene Logs</h3>
             <span style="font-size:11px;color:var(--muted);font-family:var(--font-mono);">Live Feed</span>
@@ -464,28 +464,28 @@ function renderOverviewSubtab(root, container) {
           </div>
         </div>
 
-        <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:12px;">
+        <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:12px;">
           <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">PRP Verification Status</h3>
           <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
             <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);">
               <span>Cleaning &amp; Sanitation</span>
-              <span class="badge success" style="font-size:10px;">100% VERIFIED</span>
+              <span class="z-badge success" style="font-size:10px;">100% VERIFIED</span>
             </div>
             <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);">
               <span>Pest Control Service</span>
-              <span class="badge success" style="font-size:10px;">VALID (Sep 01)</span>
+              <span class="z-badge success" style="font-size:10px;">VALID (Sep 01)</span>
             </div>
             <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);">
               <span>Potable Water Microbial Test</span>
-              <span class="badge success" style="font-size:10px;">POTABLE (NABL)</span>
+              <span class="z-badge success" style="font-size:10px;">POTABLE (NABL)</span>
             </div>
             <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);">
               <span>Personal Hygiene &amp; Uniforms</span>
-              <span class="badge success" style="font-size:10px;">COMPLIANT</span>
+              <span class="z-badge success" style="font-size:10px;">COMPLIANT</span>
             </div>
             <div style="display:flex;justify-content:space-between;padding:6px 0;">
               <span>Allergen Cross-Contact Isolation</span>
-              <span class="badge success" style="font-size:10px;">PROTECTED</span>
+              <span class="z-badge success" style="font-size:10px;">PROTECTED</span>
             </div>
           </div>
         </div>
@@ -518,7 +518,7 @@ async function loadRecentChecksForOverview(root) {
       return;
     }
     el.innerHTML = `
-      <table class="glass-table" style="width:100%;font-size:12px;">
+      <table class="z-data-table" style="width:100%;font-size:12px;">
         <thead>
           <tr>
             <th>Check ID</th>
@@ -556,16 +556,16 @@ async function renderMyChecksSubtab(root, container) {
 
   container.innerHTML = `
     <div style="display:flex;flex-direction:column;gap:16px;">
-      <div class="card" style="padding:16px;background:var(--surface);">
+      <div class="z-card" style="padding:16px;background:var(--surface);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
           <div>
             <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Today's Scheduled Shift Inspections</h3>
             <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Standard Food Safety &amp; Hygiene Checklist Execution</p>
           </div>
-          <button class="btn btn-sm btn-primary" id="mychecks-start-btn" style="font-size:12px;font-weight:700;" type="button">+ Start Check</button>
+          <button class="z-btn z-btn-sm z-btn-primary" id="mychecks-start-btn" style="font-size:12px;font-weight:700;" type="button">+ Start Check</button>
         </div>
 
-        <table class="glass-table" style="width:100%;font-size:12px;">
+        <table class="z-data-table" style="width:100%;font-size:12px;">
           <thead>
             <tr>
               <th>Template ID</th>
@@ -582,12 +582,12 @@ async function renderMyChecksSubtab(root, container) {
               <tr>
                 <td style="font-family:var(--font-mono);font-weight:700;">${t.templateId}</td>
                 <td><strong>${t.title}</strong></td>
-                <td><span class="badge" style="font-size:10px;">${t.frequency}</span></td>
+                <td><span class="z-badge" style="font-size:10px;">${t.frequency}</span></td>
                 <td style="color:var(--muted);">${t.area}</td>
-                <td><span class="badge" style="font-size:10px;">${t.version}</span></td>
+                <td><span class="z-badge" style="font-size:10px;">${t.version}</span></td>
                 <td><strong style="color:var(--ink);">${t.targetTime || 'Anytime'}</strong></td>
                 <td>
-                  <button class="btn btn-xs btn-primary" data-run-template="${t.templateId}" style="font-size:11px;padding:3px 10px;" type="button">
+                  <button class="z-btn z-btn-xs z-btn-primary" data-run-template="${t.templateId}" style="font-size:11px;padding:3px 10px;" type="button">
                     Execute →
                   </button>
                 </td>
@@ -597,7 +597,7 @@ async function renderMyChecksSubtab(root, container) {
         </table>
       </div>
 
-      <div class="card" style="padding:16px;background:var(--surface);">
+      <div class="z-card" style="padding:16px;background:var(--surface);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
           <div>
             <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Recent Inspection Executions (${cachedChecklists.length})</h3>
@@ -605,7 +605,7 @@ async function renderMyChecksSubtab(root, container) {
           </div>
         </div>
 
-        <table class="glass-table" style="width:100%;font-size:12px;">
+        <table class="z-data-table" style="width:100%;font-size:12px;">
           <thead>
             <tr>
               <th>Checklist ID</th>
@@ -624,7 +624,7 @@ async function renderMyChecksSubtab(root, container) {
                 <td><strong>${c.title}</strong></td>
                 <td><span style="font-family:var(--font-mono);font-size:11px;">${c.cafeId || state.currentCafeId || 'All Cafes'}</span></td>
                 <td>${c.inspectionDate || 'Today'}</td>
-                <td><span class="badge" style="font-size:10px;">${c.inspectedByUserId || 'EMP-MGR-01'}</span></td>
+                <td><span class="z-badge" style="font-size:10px;">${c.inspectedByUserId || 'EMP-MGR-01'}</span></td>
                 <td>${renderResultPill(c.overallResult || 'PASSED')}</td>
                 <td style="color:var(--muted);">${c.actionRequired || 'None'}</td>
               </tr>
@@ -648,21 +648,21 @@ function renderPrpFsmsSubtab(root, container) {
   if (!cachedPrpSchedules.length) cachedPrpSchedules = [...DEFAULT_QUALITY_PRPS];
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <div>
           <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Prerequisite Programmes (PRP) &amp; Hazard Controls (${cachedPrpSchedules.length})</h3>
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Codex Alimentarius &amp; ISO 22002-2:2025 Food Service Hygiene Standard Mapping</p>
         </div>
-        <button class="btn btn-sm btn-primary" id="prp-new-btn" style="font-size:12px;font-weight:700;" type="button">+ New PRP Schedule</button>
+        <button class="z-btn z-btn-sm z-btn-primary" id="prp-new-btn" style="font-size:12px;font-weight:700;" type="button">+ New PRP Schedule</button>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:12px;">
         ${cachedPrpSchedules.map((prp) => `
-          <div class="card" style="padding:12px;background:var(--surface-sunken);border:1px solid var(--line);">
+          <div class="z-card" style="padding:12px;background:var(--surface-sunken);border:1px solid var(--line);">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <strong style="font-size:13px;color:var(--ink);">${prp.title}</strong>
-              <span class="badge ${prp.status === 'FAIL' ? 'danger' : 'success'}" style="font-size:9px;">${prp.status || 'PASS'}</span>
+              <span class="z-badge ${prp.status === 'FAIL' ? 'danger' : 'success'}" style="font-size:9px;">${prp.status || 'PASS'}</span>
             </div>
             <p style="font-size:11px;color:var(--muted);margin:6px 0 4px 0;">${prp.description}</p>
             <div style="font-size:10px;color:var(--muted);font-family:var(--font-mono);">${prp.standard || 'ISO 22002-2'} · ${prp.category || 'FSMS'}</div>
@@ -679,16 +679,16 @@ async function renderTemperaturesSubtab(root, container) {
   if (!cachedTemperatures.length) cachedTemperatures = [...DEFAULT_QUALITY_TEMPERATURES];
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);">
+    <div class="z-card" style="padding:16px;background:var(--surface);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
         <div>
           <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Cold-Chain &amp; Asset Temperature Telemetry (${cachedTemperatures.length})</h3>
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Real-time Refrigerator, Freezer &amp; Holding Logs</p>
         </div>
-        <button class="btn btn-sm btn-primary" id="log-temp-btn" style="font-size:12px;font-weight:700;" type="button">+ Log Temperature</button>
+        <button class="z-btn z-btn-sm z-btn-primary" id="log-temp-btn" style="font-size:12px;font-weight:700;" type="button">+ Log Temperature</button>
       </div>
 
-      <table class="glass-table" style="width:100%;font-size:12px;">
+      <table class="z-data-table" style="width:100%;font-size:12px;">
         <thead>
           <tr>
             <th>Log ID</th>
@@ -709,10 +709,10 @@ async function renderTemperaturesSubtab(root, container) {
               <td style="color:var(--muted);">${t.location || state.currentCafeId || 'Cold Storage'}</td>
               <td><strong style="color:${t.isExcursion ? 'var(--coral, #ef4444)' : 'var(--mint, #10b981)'};font-size:13px;">${t.readingCelsius}°C</strong></td>
               <td style="color:var(--muted);">${t.expectedMinCelsius}°C – ${t.expectedMaxCelsius}°C</td>
-              <td><span class="badge" style="font-size:9px;">${t.source}</span></td>
+              <td><span class="z-badge" style="font-size:9px;">${t.source}</span></td>
               <td>${t.recordedAt ? (t.recordedAt.includes('T') ? t.recordedAt.split('T')[1].slice(0, 5) : t.recordedAt) : 'Just Now'}</td>
               <td>
-                <span class="badge ${t.isExcursion ? 'danger' : 'success'}" style="font-size:10px;">
+                <span class="z-badge ${t.isExcursion ? 'danger' : 'success'}" style="font-size:10px;">
                   ${t.isExcursion ? 'EXCURSION' : 'NORMAL'}
                 </span>
               </td>
@@ -738,16 +738,16 @@ async function renderHoldsSubtab(root, container) {
   }
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);">
+    <div class="z-card" style="padding:16px;background:var(--surface);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
         <div>
           <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Quality Hold &amp; Inventory Quarantine Register</h3>
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Isolated stock batches blocked from consumption, sale and transfer</p>
         </div>
-        <button class="btn btn-sm btn-primary" id="place-hold-btn" style="font-size:12px;font-weight:700;" type="button">+ Place Quality Hold</button>
+        <button class="z-btn z-btn-sm z-btn-primary" id="place-hold-btn" style="font-size:12px;font-weight:700;" type="button">+ Place Quality Hold</button>
       </div>
 
-      <table class="glass-table" style="width:100%;font-size:12px;">
+      <table class="z-data-table" style="width:100%;font-size:12px;">
         <thead>
           <tr>
             <th>Hold ID</th>
@@ -767,12 +767,12 @@ async function renderHoldsSubtab(root, container) {
               <td><strong style="font-family:var(--font-mono);">${h.lotNumber}</strong></td>
               <td>${h.itemName}</td>
               <td><strong>${h.quantityHeld} ${h.unit || 'Units'}</strong></td>
-              <td><span class="badge warning" style="font-size:10px;">${h.reason}</span></td>
+              <td><span class="z-badge warning" style="font-size:10px;">${h.reason}</span></td>
               <td>${renderResultPill(h.status)}</td>
               <td>${h.placedAt ? h.placedAt.split('T')[0] : '—'}</td>
               <td>
                 ${h.status === 'ON_HOLD' ? `
-                  <button class="btn btn-xs btn-primary" data-release-hold="${h.holdId}" style="font-size:11px;padding:3px 8px;" type="button">
+                  <button class="z-btn z-btn-xs z-btn-primary" data-release-hold="${h.holdId}" style="font-size:11px;padding:3px 8px;" type="button">
                     Disposition →
                   </button>
                 ` : `<span style="font-size:11px;color:var(--muted);">${h.disposition || 'RESOLVED'}</span>`}
@@ -806,11 +806,11 @@ async function renderNcrsSubtab(root, container) {
 
   if (!cachedNcrs.length) {
     container.innerHTML = `
-      <div class="card" style="padding:24px;background:var(--surface);text-align:center;">
+      <div class="z-card" style="padding:24px;background:var(--surface);text-align:center;">
         <div style="font-size:28px;margin-bottom:8px;">✅</div>
         <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0 0 4px;">Zero Open Non-Conformance Reports</h3>
         <p style="font-size:12px;color:var(--muted);margin:0 0 16px;">All operational receiving, cold chain, and food safety standards are within compliance.</p>
-        <button class="btn btn-sm btn-primary" id="subtab-report-ncr-btn" style="font-size:12px;font-weight:700;" type="button">+ Report NCR</button>
+        <button class="z-btn z-btn-sm z-btn-primary" id="subtab-report-ncr-btn" style="font-size:12px;font-weight:700;" type="button">+ Report NCR</button>
       </div>
     `;
     container.querySelector('#subtab-report-ncr-btn')?.addEventListener('click', () => openReportNcrModal(root));
@@ -830,16 +830,16 @@ async function renderCapasSubtab(root, container) {
   }
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);">
+    <div class="z-card" style="padding:16px;background:var(--surface);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
         <div>
           <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Corrective &amp; Preventive Actions (CAPA)</h3>
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Root cause 5-Why investigation, systemic remediation &amp; effectiveness verification</p>
         </div>
-        <button class="btn btn-sm btn-primary" id="create-capa-btn" style="font-size:12px;font-weight:700;" type="button">+ Create CAPA</button>
+        <button class="z-btn z-btn-sm z-btn-primary" id="create-capa-btn" style="font-size:12px;font-weight:700;" type="button">+ Create CAPA</button>
       </div>
 
-      <table class="glass-table" style="width:100%;font-size:12px;">
+      <table class="z-data-table" style="width:100%;font-size:12px;">
         <thead>
           <tr>
             <th>CAPA ID</th>
@@ -858,13 +858,13 @@ async function renderCapasSubtab(root, container) {
               <td style="font-family:var(--font-mono);font-weight:700;">${c.capaId}</td>
               <td style="font-family:var(--font-mono);color:var(--muted);">${c.ncrId || '—'}</td>
               <td><strong>${c.title}</strong></td>
-              <td><span class="badge" style="font-size:9px;">${c.rootCauseMethod}</span></td>
+              <td><span class="z-badge" style="font-size:9px;">${c.rootCauseMethod}</span></td>
               <td>${c.targetDate}</td>
               <td>${renderResultPill(c.status)}</td>
-              <td><span class="badge ${c.effectivenessStatus === 'EFFECTIVE' ? 'success' : 'warning'}" style="font-size:10px;">${c.effectivenessStatus}</span></td>
+              <td><span class="z-badge ${c.effectivenessStatus === 'EFFECTIVE' ? 'success' : 'warning'}" style="font-size:10px;">${c.effectivenessStatus}</span></td>
               <td>
                 ${c.status !== 'CLOSED' ? `
-                  <button class="btn btn-xs btn-primary" data-verify-capa="${c.capaId}" style="font-size:11px;padding:3px 8px;" type="button">
+                  <button class="z-btn z-btn-xs z-btn-primary" data-verify-capa="${c.capaId}" style="font-size:11px;padding:3px 8px;" type="button">
                     Verify →
                   </button>
                 ` : `<span style="font-size:11px;color:var(--mint, #10b981);">VERIFIED</span>`}
@@ -898,20 +898,20 @@ async function renderTraceabilitySubtab(root, container) {
   const { searchedLot, backwardTrace, forwardTrace, traceGapCheck, recallReadiness } = cachedTrace;
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <div>
           <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Batch Traceability &amp; Mock Recall Engine</h3>
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">End-to-End Backward &amp; Forward Food Safety Lineage Verification</p>
         </div>
         <div style="display:flex;gap:6px;">
-          <input type="text" id="trace-search-lot" class="glass-input" value="${searchedLot || 'LOT-20260815-MILK'}" style="font-size:12px;width:180px;padding:4px 8px;" />
-          <button class="btn btn-sm btn-primary" id="trace-btn" style="font-size:12px;" type="button">Trace Batch</button>
+          <input type="text" id="trace-search-lot" class="z-input" value="${searchedLot || 'LOT-20260815-MILK'}" style="font-size:12px;width:180px;padding:4px 8px;" />
+          <button class="z-btn z-btn-sm z-btn-primary" id="trace-btn" style="font-size:12px;" type="button">Trace Batch</button>
         </div>
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-        <div class="card" style="padding:14px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
           <h4 style="font-size:13px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">⬅️ Backward Trace (Source Provenance)</h4>
           <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
             <div><span style="color:var(--muted);">Supplier:</span> <strong>${backwardTrace?.supplier || '—'}</strong></div>
@@ -923,10 +923,10 @@ async function renderTraceabilitySubtab(root, container) {
           </div>
         </div>
 
-        <div class="card" style="padding:14px;background:var(--surface-sunken);">
+        <div class="z-card" style="padding:14px;background:var(--surface-sunken);">
           <h4 style="font-size:13px;font-weight:700;color:var(--ink);margin:0 0 8px 0;">➡️ Forward Trace (Dispersal &amp; Exposure)</h4>
           <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
-            <div><span style="color:var(--muted);">Current Status:</span> <span class="badge danger" style="font-size:10px;">${forwardTrace?.inventoryStatus || 'QUARANTINED'}</span></div>
+            <div><span style="color:var(--muted);">Current Status:</span> <span class="z-badge danger" style="font-size:10px;">${forwardTrace?.inventoryStatus || 'QUARANTINED'}</span></div>
             <div><span style="color:var(--muted);">Stock Location:</span> <strong>${forwardTrace?.currentLocation || 'Cold Storage Room B'}</strong></div>
             <div><span style="color:var(--muted);">Held In Quarantine:</span> <strong>${forwardTrace?.heldQuantity || '50 Litres'}</strong></div>
             <div><span style="color:var(--muted);">Production Usage:</span> <strong style="color:var(--mint, #10b981);">${forwardTrace?.usedInProduction || '0 Litres'}</strong></div>
@@ -935,12 +935,12 @@ async function renderTraceabilitySubtab(root, container) {
         </div>
       </div>
 
-      <div class="card" style="padding:12px;background:var(--surface-sunken);display:flex;justify-content:space-between;align-items:center;">
+      <div class="z-card" style="padding:12px;background:var(--surface-sunken);display:flex;justify-content:space-between;align-items:center;">
         <div>
           <strong style="font-size:12px;color:var(--ink);">Trace Integrity: ${traceGapCheck?.traceabilityCompleteness || 'Not reported'}</strong>
           <span style="font-size:11px;color:var(--muted);display:block;">Recall Drill Simulation: ${recallReadiness?.affectedStockReconciled || 'not reported'}${recallReadiness?.mockRecallDrillElapsedSeconds != null ? ` in ${recallReadiness.mockRecallDrillElapsedSeconds}s` : ''}.</span>
         </div>
-        <span class="badge success" style="font-size:10px;">${recallReadiness?.status || 'NOT_REPORTED'}</span>
+        <span class="z-badge success" style="font-size:10px;">${recallReadiness?.status || 'NOT_REPORTED'}</span>
       </div>
     </div>
   `;
@@ -964,7 +964,7 @@ async function renderAuditsSubtab(root, container) {
 
   if (!cachedAudits.length) {
     container.innerHTML = `
-      <div class="card" style="padding:24px;background:var(--surface);text-align:center;">
+      <div class="z-card" style="padding:24px;background:var(--surface);text-align:center;">
         <div style="font-size:28px;margin-bottom:8px;">📋</div>
         <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0 0 4px;">No Audit Records Found</h3>
         <p style="font-size:12px;color:var(--muted);margin:0;">No internal or external FSMS compliance audits recorded yet.</p>
@@ -986,7 +986,7 @@ async function renderComplianceSubtab(root, container) {
   }
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);">
+    <div class="z-card" style="padding:16px;background:var(--surface);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
         <div>
           <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Statutory Licences &amp; Compliance Obligation Register</h3>
@@ -994,7 +994,7 @@ async function renderComplianceSubtab(root, container) {
         </div>
       </div>
 
-      <table class="glass-table" style="width:100%;font-size:12px;">
+      <table class="z-data-table" style="width:100%;font-size:12px;">
         <thead>
           <tr>
             <th>Requirement</th>
@@ -1011,7 +1011,7 @@ async function renderComplianceSubtab(root, container) {
             <tr>
               <td><strong>${c.requirement}</strong></td>
               <td style="color:var(--muted);font-size:11px;">${c.authority}</td>
-              <td><span class="badge" style="font-size:9px;">${c.category}</span></td>
+              <td><span class="z-badge" style="font-size:9px;">${c.category}</span></td>
               <td style="font-family:var(--font-mono);font-weight:700;">${c.licenceNumber}</td>
               <td>${c.validUntil}</td>
               <td><strong>${c.daysRemaining}d</strong></td>
@@ -1036,16 +1036,16 @@ async function renderHistorySubtab(root, container) {
   }
 
   container.innerHTML = `
-    <div class="card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
+    <div class="z-card" style="padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <div>
           <h3 style="font-size:14px;font-weight:700;color:var(--ink);margin:0;">Inspection Audit History</h3>
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Historical Food Safety Inspections &amp; Signed Records</p>
         </div>
-        <button class="btn btn-sm btn-ghost" id="print-history-btn" style="font-size:12px;" type="button">🖨️ Print Quality Log</button>
+        <button class="z-btn z-btn-sm z-btn-ghost" id="print-history-btn" style="font-size:12px;" type="button">🖨️ Print Quality Log</button>
       </div>
 
-      <table class="glass-table" style="width:100%;font-size:12px;">
+      <table class="z-data-table" style="width:100%;font-size:12px;">
         <thead>
           <tr>
             <th>Checklist ID</th>
@@ -1092,13 +1092,13 @@ function openStartCheckModal(root) {
               <strong style="color:var(--ink);">${t.title}</strong>
               <div style="font-size:11px;color:var(--muted);margin-top:2px;">${t.frequency} · Scope: ${t.area} · ${t.questions.length} checkpoints</div>
             </div>
-            <button class="btn btn-sm btn-primary" data-start-tmpl="${t.templateId}" style="font-size:11px;padding:4px 10px;" type="button">Start</button>
+            <button class="z-btn z-btn-sm z-btn-primary" data-start-tmpl="${t.templateId}" style="font-size:11px;padding:4px 10px;" type="button">Start</button>
           </div>
         `).join('')}
       </div>
 
       <div style="display:flex;justify-content:flex-end;margin-top:8px;">
-        <button class="btn btn-ghost" id="modal-start-close" style="font-size:12px;" type="button">Cancel</button>
+        <button class="z-btn z-btn-ghost" id="modal-start-close" style="font-size:12px;" type="button">Cancel</button>
       </div>
     </div>
   `;
@@ -1127,7 +1127,7 @@ function openExecuteTemplateModal(root, tmpl) {
           <div style="padding:10px;background:var(--surface-sunken);border-radius:6px;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;">
               <span style="font-size:12px;font-weight:600;color:var(--ink);">${idx + 1}. ${q.text}</span>
-              ${q.critical ? `<span class="badge danger" style="font-size:9px;">CRITICAL</span>` : ''}
+              ${q.critical ? `<span class="z-badge danger" style="font-size:9px;">CRITICAL</span>` : ''}
             </div>
             ${q.type === 'YES_NO' ? `
               <div style="display:flex;gap:8px;margin-top:2px;">
@@ -1140,7 +1140,7 @@ function openExecuteTemplateModal(root, tmpl) {
               </div>
             ` : `
               <div style="display:flex;align-items:center;gap:8px;margin-top:2px;">
-                <input type="number" step="0.1" id="q_input_${q.id}" class="glass-input" placeholder="e.g. 3.2" style="width:120px;font-size:12px;padding:4px 8px;" value="3.2" />
+                <input type="number" step="0.1" id="q_input_${q.id}" class="z-input" placeholder="e.g. 3.2" style="width:120px;font-size:12px;padding:4px 8px;" value="3.2" />
                 <span style="font-size:11px;color:var(--muted);">Expected: ${q.expectedRange || '1.0°C – 4.0°C'}</span>
               </div>
             `}
@@ -1150,12 +1150,12 @@ function openExecuteTemplateModal(root, tmpl) {
 
       <div>
         <label style="font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Action / Notes</label>
-        <textarea id="modal-exec-notes" class="glass-input" rows="2" placeholder="Observations, immediate corrections..." style="width:100%;font-size:12px;"></textarea>
+        <textarea id="modal-exec-notes" class="z-input" rows="2" placeholder="Observations, immediate corrections..." style="width:100%;font-size:12px;"></textarea>
       </div>
 
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
-        <button class="btn btn-ghost" id="modal-exec-cancel" style="font-size:12px;" type="button">Cancel</button>
-        <button class="btn btn-primary" id="modal-exec-submit" style="font-size:12px;font-weight:700;" type="button">Complete Inspection</button>
+        <button class="z-btn z-btn-ghost" id="modal-exec-cancel" style="font-size:12px;" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="modal-exec-submit" style="font-size:12px;font-weight:700;" type="button">Complete Inspection</button>
       </div>
     </div>
   `;
@@ -1215,15 +1215,15 @@ function openNewPrpModal(root) {
       <h2 style="font-size:16px;font-weight:800;color:var(--ink);margin:0;">Create New PRP Schedule / Control</h2>
       <p style="font-size:12px;color:var(--muted);margin:-8px 0 0 0;">Add Prerequisite Food Safety Program control measure</p>
 
-      <div class="form-group">
+      <div class="z-form-group">
         <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">PRP Title / Name *</label>
-        <input type="text" id="modal-prp-title" class="input" style="font-size:12px;width:100%;" placeholder="e.g. PRP 07: Knife &amp; Board Color-Coded Sanitization" required>
+        <input type="text" id="modal-prp-title" class="z-input" style="font-size:12px;width:100%;" placeholder="e.g. PRP 07: Knife &amp; Board Color-Coded Sanitization" required>
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
         <div>
           <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Hazard Category</label>
-          <select id="modal-prp-cat" class="select" style="font-size:12px;width:100%;">
+          <select id="modal-prp-cat" class="z-input z-select" style="font-size:12px;width:100%;">
             <option value="SANITATION">Sanitation &amp; Hygiene</option>
             <option value="COLD_CHAIN">Cold Chain Integrity</option>
             <option value="WATER_SAFETY">Water &amp; Ice Filtration</option>
@@ -1234,18 +1234,18 @@ function openNewPrpModal(root) {
         </div>
         <div>
           <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Compliance Standard</label>
-          <input type="text" id="modal-prp-std" class="input" style="font-size:12px;width:100%;" value="ISO 22002-2 / Codex">
+          <input type="text" id="modal-prp-std" class="z-input" style="font-size:12px;width:100%;" value="ISO 22002-2 / Codex">
         </div>
       </div>
 
       <div>
         <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Control Protocol / Description *</label>
-        <textarea id="modal-prp-desc" class="input" style="font-size:12px;width:100%;height:60px;resize:none;" placeholder="Detail the operating procedure, titration/temperature limits, and daily verification SOP..."></textarea>
+        <textarea id="modal-prp-desc" class="z-input" style="font-size:12px;width:100%;height:60px;resize:none;" placeholder="Detail the operating procedure, titration/temperature limits, and daily verification SOP..."></textarea>
       </div>
 
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
-        <button class="btn btn-ghost" id="modal-prp-cancel" style="font-size:12px;" type="button">Cancel</button>
-        <button class="btn btn-primary" id="modal-prp-submit" style="font-size:12px;font-weight:700;" type="button">Save PRP Schedule</button>
+        <button class="z-btn z-btn-ghost" id="modal-prp-cancel" style="font-size:12px;" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="modal-prp-submit" style="font-size:12px;font-weight:700;" type="button">Save PRP Schedule</button>
       </div>
     </div>
   `;
@@ -1288,7 +1288,7 @@ function openLogTempModal(root) {
       <div style="display:grid;grid-template-columns:1fr;gap:10px;font-size:12px;">
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Asset / Storage Unit *</label>
-          <select id="modal-temp-asset" class="glass-input" style="width:100%;">
+          <select id="modal-temp-asset" class="z-input" style="width:100%;">
             <option value="AST-CHILL-01">Main Walk-In Chiller #1 (Dairy) [1°C – 4°C]</option>
             <option value="AST-CHILL-02">Display Prep Chiller (Bar) [1°C – 4°C]</option>
             <option value="AST-FRZ-01">Deep Storage Freezer #1 [-22°C – -18°C]</option>
@@ -1296,17 +1296,17 @@ function openLogTempModal(root) {
         </div>
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Temperature Reading (°C) *</label>
-          <input type="number" step="0.1" id="modal-temp-reading" class="glass-input" value="3.1" style="width:100%;font-size:13px;font-weight:700;" />
+          <input type="number" step="0.1" id="modal-temp-reading" class="z-input" value="3.1" style="width:100%;font-size:13px;font-weight:700;" />
         </div>
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Notes / Action</label>
-          <input type="text" id="modal-temp-notes" class="glass-input" placeholder="Routine mid-day check" style="width:100%;" />
+          <input type="text" id="modal-temp-notes" class="z-input" placeholder="Routine mid-day check" style="width:100%;" />
         </div>
       </div>
 
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
-        <button class="btn btn-ghost" id="modal-temp-cancel" style="font-size:12px;" type="button">Cancel</button>
-        <button class="btn btn-primary" id="modal-temp-save" style="font-size:12px;font-weight:700;" type="button">Record Reading</button>
+        <button class="z-btn z-btn-ghost" id="modal-temp-cancel" style="font-size:12px;" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="modal-temp-save" style="font-size:12px;font-weight:700;" type="button">Record Reading</button>
       </div>
     </div>
   `;
@@ -1363,19 +1363,19 @@ function openPlaceHoldModal(root) {
       <div style="display:grid;grid-template-columns:1fr;gap:10px;font-size:12px;">
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Lot / Batch Number *</label>
-          <input type="text" id="modal-hold-lot" class="glass-input" placeholder="e.g. LOT-20260820-BEAN" style="width:100%;" />
+          <input type="text" id="modal-hold-lot" class="z-input" placeholder="e.g. LOT-20260820-BEAN" style="width:100%;" />
         </div>
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Item Description *</label>
-          <input type="text" id="modal-hold-name" class="glass-input" placeholder="e.g. Wayanad Arabica Roast (10kg)" style="width:100%;" />
+          <input type="text" id="modal-hold-name" class="z-input" placeholder="e.g. Wayanad Arabica Roast (10kg)" style="width:100%;" />
         </div>
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Quantity to Hold *</label>
-          <input type="number" id="modal-hold-qty" class="glass-input" value="10" style="width:100%;" />
+          <input type="number" id="modal-hold-qty" class="z-input" value="10" style="width:100%;" />
         </div>
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Quarantine Reason *</label>
-          <select id="modal-hold-reason" class="glass-input" style="width:100%;">
+          <select id="modal-hold-reason" class="z-input" style="width:100%;">
             <option value="TEMPERATURE_DEVIATION">Temperature Deviation</option>
             <option value="SUPPLIER_QUALITY_ISSUE">Supplier Quality Issue</option>
             <option value="DAMAGED_PACKAGING">Damaged Packaging / Seal</option>
@@ -1385,13 +1385,13 @@ function openPlaceHoldModal(root) {
         </div>
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Description / Containment Notes</label>
-          <textarea id="modal-hold-desc" class="glass-input" rows="2" style="width:100%;"></textarea>
+          <textarea id="modal-hold-desc" class="z-input" rows="2" style="width:100%;"></textarea>
         </div>
       </div>
 
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
-        <button class="btn btn-ghost" id="modal-hold-cancel" style="font-size:12px;" type="button">Cancel</button>
-        <button class="btn btn-primary" id="modal-hold-save" style="font-size:12px;font-weight:700;" type="button">Enact Quality Hold</button>
+        <button class="z-btn z-btn-ghost" id="modal-hold-cancel" style="font-size:12px;" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="modal-hold-save" style="font-size:12px;font-weight:700;" type="button">Enact Quality Hold</button>
       </div>
     </div>
   `;
@@ -1434,7 +1434,7 @@ function openReleaseHoldModal(root, hold) {
       <div style="display:grid;grid-template-columns:1fr;gap:10px;font-size:12px;">
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Authorised Disposition *</label>
-          <select id="modal-rel-disp" class="glass-input" style="width:100%;">
+          <select id="modal-rel-disp" class="z-input" style="width:100%;">
             <option value="RELEASE">RELEASE — Approved for normal operations</option>
             <option value="RETURN_TO_VENDOR">RETURN_TO_VENDOR — Rejected at GRN</option>
             <option value="DISPOSE">DISPOSE — Condemned and logged to wastage</option>
@@ -1442,13 +1442,13 @@ function openReleaseHoldModal(root, hold) {
         </div>
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Rationale / Assessment *</label>
-          <textarea id="modal-rel-notes" class="glass-input" rows="2" placeholder="Lab test passed / supplier replacement received..." style="width:100%;"></textarea>
+          <textarea id="modal-rel-notes" class="z-input" rows="2" placeholder="Lab test passed / supplier replacement received..." style="width:100%;"></textarea>
         </div>
       </div>
 
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
-        <button class="btn btn-ghost" id="modal-rel-cancel" style="font-size:12px;" type="button">Cancel</button>
-        <button class="btn btn-primary" id="modal-rel-save" style="font-size:12px;font-weight:700;" type="button">Authorise Release</button>
+        <button class="z-btn z-btn-ghost" id="modal-rel-cancel" style="font-size:12px;" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="modal-rel-save" style="font-size:12px;font-weight:700;" type="button">Authorise Release</button>
       </div>
     </div>
   `;
@@ -1483,11 +1483,11 @@ function openReportNcrModal(root) {
       <div style="display:grid;grid-template-columns:1fr;gap:10px;font-size:12px;">
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Issue Title *</label>
-          <input type="text" id="modal-ncr-title" class="glass-input" placeholder="e.g. Milk delivery arrived without seal" style="width:100%;" />
+          <input type="text" id="modal-ncr-title" class="z-input" placeholder="e.g. Milk delivery arrived without seal" style="width:100%;" />
         </div>
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Severity Classification *</label>
-          <select id="modal-ncr-sev" class="glass-input" style="width:100%;">
+          <select id="modal-ncr-sev" class="z-input" style="width:100%;">
             <option value="CRITICAL">CRITICAL — Food safety risk / Immediate stop</option>
             <option value="MAJOR">MAJOR — Standard deviation / Containment required</option>
             <option value="MINOR">MINOR — Procedural observation</option>
@@ -1495,13 +1495,13 @@ function openReportNcrModal(root) {
         </div>
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Immediate Containment Enacted *</label>
-          <textarea id="modal-ncr-action" class="glass-input" rows="2" placeholder="e.g. Batch quarantined, supplier contacted" style="width:100%;"></textarea>
+          <textarea id="modal-ncr-action" class="z-input" rows="2" placeholder="e.g. Batch quarantined, supplier contacted" style="width:100%;"></textarea>
         </div>
       </div>
 
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
-        <button class="btn btn-ghost" id="modal-ncr-cancel" style="font-size:12px;" type="button">Cancel</button>
-        <button class="btn btn-primary" id="modal-ncr-save" style="font-size:12px;font-weight:700;" type="button">Submit NCR</button>
+        <button class="z-btn z-btn-ghost" id="modal-ncr-cancel" style="font-size:12px;" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="modal-ncr-save" style="font-size:12px;font-weight:700;" type="button">Submit NCR</button>
       </div>
     </div>
   `;
@@ -1539,21 +1539,21 @@ function openCreateCapaModal(root) {
       <div style="display:grid;grid-template-columns:1fr;gap:10px;font-size:12px;">
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Action Title *</label>
-          <input type="text" id="modal-capa-title" class="glass-input" placeholder="e.g. Calibrate probe thermometers & revise supplier SOP" style="width:100%;" />
+          <input type="text" id="modal-capa-title" class="z-input" placeholder="e.g. Calibrate probe thermometers & revise supplier SOP" style="width:100%;" />
         </div>
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Root Cause 5-Why Investigation *</label>
-          <textarea id="modal-capa-root" class="glass-input" rows="3" placeholder="1. Why did it happen?... 5. Root Cause..." style="width:100%;"></textarea>
+          <textarea id="modal-capa-root" class="z-input" rows="3" placeholder="1. Why did it happen?... 5. Root Cause..." style="width:100%;"></textarea>
         </div>
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Systemic Action Plan *</label>
-          <textarea id="modal-capa-plan" class="glass-input" rows="2" placeholder="Implementation steps to prevent recurrence..." style="width:100%;"></textarea>
+          <textarea id="modal-capa-plan" class="z-input" rows="2" placeholder="Implementation steps to prevent recurrence..." style="width:100%;"></textarea>
         </div>
       </div>
 
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
-        <button class="btn btn-ghost" id="modal-capa-cancel" style="font-size:12px;" type="button">Cancel</button>
-        <button class="btn btn-primary" id="modal-capa-save" style="font-size:12px;font-weight:700;" type="button">Create CAPA</button>
+        <button class="z-btn z-btn-ghost" id="modal-capa-cancel" style="font-size:12px;" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="modal-capa-save" style="font-size:12px;font-weight:700;" type="button">Create CAPA</button>
       </div>
     </div>
   `;
@@ -1592,20 +1592,20 @@ function openVerifyCapaModal(root, capa) {
       <div style="display:grid;grid-template-columns:1fr;gap:10px;font-size:12px;">
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Effectiveness Assessment *</label>
-          <select id="modal-ver-eff" class="glass-input" style="width:100%;">
+          <select id="modal-ver-eff" class="z-input" style="width:100%;">
             <option value="EFFECTIVE">EFFECTIVE — Actions verified; zero recurrence in 14 days</option>
             <option value="NOT_EFFECTIVE">NOT_EFFECTIVE — Reopen investigation</option>
           </select>
         </div>
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Manager Verification Notes</label>
-          <textarea id="modal-ver-notes" class="glass-input" rows="2" placeholder="Audit observations post-implementation..." style="width:100%;"></textarea>
+          <textarea id="modal-ver-notes" class="z-input" rows="2" placeholder="Audit observations post-implementation..." style="width:100%;"></textarea>
         </div>
       </div>
 
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
-        <button class="btn btn-ghost" id="modal-ver-cancel" style="font-size:12px;" type="button">Cancel</button>
-        <button class="btn btn-primary" id="modal-ver-save" style="font-size:12px;font-weight:700;" type="button">Submit Verification</button>
+        <button class="z-btn z-btn-ghost" id="modal-ver-cancel" style="font-size:12px;" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="modal-ver-save" style="font-size:12px;font-weight:700;" type="button">Submit Verification</button>
       </div>
     </div>
   `;
@@ -1654,14 +1654,14 @@ function openHealthModal(root) {
             <span>${h.label}</span>
             <div style="display:flex;align-items:center;gap:6px;">
               <span style="font-weight:700;color:var(--ink);">${h.count}</span>
-              <span class="badge success" style="font-size:9px;">${h.status}</span>
+              <span class="z-badge success" style="font-size:9px;">${h.status}</span>
             </div>
           </div>
         `).join('')}
       </div>
 
       <div style="display:flex;justify-content:flex-end;margin-top:10px;">
-        <button class="btn btn-ghost" id="modal-health-close" style="font-size:12px;" type="button">Close</button>
+        <button class="z-btn z-btn-ghost" id="modal-health-close" style="font-size:12px;" type="button">Close</button>
       </div>
     </div>
   `;
@@ -1682,16 +1682,16 @@ function openAddLicenseModal(root) {
       <div style="display:grid;grid-template-columns:1fr;gap:10px;font-size:12px;">
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Requirement / Title *</label>
-          <input type="text" id="modal-lic-title" class="glass-input" placeholder="e.g. FSSAI Central License Renewal" style="width:100%;" required />
+          <input type="text" id="modal-lic-title" class="z-input" placeholder="e.g. FSSAI Central License Renewal" style="width:100%;" required />
         </div>
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Statutory Authority *</label>
-          <input type="text" id="modal-lic-auth" class="glass-input" placeholder="e.g. Food Safety and Standards Authority of India" style="width:100%;" required />
+          <input type="text" id="modal-lic-auth" class="z-input" placeholder="e.g. Food Safety and Standards Authority of India" style="width:100%;" required />
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div>
             <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Category *</label>
-            <select id="modal-lic-cat" class="glass-input" style="width:100%;">
+            <select id="modal-lic-cat" class="z-input" style="width:100%;">
               <option value="STATUTORY_LICENSE">Statutory License</option>
               <option value="ENVIRONMENTAL_TEST">Environmental Test</option>
               <option value="WORKFORCE_COMPLIANCE">Workforce Compliance</option>
@@ -1700,18 +1700,18 @@ function openAddLicenseModal(root) {
           </div>
           <div>
             <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">License / Cert Number *</label>
-            <input type="text" id="modal-lic-num" class="glass-input" placeholder="e.g. 10022041000189" style="width:100%;" required />
+            <input type="text" id="modal-lic-num" class="z-input" placeholder="e.g. 10022041000189" style="width:100%;" required />
           </div>
         </div>
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Valid Until *</label>
-          <input type="date" id="modal-lic-valid" class="glass-input" value="${new Date(Date.now() + 180 * 86400000).toISOString().slice(0, 10)}" style="width:100%;" required />
+          <input type="date" id="modal-lic-valid" class="z-input" value="${new Date(Date.now() + 180 * 86400000).toISOString().slice(0, 10)}" style="width:100%;" required />
         </div>
       </div>
 
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
-        <button class="btn btn-ghost" id="modal-lic-cancel" style="font-size:12px;" type="button">Cancel</button>
-        <button class="btn btn-primary" id="modal-lic-save" style="font-size:12px;font-weight:700;" type="button">Save License</button>
+        <button class="z-btn z-btn-ghost" id="modal-lic-cancel" style="font-size:12px;" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="modal-lic-save" style="font-size:12px;font-weight:700;" type="button">Save License</button>
       </div>
     </div>
   `;
@@ -1755,7 +1755,7 @@ function openMockRecallModal(root) {
       <div style="display:flex;flex-direction:column;gap:10px;font-size:12px;">
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Target Lot for Mock Recall Drill *</label>
-          <input type="text" id="modal-recall-lot" class="glass-input" value="LOT-20260815-MILK" style="width:100%;font-weight:700;" />
+          <input type="text" id="modal-recall-lot" class="z-input" value="LOT-20260815-MILK" style="width:100%;font-weight:700;" />
         </div>
         <div style="padding:10px;background:var(--surface-sunken);border-radius:6px;border:1px solid var(--line);">
           <strong style="color:var(--ink);">Recall Benchmark Standards:</strong>
@@ -1768,8 +1768,8 @@ function openMockRecallModal(root) {
       </div>
 
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
-        <button class="btn btn-ghost" id="modal-recall-cancel" style="font-size:12px;" type="button">Cancel</button>
-        <button class="btn btn-primary" id="modal-recall-start" style="font-size:12px;font-weight:700;" type="button">Initiate Recall Drill</button>
+        <button class="z-btn z-btn-ghost" id="modal-recall-cancel" style="font-size:12px;" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="modal-recall-start" style="font-size:12px;font-weight:700;" type="button">Initiate Recall Drill</button>
       </div>
     </div>
   `;
@@ -1790,12 +1790,12 @@ function openRecordAuditModal(root) {
       <div style="display:grid;grid-template-columns:1fr;gap:10px;font-size:12px;">
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Audit Title *</label>
-          <input type="text" id="modal-audit-title" class="glass-input" placeholder="e.g. Monthly Internal GMP & Hygiene Scoring" style="width:100%;" required />
+          <input type="text" id="modal-audit-title" class="z-input" placeholder="e.g. Monthly Internal GMP & Hygiene Scoring" style="width:100%;" required />
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div>
             <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Standard *</label>
-            <select id="modal-audit-std" class="glass-input" style="width:100%;">
+            <select id="modal-audit-std" class="z-input" style="width:100%;">
               <option value="FSSAI Schedule 4">FSSAI Schedule 4</option>
               <option value="ISO 22000 FSMS">ISO 22000 FSMS</option>
               <option value="Internal Zamorin SOP">Internal Zamorin SOP</option>
@@ -1803,18 +1803,18 @@ function openRecordAuditModal(root) {
           </div>
           <div>
             <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Score Achieved (%) *</label>
-            <input type="number" id="modal-audit-score" class="glass-input" value="98.5" min="0" max="100" step="0.5" style="width:100%;" required />
+            <input type="number" id="modal-audit-score" class="z-input" value="98.5" min="0" max="100" step="0.5" style="width:100%;" required />
           </div>
         </div>
         <div>
           <label style="font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Lead Auditor *</label>
-          <input type="text" id="modal-audit-auditor" class="glass-input" placeholder="e.g. Quality Assurance Manager" style="width:100%;" required />
+          <input type="text" id="modal-audit-auditor" class="z-input" placeholder="e.g. Quality Assurance Manager" style="width:100%;" required />
         </div>
       </div>
 
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
-        <button class="btn btn-ghost" id="modal-audit-cancel" style="font-size:12px;" type="button">Cancel</button>
-        <button class="btn btn-primary" id="modal-audit-save" style="font-size:12px;font-weight:700;" type="button">Save Audit Record</button>
+        <button class="z-btn z-btn-ghost" id="modal-audit-cancel" style="font-size:12px;" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="modal-audit-save" style="font-size:12px;font-weight:700;" type="button">Save Audit Record</button>
       </div>
     </div>
   `;

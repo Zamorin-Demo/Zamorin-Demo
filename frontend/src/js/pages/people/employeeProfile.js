@@ -33,29 +33,29 @@ const list = (v) => (Array.isArray(v) && v.length ? v.map(esc).join(", ") : "—
 function rolePill(role, isPrimaryMaster) {
   const r = String(role || "STAFF").toUpperCase();
   if (r === "MASTER") {
-    return `<span class="pill pill-gold" style="font-weight:700;">${isPrimaryMaster ? "PRIMARY MASTER" : "MASTER"}</span>`;
+    return `<span class="z-pill z-pill-gold" style="font-weight:700;">${isPrimaryMaster ? "PRIMARY MASTER" : "MASTER"}</span>`;
   }
   if (r === "OWNER") {
-    return `<span class="pill pill-mint" style="font-weight:700;">OWNER</span>`;
+    return `<span class="z-pill z-pill-mint" style="font-weight:700;">OWNER</span>`;
   }
   if (r === "CAFE_ADMIN") {
-    return `<span class="pill pill-amber" style="font-weight:700;">CAFÉ ADMIN</span>`;
+    return `<span class="z-pill z-pill-amber" style="font-weight:700;">CAFÉ ADMIN</span>`;
   }
-  return `<span class="pill pill-neutral" style="font-weight:700;">STAFF</span>`;
+  return `<span class="z-pill z-pill-neutral" style="font-weight:700;">STAFF</span>`;
 }
 
 function statusPill(status) {
   const s = String(status || "ACTIVE").toUpperCase();
   if (s === "ACTIVE" || s === "VERIFIED" || s === "COMPLIANT" || s === "APPROVED" || s === "APPLIED") {
-    return `<span class="pill pill-mint" style="font-size:11px;">${esc(s)}</span>`;
+    return `<span class="z-pill z-pill-mint" style="font-size:11px;">${esc(s)}</span>`;
   }
   if (s === "PENDING" || s === "SUBMITTED" || s === "UNDER_REVIEW" || s === "EXPIRING_SOON") {
-    return `<span class="pill pill-amber" style="font-size:11px;">${esc(s.replace("_", " "))}</span>`;
+    return `<span class="z-pill z-pill-amber" style="font-size:11px;">${esc(s.replace("_", " "))}</span>`;
   }
   if (s === "REJECTED" || s === "EXPIRED" || s === "LOCKED" || s === "ATTENTION_REQUIRED") {
-    return `<span class="pill pill-coral" style="font-size:11px;">${esc(s.replace("_", " "))}</span>`;
+    return `<span class="z-pill z-pill-coral" style="font-size:11px;">${esc(s.replace("_", " "))}</span>`;
   }
-  return `<span class="pill pill-neutral" style="font-size:11px;">${esc(s)}</span>`;
+  return `<span class="z-pill z-pill-neutral" style="font-size:11px;">${esc(s)}</span>`;
 }
 
 // Canonical dev fixture fallback for seamless offline / development preview inspection
@@ -193,7 +193,7 @@ function renderTabNav(currentTab) {
       ${tabs
         .map(
           (t) => `
-        <button type="button" class="btn ${currentTab === t.id ? "btn-primary" : "btn-ghost"}" data-profile-tab="${t.id}" style="font-size:12.5px;padding:8px 14px;border-radius:10px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;">
+        <button type="button" class="z-btn ${currentTab === t.id ? "z-btn-primary" : "z-btn-ghost"}" data-profile-tab="${t.id}" style="font-size:12.5px;padding:8px 14px;border-radius:10px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;">
           <span>${t.icon}</span>
           <span>${t.label}</span>
         </button>
@@ -218,7 +218,7 @@ function renderProfileHeader(p) {
   const isMaster = i.role === "MASTER";
 
   return `
-    <div class="glass card-elevated" style="padding:22px;margin-bottom:18px;position:relative;overflow:hidden;">
+    <div class="z-card card-elevated" style="padding:22px;margin-bottom:18px;position:relative;overflow:hidden;">
       <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent-gold,#c59b27),var(--mint,#2ecc71));"></div>
       <div class="flex justify-between items-center" style="gap:18px;flex-wrap:wrap;">
         <div class="flex items-center" style="gap:18px;">
@@ -250,17 +250,17 @@ function renderProfileHeader(p) {
         </div>
 
         <div class="flex items-center" style="gap:10px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" data-open-edit-modal style="display:inline-flex;align-items:center;gap:6px;">
+          <button type="button" class="z-btn z-btn-primary" data-open-edit-modal style="display:inline-flex;align-items:center;gap:6px;">
             <span>✏️</span>
             <span>Edit Profile</span>
           </button>
 
           <div style="position:relative;">
-            <button type="button" class="btn btn-ghost" data-toggle-actions-menu style="display:inline-flex;align-items:center;gap:6px;">
+            <button type="button" class="z-btn z-btn-ghost" data-toggle-actions-menu style="display:inline-flex;align-items:center;gap:6px;">
               <span>⚙️ More Actions</span>
               <span>▾</span>
             </button>
-            <div class="actions-dropdown-menu glass" style="display:none;position:absolute;right:0;top:100%;margin-top:6px;width:240px;background:var(--surface-raised);border:1px solid var(--line);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:6px;z-index:99;box-shadow:0 12px 32px rgba(0,0,0,0.5);">
+            <div class="actions-dropdown-menu z-card" style="display:none;position:absolute;right:0;top:100%;margin-top:6px;width:240px;background:var(--surface-raised);border:1px solid var(--line);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:6px;z-index:99;box-shadow:0 12px 32px rgba(0,0,0,0.5);">
               <button type="button" class="dropdown-item" data-action="report-inaccuracy" style="width:100%;text-align:left;padding:8px 12px;border:none;background:none;color:var(--ink);font-size:12.5px;border-radius:8px;cursor:pointer;">🚩 Report Incorrect Information</button>
               <button type="button" class="dropdown-item" data-action="download-summary" style="width:100%;text-align:left;padding:8px 12px;border:none;background:none;color:var(--ink);font-size:12.5px;border-radius:8px;cursor:pointer;">📥 Download Profile Summary</button>
               <button type="button" class="dropdown-item" data-action="attest-profile" style="width:100%;text-align:left;padding:8px 12px;border:none;background:none;color:var(--ink);font-size:12.5px;border-radius:8px;cursor:pointer;">✅ Confirm Details Are Current</button>
@@ -289,7 +289,7 @@ function renderOverviewTab(p) {
       ${
         actionItems.length > 0
           ? `
-        <div class="glass" style="padding:18px;border-left:4px solid var(--accent-gold,#c59b27);background:rgba(197,155,39,0.08);">
+        <div class="z-card" style="padding:18px;border-left:4px solid var(--accent-gold,#c59b27);background:rgba(197,155,39,0.08);">
           <div class="flex justify-between items-center" style="margin-bottom:10px;">
             <div style="font-weight:700;color:var(--ink);font-size:14px;display:flex;align-items:center;gap:8px;">
               <span>⚡</span> <span>Action Centre (${actionItems.length} items require your attention)</span>
@@ -304,7 +304,7 @@ function renderOverviewTab(p) {
                   <div style="color:var(--ink);font-size:13px;font-weight:600;">${esc(act.title)}</div>
                   <div style="color:var(--muted);" style="font-size:11.5px;margin-top:2px;">${esc(act.reason)}</div>
                 </div>
-                <button type="button" class="btn btn-primary" data-resolve-action="${esc(act.actionType)}" style="font-size:12px;padding:6px 12px;">Take Action</button>
+                <button type="button" class="z-btn z-btn-primary" data-resolve-action="${esc(act.actionType)}" style="font-size:12px;padding:6px 12px;">Take Action</button>
               </div>
             `
               )
@@ -313,7 +313,7 @@ function renderOverviewTab(p) {
         </div>
       `
           : `
-        <div class="glass" style="padding:14px 18px;border-left:4px solid var(--mint,#2ecc71);background:rgba(46,204,113,0.06);display:flex;align-items:center;gap:10px;">
+        <div class="z-card" style="padding:14px 18px;border-left:4px solid var(--mint,#2ecc71);background:rgba(46,204,113,0.06);display:flex;align-items:center;gap:10px;">
           <span>✅</span>
           <span style="color:var(--ink);font-size:13px;font-weight:600;">Your profile is up to date and fully compliant with workplace standards.</span>
         </div>
@@ -322,7 +322,7 @@ function renderOverviewTab(p) {
 
       <!-- Next Best Action & Profile Completeness -->
       <div class="grid grid-2" style="gap:16px;">
-        <div class="glass card-elevated" style="padding:18px;">
+        <div class="z-card card-elevated" style="padding:18px;">
           <div class="kpi-label">PROFILE COMPLETENESS</div>
           <div class="flex items-center" style="gap:14px;margin-top:8px;">
             <div style="font-size:28px;font-weight:800;color:var(--mint,#2ecc71);" class="font-display">
@@ -337,7 +337,7 @@ function renderOverviewTab(p) {
           </div>
         </div>
 
-        <div class="glass card-elevated" style="padding:18px;">
+        <div class="z-card card-elevated" style="padding:18px;">
           <div class="kpi-label">NEXT RECOMMENDED ACTION</div>
           <div style="color:var(--ink);font-size:14px;font-weight:600;margin-top:8px;">
             ${actionItems.length > 0 ? esc(actionItems[0].title) : "Perform periodic details reconfirmation"}
@@ -349,25 +349,25 @@ function renderOverviewTab(p) {
       </div>
 
       <!-- Quick Self-Service Navigation Cards -->
-      <div class="glass" style="padding:18px;">
+      <div class="z-card" style="padding:18px;">
         <div style="color:var(--ink);font-size:14px;font-weight:700;margin-bottom:12px;">Quick Self-Service Actions</div>
         <div class="grid grid-4" style="gap:12px;">
-          <a href="#staff-payslips" class="glass card-interactive" style="padding:14px;border-radius:12px;text-decoration:none;display:block;">
+          <a href="#staff-payslips" class="z-card card-interactive" style="padding:14px;border-radius:12px;text-decoration:none;display:block;">
             <div style="font-size:20px;margin-bottom:6px;">📄</div>
             <div style="color:var(--ink);font-size:13px;font-weight:600;">My Payslips</div>
             <div style="color:var(--muted);" style="font-size:11px;margin-top:2px;">View statements & Form No. 130</div>
           </a>
-          <a href="#staff-loans" class="glass card-interactive" style="padding:14px;border-radius:12px;text-decoration:none;display:block;">
+          <a href="#staff-loans" class="z-card card-interactive" style="padding:14px;border-radius:12px;text-decoration:none;display:block;">
             <div style="font-size:20px;margin-bottom:6px;">💰</div>
             <div style="color:var(--ink);font-size:13px;font-weight:600;">Loans & Advances</div>
             <div style="color:var(--muted);" style="font-size:11px;margin-top:2px;">Track repayments & balances</div>
           </a>
-          <button type="button" class="glass card-interactive" data-switch-profile-tab="security" style="padding:14px;border-radius:12px;text-align:left;border:none;width:100%;cursor:pointer;">
+          <button type="button" class="z-card card-interactive" data-switch-profile-tab="security" style="padding:14px;border-radius:12px;text-align:left;border:none;width:100%;cursor:pointer;">
             <div style="font-size:20px;margin-bottom:6px;">🛡️</div>
             <div style="color:var(--ink);font-size:13px;font-weight:600;">Security & Sessions</div>
             <div style="color:var(--muted);" style="font-size:11px;margin-top:2px;">MFA & device authorizations</div>
           </button>
-          <button type="button" class="glass card-interactive" data-switch-profile-tab="documents" style="padding:14px;border-radius:12px;text-align:left;border:none;width:100%;cursor:pointer;">
+          <button type="button" class="z-card card-interactive" data-switch-profile-tab="documents" style="padding:14px;border-radius:12px;text-align:left;border:none;width:100%;cursor:pointer;">
             <div style="font-size:20px;margin-bottom:6px;">📁</div>
             <div style="color:var(--ink);font-size:13px;font-weight:600;">Compliance Docs</div>
             <div style="color:var(--muted);" style="font-size:11px;margin-top:2px;">Certificates & agreements</div>
@@ -377,7 +377,7 @@ function renderOverviewTab(p) {
 
       <!-- Overview Identity Summary Grid -->
       <div class="grid grid-2" style="gap:16px;">
-        <div class="glass" style="padding:18px;">
+        <div class="z-card" style="padding:18px;">
           <div style="color:var(--ink);font-size:14px;font-weight:700;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px;">
             Employment & Assignment
           </div>
@@ -390,7 +390,7 @@ function renderOverviewTab(p) {
           </div>
         </div>
 
-        <div class="glass" style="padding:18px;">
+        <div class="z-card" style="padding:18px;">
           <div style="color:var(--ink);font-size:14px;font-weight:700;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px;">
             Contact & Location
           </div>
@@ -417,13 +417,13 @@ function renderPersonalTab(p) {
 
   return `
     <div class="flex-col gap-lg">
-      <div class="glass" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <div class="flex justify-between items-center" style="margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:10px;">
           <div>
             <div style="color:var(--ink);font-size:15px;font-weight:700;">Personal Information</div>
             <div style="color:var(--muted);" style="font-size:12px;">Self-managed and verified identity records.</div>
           </div>
-          <button type="button" class="btn btn-primary" data-open-edit-modal style="font-size:12px;padding:6px 14px;">Edit Personal Info</button>
+          <button type="button" class="z-btn z-btn-primary" data-open-edit-modal style="font-size:12px;padding:6px 14px;">Edit Personal Info</button>
         </div>
 
         <div class="grid grid-2" style="gap:16px;">
@@ -444,7 +444,7 @@ function renderPersonalTab(p) {
 
       <!-- Contact & Residential Address -->
       <div class="grid grid-2" style="gap:16px;">
-        <div class="glass" style="padding:20px;">
+        <div class="z-card" style="padding:20px;">
           <div style="color:var(--ink);font-size:14px;font-weight:700;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px;">
             Residential Address
           </div>
@@ -459,7 +459,7 @@ function renderPersonalTab(p) {
           </div>
         </div>
 
-        <div class="glass" style="padding:20px;">
+        <div class="z-card" style="padding:20px;">
           <div style="color:var(--ink);font-size:14px;font-weight:700;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px;">
             Emergency Contact
           </div>
@@ -482,7 +482,7 @@ function renderEmploymentTab(p) {
 
   return `
     <div class="flex-col gap-lg">
-      <div class="glass" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <div style="color:var(--ink);font-size:15px;font-weight:700;margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:10px;">
           Employment & Service Details
         </div>
@@ -518,7 +518,7 @@ function renderPayTab(p) {
   return `
     <div class="flex-col gap-lg">
       <div class="grid grid-2" style="gap:16px;">
-        <div class="glass" style="padding:20px;">
+        <div class="z-card" style="padding:20px;">
           <div class="flex justify-between items-center" style="margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px;">
             <div style="color:var(--ink);font-size:14px;font-weight:700;">Direct Deposit Payment Profile</div>
             ${statusPill(pay.paymentStatus)}
@@ -531,23 +531,23 @@ function renderPayTab(p) {
             <div><span style="color:var(--muted);" style="font-size:11px;">PAYMENT METHOD</span><div style="color:var(--ink);font-size:13px;margin-top:2px;">${show(pay.paymentMethod)}</div></div>
           </div>
           <div style="margin-top:16px;">
-            <button type="button" class="btn btn-ghost" data-action="report-inaccuracy" style="font-size:12px;width:100%;">Request Bank Account Change</button>
+            <button type="button" class="z-btn z-btn-ghost" data-action="report-inaccuracy" style="font-size:12px;width:100%;">Request Bank Account Change</button>
           </div>
         </div>
 
-        <div class="glass" style="padding:20px;">
+        <div class="z-card" style="padding:20px;">
           <div class="flex justify-between items-center" style="margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px;">
             <div style="color:var(--ink);font-size:14px;font-weight:700;">Statutory Compliance (India)</div>
             ${statusPill(stat.kycStatus)}
           </div>
           <div class="flex-col gap-sm">
-            <div><span style="color:var(--muted);" style="font-size:11px;">INCOME TAX PAN</span><div style="color:var(--ink);font-size:13px;margin-top:2px;">${show(stat.panMasked)} <span class="pill pill-mint" style="font-size:10px;">${show(stat.panStatus)}</span></div></div>
-            <div><span style="color:var(--muted);" style="font-size:11px;">EPFO UAN (UNIVERSAL ACCOUNT NUMBER)</span><div style="color:var(--ink);font-size:13px;margin-top:2px;">${show(stat.epfUanMasked)} <span class="pill pill-mint" style="font-size:10px;">${show(stat.epfUanStatus)}</span></div></div>
+            <div><span style="color:var(--muted);" style="font-size:11px;">INCOME TAX PAN</span><div style="color:var(--ink);font-size:13px;margin-top:2px;">${show(stat.panMasked)} <span class="z-pill z-pill-mint" style="font-size:10px;">${show(stat.panStatus)}</span></div></div>
+            <div><span style="color:var(--muted);" style="font-size:11px;">EPFO UAN (UNIVERSAL ACCOUNT NUMBER)</span><div style="color:var(--ink);font-size:13px;margin-top:2px;">${show(stat.epfUanMasked)} <span class="z-pill z-pill-mint" style="font-size:10px;">${show(stat.epfUanStatus)}</span></div></div>
             <div><span style="color:var(--muted);" style="font-size:11px;">ESIC IP REGISTRATION</span><div style="color:var(--ink);font-size:13px;margin-top:2px;">${show(stat.esiStatus)}</div></div>
             <div><span style="color:var(--muted);" style="font-size:11px;">TDS CERTIFICATE COMPLIANCE</span><div style="color:var(--ink);font-size:13px;margin-top:2px;">Form No. 130 (2026 Framework) Active</div></div>
           </div>
           <div style="margin-top:16px;">
-            <a href="#staff-payslips" class="btn btn-primary" style="display:block;text-align:center;text-decoration:none;font-size:12px;">View My Full Payslips & Form 130</a>
+            <a href="#staff-payslips" class="z-btn z-btn-primary" style="display:block;text-align:center;text-decoration:none;font-size:12px;">View My Full Payslips & Form 130</a>
           </div>
         </div>
       </div>
@@ -561,13 +561,13 @@ function renderDocumentsTab(p) {
 
   return `
     <div class="flex-col gap-lg">
-      <div class="glass" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <div class="flex justify-between items-center" style="margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:10px;flex-wrap:wrap;gap:10px;">
           <div>
             <div style="color:var(--ink);font-size:15px;font-weight:700;">My Compliance & Employment Documents</div>
             <div style="color:var(--muted);" style="font-size:12px;">Signed letters, identity records, and food safety certifications.</div>
           </div>
-          <button type="button" class="btn btn-primary" data-open-upload-modal style="font-size:12px;padding:6px 14px;">Upload Document</button>
+          <button type="button" class="z-btn z-btn-primary" data-open-upload-modal style="font-size:12px;padding:6px 14px;">Upload Document</button>
         </div>
 
         <div class="flex-col gap-sm">
@@ -584,7 +584,7 @@ function renderDocumentsTab(p) {
               </div>
               <div class="flex items-center" style="gap:10px;">
                 ${statusPill(d.status)}
-                <button type="button" class="btn btn-ghost" data-view-doc="${esc(d.id)}" style="font-size:12px;padding:6px 12px;">Download</button>
+                <button type="button" class="z-btn z-btn-ghost" data-view-doc="${esc(d.id)}" style="font-size:12px;padding:6px 12px;">Download</button>
               </div>
             </div>
           `).join("")}
@@ -602,7 +602,7 @@ function renderSkillsTab(p) {
   return `
     <div class="flex-col gap-lg">
       <div class="grid grid-2" style="gap:16px;">
-        <div class="glass" style="padding:20px;">
+        <div class="z-card" style="padding:20px;">
           <div style="color:var(--ink);font-size:14px;font-weight:700;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px;">
             Verified Skills & Qualifications
           </div>
@@ -611,7 +611,7 @@ function renderSkillsTab(p) {
               <div style="padding:10px 14px;background:var(--surface-sunken);border:1px solid var(--line);border-radius:10px;">
                 <div class="flex justify-between items-center">
                   <span style="color:var(--ink);font-size:13px;font-weight:600;">${esc(s.name)}</span>
-                  <span class="pill pill-mint" style="font-size:10px;">${esc(s.level)}</span>
+                  <span class="z-pill z-pill-mint" style="font-size:10px;">${esc(s.level)}</span>
                 </div>
                 <div style="color:var(--muted);font-size:11px;margin-top:3px;">Verified by: ${esc(s.verifiedBy)} on ${esc(s.verifiedAt)}</div>
               </div>
@@ -619,7 +619,7 @@ function renderSkillsTab(p) {
           </div>
         </div>
 
-        <div class="glass" style="padding:20px;">
+        <div class="z-card" style="padding:20px;">
           <div style="color:var(--ink);font-size:14px;font-weight:700;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px;">
             Mandatory & Completed Training
           </div>
@@ -628,7 +628,7 @@ function renderSkillsTab(p) {
               <div style="padding:10px 14px;background:var(--surface-sunken);border:1px solid var(--line);border-radius:10px;">
                 <div class="flex justify-between items-center">
                   <span style="color:var(--ink);font-size:13px;font-weight:600;">${esc(t.course)}</span>
-                  <span class="pill pill-mint" style="font-size:10px;">${esc(t.status)} (${esc(t.score)})</span>
+                  <span class="z-pill z-pill-mint" style="font-size:10px;">${esc(t.status)} (${esc(t.score)})</span>
                 </div>
                 <div style="color:var(--muted);font-size:11px;margin-top:3px;">Completed: ${esc(t.completedAt)}</div>
               </div>
@@ -646,7 +646,7 @@ function renderAssetsTab(p) {
 
   return `
     <div class="flex-col gap-lg">
-      <div class="glass" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <div style="color:var(--ink);font-size:15px;font-weight:700;margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:10px;">
           Assigned Company Property & Assets
         </div>
@@ -664,8 +664,8 @@ function renderAssetsTab(p) {
                 </div>
               </div>
               <div class="flex items-center" style="gap:10px;">
-                <span class="pill pill-mint" style="font-size:10.5px;">${esc(a.status)}</span>
-                <button type="button" class="btn btn-ghost" data-action="report-inaccuracy" style="font-size:11.5px;padding:6px 10px;">Report Issue</button>
+                <span class="z-pill z-pill-mint" style="font-size:10.5px;">${esc(a.status)}</span>
+                <button type="button" class="z-btn z-btn-ghost" data-action="report-inaccuracy" style="font-size:11.5px;padding:6px 10px;">Report Issue</button>
               </div>
             </div>
           `).join("") : `<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px;">No company assets or equipment currently assigned.</div>`}
@@ -683,7 +683,7 @@ function renderSecurityTab(p) {
   return `
     <div class="flex-col gap-lg">
       <!-- My Access Card -->
-      <div class="glass card-elevated" style="padding:20px;border-left:4px solid var(--mint,#2ecc71);">
+      <div class="z-card card-elevated" style="padding:20px;border-left:4px solid var(--mint,#2ecc71);">
         <div style="color:var(--ink);font-size:15px;font-weight:700;margin-bottom:8px;">My Access Context</div>
         <div style="color:var(--ink);font-size:13px;line-height:1.5;">${esc(acc.explanation)}</div>
         <div class="flex items-center" style="gap:14px;margin-top:12px;flex-wrap:wrap;">
@@ -695,16 +695,16 @@ function renderSecurityTab(p) {
 
       <!-- Active Sessions & Security Controls -->
       <div class="grid grid-2" style="gap:16px;">
-        <div class="glass" style="padding:20px;">
+        <div class="z-card" style="padding:20px;">
           <div class="flex justify-between items-center" style="margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px;">
             <div style="color:var(--ink);font-size:14px;font-weight:700;">Active Sessions</div>
-            <button type="button" class="btn btn-ghost" data-signout-others style="font-size:11px;padding:4px 8px;">Sign Out Others</button>
+            <button type="button" class="z-btn z-btn-ghost" data-signout-others style="font-size:11px;padding:4px 8px;">Sign Out Others</button>
           </div>
           <div class="flex-col gap-sm">
             <div style="padding:10px 14px;background:var(--surface-sunken);border:1px solid var(--line);border-radius:10px;">
               <div class="flex justify-between items-center">
                 <span style="color:var(--ink);font-size:13px;font-weight:600;">Current Active Session</span>
-                <span class="pill pill-mint" style="font-size:10px;">THIS DEVICE</span>
+                <span class="z-pill z-pill-mint" style="font-size:10px;">THIS DEVICE</span>
               </div>
               <div style="color:var(--muted);" style="font-size:11px;margin-top:4px;">
                 Browser Session · Last Activity: Just now · Location: Kozhikode, India
@@ -713,7 +713,7 @@ function renderSecurityTab(p) {
           </div>
         </div>
 
-        <div class="glass" style="padding:20px;">
+        <div class="z-card" style="padding:20px;">
           <div style="color:var(--ink);font-size:14px;font-weight:700;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px;">
             Authentication & Password
           </div>
@@ -722,7 +722,7 @@ function renderSecurityTab(p) {
             <div><span style="color:var(--muted);" style="font-size:11px;">MFA METHOD</span><div style="color:var(--ink);font-size:13px;margin-top:2px;">Time-based One-Time Password (TOTP)</div></div>
           </div>
           <div style="margin-top:14px;">
-            <button type="button" class="btn btn-primary" data-change-password-prompt style="font-size:12px;">Change Password</button>
+            <button type="button" class="z-btn z-btn-primary" data-change-password-prompt style="font-size:12px;">Change Password</button>
           </div>
         </div>
       </div>
@@ -734,7 +734,7 @@ function renderSecurityTab(p) {
 function renderPrivacyTab(p) {
   return `
     <div class="flex-col gap-lg">
-      <div class="glass" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <div style="color:var(--ink);font-size:15px;font-weight:700;margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:10px;">
           Data Governance & Privacy Rights (DPDP Act Ready)
         </div>
@@ -743,17 +743,17 @@ function renderPrivacyTab(p) {
         </div>
 
         <div class="grid grid-3" style="gap:14px;margin-top:18px;">
-          <button type="button" class="glass card-interactive" data-action="report-inaccuracy" style="padding:14px;border-radius:10px;text-align:left;border:none;cursor:pointer;">
+          <button type="button" class="z-card card-interactive" data-action="report-inaccuracy" style="padding:14px;border-radius:10px;text-align:left;border:none;cursor:pointer;">
             <div style="font-size:18px;margin-bottom:4px;">✏️</div>
             <div style="color:var(--ink);font-size:13px;font-weight:600;">Request Correction</div>
             <div style="color:var(--muted);" style="font-size:11px;margin-top:2px;">Submit corrections for legal or contact data</div>
           </button>
-          <button type="button" class="glass card-interactive" data-action="download-summary" style="padding:14px;border-radius:10px;text-align:left;border:none;cursor:pointer;">
+          <button type="button" class="z-card card-interactive" data-action="download-summary" style="padding:14px;border-radius:10px;text-align:left;border:none;cursor:pointer;">
             <div style="font-size:18px;margin-bottom:4px;">📥</div>
             <div style="color:var(--ink);font-size:13px;font-weight:600;">Download Summary</div>
             <div style="color:var(--muted);" style="font-size:11px;margin-top:2px;">Export portable self-data archive</div>
           </button>
-          <button type="button" class="glass card-interactive" data-action="attest-profile" style="padding:14px;border-radius:10px;text-align:left;border:none;cursor:pointer;">
+          <button type="button" class="z-card card-interactive" data-action="attest-profile" style="padding:14px;border-radius:10px;text-align:left;border:none;cursor:pointer;">
             <div style="font-size:18px;margin-bottom:4px;">✅</div>
             <div style="color:var(--ink);font-size:13px;font-weight:600;">Attest Accuracy</div>
             <div style="color:var(--muted);" style="font-size:11px;margin-top:2px;">Confirm records are current</div>
@@ -770,13 +770,13 @@ function renderRequestsTab(p) {
 
   return `
     <div class="flex-col gap-lg">
-      <div class="glass" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <div class="flex justify-between items-center" style="margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:10px;flex-wrap:wrap;gap:10px;">
           <div>
             <div style="color:var(--ink);font-size:15px;font-weight:700;">My Profile Change Requests</div>
             <div style="color:var(--muted);" style="font-size:12px;">Track status of submitted corrections and governance updates.</div>
           </div>
-          <button type="button" class="btn btn-primary" data-action="report-inaccuracy" style="font-size:12px;padding:6px 14px;">New Request</button>
+          <button type="button" class="z-btn z-btn-primary" data-action="report-inaccuracy" style="font-size:12px;padding:6px 14px;">New Request</button>
         </div>
 
         <div class="flex-col gap-sm">
@@ -798,7 +798,7 @@ function renderRequestsTab(p) {
               </div>
               <div class="flex items-center" style="gap:10px;">
                 ${statusPill(r.status)}
-                ${r.status === "SUBMITTED" ? `<button type="button" class="btn btn-ghost" data-withdraw-request="${esc(r.requestId)}" style="font-size:11px;padding:4px 8px;">Withdraw</button>` : ""}
+                ${r.status === "SUBMITTED" ? `<button type="button" class="z-btn z-btn-ghost" data-withdraw-request="${esc(r.requestId)}" style="font-size:11px;padding:4px 8px;">Withdraw</button>` : ""}
               </div>
             </div>
           `
@@ -817,7 +817,7 @@ function renderHistoryTab(p) {
 
   return `
     <div class="flex-col gap-lg">
-      <div class="glass" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <div style="color:var(--ink);font-size:15px;font-weight:700;margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:10px;">
           Profile Audit & Change History
         </div>
@@ -850,13 +850,13 @@ function renderPreferencesTab(p) {
 
   return `
     <div class="flex-col gap-lg">
-      <div class="glass" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <div class="flex justify-between items-center" style="margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:10px;">
           <div>
             <div style="color:var(--ink);font-size:15px;font-weight:700;">Personal Profile Preferences</div>
             <div style="color:var(--muted);" style="font-size:12px;">Display and notification preferences.</div>
           </div>
-          <button type="button" class="btn btn-primary" data-open-edit-modal style="font-size:12px;padding:6px 14px;">Edit Preferences</button>
+          <button type="button" class="z-btn z-btn-primary" data-open-edit-modal style="font-size:12px;padding:6px 14px;">Edit Preferences</button>
         </div>
 
         <div class="grid grid-2" style="gap:16px;">
@@ -914,10 +914,10 @@ function renderEditModal(p) {
 
   return `
     <div class="modal-backdrop" id="edit-profile-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="edit-profile-modal-title" style="position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;">
-      <div class="glass card-elevated" style="width:100%;max-width:540px;max-height:90vh;overflow-y:auto;background:rgba(18,22,30,0.98);border:1px solid rgba(255,255,255,0.2);border-radius:16px;padding:24px;">
+      <div class="z-card card-elevated" style="width:100%;max-width:540px;max-height:90vh;overflow-y:auto;background:rgba(18,22,30,0.98);border:1px solid rgba(255,255,255,0.2);border-radius:16px;padding:24px;">
         <div class="flex justify-between items-center" style="margin-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:12px;">
           <div id="edit-profile-modal-title" style="color:var(--ink);font-size:17px;font-weight:700;" class="font-display">Edit Personal Profile</div>
-          <button type="button" class="btn btn-ghost" data-close-modal aria-label="Close edit profile dialog" style="font-size:16px;padding:4px 8px;">✕</button>
+          <button type="button" class="z-btn z-btn-ghost" data-close-modal aria-label="Close edit profile dialog" style="font-size:16px;padding:4px 8px;">✕</button>
         </div>
 
         <form id="edit-profile-form" class="flex-col gap-md">
@@ -952,8 +952,8 @@ function renderEditModal(p) {
           </div>
 
           <div class="flex justify-end" style="gap:10px;margin-top:14px;">
-            <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
-            <button type="submit" class="btn btn-primary" id="save-profile-btn">Save Changes</button>
+            <button type="button" class="z-btn z-btn-ghost" data-close-modal>Cancel</button>
+            <button type="submit" class="z-btn z-btn-primary" id="save-profile-btn">Save Changes</button>
           </div>
         </form>
       </div>
@@ -964,10 +964,10 @@ function renderEditModal(p) {
 function renderReportInaccuracyModal(p) {
   return `
     <div class="modal-backdrop" id="report-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="report-inaccuracy-modal-title" style="position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;">
-      <div class="glass card-elevated" style="width:100%;max-width:520px;background:rgba(18,22,30,0.98);border:1px solid rgba(255,255,255,0.2);border-radius:16px;padding:24px;">
+      <div class="z-card card-elevated" style="width:100%;max-width:520px;background:rgba(18,22,30,0.98);border:1px solid rgba(255,255,255,0.2);border-radius:16px;padding:24px;">
         <div class="flex justify-between items-center" style="margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:12px;">
           <div id="report-inaccuracy-modal-title" style="color:var(--ink);font-size:16px;font-weight:700;" class="font-display">Report Incorrect Information</div>
-          <button type="button" class="btn btn-ghost" data-close-modal aria-label="Close report inaccuracy dialog" style="font-size:16px;padding:4px 8px;">✕</button>
+          <button type="button" class="z-btn z-btn-ghost" data-close-modal aria-label="Close report inaccuracy dialog" style="font-size:16px;padding:4px 8px;">✕</button>
         </div>
 
         <form id="report-inaccuracy-form" class="flex-col gap-md">
@@ -994,8 +994,8 @@ function renderReportInaccuracyModal(p) {
           </div>
 
           <div class="flex justify-end" style="gap:10px;margin-top:12px;">
-            <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
-            <button type="submit" class="btn btn-primary">Submit Change Request</button>
+            <button type="button" class="z-btn z-btn-ghost" data-close-modal>Cancel</button>
+            <button type="submit" class="z-btn z-btn-primary">Submit Change Request</button>
           </div>
         </form>
       </div>
@@ -1009,10 +1009,10 @@ function renderDiagnosticsModal(p) {
 
   return `
     <div class="modal-backdrop" id="diag-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="diagnostics-modal-title" style="position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;">
-      <div class="glass card-elevated" style="width:100%;max-width:480px;background:rgba(18,22,30,0.98);border:1px solid rgba(255,255,255,0.2);border-radius:16px;padding:24px;">
+      <div class="z-card card-elevated" style="width:100%;max-width:480px;background:rgba(18,22,30,0.98);border:1px solid rgba(255,255,255,0.2);border-radius:16px;padding:24px;">
         <div class="flex justify-between items-center" style="margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:12px;">
           <div id="diagnostics-modal-title" style="color:var(--ink);font-size:16px;font-weight:700;" class="font-display">Profile Diagnostics</div>
-          <button type="button" class="btn btn-ghost" data-close-modal aria-label="Close diagnostics dialog" style="font-size:16px;padding:4px 8px;">✕</button>
+          <button type="button" class="z-btn z-btn-ghost" data-close-modal aria-label="Close diagnostics dialog" style="font-size:16px;padding:4px 8px;">✕</button>
         </div>
 
         <div class="flex-col gap-sm" style="font-size:12.5px;">
@@ -1026,7 +1026,7 @@ function renderDiagnosticsModal(p) {
         </div>
 
         <div class="flex justify-end" style="margin-top:18px;">
-          <button type="button" class="btn btn-primary" data-close-modal>Close</button>
+          <button type="button" class="z-btn z-btn-primary" data-close-modal>Close</button>
         </div>
       </div>
     </div>
@@ -1058,11 +1058,11 @@ function failure(e) {
   }
 
   return `
-    <div class="glass card-elevated" style="padding:32px;text-align:center;max-width:500px;margin:40px auto;" role="alert">
+    <div class="z-card card-elevated" style="padding:32px;text-align:center;max-width:500px;margin:40px auto;" role="alert">
       <div style="font-size:36px;margin-bottom:12px;">⚠️</div>
       <div style="color:var(--ink);font-size:18px;font-weight:700;margin-bottom:8px;" class="font-display">Unable to load profile</div>
       <div style="color:var(--muted);" style="font-size:13px;line-height:1.5;margin-bottom:20px;">${esc(message)}</div>
-      <button class="btn btn-primary" type="button" data-retry-profile style="padding:8px 20px;">Try again</button>
+      <button class="z-btn z-btn-primary" type="button" data-retry-profile style="padding:8px 20px;">Try again</button>
     </div>
   `;
 }
@@ -1468,7 +1468,7 @@ function wireTabEvents(root) {
 // ─── PAGE EXPORTS ─────────────────────────────────────────────────────────────
 export function renderEmployeeProfile() {
   return `
-    <div class="page-enter" style="padding:10px 4px;">
+    <div class="page-enter" style="padding-bottom:60px;">
       <div class="flex justify-between items-center" style="gap:12px;margin-bottom:18px;flex-wrap:wrap;">
         <div>
           <div class="font-display" style="color:var(--ink);font-size:22px;font-weight:700;letter-spacing:-0.01em;">My Profile</div>

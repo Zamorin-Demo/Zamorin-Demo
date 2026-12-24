@@ -40,10 +40,10 @@ export function renderOwnerPrivacyCyber() {
         </div>
 
         <div style="display:flex;gap:10px;align-items:center;">
-          <button id="opc-btn-new-incident" class="btn btn-secondary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(239,68,68,0.4);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
+          <button id="opc-btn-new-incident" class="z-btn z-btn-secondary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(239,68,68,0.2);color:var(--err);border:1px solid rgba(239,68,68,0.4);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
             ${icon('shieldAlert')} Log Privacy Incident
           </button>
-          <button id="opc-btn-new-ropa" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
+          <button id="opc-btn-new-ropa" class="z-btn z-btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
             ${icon('document')} Register Data Process (RoPA)
           </button>
         </div>
@@ -320,8 +320,8 @@ function openNewIncidentModal() {
         </select>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
-        <button type="button" id="inc-cancel" class="btn btn-secondary" style="padding:8px 14px;background:transparent;border:1px solid var(--border-color,#334155);color:var(--text-muted,#94a3b8);border-radius:6px;">Cancel</button>
-        <button type="submit" class="btn btn-primary" style="padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">Submit Incident</button>
+        <button type="button" id="inc-cancel" class="z-btn z-btn-secondary" style="padding:8px 14px;background:transparent;border:1px solid var(--border-color,#334155);color:var(--text-muted,#94a3b8);border-radius:6px;">Cancel</button>
+        <button type="submit" class="z-btn z-btn-primary" style="padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">Submit Incident</button>
       </div>
     </form>
   `);
@@ -384,8 +384,8 @@ function openNewRopaModal() {
         <input type="text" id="ropa-basis" placeholder="e.g. Income Tax Act 1961 s. 44AA & EPF Scheme 1952" required style="width:100%;padding:8px;border-radius:6px;border:1px solid var(--border-color,#334155);background:var(--surface-color,#1e293b);color:#fff;" />
       </div>
       <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
-        <button type="button" id="ropa-cancel" class="btn btn-secondary" style="padding:8px 14px;background:transparent;border:1px solid var(--border-color,#334155);color:var(--text-muted,#94a3b8);border-radius:6px;">Cancel</button>
-        <button type="submit" class="btn btn-primary" style="padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">Save RoPA Entry</button>
+        <button type="button" id="ropa-cancel" class="z-btn z-btn-secondary" style="padding:8px 14px;background:transparent;border:1px solid var(--border-color,#334155);color:var(--text-muted,#94a3b8);border-radius:6px;">Cancel</button>
+        <button type="submit" class="z-btn z-btn-primary" style="padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">Save RoPA Entry</button>
       </div>
     </form>
   `);

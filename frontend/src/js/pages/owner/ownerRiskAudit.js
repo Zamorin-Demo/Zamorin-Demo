@@ -43,7 +43,7 @@ export function renderOwnerRiskAudit() {
 
         <div style="display:flex;gap:10px;align-items:center;">
           <!-- Cafe Scope Filter -->
-          <select id="ora-cafe-filter" class="form-select" style="background:var(--surface-card,#1e293b);color:var(--text-primary,#fff);border:1px solid var(--border-color,#334155);padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;">
+          <select id="ora-cafe-filter" class="z-input z-select" style="background:var(--surface-card,#1e293b);color:var(--text-primary,#fff);border:1px solid var(--border-color,#334155);padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;">
             <option value="ALL">All Authorized Cafés</option>
             ${(state.currentUser?.assignedCafeIds || [])
               .map((c) => `<option value="${c}" ${selectedCafe === c ? 'selected' : ''}>${c}</option>`)
@@ -51,10 +51,10 @@ export function renderOwnerRiskAudit() {
           </select>
 
           <!-- Action Buttons -->
-          <button id="ora-btn-new-risk" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;">
+          <button id="ora-btn-new-risk" class="z-btn z-btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;">
             ${icon('shield')} Register Risk
           </button>
-          <button id="ora-btn-new-finding" class="btn btn-secondary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;">
+          <button id="ora-btn-new-finding" class="z-btn z-btn-secondary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;">
             ${icon('alert')} Log Audit Finding
           </button>
         </div>
@@ -166,7 +166,7 @@ async function loadActiveSection() {
         <div style="font-size:18px;font-weight:700;color:#f87171;margin-bottom:8px;">Failed to load risk & audit data</div>
         <div style="font-size:13px;color:var(--text-muted,#94a3b8);">${err.message || 'Server error'}</div>
         <div style="margin-top:16px;">
-          <button class="btn btn-secondary" onclick="window.location.reload();">Retry</button>
+          <button class="z-btn z-btn-secondary" onclick="window.location.reload();">Retry</button>
         </div>
       </div>
     `;
@@ -330,7 +330,7 @@ function renderRisksTab(container) {
     <div style="display:flex;flex-direction:column;gap:16px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <h2 style="font-size:16px;font-weight:700;color:#fff;margin:0;">Enterprise Risk Register (${risks.length})</h2>
-        <button id="ora-btn-add-risk-inner" class="btn btn-primary btn-sm" style="background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">
+        <button id="ora-btn-add-risk-inner" class="z-btn z-btn-primary z-btn-sm" style="background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:6px;font-weight:700;">
           + New Risk
         </button>
       </div>
@@ -493,7 +493,7 @@ function renderObservationsTab(container) {
     <div style="display:flex;flex-direction:column;gap:16px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h2 style="font-size:16px;font-weight:700;color:#fff;margin:0;">Audit Observations & Findings (${obs.length})</h2>
-        <button id="ora-btn-add-finding-inner" class="btn btn-primary btn-sm" style="background:#ef4444;color:#fff;border:none;border-radius:6px;font-weight:700;">
+        <button id="ora-btn-add-finding-inner" class="z-btn z-btn-primary z-btn-sm" style="background:#ef4444;color:#fff;border:none;border-radius:6px;font-weight:700;">
           + Log Finding
         </button>
       </div>
@@ -605,7 +605,7 @@ function renderAnomaliesTab(container) {
                     <span style="font-size:11px;padding:2px 8px;border-radius:12px;font-weight:700;background:#334155;color:#fff;">${a.reviewStatus}</span>
                   </td>
                   <td style="padding:12px 16px;">
-                    <button class="btn btn-secondary btn-sm ora-btn-review-anomaly" data-id="${a.caseId}" style="padding:4px 8px;font-size:11px;font-weight:600;">
+                    <button class="z-btn z-btn-secondary z-btn-sm ora-btn-review-anomaly" data-id="${a.caseId}" style="padding:4px 8px;font-size:11px;font-weight:600;">
                       Review Case
                     </button>
                   </td>
@@ -634,8 +634,8 @@ function openRegisterRiskModal() {
   const content = `
     <div style="display:flex;flex-direction:column;gap:14px;">
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Risk Domain *</label>
-        <select id="m-risk-domain" class="form-select" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;">
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Risk Domain *</label>
+        <select id="m-risk-domain" class="z-input z-select" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;">
           <option value="FINANCIAL">Financial</option>
           <option value="CASH_TREASURY">Cash & Treasury</option>
           <option value="PROCUREMENT_SUPPLY">Procurement & Supply</option>
@@ -648,40 +648,40 @@ function openRegisterRiskModal() {
       </div>
 
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Title *</label>
-        <input id="m-risk-title" type="text" class="form-control" placeholder="e.g. Supplier Cold-Chain Failure Risk" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Title *</label>
+        <input id="m-risk-title" type="text" class="z-input" placeholder="e.g. Supplier Cold-Chain Failure Risk" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
       </div>
 
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Description</label>
-        <textarea id="m-risk-desc" class="form-control" rows="2" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;"></textarea>
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Description</label>
+        <textarea id="m-risk-desc" class="z-input" rows="2" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;"></textarea>
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Inherent Likelihood (1-5)</label>
-          <input id="m-risk-in-l" type="number" min="1" max="5" value="3" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Inherent Likelihood (1-5)</label>
+          <input id="m-risk-in-l" type="number" min="1" max="5" value="3" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
         </div>
         <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Inherent Impact (1-5)</label>
-          <input id="m-risk-in-i" type="number" min="1" max="5" value="4" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Inherent Impact (1-5)</label>
+          <input id="m-risk-in-i" type="number" min="1" max="5" value="4" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
         </div>
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Residual Likelihood (1-5)</label>
-          <input id="m-risk-res-l" type="number" min="1" max="5" value="2" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Residual Likelihood (1-5)</label>
+          <input id="m-risk-res-l" type="number" min="1" max="5" value="2" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
         </div>
         <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Residual Impact (1-5)</label>
-          <input id="m-risk-res-i" type="number" min="1" max="5" value="3" class="form-control" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+          <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Residual Impact (1-5)</label>
+          <input id="m-risk-res-i" type="number" min="1" max="5" value="3" class="z-input" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
         </div>
       </div>
 
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Treatment Strategy</label>
-        <select id="m-risk-treatment" class="form-select" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;">
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Treatment Strategy</label>
+        <select id="m-risk-treatment" class="z-input z-select" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;">
           <option value="MITIGATE">MITIGATE</option>
           <option value="ACCEPT">ACCEPT</option>
           <option value="AVOID">AVOID</option>
@@ -691,11 +691,11 @@ function openRegisterRiskModal() {
       </div>
 
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Treatment Plan</label>
-        <textarea id="m-risk-plan" class="form-control" rows="2" placeholder="Document mitigation controls and procedures..." style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;"></textarea>
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Treatment Plan</label>
+        <textarea id="m-risk-plan" class="z-input" rows="2" placeholder="Document mitigation controls and procedures..." style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;"></textarea>
       </div>
 
-      <button id="m-btn-save-risk" class="btn btn-primary" style="margin-top:10px;padding:10px;border-radius:6px;font-weight:700;background:var(--gold-500,#96733a);color:#fff;border:none;">
+      <button id="m-btn-save-risk" class="z-btn z-btn-primary" style="margin-top:10px;padding:10px;border-radius:6px;font-weight:700;background:var(--gold-500,#96733a);color:#fff;border:none;">
         Save Risk Record
       </button>
     </div>
@@ -744,28 +744,28 @@ function openLogFindingModal() {
   const content = `
     <div style="display:flex;flex-direction:column;gap:14px;">
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Audit Reference ID *</label>
-        <input id="m-fnd-audit-id" type="text" class="form-control" value="AUD-0001" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Audit Reference ID *</label>
+        <input id="m-fnd-audit-id" type="text" class="z-input" value="AUD-0001" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
       </div>
 
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Finding Title *</label>
-        <input id="m-fnd-title" type="text" class="form-control" placeholder="e.g. Unverified Manual Ledger Adjustments" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Finding Title *</label>
+        <input id="m-fnd-title" type="text" class="z-input" placeholder="e.g. Unverified Manual Ledger Adjustments" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
       </div>
 
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Condition (Fact Observed) *</label>
-        <textarea id="m-fnd-condition" class="form-control" rows="2" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;"></textarea>
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Condition (Fact Observed) *</label>
+        <textarea id="m-fnd-condition" class="z-input" rows="2" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;"></textarea>
       </div>
 
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Criteria (Standard / Policy)</label>
-        <input id="m-fnd-criteria" type="text" class="form-control" placeholder="e.g. Finance Policy Sec 4.2" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Criteria (Standard / Policy)</label>
+        <input id="m-fnd-criteria" type="text" class="z-input" placeholder="e.g. Finance Policy Sec 4.2" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;" />
       </div>
 
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Severity</label>
-        <select id="m-fnd-severity" class="form-select" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;">
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Severity</label>
+        <select id="m-fnd-severity" class="z-input z-select" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;">
           <option value="CRITICAL">CRITICAL</option>
           <option value="HIGH">HIGH</option>
           <option value="MEDIUM" selected>MEDIUM</option>
@@ -773,7 +773,7 @@ function openLogFindingModal() {
         </select>
       </div>
 
-      <button id="m-btn-save-fnd" class="btn btn-primary" style="margin-top:10px;padding:10px;border-radius:6px;font-weight:700;background:#ef4444;color:#fff;border:none;">
+      <button id="m-btn-save-fnd" class="z-btn z-btn-primary" style="margin-top:10px;padding:10px;border-radius:6px;font-weight:700;background:#ef4444;color:#fff;border:none;">
         Log Finding
       </button>
     </div>
@@ -823,8 +823,8 @@ function openReviewAnomalyModal(caseId) {
       </div>
 
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Review Disposition *</label>
-        <select id="m-ano-disp" class="form-select" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;">
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Review Disposition *</label>
+        <select id="m-ano-disp" class="z-input z-select" style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;">
           <option value="EXPLAINED_BENIGN">Explained / Legitimate Business Action</option>
           <option value="DUPLICATE_FALSE_POSITIVE">False Positive / Duplicate Indicator</option>
           <option value="DATA_QUALITY_ISSUE">Data Quality / Formatting Issue</option>
@@ -834,11 +834,11 @@ function openReviewAnomalyModal(caseId) {
       </div>
 
       <div>
-        <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Review Notes *</label>
-        <textarea id="m-ano-notes" class="form-control" rows="2" placeholder="Record human investigation notes and rationale..." style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;"></textarea>
+        <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--text-muted,#94a3b8);">Review Notes *</label>
+        <textarea id="m-ano-notes" class="z-input" rows="2" placeholder="Record human investigation notes and rationale..." style="width:100%;padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #334155;"></textarea>
       </div>
 
-      <button id="m-btn-save-ano" class="btn btn-primary" style="margin-top:10px;padding:10px;border-radius:6px;font-weight:700;background:var(--gold-500,#96733a);color:#fff;border:none;">
+      <button id="m-btn-save-ano" class="z-btn z-btn-primary" style="margin-top:10px;padding:10px;border-radius:6px;font-weight:700;background:var(--gold-500,#96733a);color:#fff;border:none;">
         Submit Review Disposition
       </button>
     </div>

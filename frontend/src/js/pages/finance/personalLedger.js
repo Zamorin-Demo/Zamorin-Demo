@@ -131,8 +131,8 @@ export function renderLedger() {
         <div>
           <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px; flex-wrap: wrap;">
             <h1 class="page-title" style="font-size: 26px; font-weight: 700; margin: 0; color: var(--ink);">Personal Ledger &amp; Owner Account</h1>
-            <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-026 LEDGER</span>
-            <span class="badge" style="background:rgba(201,154,92,0.2); color:#c99a5c; font-weight:800; font-size:11px; padding:4px 8px; border-radius:12px;">CONFIDENTIAL</span>
+            <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-026 LEDGER</span>
+            <span class="z-badge" style="background:rgba(201,154,92,0.2); color:#c99a5c; font-weight:800; font-size:11px; padding:4px 8px; border-radius:12px;">CONFIDENTIAL</span>
           </div>
           <p class="page-subtitle" style="font-size: 14px; color: var(--muted); margin: 4px 0 0;">
             Restricted company ↔ owner financial sub-ledger, reconciliation workspace, and statutory governance.
@@ -140,20 +140,20 @@ export function renderLedger() {
         </div>
 
         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-          <button class="btn btn-primary" id="pl-record-txn-btn" type="button" style="font-weight: 700;">+ Record Transaction</button>
-          <button class="btn btn-secondary" id="pl-privacy-toggle-btn" type="button" title="Toggle Privacy Masking" style="font-weight: 600;">
+          <button class="z-btn z-btn-primary" id="pl-record-txn-btn" type="button" style="font-weight: 700;">+ Record Transaction</button>
+          <button class="z-btn z-btn-secondary" id="pl-privacy-toggle-btn" type="button" title="Toggle Privacy Masking" style="font-weight: 600;">
             ${privacyModeActive ? "👁️ Reveal Balances" : "🔒 Mask Values"}
           </button>
-          <button class="btn btn-secondary" id="pl-refresh-btn" type="button" style="font-weight: 600;">↻ Refresh</button>
+          <button class="z-btn z-btn-secondary" id="pl-refresh-btn" type="button" style="font-weight: 600;">↻ Refresh</button>
         </div>
       </div>
 
       <!-- Executive Controls Bar: Account & Period Selectors + Direct Actions -->
-      <div class="card" style="padding: 12px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: var(--surface, #ffffff); border: 1px solid var(--border, #e5e7eb); border-radius: 8px; box-shadow: var(--shadow-xs);">
+      <div class="z-card" style="padding: 12px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: var(--surface, #ffffff); border: 1px solid var(--border, #e5e7eb); border-radius: 8px; box-shadow: var(--shadow-xs);">
         <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
           <div style="display: flex; align-items: center; gap: 6px;">
             <label for="pl-account-select" style="font-size: 11.5px; font-weight: 700; color: var(--muted, #6b7280); text-transform: uppercase; letter-spacing: 0.5px;">Account:</label>
-            <select id="pl-account-select" class="form-control" style="font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border, #d1d5db); background: var(--surface, #fff); cursor: pointer;">
+            <select id="pl-account-select" class="z-input" style="font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border, #d1d5db); background: var(--surface, #fff); cursor: pointer;">
               ${(overview.availableAccounts && overview.availableAccounts.length > 0)
                 ? overview.availableAccounts.map((a) => `<option value="${a.accountType}" ${a.accountType === selectedAccount ? "selected" : ""}>${escapeHtml(a.label)}</option>`).join("")
                 : `
@@ -168,7 +168,7 @@ export function renderLedger() {
 
           <div style="display: flex; align-items: center; gap: 6px;">
             <label for="pl-period-select" style="font-size: 11.5px; font-weight: 700; color: var(--muted, #6b7280); text-transform: uppercase; letter-spacing: 0.5px;">Period:</label>
-            <select id="pl-period-select" class="form-control" style="font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border, #d1d5db); background: var(--surface, #fff); cursor: pointer;">
+            <select id="pl-period-select" class="z-input" style="font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border, #d1d5db); background: var(--surface, #fff); cursor: pointer;">
               <option value="2026-2027" ${selectedPeriod === "2026-2027" ? "selected" : ""}>FY 2026-2027 (Current)</option>
               <option value="2025-2026" ${selectedPeriod === "2025-2026" ? "selected" : ""}>FY 2025-2026</option>
               <option value="ALL" ${selectedPeriod === "ALL" ? "selected" : ""}>All Fiscal Periods</option>
@@ -177,10 +177,10 @@ export function renderLedger() {
         </div>
 
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <button class="btn btn-secondary btn-sm" id="pl-settle-batch-btn" type="button" style="font-weight: 600; font-size: 12.5px;">
+          <button class="z-btn z-btn-secondary z-btn-sm" id="pl-settle-batch-btn" type="button" style="font-weight: 600; font-size: 12.5px;">
             💸 Settle Disbursements
           </button>
-          <button class="btn btn-secondary btn-sm" id="pl-confirm-balance-btn" type="button" style="font-weight: 600; font-size: 12.5px;">
+          <button class="z-btn z-btn-secondary z-btn-sm" id="pl-confirm-balance-btn" type="button" style="font-weight: 600; font-size: 12.5px;">
             ✍️ Confirm Balance
           </button>
         </div>
@@ -190,10 +190,10 @@ export function renderLedger() {
       <div class="grid grid-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px;">
 
         <!-- Card 1: Due to Owner -->
-        <article class="card kpi-card" style="padding: 20px; border-left: 4px solid var(--success, #10b981); background: var(--surface, #ffffff); box-shadow: var(--shadow-xs);">
+        <article class="z-card z-kpi-card" style="padding: 20px; border-left: 4px solid var(--success, #10b981); background: var(--surface, #ffffff); box-shadow: var(--shadow-xs);">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
             <span class="kpi-label" style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted, #6b7280);">Amount Due to Owner</span>
-            <span class="badge badge-success" style="font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px;">Company Owes Owner</span>
+            <span class="z-badge z-badge-success" style="font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px;">Company Owes Owner</span>
           </div>
           <div class="kpi-value" style="font-size: 26px; font-weight: 800; color: var(--success, #059669); font-family: var(--font-mono, monospace); margin-bottom: 4px;">
             ${formatInrPaise(dueTo)}
@@ -202,10 +202,10 @@ export function renderLedger() {
         </article>
 
         <!-- Card 2: Due from Owner -->
-        <article class="card kpi-card" style="padding: 20px; border-left: 4px solid var(--danger, #ef4444); background: var(--surface, #ffffff); box-shadow: var(--shadow-xs);">
+        <article class="z-card z-kpi-card" style="padding: 20px; border-left: 4px solid var(--danger, #ef4444); background: var(--surface, #ffffff); box-shadow: var(--shadow-xs);">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
             <span class="kpi-label" style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted, #6b7280);">Amount Due from Owner</span>
-            <span class="badge badge-danger" style="font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px;">Owner Owes Company</span>
+            <span class="z-badge z-badge-danger" style="font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px;">Owner Owes Company</span>
           </div>
           <div class="kpi-value" style="font-size: 26px; font-weight: 800; color: var(--danger, #dc2626); font-family: var(--font-mono, monospace); margin-bottom: 4px;">
             ${formatInrPaise(dueFrom)}
@@ -214,10 +214,10 @@ export function renderLedger() {
         </article>
 
         <!-- Card 3: Net Current-Account Position -->
-        <article class="card kpi-card" style="padding: 20px; border-left: 4px solid var(--gold, #d4af37); background: var(--surface, #ffffff); box-shadow: var(--shadow-xs);">
+        <article class="z-card z-kpi-card" style="padding: 20px; border-left: 4px solid var(--gold, #d4af37); background: var(--surface, #ffffff); box-shadow: var(--shadow-xs);">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
             <span class="kpi-label" style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted, #6b7280);">Net Current-Account Position</span>
-            <button class="btn btn-secondary btn-xs" id="pl-decompose-net-btn" type="button" style="font-size: 11px; padding: 2px 8px;">Breakdown ℹ</button>
+            <button class="z-btn z-btn-secondary z-btn-xs" id="pl-decompose-net-btn" type="button" style="font-size: 11px; padding: 2px 8px;">Breakdown ℹ</button>
           </div>
           <div class="kpi-value" style="font-size: 26px; font-weight: 800; color: var(--gold, #b45309); font-family: var(--font-mono, monospace); margin-bottom: 4px;">
             ${net >= 0 ? "+" : ""}${formatInrPaise(net)}
@@ -232,7 +232,7 @@ export function renderLedger() {
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 24px;">
 
         <!-- Action Centre -->
-        <div class="card" style="padding: 16px 20px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;">
+        <div class="z-card" style="padding: 16px 20px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
             <div style="display: flex; align-items: center; gap: 8px;">
               <span style="font-size: 16px;">⚡</span>
@@ -244,13 +244,13 @@ export function renderLedger() {
             ${overview.actionCentre.unclassifiedTransactions > 0 ? `
               <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span>• <strong>${overview.actionCentre.unclassifiedTransactions} transactions</strong> require business book classification.</span>
-                <button class="btn btn-xs btn-secondary" data-tab-switch="review" type="button" style="font-weight: 700;">Review Queue →</button>
+                <button class="z-btn z-btn-xs z-btn-secondary" data-tab-switch="review" type="button" style="font-weight: 700;">Review Queue →</button>
               </div>
             ` : ""}
             ${overview.actionCentre.missingEvidenceCount > 0 ? `
               <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span>• <strong>${overview.actionCentre.missingEvidenceCount} personal claim</strong> is missing invoice / receipt proof.</span>
-                <button class="btn btn-xs btn-secondary" data-tab-switch="journal" type="button" style="font-weight: 700;">View Incomplete →</button>
+                <button class="z-btn z-btn-xs z-btn-secondary" data-tab-switch="journal" type="button" style="font-weight: 700;">View Incomplete →</button>
               </div>
             ` : ""}
             ${overview.actionCentre.unclassifiedTransactions === 0 && overview.actionCentre.missingEvidenceCount === 0 ? `
@@ -260,13 +260,13 @@ export function renderLedger() {
         </div>
 
         <!-- Account Health -->
-        <div class="card" style="padding: 16px 20px; background: var(--surface, #ffffff); border: 1px solid var(--border, #e5e7eb); border-radius: 8px;">
+        <div class="z-card" style="padding: 16px 20px; background: var(--surface, #ffffff); border: 1px solid var(--border, #e5e7eb); border-radius: 8px;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
             <div style="display: flex; align-items: center; gap: 8px;">
               <span style="font-size: 16px;">🛡️</span>
               <h3 style="font-size: 14px; font-weight: 700; margin: 0; color: var(--ink, #1f2937);">Account Health &amp; Sub-Ledger Integrity</h3>
             </div>
-            <span class="badge ${overview.accountHealth.overall === 'HEALTHY' ? 'badge-success' : 'badge-warning'}" style="font-size: 11px; font-weight: 700; padding: 2px 6px;">
+            <span class="z-badge ${overview.accountHealth.overall === 'HEALTHY' ? 'z-badge-success' : 'z-badge-warning'}" style="font-size: 11px; font-weight: 700; padding: 2px 6px;">
               ${overview.accountHealth.overall === 'HEALTHY' ? 'HEALTHY' : 'ATTENTION REQUIRED'}
             </span>
           </div>
@@ -351,14 +351,14 @@ function renderJournalTab(entries, isPrimaryMaster, isOwner) {
   }
 
   return `
-    <div class="card" style="padding: 24px; background: var(--surface, #ffffff); border-radius: 8px; box-shadow: var(--shadow-xs);">
+    <div class="z-card" style="padding: 24px; background: var(--surface, #ffffff); border-radius: 8px; box-shadow: var(--shadow-xs);">
 
       <!-- Filters and Search Bar -->
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
         <div style="display: flex; align-items: center; gap: 10px; flex: 1; min-width: 260px;">
-          <input type="text" id="pl-search-input" class="form-control" placeholder="Search voucher, memo, vendor, reference..." value="${escapeHtml(searchQuery)}" style="font-size: 13px; max-width: 380px; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--border, #d1d5db); width: 100%;">
+          <input type="text" id="pl-search-input" class="z-input" placeholder="Search voucher, memo, vendor, reference..." value="${escapeHtml(searchQuery)}" style="font-size: 13px; max-width: 380px; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--border, #d1d5db); width: 100%;">
 
-          <select id="pl-treatment-filter" class="form-control" style="font-size: 13px; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--border, #d1d5db); cursor: pointer; width:auto;">
+          <select id="pl-treatment-filter" class="z-input" style="font-size: 13px; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--border, #d1d5db); cursor: pointer; width:auto;">
             <option value="ALL" ${activeFilterTreatment === "ALL" ? "selected" : ""}>All Treatments</option>
             <option value="PERSONAL" ${activeFilterTreatment === "PERSONAL" ? "selected" : ""}>Personal Only</option>
             <option value="BUSINESS_EXPENSE" ${activeFilterTreatment === "BUSINESS_EXPENSE" ? "selected" : ""}>Business Expense</option>
@@ -369,13 +369,13 @@ function renderJournalTab(entries, isPrimaryMaster, isOwner) {
         </div>
 
         <div style="display: flex; gap: 8px;">
-          <button class="btn btn-secondary btn-sm" id="pl-export-journal-btn" type="button">📥 Export XLSX</button>
+          <button class="z-btn z-btn-secondary z-btn-sm" id="pl-export-journal-btn" type="button">📥 Export XLSX</button>
         </div>
       </div>
 
       <!-- Table Wrap -->
       <div class="table-wrap" style="overflow-x: auto;">
-        <table class="table" style="width: 100%; border-collapse: collapse; font-size: 13px;">
+        <table class="z-data-table" style="width: 100%; border-collapse: collapse; font-size: 13px;">
           <thead>
             <tr style="border-bottom: 2px solid var(--border, #e5e7eb); text-align: left; color: var(--muted, #6b7280);">
               <th style="padding: 10px 12px;">Voucher #</th>
@@ -398,7 +398,7 @@ function renderJournalTab(entries, isPrimaryMaster, isOwner) {
                 <tr style="border-bottom: 1px solid var(--border-subtle, #f3f4f6); ${isReversed ? 'opacity: 0.6; background: #fafafa;' : ''}">
                   <td style="padding: 12px; font-family: var(--font-mono, monospace); font-weight: 600; color: var(--gold, #b45309);">
                     ${escapeHtml(e.voucherNumber || e.ledgerEntryId)}
-                    ${isReversed ? '<span class="badge badge-danger" style="font-size:9px;margin-left:4px;">REVERSED</span>' : ''}
+                    ${isReversed ? '<span class="z-badge z-badge-danger" style="font-size:9px;margin-left:4px;">REVERSED</span>' : ''}
                   </td>
                   <td style="padding: 12px; font-family: var(--font-mono, monospace); font-size: 12px; color: var(--muted, #6b7280);">
                     ${escapeHtml(e.businessDate)}
@@ -416,12 +416,12 @@ function renderJournalTab(entries, isPrimaryMaster, isOwner) {
                     ${isCredit ? "+" : "-"}${formatInrPaise(e.amountPaisa)}
                   </td>
                   <td style="padding: 12px;">
-                    <span class="badge ${e.direction === 'DUE_TO_OWNER' ? 'badge-success' : 'badge-danger'}" style="font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px;">
+                    <span class="z-badge ${e.direction === 'DUE_TO_OWNER' ? 'z-badge-success' : 'z-badge-danger'}" style="font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px;">
                       ${e.direction === 'DUE_TO_OWNER' ? 'Due to Owner' : (e.direction === 'DUE_FROM_OWNER' ? 'Due from Owner' : e.direction)}
                     </span>
                   </td>
                   <td style="padding: 12px;">
-                    <span class="badge ${getTreatmentBadgeClass(e.accountingTreatment)}" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 600;">
+                    <span class="z-badge ${getTreatmentBadgeClass(e.accountingTreatment)}" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 600;">
                       ${formatTreatment(e.accountingTreatment)}
                     </span>
                   </td>
@@ -437,18 +437,18 @@ function renderJournalTab(entries, isPrimaryMaster, isOwner) {
                   </td>
                   <td style="padding: 12px; text-align: right;">
                     <div style="display: inline-flex; gap: 4px;">
-                      <button class="btn btn-xs btn-secondary" data-inspect-txn="${e.ledgerEntryId}" type="button" title="View Inspection Drawer">Inspect</button>
+                      <button class="z-btn z-btn-xs z-btn-secondary" data-inspect-txn="${e.ledgerEntryId}" type="button" title="View Inspection Drawer">Inspect</button>
 
                       ${(isPrimaryMaster || isOwner) && !isReversed && e.workflowStatus === 'SUBMITTED' ? `
-                        <button class="btn btn-xs btn-primary" data-classify-txn="${e.ledgerEntryId}" type="button">Classify</button>
+                        <button class="z-btn z-btn-xs z-btn-primary" data-classify-txn="${e.ledgerEntryId}" type="button">Classify</button>
                       ` : ''}
 
                       ${(isPrimaryMaster || isOwner) && !isReversed && e.financePostingStatus === 'POSTED' ? `
-                        <button class="btn btn-xs btn-secondary" data-unclassify-txn="${e.ledgerEntryId}" type="button" style="color: #d97706;">Un-classify</button>
+                        <button class="z-btn z-btn-xs z-btn-secondary" data-unclassify-txn="${e.ledgerEntryId}" type="button" style="color: #d97706;">Un-classify</button>
                       ` : ''}
 
                       ${!isReversed ? `
-                        <button class="btn btn-xs btn-secondary" data-reverse-txn="${e.ledgerEntryId}" type="button" style="color: var(--danger, #dc2626);">Reverse</button>
+                        <button class="z-btn z-btn-xs z-btn-secondary" data-reverse-txn="${e.ledgerEntryId}" type="button" style="color: var(--danger, #dc2626);">Reverse</button>
                       ` : ''}
                     </div>
                   </td>
@@ -473,7 +473,7 @@ function renderReviewQueue(entries, isPrimaryMaster, isOwner) {
   const pending = entries.filter((e) => e.status === "ACTIVE" && (e.workflowStatus === "SUBMITTED" || e.workflowStatus === "UNDER_REVIEW"));
 
   return `
-    <div class="card" style="padding: 24px; background: var(--surface, #ffffff); border-radius: 8px;">
+    <div class="z-card" style="padding: 24px; background: var(--surface, #ffffff); border-radius: 8px;">
       <div style="margin-bottom: 18px;">
         <h3 style="font-size: 16px; font-weight: 700; margin: 0 0 4px; color: var(--ink, #1f2937);">Account Review Queue (${pending.length})</h3>
         <p style="font-size: 13px; color: var(--muted, #6b7280); margin: 0;">
@@ -488,7 +488,7 @@ function renderReviewQueue(entries, isPrimaryMaster, isOwner) {
               <div>
                 <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
                   <span style="font-family: var(--font-mono, monospace); font-weight: 700; color: var(--gold, #b45309);">${e.voucherNumber || e.ledgerEntryId}</span>
-                  <span class="badge badge-warning" style="font-size: 11px; font-weight: 700; padding: 2px 6px;">${e.workflowStatus}</span>
+                  <span class="z-badge z-badge-warning" style="font-size: 11px; font-weight: 700; padding: 2px 6px;">${e.workflowStatus}</span>
                   <span style="font-size: 12px; color: var(--muted, #6b7280);">${e.businessDate}</span>
                 </div>
                 <div style="font-weight: 600; color: var(--ink, #1f2937); font-size: 14px;">${escapeHtml(e.description)}</div>
@@ -507,7 +507,7 @@ function renderReviewQueue(entries, isPrimaryMaster, isOwner) {
                   </div>
                 </div>
 
-                <button class="btn btn-sm btn-primary" data-classify-txn="${e.ledgerEntryId}" type="button">Classify to GL →</button>
+                <button class="z-btn z-btn-sm z-btn-primary" data-classify-txn="${e.ledgerEntryId}" type="button">Classify to GL →</button>
               </div>
             </div>
           `).join("")}
@@ -530,13 +530,13 @@ function renderReimbursementsTab(entries, isPrimaryMaster, isOwner) {
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px;">
 
       <!-- Pending Reimbursements (Due to Owner) -->
-      <div class="card" style="padding: 20px; background: var(--surface, #ffffff); border-radius: 8px;">
+      <div class="z-card" style="padding: 20px; background: var(--surface, #ffffff); border-radius: 8px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
           <div>
             <h3 style="font-size: 15px; font-weight: 700; margin: 0; color: #059669;">Due to Owner (Reimbursements)</h3>
             <p style="font-size: 12px; color: var(--muted, #6b7280); margin: 0;">Approved business costs personally paid.</p>
           </div>
-          <button class="btn btn-xs btn-secondary" id="pl-batch-reimburse-btn" type="button">Settle All</button>
+          <button class="z-btn z-btn-xs z-btn-secondary" id="pl-batch-reimburse-btn" type="button">Settle All</button>
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 8px;">
@@ -548,7 +548,7 @@ function renderReimbursementsTab(entries, isPrimaryMaster, isOwner) {
               </div>
               <div style="text-align: right;">
                 <div style="font-weight: 700; font-family: var(--font-mono, monospace); color: #059669;">${formatInrPaise(r.amountPaisa)}</div>
-                <span class="badge badge-success" style="font-size: 9.5px;">${r.settlementStatus || 'UNSETTLED'}</span>
+                <span class="z-badge z-badge-success" style="font-size: 9.5px;">${r.settlementStatus || 'UNSETTLED'}</span>
               </div>
             </div>
           `).join("") : `
@@ -558,13 +558,13 @@ function renderReimbursementsTab(entries, isPrimaryMaster, isOwner) {
       </div>
 
       <!-- Pending Recoveries (Due from Owner) -->
-      <div class="card" style="padding: 20px; background: var(--surface, #ffffff); border-radius: 8px;">
+      <div class="z-card" style="padding: 20px; background: var(--surface, #ffffff); border-radius: 8px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
           <div>
             <h3 style="font-size: 15px; font-weight: 700; margin: 0; color: #dc2626;">Due from Owner (Recoveries)</h3>
             <p style="font-size: 12px; color: var(--muted, #6b7280); margin: 0;">Company-paid personal expenses awaiting repayment.</p>
           </div>
-          <button class="btn btn-xs btn-secondary" id="pl-batch-recover-btn" type="button">Record Repayment</button>
+          <button class="z-btn z-btn-xs z-btn-secondary" id="pl-batch-recover-btn" type="button">Record Repayment</button>
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 8px;">
@@ -576,7 +576,7 @@ function renderReimbursementsTab(entries, isPrimaryMaster, isOwner) {
               </div>
               <div style="text-align: right;">
                 <div style="font-weight: 700; font-family: var(--font-mono, monospace); color: #dc2626;">${formatInrPaise(rec.amountPaisa)}</div>
-                <span class="badge badge-danger" style="font-size: 9.5px;">${rec.settlementStatus || 'UNSETTLED'}</span>
+                <span class="z-badge z-badge-danger" style="font-size: 9.5px;">${rec.settlementStatus || 'UNSETTLED'}</span>
               </div>
             </div>
           `).join("") : `
@@ -594,7 +594,7 @@ function renderFundingTab(entries, isPrimaryMaster) {
   const loans = entries.filter((e) => e.category === "DIRECTOR_LOAN_TO_COMPANY" || e.category === "FUNDS_ADVANCED_TO_COMPANY" || e.accountingTreatment === "OWNER_LOAN");
 
   return `
-    <div class="card" style="padding: 24px; background: var(--surface, #ffffff); border-radius: 8px;">
+    <div class="z-card" style="padding: 24px; background: var(--surface, #ffffff); border-radius: 8px;">
       <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
         <div>
           <h3 style="font-size: 16px; font-weight: 700; margin: 0 0 4px; color: var(--ink, #1f2937);">Owner &amp; Director Funding Register</h3>
@@ -602,13 +602,13 @@ function renderFundingTab(entries, isPrimaryMaster) {
             Track director loans, source-of-funds declarations (Companies Deposit Rules), and DPT-3 reporting status.
           </p>
         </div>
-        <span class="badge badge-warning" style="font-size: 11px; font-weight: 700; padding: 4px 8px;">
+        <span class="z-badge z-badge-warning" style="font-size: 11px; font-weight: 700; padding: 4px 8px;">
           Section 185 / 186 Governed
         </span>
       </div>
 
       <div class="table-wrap">
-        <table class="table" style="width: 100%; border-collapse: collapse; font-size: 13px;">
+        <table class="z-data-table" style="width: 100%; border-collapse: collapse; font-size: 13px;">
           <thead>
             <tr style="border-bottom: 2px solid var(--border, #e5e7eb); text-align: left; color: var(--muted, #6b7280);">
               <th style="padding: 8px 10px;">Voucher #</th>
@@ -633,7 +633,7 @@ function renderFundingTab(entries, isPrimaryMaster) {
                   ${formatInrPaise(l.amountPaisa)}
                 </td>
                 <td style="padding: 10px;">
-                  <span class="badge badge-success" style="font-size: 10.5px; font-weight: 700; padding: 2px 6px;">
+                  <span class="z-badge z-badge-success" style="font-size: 10.5px; font-weight: 700; padding: 2px 6px;">
                     ✓ Declaration Received
                   </span>
                 </td>
@@ -644,7 +644,7 @@ function renderFundingTab(entries, isPrimaryMaster) {
                   ${l.financeJournalRef || 'Pending'}
                 </td>
                 <td style="padding: 10px; text-align: right;">
-                  <button class="btn btn-xs btn-secondary" data-inspect-txn="${l.ledgerEntryId}" type="button">Inspect</button>
+                  <button class="z-btn z-btn-xs z-btn-secondary" data-inspect-txn="${l.ledgerEntryId}" type="button">Inspect</button>
                 </td>
               </tr>
             `).join("") : `
@@ -668,7 +668,7 @@ function renderReconciliationTab(overview, entries) {
   const netSubledger = dueTo - dueFrom;
 
   return `
-    <div class="card" style="padding: 24px; background: var(--surface, #ffffff); border-radius: 8px;">
+    <div class="z-card" style="padding: 24px; background: var(--surface, #ffffff); border-radius: 8px;">
       <div style="margin-bottom: 20px;">
         <h3 style="font-size: 16px; font-weight: 700; margin: 0 0 4px; color: var(--ink, #1f2937);">Finance Control-Account Reconciliation</h3>
         <p style="font-size: 13px; color: var(--muted, #6b7280); margin: 0;">
@@ -708,7 +708,7 @@ function renderReconciliationTab(overview, entries) {
 // ── Tab 6: Balance Confirmations ─────────────────────────────────────────────
 function renderConfirmationsTab(overview, isOwner) {
   return `
-    <div class="card" style="padding: 24px; background: var(--surface, #ffffff); border-radius: 8px;">
+    <div class="z-card" style="padding: 24px; background: var(--surface, #ffffff); border-radius: 8px;">
       <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
         <div>
           <h3 style="font-size: 16px; font-weight: 700; margin: 0 0 4px; color: var(--ink, #1f2937);">Owner Periodic Balance Confirmations</h3>
@@ -716,7 +716,7 @@ function renderConfirmationsTab(overview, isOwner) {
             Formal monthly and annual sign-offs acknowledging stated company-owner balances under Companies Act standard governance.
           </p>
         </div>
-        <button class="btn btn-primary" id="pl-sign-period-btn" type="button">+ Sign Period Confirmation</button>
+        <button class="z-btn z-btn-primary" id="pl-sign-period-btn" type="button">+ Sign Period Confirmation</button>
       </div>
 
       <div style="display: grid; gap: 12px;">
@@ -724,26 +724,26 @@ function renderConfirmationsTab(overview, isOwner) {
           <div>
             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
               <strong style="color: #065f46; font-size: 14px;">July 2026 Monthly Balance Sign-Off</strong>
-              <span class="badge badge-success" style="font-size: 10px;">CONFIRMED</span>
+              <span class="z-badge z-badge-success" style="font-size: 10px;">CONFIRMED</span>
             </div>
             <div style="font-size: 12px; color: #047857;">
               Confirmed Net Position: <strong>₹62,500.00 (Due to Owner)</strong> · Signed by: Primary Master &amp; Owner on 31-Jul-2026
             </div>
           </div>
-          <button class="btn btn-xs btn-secondary" type="button" onclick="window.print()">Print Certificate</button>
+          <button class="z-btn z-btn-xs z-btn-secondary" type="button" onclick="window.print()">Print Certificate</button>
         </div>
 
         <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; border: 1px solid var(--border, #e5e7eb); border-radius: 8px; background: #fafafa;">
           <div>
             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
               <strong style="color: var(--ink, #1f2937); font-size: 14px;">June 2026 Monthly Balance Sign-Off</strong>
-              <span class="badge badge-success" style="font-size: 10px;">CONFIRMED</span>
+              <span class="z-badge z-badge-success" style="font-size: 10px;">CONFIRMED</span>
             </div>
             <div style="font-size: 12px; color: var(--muted, #6b7280);">
               Confirmed Net Position: <strong>₹50,000.00 (Due to Owner)</strong> · Signed on 30-Jun-2026
             </div>
           </div>
-          <button class="btn btn-xs btn-secondary" type="button" onclick="window.print()">Print Certificate</button>
+          <button class="z-btn z-btn-xs z-btn-secondary" type="button" onclick="window.print()">Print Certificate</button>
         </div>
       </div>
     </div>
@@ -753,7 +753,7 @@ function renderConfirmationsTab(overview, isOwner) {
 // ── Tab 7: Audit Trail & Reports ─────────────────────────────────────────────
 function renderAuditReportsTab(entries, overview, isPrimaryMaster, isOwner) {
   return `
-    <div class="card" style="padding: 24px; background: var(--surface, #ffffff); border-radius: 8px;">
+    <div class="z-card" style="padding: 24px; background: var(--surface, #ffffff); border-radius: 8px;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
         <div>
           <h3 style="font-size: 16px; font-weight: 700; margin: 0 0 4px; color: var(--ink, #1f2937);">Owner Account Statutory Audit Reports &amp; Activity Trail</h3>
@@ -762,8 +762,8 @@ function renderAuditReportsTab(entries, overview, isPrimaryMaster, isOwner) {
           </p>
         </div>
         <div style="display: flex; gap: 8px;">
-          <button class="btn btn-secondary btn-sm" id="pl-btn-export-dpt3" type="button">📄 DPT-3 Disclosure Pack</button>
-          <button class="btn btn-primary btn-sm" id="pl-btn-export-audit-cert" type="button">📜 Certified Balance Certificate</button>
+          <button class="z-btn z-btn-secondary z-btn-sm" id="pl-btn-export-dpt3" type="button">📄 DPT-3 Disclosure Pack</button>
+          <button class="z-btn z-btn-primary z-btn-sm" id="pl-btn-export-audit-cert" type="button">📜 Certified Balance Certificate</button>
         </div>
       </div>
 
@@ -773,7 +773,7 @@ function renderAuditReportsTab(entries, overview, isPrimaryMaster, isOwner) {
           <p style="font-size: 12px; color: var(--muted, #6b7280); margin: 0 0 10px;">
             Statutory auditor declaration regarding loans or advances in nature of loans granted to promoters/directors.
           </p>
-          <span class="badge badge-success" style="font-size: 10.5px;">✓ Compliant &amp; Documented</span>
+          <span class="z-badge z-badge-success" style="font-size: 10.5px;">✓ Compliant &amp; Documented</span>
         </div>
 
         <div style="padding: 16px; border: 1px solid var(--border, #e5e7eb); border-radius: 8px;">
@@ -781,7 +781,7 @@ function renderAuditReportsTab(entries, overview, isPrimaryMaster, isOwner) {
           <p style="font-size: 12px; color: var(--muted, #6b7280); margin: 0 0 10px;">
             Director declaration affirming funds advanced are personal and not borrowed from others.
           </p>
-          <span class="badge badge-success" style="font-size: 10.5px;">✓ All Declarations Verified</span>
+          <span class="z-badge z-badge-success" style="font-size: 10.5px;">✓ All Declarations Verified</span>
         </div>
       </div>
     </div>
@@ -798,7 +798,7 @@ function openRecordTransactionModal(root) {
         <form id="record-pl-form" style="display: grid; gap: 12px;">
           <div>
             <label style="font-weight: 600; display: block; margin-bottom: 4px;">Transaction Nature *</label>
-            <select id="pl-input-category" class="form-control" style="width: 100%; padding: 8px; border-radius: 6px;">
+            <select id="pl-input-category" class="z-input" style="width: 100%; padding: 8px; border-radius: 6px;">
               <option value="BUSINESS_EXPENSE_PAID_PERSONALLY">Business Expense Paid Personally by Owner (Due to Owner)</option>
               <option value="COMPANY_PAID_PERSONAL_EXPENSE">Personal Expense Paid via Company Card / Bank (Due from Owner)</option>
               <option value="DIRECTOR_LOAN_TO_COMPANY">Director / Owner Bridging Loan to Company (Due to Owner)</option>
@@ -809,28 +809,28 @@ function openRecordTransactionModal(root) {
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
             <div>
               <label style="font-weight: 600; display: block; margin-bottom: 4px;">Amount (₹ INR) *</label>
-              <input type="number" id="pl-input-amount" class="form-control" min="1" step="any" placeholder="e.g. 12500.00" style="width: 100%; padding: 8px;" required>
+              <input type="number" id="pl-input-amount" class="z-input" min="1" step="any" placeholder="e.g. 12500.00" style="width: 100%; padding: 8px;" required>
             </div>
             <div>
               <label style="font-weight: 600; display: block; margin-bottom: 4px;">Business Date *</label>
-              <input type="date" id="pl-input-date" class="form-control" value="${new Date().toISOString().split('T')[0]}" style="width: 100%; padding: 8px;" required>
+              <input type="date" id="pl-input-date" class="z-input" value="${new Date().toISOString().split('T')[0]}" style="width: 100%; padding: 8px;" required>
             </div>
           </div>
 
           <div>
             <label style="font-weight: 600; display: block; margin-bottom: 4px;">Description / Particulars *</label>
-            <input type="text" id="pl-input-desc" class="form-control" placeholder="e.g. Supplier meeting lunch with estate farmers" style="width: 100%; padding: 8px;" required>
+            <input type="text" id="pl-input-desc" class="z-input" placeholder="e.g. Supplier meeting lunch with estate farmers" style="width: 100%; padding: 8px;" required>
           </div>
 
           <div>
             <label style="font-weight: 600; display: block; margin-bottom: 4px;">Business Purpose</label>
-            <textarea id="pl-input-purpose" class="form-control" rows="2" placeholder="Explain the business justification..."></textarea>
+            <textarea id="pl-input-purpose" class="z-input" rows="2" placeholder="Explain the business justification..."></textarea>
           </div>
 
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
             <div>
               <label style="font-weight: 600; display: block; margin-bottom: 4px;">Payment Source *</label>
-              <select id="pl-input-source" class="form-control" style="width: 100%; padding: 8px;">
+              <select id="pl-input-source" class="z-input" style="width: 100%; padding: 8px;">
                 <option value="PERSONAL_CARD">Personal Credit / Debit Card (HDFC)</option>
                 <option value="PERSONAL_BANK">Personal UPI / NetBanking</option>
                 <option value="COMPANY_CARD">Company Corporate Card (ICICI)</option>
@@ -839,7 +839,7 @@ function openRecordTransactionModal(root) {
             </div>
             <div>
               <label style="font-weight: 600; display: block; margin-bottom: 4px;">Transaction Reference / UTR</label>
-              <input type="text" id="pl-input-ref" class="form-control" placeholder="e.g. UTR-98214" style="width: 100%; padding: 8px;">
+              <input type="text" id="pl-input-ref" class="z-input" placeholder="e.g. UTR-98214" style="width: 100%; padding: 8px;">
             </div>
           </div>
         </form>
@@ -906,7 +906,7 @@ function openClassifyModal(txnId, root) {
         <form id="classify-pl-form" style="display: grid; gap: 12px;">
           <div>
             <label style="font-weight: 600; display: block; margin-bottom: 4px;">Target Accounting Treatment *</label>
-            <select id="pl-classify-treatment" class="form-control" style="width: 100%; padding: 8px;">
+            <select id="pl-classify-treatment" class="z-input" style="width: 100%; padding: 8px;">
               <option value="BUSINESS_EXPENSE">Operating Business Expense (P&amp;L)</option>
               <option value="BUSINESS_ASSET">Fixed / Capital Asset (Balance Sheet)</option>
               <option value="INVENTORY">Inventory / Raw Materials</option>
@@ -917,7 +917,7 @@ function openClassifyModal(txnId, root) {
 
           <div>
             <label style="font-weight: 600; display: block; margin-bottom: 4px;">Target GL Account Code *</label>
-            <select id="pl-classify-gl" class="form-control" style="width: 100%; padding: 8px;">
+            <select id="pl-classify-gl" class="z-input" style="width: 100%; padding: 8px;">
               <option value="5100-EXP">5100 — Direct Operating Expenses</option>
               <option value="5200-TRAV">5200 — Travel &amp; Hospitality</option>
               <option value="5300-PROC">5300 — Raw Material Sourcing</option>
@@ -929,7 +929,7 @@ function openClassifyModal(txnId, root) {
 
           <div>
             <label style="font-weight: 600; display: block; margin-bottom: 4px;">Attributed Café Location (Optional)</label>
-            <select id="pl-classify-cafe" class="form-control" style="width: 100%; padding: 8px;">
+            <select id="pl-classify-cafe" class="z-input" style="width: 100%; padding: 8px;">
               <option value="GLOBAL">Global Portfolio (Head Office)</option>
               <option value="CAFE-001">Calicut Flagship Roastery</option>
               <option value="CAFE-002">Kochi Seaport Branch</option>
@@ -979,7 +979,7 @@ function openReverseModal(txnId, root) {
 
         <div>
           <label style="font-weight: 600; display: block; margin-bottom: 4px;">Reason for Reversal *</label>
-          <textarea id="pl-reverse-reason" class="form-control" rows="3" placeholder="e.g. Duplicate entry recorded by mistake / Incorrect amount" style="width: 100%; padding: 8px;" required></textarea>
+          <textarea id="pl-reverse-reason" class="z-input" rows="3" placeholder="e.g. Duplicate entry recorded by mistake / Incorrect amount" style="width: 100%; padding: 8px;" required></textarea>
         </div>
       </div>
     `,
@@ -1015,7 +1015,7 @@ function openInspectTransactionDrawer(txnId) {
         <div style="background: #fafafa; padding: 14px; border-radius: 8px; border: 1px solid var(--border, #e5e7eb);">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
             <span style="font-weight: 700; font-size: 15px; color: var(--ink, #1f2937);">${formatCategoryName(e.category)}</span>
-            <span class="badge ${e.entryType === 'CREDIT' ? 'badge-success' : 'badge-danger'}" style="font-size: 11px; font-weight: 700;">
+            <span class="z-badge ${e.entryType === 'CREDIT' ? 'z-badge-success' : 'z-badge-danger'}" style="font-size: 11px; font-weight: 700;">
               ${e.entryType} (${formatInrPaise(e.amountPaisa)})
             </span>
           </div>
@@ -1108,12 +1108,12 @@ function openSettleModal(root) {
         <form id="settle-pl-form" style="display: grid; gap: 12px;">
           <div>
             <label style="font-weight: 600; display: block; margin-bottom: 4px;">Settlement Amount (₹ INR) *</label>
-            <input type="number" id="pl-settle-amount" class="form-control" min="1" step="any" value="${(defaultTotalPaisa / 100) || 12500}" style="width: 100%; padding: 8px;" required>
+            <input type="number" id="pl-settle-amount" class="z-input" min="1" step="any" value="${(defaultTotalPaisa / 100) || 12500}" style="width: 100%; padding: 8px;" required>
           </div>
 
           <div>
             <label style="font-weight: 600; display: block; margin-bottom: 4px;">Disbursement Payment Source *</label>
-            <select id="pl-settle-source" class="form-control" style="width: 100%; padding: 8px;">
+            <select id="pl-settle-source" class="z-input" style="width: 100%; padding: 8px;">
               <option value="COMPANY_BANK">Company Primary Bank Account (HDFC/ICICI)</option>
               <option value="COMPANY_UPI">Company Business UPI</option>
               <option value="PETTY_CASH">Central Office Petty Cash</option>
@@ -1122,7 +1122,7 @@ function openSettleModal(root) {
 
           <div>
             <label style="font-weight: 600; display: block; margin-bottom: 4px;">Bank Reference / UTR *</label>
-            <input type="text" id="pl-settle-ref" class="form-control" placeholder="e.g. UTR-2026-SETTLE-0912" value="" style="width: 100%; padding: 8px;" required>
+            <input type="text" id="pl-settle-ref" class="z-input" placeholder="e.g. UTR-2026-SETTLE-0912" value="" style="width: 100%; padding: 8px;" required>
           </div>
 
           <div>
@@ -1192,7 +1192,7 @@ function openConfirmBalanceModal(root) {
         <form id="confirm-pl-form" style="display: grid; gap: 12px;">
           <div>
             <label style="font-weight: 600; display: block; margin-bottom: 4px;">Confirmation Decision *</label>
-            <select id="pl-confirm-status" class="form-control" style="width: 100%; padding: 8px;">
+            <select id="pl-confirm-status" class="z-input" style="width: 100%; padding: 8px;">
               <option value="CONFIRMED">✓ Balance Confirmed (I agree with the stated balance)</option>
               <option value="DISPUTED">⚠️ I Have a Discrepancy (Flag difference for review)</option>
             </select>
@@ -1200,7 +1200,7 @@ function openConfirmBalanceModal(root) {
 
           <div>
             <label style="font-weight: 600; display: block; margin-bottom: 4px;">Discrepancy Note / Confirmation Memo</label>
-            <textarea id="pl-confirm-note" class="form-control" rows="3" placeholder="Enter notes or explain any differences observed..." style="width: 100%; padding: 8px;"></textarea>
+            <textarea id="pl-confirm-note" class="z-input" rows="3" placeholder="Enter notes or explain any differences observed..." style="width: 100%; padding: 8px;"></textarea>
           </div>
         </form>
       </div>
@@ -1247,7 +1247,7 @@ function openEvidenceViewerModal(entry) {
                     Type: ${escapeHtml(doc.fileType || "application/pdf")} · Uploaded by: ${escapeHtml(doc.uploadedBy || "Owner")} · Status: ${escapeHtml(doc.status || "CURRENT")}
                   </div>
                 </div>
-                ${doc.fileUrl ? `<a href="${escapeHtml(doc.fileUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-secondary">View File ↗</a>` : `<span class="badge badge-success" style="font-size: 10px;">VERIFIED FILE</span>`}
+                ${doc.fileUrl ? `<a href="${escapeHtml(doc.fileUrl)}" target="_blank" rel="noopener noreferrer" class="z-btn z-btn-xs z-btn-secondary">View File ↗</a>` : `<span class="z-badge z-badge-success" style="font-size: 10px;">VERIFIED FILE</span>`}
               </div>
             `).join("")}
           </div>

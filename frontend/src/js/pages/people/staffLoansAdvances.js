@@ -54,11 +54,11 @@ function when(v) {
 
 function pill(status) {
   const s = String(status || "SUBMITTED").toUpperCase();
-  let k = "badge-gold";
-  if (["APPROVED", "DISBURSED", "ACTIVE", "REPAID", "CLOSED"].includes(s)) k = "badge-mint";
-  if (["REJECTED", "CANCELLED", "WITHDRAWN"].includes(s)) k = "badge-coral";
+  let k = "z-badge-gold";
+  if (["APPROVED", "DISBURSED", "ACTIVE", "REPAID", "CLOSED"].includes(s)) k = "z-badge-mint";
+  if (["REJECTED", "CANCELLED", "WITHDRAWN"].includes(s)) k = "z-badge-coral";
   if (["IN_ARREARS", "PAUSED", "MORE_INFO_REQUIRED"].includes(s)) k = "badge-amber";
-  return `<span class="badge ${k}" style="font-size:10.5px; font-weight:700;">${esc(s.replace(/_/g, " "))}</span>`;
+  return `<span class="z-badge ${k}" style="font-size:10.5px; font-weight:700;">${esc(s.replace(/_/g, " "))}</span>`;
 }
 
 // No fixture data — production app uses live API only
@@ -77,14 +77,14 @@ const DEV_FIXTURE = {
 // ── RENDER MAIN SHELL ────────────────────────────────────────────────────────
 export function renderStaffLoansAdvances() {
   return `
-    <div class="page-enter staff-loans-root" id="staff-loans-page-container" style="max-width:1160px; margin:0 auto; padding:12px 16px 60px 16px;">
+    <div class="page-enter staff-loans-root" id="staff-loans-page-container" style="padding-bottom:60px;">
       <!-- Header Mount -->
       <div id="loans-header-mount">
         ${renderHeader()}
       </div>
 
       <!-- Navigation Tabs -->
-      <div class="card" style="padding:8px 12px; margin-bottom:20px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm);">
+      <div class="z-card" style="padding:8px 12px; margin-bottom:20px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm);">
         <div class="flex items-center gap-xs flex-wrap" id="loans-nav-tabs">
           ${renderNavTab("overview", "Overview 💼")}
           ${renderNavTab("facilities", "Active Facilities 💳")}
@@ -118,13 +118,13 @@ function renderHeader() {
 
       <!-- Action Buttons & Privacy Masking Toggle -->
       <div class="flex items-center gap-sm flex-wrap">
-        <button class="btn btn-xs btn-ghost" id="btn-toggle-loan-privacy" type="button" style="padding:6px 12px; font-size:12px; border:1px solid var(--border-subtle);">
+        <button class="z-btn z-btn-xs z-btn-ghost" id="btn-toggle-loan-privacy" type="button" style="padding:6px 12px; font-size:12px; border:1px solid var(--border-subtle);">
           ${privacyMasked ? "👁️ Reveal Balances" : "🔒 Mask Balances"}
         </button>
-        <button class="btn btn-primary" type="button" id="btn-req-loan" style="padding:8px 16px; font-size:12.5px; font-weight:700;">
+        <button class="z-btn z-btn-primary" type="button" id="btn-req-loan" style="padding:8px 16px; font-size:12.5px; font-weight:700;">
           Request Loan
         </button>
-        <button class="btn btn-secondary" type="button" id="btn-req-advance" style="padding:8px 16px; font-size:12.5px; font-weight:700;">
+        <button class="z-btn z-btn-secondary" type="button" id="btn-req-advance" style="padding:8px 16px; font-size:12.5px; font-weight:700;">
           Request Advance
         </button>
       </div>
@@ -135,7 +135,7 @@ function renderHeader() {
 function renderNavTab(tabId, label) {
   const isActive = activeTab === tabId;
   return `
-    <button class="btn btn-sm ${isActive ? "btn-primary" : "btn-ghost"}" data-loan-tab="${tabId}" type="button" style="border-radius:var(--radius-md); font-weight:${isActive ? "700" : "500"}; font-size:12.5px; padding:6px 14px;">
+    <button class="z-btn z-btn-sm ${isActive ? "z-btn-primary" : "z-btn-ghost"}" data-loan-tab="${tabId}" type="button" style="border-radius:var(--radius-md); font-weight:${isActive ? "700" : "500"}; font-size:12.5px; padding:6px 14px;">
       ${label}
     </button>
   `;
@@ -146,25 +146,25 @@ function renderTopKPIs(kpis) {
   const k = kpis || DEV_FIXTURE.kpis;
   return `
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-bottom:20px;">
-      <div class="card" style="padding:16px; background:var(--bg-surface-1); border-radius:var(--radius-md); border:1px solid var(--border-subtle); border-left:3px solid var(--brand-gold);">
+      <div class="z-card" style="padding:16px; background:var(--bg-surface-1); border-radius:var(--radius-md); border:1px solid var(--border-subtle); border-left:3px solid var(--brand-gold);">
         <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em;">TOTAL OUTSTANDING</div>
         <div style="font-size:22px; font-weight:800; color:var(--brand-gold); margin-top:4px;">${amount(k.totalOutstandingPaise)}</div>
         <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">Across ${k.activeLoansCount || 0} active facilit${k.activeLoansCount === 1 ? 'y' : 'ies'}</div>
       </div>
 
-      <div class="card" style="padding:16px; background:var(--bg-surface-1); border-radius:var(--radius-md); border:1px solid var(--border-subtle); border-left:3px solid var(--color-accent-mint);">
+      <div class="z-card" style="padding:16px; background:var(--bg-surface-1); border-radius:var(--radius-md); border:1px solid var(--border-subtle); border-left:3px solid var(--color-accent-mint);">
         <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em;">NEXT PAYROLL DEDUCTION</div>
         <div style="font-size:22px; font-weight:800; color:var(--color-accent-mint); margin-top:4px;">${amount(k.nextPayrollDeductionPaise)}</div>
         <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">Due on ${k.nextDeductionDate || '—'}</div>
       </div>
 
-      <div class="card" style="padding:16px; background:var(--bg-surface-1); border-radius:var(--radius-md); border:1px solid var(--border-subtle); border-left:3px solid var(--text-primary);">
+      <div class="z-card" style="padding:16px; background:var(--bg-surface-1); border-radius:var(--radius-md); border:1px solid var(--border-subtle); border-left:3px solid var(--text-primary);">
         <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em;">TOTAL REPAID YTD</div>
         <div style="font-size:22px; font-weight:800; color:var(--text-primary); margin-top:4px;">${amount(k.totalRepaidPaise)}</div>
         <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">Principal recovered via payroll</div>
       </div>
 
-      <div class="card" style="padding:16px; background:var(--bg-surface-1); border-radius:var(--radius-md); border:1px solid var(--border-subtle); border-left:3px solid var(--brand-gold);">
+      <div class="z-card" style="padding:16px; background:var(--bg-surface-1); border-radius:var(--radius-md); border:1px solid var(--border-subtle); border-left:3px solid var(--brand-gold);">
         <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em;">ACTIVE REQUESTS</div>
         <div style="font-size:22px; font-weight:800; color:var(--text-primary); margin-top:4px;">${k.activeAdvancesCount || 0} <span style="font-size:13px; font-weight:500; color:var(--text-muted);">pending</span></div>
         <div style="font-size:11.5px; color:var(--brand-gold); margin-top:2px;">${k.activeAdvancesCount > 0 ? 'Salary Advance under review' : 'No pending requests'}</div>
@@ -214,7 +214,7 @@ function renderOverviewTab(data) {
   return `
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:20px; margin-bottom:24px;">
       <!-- Active Facility Card -->
-      <div class="card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle);">
+      <div class="z-card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle);">
         <div class="flex items-center justify-between" style="margin-bottom:16px;">
           <div>
             <div style="font-size:16px; font-weight:800; color:var(--text-primary);">
@@ -260,13 +260,13 @@ function renderOverviewTab(data) {
 
         <!-- Action CTAs -->
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:12px;">
-          <button class="btn btn-sm btn-primary btn-loan-details" data-loan-id="${facilityId}" style="font-weight:700; padding:6px 14px; font-size:12px;">
+          <button class="z-btn z-btn-sm z-btn-primary btn-loan-details" data-loan-id="${facilityId}" style="font-weight:700; padding:6px 14px; font-size:12px;">
             Loan 360 Details
           </button>
-          <button class="btn btn-sm btn-secondary btn-settle-quote" data-loan-id="${facilityId}" style="font-weight:700; padding:6px 14px; font-size:12px;">
+          <button class="z-btn z-btn-sm z-btn-secondary btn-settle-quote" data-loan-id="${facilityId}" style="font-weight:700; padding:6px 14px; font-size:12px;">
             Early Settlement Quote
           </button>
-          <button class="btn btn-sm btn-ghost btn-pause-loan" data-loan-id="${facilityId}" style="font-weight:700; padding:6px 14px; font-size:12px; border:1px solid var(--border-subtle); color:var(--brand-gold);">
+          <button class="z-btn z-btn-sm z-btn-ghost btn-pause-loan" data-loan-id="${facilityId}" style="font-weight:700; padding:6px 14px; font-size:12px; border:1px solid var(--border-subtle); color:var(--brand-gold);">
             Request Deferment
           </button>
         </div>
@@ -275,13 +275,13 @@ function renderOverviewTab(data) {
       <!-- Action Required & Upcoming Repayment Queue -->
       <div style="display:flex; flex-direction:column; gap:20px;">
         <!-- Next Scheduled Deduction -->
-        <div class="card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle);">
+        <div class="z-card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle);">
           <div class="flex items-center justify-between" style="margin-bottom:12px;">
             <div style="font-size:14px; font-weight:800; color:var(--text-primary); display:flex; align-items:center; gap:6px;">
               <span>📅</span>
               <span>Next Scheduled Payroll Recovery</span>
             </div>
-            <span class="badge badge-mint" style="font-size:10px;">SCHEDULED</span>
+            <span class="z-badge z-badge-mint" style="font-size:10px;">SCHEDULED</span>
           </div>
           <div style="padding:12px 14px; background:var(--bg-surface-2); border-radius:var(--radius-md); font-size:12.5px;">
             <div class="flex justify-between items-center">
@@ -300,13 +300,13 @@ function renderOverviewTab(data) {
         </div>
 
         <!-- Pending Applications Snapshot -->
-        <div class="card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle); flex:1;">
+        <div class="z-card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle); flex:1;">
           <div class="flex items-center justify-between" style="margin-bottom:12px;">
             <div style="font-size:14px; font-weight:800; color:var(--text-primary); display:flex; align-items:center; gap:6px;">
               <span>⏳</span>
               <span>Pending Financial Requests</span>
             </div>
-            <button class="btn btn-xs btn-ghost btn-goto-requests" style="color:var(--brand-gold);">
+            <button class="z-btn z-btn-xs z-btn-ghost btn-goto-requests" style="color:var(--brand-gold);">
               View All →
             </button>
           </div>
@@ -320,7 +320,7 @@ function renderOverviewTab(data) {
                 </div>
                 <div class="flex items-center gap-xs">
                   ${pill(l.status)}
-                  <button class="btn btn-xs btn-coral btn-withdraw-loan" data-loan-id="${l.loanAdvanceId}" style="padding:2px 6px;">Withdraw</button>
+                  <button class="z-btn z-btn-xs z-btn-coral btn-withdraw-loan" data-loan-id="${l.loanAdvanceId}" style="padding:2px 6px;">Withdraw</button>
                 </div>
               </div>`).join('')
           }
@@ -340,7 +340,7 @@ function renderFacilitiesTab(data) {
   return `
     <div style="display:flex; flex-direction:column; gap:16px; margin-bottom:24px;">
       ${loans.map((l) => `
-        <div class="card" style="padding:20px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle);">
+        <div class="z-card" style="padding:20px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle);">
           <div class="flex items-center justify-between flex-wrap gap-sm" style="margin-bottom:14px;">
             <div>
               <div style="font-size:16px; font-weight:800; color:var(--text-primary);">
@@ -379,8 +379,8 @@ function renderFacilitiesTab(data) {
               Deduction Reference: <strong style="color:var(--text-secondary); font-family:monospace;">${l.deductionReference || `DED-${l.loanAdvanceId}`}</strong>
             </div>
             <div class="flex items-center gap-xs">
-              <button class="btn btn-xs btn-primary btn-loan-details" data-loan-id="${l.loanAdvanceId}">View 360</button>
-              ${l.status === "ACTIVE" ? `<button class="btn btn-xs btn-secondary btn-settle-quote" data-loan-id="${l.loanAdvanceId}">Settlement Quote</button>` : ""}
+              <button class="z-btn z-btn-xs z-btn-primary btn-loan-details" data-loan-id="${l.loanAdvanceId}">View 360</button>
+              ${l.status === "ACTIVE" ? `<button class="z-btn z-btn-xs z-btn-secondary btn-settle-quote" data-loan-id="${l.loanAdvanceId}">Settlement Quote</button>` : ""}
             </div>
           </div>
         </div>
@@ -392,7 +392,7 @@ function renderFacilitiesTab(data) {
 // ── 3. REPAYMENTS & SCHEDULE TAB ──────────────────────────────────────────────
 function renderRepaymentsTab(data) {
   return `
-    <div class="card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle); margin-bottom:24px;">
+    <div class="z-card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle); margin-bottom:24px;">
       <div class="flex items-center justify-between flex-wrap gap-sm" style="margin-bottom:16px;">
         <div>
           <div style="font-size:16px; font-weight:800; color:var(--text-primary);">
@@ -403,12 +403,12 @@ function renderRepaymentsTab(data) {
           </div>
         </div>
         <div class="flex items-center gap-xs">
-          <button class="btn btn-xs btn-secondary" onclick="window.print()">Print Schedule</button>
+          <button class="z-btn z-btn-xs z-btn-secondary" onclick="window.print()">Print Schedule</button>
         </div>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="table" style="width:100%; font-size:12.5px; border-collapse:collapse;">
+        <table class="z-data-table" style="width:100%; font-size:12.5px; border-collapse:collapse;">
           <thead>
             <tr style="border-bottom:1px solid var(--border-subtle); color:var(--text-secondary); text-align:left;">
               <th style="padding:8px;">Instalment #</th>
@@ -444,11 +444,11 @@ function renderRepaymentRows() {
       <td style="padding:10px 8px; font-family:monospace; color:var(--text-secondary);">${amount(r.scheduled)}</td>
       <td style="padding:10px 8px; font-family:monospace; font-weight:700; color:${r.actual ? "var(--color-accent-mint)" : "var(--text-muted);"}">${amount(r.actual)}</td>
       <td style="padding:10px 8px;">
-        <span class="badge ${r.status === "PAID" ? "badge-mint" : "badge-gold"}" style="font-size:10px;">${r.status}</span>
+        <span class="z-badge ${r.status === "PAID" ? "z-badge-mint" : "z-badge-gold"}" style="font-size:10px;">${r.status}</span>
       </td>
       <td style="padding:10px 8px; font-family:monospace; font-weight:700; color:var(--brand-gold);">${amount(r.balance)}</td>
       <td style="padding:10px 8px; text-align:right;">
-        ${r.payslip !== "—" ? `<button class="btn btn-xs btn-ghost" style="color:var(--brand-gold);">View Payslip</button>` : `<span style="color:var(--text-muted);">—</span>`}
+        ${r.payslip !== "—" ? `<button class="z-btn z-btn-xs z-btn-ghost" style="color:var(--brand-gold);">View Payslip</button>` : `<span style="color:var(--text-muted);">—</span>`}
       </td>
     </tr>
   `).join("");
@@ -461,7 +461,7 @@ function renderRequestsTab(data) {
     return emptyState({ title: "No Requests Found", body: "You have not submitted any loan or advance requests yet." });
   }
   return `
-    <div class="card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle); margin-bottom:24px;">
+    <div class="z-card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle); margin-bottom:24px;">
       <div class="flex items-center justify-between flex-wrap gap-sm" style="margin-bottom:16px;">
         <div>
           <div style="font-size:16px; font-weight:800; color:var(--text-primary);">
@@ -474,7 +474,7 @@ function renderRequestsTab(data) {
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="table" style="width:100%; font-size:12.5px; border-collapse:collapse;">
+        <table class="z-data-table" style="width:100%; font-size:12.5px; border-collapse:collapse;">
           <thead>
             <tr style="border-bottom:1px solid var(--border-subtle); color:var(--text-secondary); text-align:left;">
               <th style="padding:8px;">Request ID</th>
@@ -495,8 +495,8 @@ function renderRequestsTab(data) {
                 <td style="padding:10px 8px;">${pill(l.status)}</td>
                 <td style="padding:10px 8px; text-align:right;">
                   <div class="flex items-center justify-end gap-xs">
-                    <button class="btn btn-xs btn-ghost btn-loan-details" data-loan-id="${l.loanAdvanceId}">Details</button>
-                    ${["SUBMITTED", "UNDER_REVIEW"].includes(l.status) ? `<button class="btn btn-xs btn-coral btn-withdraw-loan" data-loan-id="${l.loanAdvanceId}" style="padding:2px 6px;">Withdraw</button>` : ""}
+                    <button class="z-btn z-btn-xs z-btn-ghost btn-loan-details" data-loan-id="${l.loanAdvanceId}">Details</button>
+                    ${["SUBMITTED", "UNDER_REVIEW"].includes(l.status) ? `<button class="z-btn z-btn-xs z-btn-coral btn-withdraw-loan" data-loan-id="${l.loanAdvanceId}" style="padding:2px 6px;">Withdraw</button>` : ""}
                   </div>
                 </td>
               </tr>
@@ -513,7 +513,7 @@ function renderPolicyTab() {
   return `
     <div style="margin-bottom:24px;">
       <!-- Policy Explainer Banner -->
-      <div class="card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle); margin-bottom:20px;">
+      <div class="z-card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle); margin-bottom:20px;">
         <div style="font-size:16px; font-weight:800; color:var(--text-primary); margin-bottom:12px;">
           ⚖️ Zamorin Employee Loan &amp; Salary Advance Policies
         </div>
@@ -534,7 +534,7 @@ function renderPolicyTab() {
       </div>
 
       <!-- What-If Repayment Calculator -->
-      <div class="card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle);">
+      <div class="z-card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle);">
         <div style="font-size:16px; font-weight:800; color:var(--text-primary); margin-bottom:14px;">
           🧮 What-If EMI Repayment Calculator
         </div>
@@ -543,13 +543,13 @@ function renderPolicyTab() {
             <label style="font-size:12px; font-weight:600; color:var(--text-secondary); margin-bottom:4px; display:block;">
               Proposed Loan Amount (₹)
             </label>
-            <input type="number" id="calc-loan-amount" class="input" value="50000" step="5000" style="width:100%;" />
+            <input type="number" id="calc-loan-amount" class="z-input" value="50000" step="5000" style="width:100%;" />
           </div>
           <div>
             <label style="font-size:12px; font-weight:600; color:var(--text-secondary); margin-bottom:4px; display:block;">
               Repayment Tenure (Months)
             </label>
-            <select id="calc-loan-tenure" class="input" style="width:100%;">
+            <select id="calc-loan-tenure" class="z-input" style="width:100%;">
               <option value="3">3 Months</option>
               <option value="6">6 Months</option>
               <option value="12" selected>12 Months</option>
@@ -578,7 +578,7 @@ function renderStatementTab(data) {
   const year = new Date().getFullYear();
   return `
     <div style="margin-bottom:24px;">
-      <div class="card" style="padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); border:1px solid var(--border-subtle);">
+      <div class="z-card" style="padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); border:1px solid var(--border-subtle);">
         <div class="flex items-center justify-between" style="margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid var(--border-subtle);">
           <div>
             <div style="font-size:18px; font-weight:800; color:var(--text-primary);">Zamorin Artisan Roasters</div>
@@ -611,8 +611,8 @@ function renderStatementTab(data) {
         </div>`}
 
         <div class="flex justify-end gap-sm" style="margin-top:20px;">
-          <button class="btn btn-secondary" id="btn-export-loan-csv">Export XLSX</button>
-          <button class="btn btn-primary" onclick="window.print()">${icon("printer", 14)} Print Statement</button>
+          <button class="z-btn z-btn-secondary" id="btn-export-loan-csv">Export XLSX</button>
+          <button class="z-btn z-btn-primary" onclick="window.print()">${icon("printer", 14)} Print Statement</button>
         </div>
       </div>
     </div>
@@ -766,7 +766,7 @@ export function wireStaffLoansAdvances(root) {
   function updateNavTabs() {
     root.querySelectorAll("[data-loan-tab]").forEach((b) => {
       const isAct = b.getAttribute("data-loan-tab") === activeTab;
-      b.className = `btn btn-sm ${isAct ? "btn-primary" : "btn-ghost"}`;
+      b.className = `z-btn z-btn-sm ${isAct ? "z-btn-primary" : "z-btn-ghost"}`;
     });
   }
 
@@ -784,17 +784,17 @@ function openRequestLoanModal(onSuccess) {
   modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:1050; padding:16px;";
 
   modal.innerHTML = `
-    <div class="card" style="width:100%; max-width:480px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
+    <div class="z-card" style="width:100%; max-width:480px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
       <div class="flex items-center justify-between" style="margin-bottom:16px;">
         <div id="rlmodal-title" style="font-size:17px; font-weight:800; color:var(--text-primary);">Apply for Employee Loan</div>
-        <button class="btn btn-xs btn-ghost" id="rlmodal-close" style="font-size:16px;" aria-label="Close loan application modal">✕</button>
+        <button class="z-btn z-btn-xs z-btn-ghost" id="rlmodal-close" style="font-size:16px;" aria-label="Close loan application modal">✕</button>
       </div>
 
       <form id="rlmodal-form" onsubmit="return false;">
         <div style="display:flex; flex-direction:column; gap:14px; font-size:12.5px;">
           <div>
             <label style="font-weight:600; color:var(--text-secondary); margin-bottom:4px; display:block;">Loan Category *</label>
-            <select id="rlmodal-category" class="input" style="width:100%;">
+            <select id="rlmodal-category" class="z-input" style="width:100%;">
               <option value="WELFARE" selected>General Welfare / Rental Assistance</option>
               <option value="MEDICAL">Medical Emergency Support</option>
               <option value="EDUCATION">Education / Skill Development</option>
@@ -803,12 +803,12 @@ function openRequestLoanModal(onSuccess) {
 
           <div>
             <label style="font-weight:600; color:var(--text-secondary); margin-bottom:4px; display:block;">Requested Amount (₹) *</label>
-            <input type="number" id="rlmodal-amount" class="input" value="40000" min="5000" max="100000" step="5000" style="width:100%;" />
+            <input type="number" id="rlmodal-amount" class="z-input" value="40000" min="5000" max="100000" step="5000" style="width:100%;" />
           </div>
 
           <div>
             <label style="font-weight:600; color:var(--text-secondary); margin-bottom:4px; display:block;">Repayment Tenure (Months) *</label>
-            <select id="rlmodal-tenure" class="input" style="width:100%;">
+            <select id="rlmodal-tenure" class="z-input" style="width:100%;">
               <option value="6">6 Months</option>
               <option value="12" selected>12 Months</option>
               <option value="18">18 Months</option>
@@ -818,7 +818,7 @@ function openRequestLoanModal(onSuccess) {
 
           <div>
             <label style="font-weight:600; color:var(--text-secondary); margin-bottom:4px; display:block;">Reason for Loan *</label>
-            <textarea id="rlmodal-reason" class="input" rows="2" placeholder="Explain the purpose of this loan request..." style="width:100%; resize:none;"></textarea>
+            <textarea id="rlmodal-reason" class="z-input" rows="2" placeholder="Explain the purpose of this loan request..." style="width:100%; resize:none;"></textarea>
           </div>
 
           <div style="padding:10px 12px; background:var(--bg-surface-2); border-radius:var(--radius-sm); font-size:12px; color:var(--text-muted);">
@@ -826,8 +826,8 @@ function openRequestLoanModal(onSuccess) {
           </div>
 
           <div class="flex justify-end gap-sm" style="margin-top:8px;">
-            <button class="btn btn-secondary" id="rlmodal-cancel">Cancel</button>
-            <button class="btn btn-primary" id="rlmodal-submit" style="font-weight:700;">Submit Loan Application</button>
+            <button class="z-btn z-btn-secondary" id="rlmodal-cancel">Cancel</button>
+            <button class="z-btn z-btn-primary" id="rlmodal-submit" style="font-weight:700;">Submit Loan Application</button>
           </div>
         </div>
       </form>
@@ -881,23 +881,23 @@ function openRequestAdvanceModal(onSuccess) {
   modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:1050; padding:16px;";
 
   modal.innerHTML = `
-    <div class="card" style="width:100%; max-width:460px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
+    <div class="z-card" style="width:100%; max-width:460px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
       <div class="flex items-center justify-between" style="margin-bottom:16px;">
         <div id="ramodal-title" style="font-size:17px; font-weight:800; color:var(--text-primary);">Request Salary Advance</div>
-        <button class="btn btn-xs btn-ghost" id="ramodal-close" style="font-size:16px;" aria-label="Close advance request modal">✕</button>
+        <button class="z-btn z-btn-xs z-btn-ghost" id="ramodal-close" style="font-size:16px;" aria-label="Close advance request modal">✕</button>
       </div>
 
       <form id="ramodal-form" onsubmit="return false;">
         <div style="display:flex; flex-direction:column; gap:14px; font-size:12.5px;">
           <div>
             <label style="font-weight:600; color:var(--text-secondary); margin-bottom:4px; display:block;">Requested Advance Amount (₹) *</label>
-            <input type="number" id="ramodal-amount" class="input" value="15000" min="1000" max="25000" step="1000" style="width:100%;" />
+            <input type="number" id="ramodal-amount" class="z-input" value="15000" min="1000" max="25000" step="1000" style="width:100%;" />
             <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Maximum eligible advance: ₹25,000.00 (50% of monthly salary)</div>
           </div>
 
           <div>
             <label style="font-weight:600; color:var(--text-secondary); margin-bottom:4px; display:block;">Reason for Advance *</label>
-            <textarea id="ramodal-reason" class="input" rows="2" placeholder="State reason for salary advance..." style="width:100%; resize:none;"></textarea>
+            <textarea id="ramodal-reason" class="z-input" rows="2" placeholder="State reason for salary advance..." style="width:100%; resize:none;"></textarea>
           </div>
 
           <div style="padding:10px 12px; background:var(--bg-surface-2); border-radius:var(--radius-sm); font-size:12px; color:var(--brand-gold);">
@@ -905,8 +905,8 @@ function openRequestAdvanceModal(onSuccess) {
           </div>
 
           <div class="flex justify-end gap-sm" style="margin-top:8px;">
-            <button class="btn btn-secondary" id="ramodal-cancel">Cancel</button>
-            <button class="btn btn-primary" id="ramodal-submit" style="font-weight:700;">Submit Advance Request</button>
+            <button class="z-btn z-btn-secondary" id="ramodal-cancel">Cancel</button>
+            <button class="z-btn z-btn-primary" id="ramodal-submit" style="font-weight:700;">Submit Advance Request</button>
           </div>
         </div>
       </form>
@@ -961,7 +961,7 @@ function openLoanReceiptModal(item) {
   modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:1060; padding:16px;";
 
   modal.innerHTML = `
-    <div class="card" style="width:100%; max-width:440px; padding:26px; background:var(--bg-surface-1); border-radius:var(--radius-lg); text-align:center;">
+    <div class="z-card" style="width:100%; max-width:440px; padding:26px; background:var(--bg-surface-1); border-radius:var(--radius-lg); text-align:center;">
       <div style="font-size:42px; margin-bottom:12px;">✅</div>
       <div id="lrmodal-title" style="font-size:18px; font-weight:800; color:var(--text-primary); margin-bottom:4px;">Request Submitted</div>
       <div style="font-size:13px; color:var(--text-muted); margin-bottom:18px;">Your financial request has been submitted for governance review.</div>
@@ -973,7 +973,7 @@ function openLoanReceiptModal(item) {
         <div class="flex justify-between"><span>Status:</span><strong style="color:var(--brand-gold);">Submitted / Under Review</strong></div>
       </div>
 
-      <button class="btn btn-primary btn-block" id="loan-receipt-done" style="padding:10px; font-weight:700;">Done</button>
+      <button class="z-btn z-btn-primary z-btn-block" id="loan-receipt-done" style="padding:10px; font-weight:700;">Done</button>
     </div>
   `;
 
@@ -1001,10 +1001,10 @@ function openLoan360Modal(loanId) {
   modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:1050; padding:16px;";
 
   modal.innerHTML = `
-    <div class="card" style="width:100%; max-width:520px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
+    <div class="z-card" style="width:100%; max-width:520px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
       <div class="flex items-center justify-between" style="margin-bottom:14px;">
         <div id="l360-title" style="font-size:17px; font-weight:800; color:var(--text-primary);">Facility 360 Details</div>
-        <button class="btn btn-xs btn-ghost" id="l360-close" style="font-size:16px;" aria-label="Close facility details">✕</button>
+        <button class="z-btn z-btn-xs z-btn-ghost" id="l360-close" style="font-size:16px;" aria-label="Close facility details">✕</button>
       </div>
 
       <div style="font-size:13px; font-family:monospace; font-weight:700; color:var(--brand-gold); margin-bottom:14px;">
@@ -1035,7 +1035,7 @@ function openLoan360Modal(loanId) {
       </div>
 
       <div class="flex justify-end gap-sm">
-        <button class="btn btn-secondary" id="l360-done">Close</button>
+        <button class="z-btn z-btn-secondary" id="l360-done">Close</button>
       </div>
     </div>
   `;
@@ -1067,10 +1067,10 @@ function openSettlementModal(loanId) {
   modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:1050; padding:16px;";
 
   modal.innerHTML = `
-    <div class="card" style="width:100%; max-width:460px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg);">
+    <div class="z-card" style="width:100%; max-width:460px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg);">
       <div class="flex items-center justify-between" style="margin-bottom:14px;">
         <div id="settle-title" style="font-size:17px; font-weight:800; color:var(--text-primary);">Early Settlement Quote</div>
-        <button class="btn btn-xs btn-ghost" id="sq-close" style="font-size:16px;" aria-label="Close settlement modal">✕</button>
+        <button class="z-btn z-btn-xs z-btn-ghost" id="sq-close" style="font-size:16px;" aria-label="Close settlement modal">✕</button>
       </div>
 
       <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:14px;">
@@ -1087,8 +1087,8 @@ function openSettlementModal(loanId) {
       </div>
 
       <div class="flex justify-end gap-sm">
-        <button class="btn btn-secondary" id="sq-cancel">Back</button>
-        <button class="btn btn-primary" id="sq-submit" style="font-weight:700;">Submit Settlement Request</button>
+        <button class="z-btn z-btn-secondary" id="sq-cancel">Back</button>
+        <button class="z-btn z-btn-primary" id="sq-submit" style="font-weight:700;">Submit Settlement Request</button>
       </div>
     </div>
   `;
@@ -1144,10 +1144,10 @@ function openDefermentModal(loanId, onDone) {
   modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:1050; padding:16px;";
 
   modal.innerHTML = `
-    <div class="card" style="width:100%; max-width:460px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg);">
+    <div class="z-card" style="width:100%; max-width:460px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg);">
       <div class="flex items-center justify-between" style="margin-bottom:14px;">
         <div id="defer-title" style="font-size:17px; font-weight:800; color:var(--text-primary);">Request Repayment Deferment</div>
-        <button class="btn btn-xs btn-ghost" id="def-close" style="font-size:16px;" aria-label="Close deferment modal">✕</button>
+        <button class="z-btn z-btn-xs z-btn-ghost" id="def-close" style="font-size:16px;" aria-label="Close deferment modal">✕</button>
       </div>
 
       <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:14px;">
@@ -1156,12 +1156,12 @@ function openDefermentModal(loanId, onDone) {
 
       <div style="margin-bottom:14px;">
         <label style="font-size:12px; font-weight:600; color:var(--text-secondary); margin-bottom:4px; display:block;">Reason for Deferment *</label>
-        <textarea id="def-reason" class="input" rows="2" placeholder="Explain the temporary hardship..." style="width:100%; resize:none;"></textarea>
+        <textarea id="def-reason" class="z-input" rows="2" placeholder="Explain the temporary hardship..." style="width:100%; resize:none;"></textarea>
       </div>
 
       <div class="flex justify-end gap-sm">
-        <button class="btn btn-secondary" id="def-cancel">Back</button>
-        <button class="btn btn-primary" id="def-submit" style="font-weight:700;">Submit Deferment Request</button>
+        <button class="z-btn z-btn-secondary" id="def-cancel">Back</button>
+        <button class="z-btn z-btn-primary" id="def-submit" style="font-weight:700;">Submit Deferment Request</button>
       </div>
     </div>
   `;

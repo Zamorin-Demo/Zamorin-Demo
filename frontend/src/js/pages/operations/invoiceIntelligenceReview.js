@@ -29,21 +29,21 @@ function formatCurrency(amount) {
 
 function getStatusBadge(status) {
   const map = {
-    UPLOADED: { label: 'Uploaded', class: 'pill-dark' },
-    QUEUED: { label: 'Queued', class: 'pill-sky' },
-    PROCESSING: { label: 'AI Processing', class: 'pill-sky' },
-    EXTRACTED: { label: 'AI Extracted', class: 'pill-sky' },
-    VALIDATING: { label: 'Validating', class: 'pill-amber' },
-    VALIDATED: { label: 'Validation Complete', class: 'pill-mint' },
-    MATCHED: { label: 'Three-Way Matched', class: 'pill-mint' },
-    REVIEW_REQUIRED: { label: 'Review Required', class: 'pill-amber' },
-    READY_FOR_APPROVAL: { label: 'Ready for Approval', class: 'pill-mint' },
-    FAILED: { label: 'Processing Failed', class: 'pill-coral' },
-    REJECTED: { label: 'Rejected', class: 'pill-coral' },
+    UPLOADED: { label: 'Uploaded', class: 'z-pill-dark' },
+    QUEUED: { label: 'Queued', class: 'z-pill-sky' },
+    PROCESSING: { label: 'AI Processing', class: 'z-pill-sky' },
+    EXTRACTED: { label: 'AI Extracted', class: 'z-pill-sky' },
+    VALIDATING: { label: 'Validating', class: 'z-pill-amber' },
+    VALIDATED: { label: 'Validation Complete', class: 'z-pill-mint' },
+    MATCHED: { label: 'Three-Way Matched', class: 'z-pill-mint' },
+    REVIEW_REQUIRED: { label: 'Review Required', class: 'z-pill-amber' },
+    READY_FOR_APPROVAL: { label: 'Ready for Approval', class: 'z-pill-mint' },
+    FAILED: { label: 'Processing Failed', class: 'z-pill-coral' },
+    REJECTED: { label: 'Rejected', class: 'z-pill-coral' },
   };
 
-  const item = map[status] || { label: status || 'Unknown', class: 'pill-dark' };
-  return `<span class="pill ${item.class}" style="font-size:11px;font-weight:700;letter-spacing:0.4px;">${item.label}</span>`;
+  const item = map[status] || { label: status || 'Unknown', class: 'z-pill-dark' };
+  return `<span class="z-pill ${item.class}" style="font-size:11px;font-weight:700;letter-spacing:0.4px;">${item.label}</span>`;
 }
 
 function getConfidenceBadge(level, score) {
@@ -104,8 +104,8 @@ export async function openInvoiceIntelligenceReviewModal(documentId, options = {
           <strong>Invoice Intelligence Load Notice</strong>
           <p style="margin:6px 0 16px 0;color:var(--muted);font-size:13px;">${err.message}</p>
           <div style="display:flex;gap:8px;justify-content:center;">
-            <button class="btn btn-secondary" id="modal-ai-retry-btn" type="button">Trigger New Extraction</button>
-            <button class="btn btn-ghost" onclick="window.closeModal?.()" type="button">Close</button>
+            <button class="z-btn z-btn-secondary" id="modal-ai-retry-btn" type="button">Trigger New Extraction</button>
+            <button class="z-btn z-btn-ghost" onclick="window.closeModal?.()" type="button">Close</button>
           </div>
         </div>
       `;
@@ -164,8 +164,8 @@ function renderReviewModalContent(containerId, extraction, options = {}) {
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <button class="btn btn-sm btn-secondary" id="btn-ai-reprocess" type="button" title="Re-run AI extraction pipeline">🔄 Reprocess</button>
-          <button class="btn btn-sm btn-ghost" id="btn-ai-modal-close" type="button" style="font-size:18px;line-height:1;">✕</button>
+          <button class="z-btn z-btn-sm z-btn-secondary" id="btn-ai-reprocess" type="button" title="Re-run AI extraction pipeline">🔄 Reprocess</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" id="btn-ai-modal-close" type="button" style="font-size:18px;line-height:1;">✕</button>
         </div>
       </div>
 
@@ -195,7 +195,7 @@ function renderReviewModalContent(containerId, extraction, options = {}) {
                   ${exceptions.map((e) => `
                     <div style="display:flex;justify-content:space-between;align-items:flex-start;color:var(--ink);">
                       <span>• <strong style="font-family:var(--font-mono);">${e.code}</strong>: ${e.message}</span>
-                      <span class="badge ${e.severity === 'BLOCKING' ? 'coral' : 'amber'}" style="font-size:9px;font-weight:700;">${e.severity}</span>
+                      <span class="z-badge ${e.severity === 'BLOCKING' ? 'coral' : 'amber'}" style="font-size:9px;font-weight:700;">${e.severity}</span>
                     </div>
                   `).join('')}
                 </div>
@@ -209,10 +209,10 @@ function renderReviewModalContent(containerId, extraction, options = {}) {
             <!-- 2-Column Summary: Vendor Master Match & Invoice Header -->
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
               <!-- Vendor Master Block -->
-              <div class="card" style="padding:12px;background:var(--surface-sunken);">
+              <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                   <span style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Supplier Master Match</span>
-                  <span class="badge ${vendorMatch.status === 'MATCHED' ? 'success' : 'amber'}" style="font-size:9px;">${vendorMatch.matchStrategy || vendorMatch.status}</span>
+                  <span class="z-badge ${vendorMatch.status === 'MATCHED' ? 'success' : 'amber'}" style="font-size:9px;">${vendorMatch.matchStrategy || vendorMatch.status}</span>
                 </div>
                 <div style="font-size:13px;font-weight:800;color:var(--ink);">${supplier.name || '—'}</div>
                 <div style="font-size:11px;color:var(--muted);margin-top:2px;">
@@ -225,10 +225,10 @@ function renderReviewModalContent(containerId, extraction, options = {}) {
               </div>
 
               <!-- Invoice Header Block -->
-              <div class="card" style="padding:12px;background:var(--surface-sunken);">
+              <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                   <span style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Invoice Metadata</span>
-                  <span class="badge" style="font-size:9px;">${extraction.documentType || 'TAX_INVOICE'}</span>
+                  <span class="z-badge" style="font-size:9px;">${extraction.documentType || 'TAX_INVOICE'}</span>
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11.5px;">
                   <div><span style="color:var(--muted);">Invoice No:</span> <strong style="color:var(--ink);">${invoice.invoiceNumber || '—'}</strong></div>
@@ -240,10 +240,10 @@ function renderReviewModalContent(containerId, extraction, options = {}) {
             </div>
 
             <!-- Mathematical & 3-Way Match Verification Matrix -->
-            <div class="card" style="padding:12px;background:var(--surface-sunken);">
+            <div class="z-card" style="padding:12px;background:var(--surface-sunken);">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                 <span style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Deterministic Validation &amp; 3-Way Match</span>
-                <span class="pill ${threeWay.status === 'MATCHED' ? 'pill-mint' : (threeWay.status === 'MATCHED_WITH_TOLERANCE' ? 'pill-amber' : 'pill-coral')}" style="font-size:9.5px;font-weight:700;">
+                <span class="z-pill ${threeWay.status === 'MATCHED' ? 'z-pill-mint' : (threeWay.status === 'MATCHED_WITH_TOLERANCE' ? 'z-pill-amber' : 'z-pill-coral')}" style="font-size:9.5px;font-weight:700;">
                   ${threeWay.status}
                 </span>
               </div>
@@ -268,13 +268,13 @@ function renderReviewModalContent(containerId, extraction, options = {}) {
             </div>
 
             <!-- Line Items Table (Phase 3 & Phase 14) -->
-            <div class="card" style="padding:10px;background:var(--surface);">
+            <div class="z-card" style="padding:10px;background:var(--surface);">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                 <span style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Extracted Line Items (${lines.length}) vs Physical Count</span>
                 <span style="font-size:10px;color:var(--muted);">Physical GRN Accepted Qty is Authoritative</span>
               </div>
               <div style="overflow-x:auto;">
-                <table class="glass-table" style="width:100%;font-size:11px;">
+                <table class="z-data-table" style="width:100%;font-size:11px;">
                   <thead>
                     <tr>
                       <th>#</th>
@@ -314,7 +314,7 @@ function renderReviewModalContent(containerId, extraction, options = {}) {
                           <td style="text-align:right;">${item.gstRate || 0}%</td>
                           <td style="text-align:right;font-weight:700;">${formatCurrency(item.lineTotal)}</td>
                           <td style="text-align:center;">
-                            <span class="badge ${matchLine.matchResult === 'MATCH' ? 'success' : (matchLine.matchResult === 'TAX_MISMATCH' ? 'amber' : 'coral')}" style="font-size:9px;">
+                            <span class="z-badge ${matchLine.matchResult === 'MATCH' ? 'success' : (matchLine.matchResult === 'TAX_MISMATCH' ? 'amber' : 'coral')}" style="font-size:9px;">
                               ${matchLine.matchResult || 'PENDING'}
                             </span>
                           </td>
@@ -328,7 +328,7 @@ function renderReviewModalContent(containerId, extraction, options = {}) {
 
             <!-- Audit & Corrections History (Phase 19 & Phase 20) -->
             ${(extraction.corrections || []).length > 0 ? `
-              <div class="card" style="padding:10px;background:var(--surface-sunken);font-size:11px;">
+              <div class="z-card" style="padding:10px;background:var(--surface-sunken);font-size:11px;">
                 <strong style="color:var(--ink);display:block;margin-bottom:6px;">Audited Human Corrections (${extraction.corrections.length})</strong>
                 <div style="display:flex;flex-direction:column;gap:4px;">
                   ${extraction.corrections.map((c) => `
@@ -343,13 +343,13 @@ function renderReviewModalContent(containerId, extraction, options = {}) {
 
           <!-- Action Footer -->
           <div style="padding:12px 18px;border-top:1px solid var(--line);background:var(--surface);display:flex;justify-content:space-between;align-items:center;">
-            <button class="btn btn-secondary" id="btn-ai-correct-field" type="button" style="font-size:12px;">
+            <button class="z-btn z-btn-secondary" id="btn-ai-correct-field" type="button" style="font-size:12px;">
               ✏️ Correct Extracted Field
             </button>
             <div style="display:flex;gap:8px;align-items:center;">
-              <button class="btn btn-ghost" onclick="window.closeModal?.()" type="button" style="font-size:12px;">Close</button>
+              <button class="z-btn z-btn-ghost" onclick="window.closeModal?.()" type="button" style="font-size:12px;">Close</button>
               <button
-                class="btn btn-primary"
+                class="z-btn z-btn-primary"
                 id="btn-ai-approve-extraction"
                 type="button"
                 style="font-size:12px;font-weight:700;background:#059669;border-color:#059669;"
@@ -432,7 +432,7 @@ function openHumanCorrectionSubModal(extraction, onCorrected) {
       <form id="form-ai-correct-field" style="display:flex;flex-direction:column;gap:10px;font-size:12px;">
         <div>
           <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:3px;">Field to Correct *</label>
-          <select id="corr-field-path" class="input" style="width:100%;font-size:12px;" required>
+          <select id="corr-field-path" class="z-input" style="width:100%;font-size:12px;" required>
             <option value="invoice.invoiceNumber">Invoice Number (${extraction.invoice?.invoiceNumber || 'Empty'})</option>
             <option value="invoice.invoiceDate">Invoice Date (${extraction.invoice?.invoiceDate || 'Empty'})</option>
             <option value="supplier.gstin">Supplier GSTIN (${extraction.supplier?.gstin || 'Empty'})</option>
@@ -444,17 +444,17 @@ function openHumanCorrectionSubModal(extraction, onCorrected) {
 
         <div>
           <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:3px;">Corrected Value *</label>
-          <input type="text" id="corr-new-value" class="input" style="width:100%;font-size:12px;" placeholder="Enter verified value" required>
+          <input type="text" id="corr-new-value" class="z-input" style="width:100%;font-size:12px;" placeholder="Enter verified value" required>
         </div>
 
         <div>
           <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:3px;">Reason for Correction *</label>
-          <input type="text" id="corr-reason" class="input" style="width:100%;font-size:12px;" placeholder="e.g. OCR misread digit 8 as B" required>
+          <input type="text" id="corr-reason" class="z-input" style="width:100%;font-size:12px;" placeholder="e.g. OCR misread digit 8 as B" required>
         </div>
 
         <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
-          <button class="btn btn-ghost" id="corr-cancel" type="button">Cancel</button>
-          <button class="btn btn-primary" type="submit">Submit Correction</button>
+          <button class="z-btn z-btn-ghost" id="corr-cancel" type="button">Cancel</button>
+          <button class="z-btn z-btn-primary" type="submit">Submit Correction</button>
         </div>
       </form>
     </div>

@@ -40,7 +40,7 @@ export function renderOwnerSupplierIntelligence() {
         </div>
 
         <div style="display:flex;gap:10px;align-items:center;">
-          <button id="osi-btn-new-action-plan" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;">
+          <button id="osi-btn-new-action-plan" class="z-btn z-btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;">
             ${icon('plus')} New Supplier Action Plan
           </button>
         </div>
@@ -118,7 +118,7 @@ async function loadActiveSectionContent() {
       <div style="padding:30px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:12px;text-align:center;color:#fca5a5;">
         <div style="font-weight:700;font-size:16px;margin-bottom:8px;">Failed to load Supplier Intelligence data</div>
         <div style="font-size:13px;margin-bottom:16px;">${err.message || 'Server error or access denied.'}</div>
-        <button id="osi-btn-retry" class="btn btn-secondary" style="padding:6px 14px;border-radius:6px;">Retry</button>
+        <button id="osi-btn-retry" class="z-btn z-btn-secondary" style="padding:6px 14px;border-radius:6px;">Retry</button>
       </div>
     `;
     const retryBtn = document.getElementById('osi-btn-retry');
@@ -204,8 +204,8 @@ function renderSupplier360Section(container) {
   container.innerHTML = `
     <div style="background:var(--surface-card,#1e293b);padding:20px;border-radius:12px;border:1px solid var(--border-color,#334155);margin-bottom:20px;">
       <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-        <input id="osi-360-input-vendor" type="text" class="form-control" placeholder="Enter Vendor ID (e.g. VEN-0001 or Name)" style="flex:1;min-width:250px;background:rgba(0,0,0,0.2);color:#fff;border:1px solid var(--border-color,#334155);padding:8px 12px;border-radius:8px;font-size:13px;" value="${selectedVendorId}">
-        <button id="osi-360-btn-fetch" class="btn btn-primary" style="padding:8px 18px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-weight:700;font-size:13px;">
+        <input id="osi-360-input-vendor" type="text" class="z-input" placeholder="Enter Vendor ID (e.g. VEN-0001 or Name)" style="flex:1;min-width:250px;background:rgba(0,0,0,0.2);color:#fff;border:1px solid var(--border-color,#334155);padding:8px 12px;border-radius:8px;font-size:13px;" value="${selectedVendorId}">
+        <button id="osi-360-btn-fetch" class="z-btn z-btn-primary" style="padding:8px 18px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-weight:700;font-size:13px;">
           Fetch 360° Dossier
         </button>
       </div>
@@ -398,28 +398,28 @@ function openCreateActionPlanModal() {
     <div style="display:flex;flex-direction:column;gap:14px;">
       <div>
         <label style="font-size:12px;font-weight:700;color:#fff;">Action ID *</label>
-        <input id="osi-modal-action-id" type="text" class="form-control" value="CAPA-SUP-${Date.now().toString().slice(-4)}" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;">
+        <input id="osi-modal-action-id" type="text" class="z-input" value="CAPA-SUP-${Date.now().toString().slice(-4)}" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;">
       </div>
       <div>
         <label style="font-size:12px;font-weight:700;color:#fff;">Vendor ID *</label>
-        <input id="osi-modal-vendor-id" type="text" class="form-control" placeholder="e.g. VEN-0001" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;">
+        <input id="osi-modal-vendor-id" type="text" class="z-input" placeholder="e.g. VEN-0001" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;">
       </div>
       <div>
         <label style="font-size:12px;font-weight:700;color:#fff;">Title *</label>
-        <input id="osi-modal-title" type="text" class="form-control" placeholder="Action plan summary" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;">
+        <input id="osi-modal-title" type="text" class="z-input" placeholder="Action plan summary" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;">
       </div>
       <div>
         <label style="font-size:12px;font-weight:700;color:#fff;">Finding Observation *</label>
-        <textarea id="osi-modal-finding" rows="2" class="form-control" placeholder="Root defect or observation" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;"></textarea>
+        <textarea id="osi-modal-finding" rows="2" class="z-input" placeholder="Root defect or observation" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;"></textarea>
       </div>
       <div>
         <label style="font-size:12px;font-weight:700;color:#fff;">Action Required *</label>
-        <textarea id="osi-modal-action-req" rows="2" class="form-control" placeholder="Specific corrective action required from vendor" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;"></textarea>
+        <textarea id="osi-modal-action-req" rows="2" class="z-input" placeholder="Specific corrective action required from vendor" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;"></textarea>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
         <div>
           <label style="font-size:12px;font-weight:700;color:#fff;">Category</label>
-          <select id="osi-modal-category" class="form-select" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;">
+          <select id="osi-modal-category" class="z-input z-select" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;">
             <option value="QUALITY_DEFECT">Quality Defect</option>
             <option value="DELIVERY_DELAY">Delivery Delay</option>
             <option value="PRICE_VARIANCE">Price Variance</option>
@@ -428,7 +428,7 @@ function openCreateActionPlanModal() {
         </div>
         <div>
           <label style="font-size:12px;font-weight:700;color:#fff;">Due Date *</label>
-          <input id="osi-modal-due-date" type="date" class="form-control" value="${new Date(Date.now() + 14 * 86400000).toISOString().split('T')[0]}" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;">
+          <input id="osi-modal-due-date" type="date" class="z-input" value="${new Date(Date.now() + 14 * 86400000).toISOString().split('T')[0]}" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;">
         </div>
       </div>
     </div>

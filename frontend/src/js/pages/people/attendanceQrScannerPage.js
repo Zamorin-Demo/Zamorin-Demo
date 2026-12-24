@@ -67,7 +67,7 @@ export function renderAttendanceQrScannerPage() {
   }
 
   return `
-    <div id="attendance-qr-scanner-root" class="page-enter" style="display:flex; flex-direction:column; gap:20px; max-width:1400px; margin:0 auto; padding-bottom:60px;">
+    <div id="attendance-qr-scanner-root" class="page-enter" style="display:flex; flex-direction:column; gap:20px; padding-bottom:60px;">
       
       <!-- Subpage Header -->
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; border-bottom:1px solid var(--border-subtle); padding-bottom:14px;">
@@ -84,17 +84,17 @@ export function renderAttendanceQrScannerPage() {
         </div>
 
         <div style="display:flex; align-items:center; gap:8px;">
-          <button class="btn btn-secondary btn-sm" id="btn-open-display-mode" type="button" style="display:inline-flex; align-items:center; gap:6px; font-weight:700;">
+          <button class="z-btn z-btn-secondary z-btn-sm" id="btn-open-display-mode" type="button" style="display:inline-flex; align-items:center; gap:6px; font-weight:700;">
             ⛶ <span>Open Attendance Display Mode</span>
           </button>
-          <button class="btn btn-ghost btn-sm" id="btn-refresh-all-status" type="button" style="font-size:12px;">
+          <button class="z-btn z-btn-ghost z-btn-sm" id="btn-refresh-all-status" type="button" style="font-size:12px;">
             🔄 Refresh Status
           </button>
         </div>
       </div>
 
       <!-- AREA A: CAFÉ CONTEXT STRIP -->
-      <div class="card" style="padding:16px 20px; background:var(--surface-sunken); border:1px solid var(--line);">
+      <div class="z-card" style="padding:16px 20px; background:var(--surface-sunken); border:1px solid var(--line);">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
           <div style="display:flex; align-items:center; gap:12px;">
             <div style="font-size:24px;">📍</div>
@@ -123,10 +123,10 @@ export function renderAttendanceQrScannerPage() {
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); gap:20px;">
         
         <!-- AREA B: LIVE ATTENDANCE QR CARD -->
-        <div class="card" style="padding:24px; text-align:center; display:flex; flex-direction:column; align-items:center;">
+        <div class="z-card" style="padding:24px; text-align:center; display:flex; flex-direction:column; align-items:center;">
           <div style="width:100%; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
             <div style="text-align:left;">
-              <span class="badge-tag badge-accent" style="font-size:10px; font-weight:800;">ROTATING CHALLENGE</span>
+              <span class="z-badge z-badge-accent" style="font-size:10px; font-weight:800;">ROTATING CHALLENGE</span>
               <h3 style="font-size:16px; font-weight:700; margin:4px 0 0; color:var(--ink);">Live Attendance QR</h3>
             </div>
             <div id="qr-status-badge">
@@ -156,30 +156,30 @@ export function renderAttendanceQrScannerPage() {
 
           <!-- Actions Strip (Strictly NO Download, NO Print for rotating QR) -->
           <div style="display:flex; gap:10px; margin-top:16px; width:100%; justify-content:center; flex-wrap:wrap;">
-            <button class="btn btn-secondary btn-sm" id="btn-qr-card-fs" type="button" style="display:inline-flex; align-items:center; gap:6px;">
+            <button class="z-btn z-btn-secondary z-btn-sm" id="btn-qr-card-fs" type="button" style="display:inline-flex; align-items:center; gap:6px;">
               <span>⛶</span> Full Screen
             </button>
-            <button class="btn btn-ghost btn-sm" id="btn-qr-card-refresh" type="button" style="display:inline-flex; align-items:center; gap:6px;">
+            <button class="z-btn z-btn-ghost z-btn-sm" id="btn-qr-card-refresh" type="button" style="display:inline-flex; align-items:center; gap:6px;">
               <span>🔄</span> Refresh Challenge
             </button>
-            <button class="btn btn-ghost btn-sm" id="btn-qr-card-test" type="button" style="display:inline-flex; align-items:center; gap:6px;">
+            <button class="z-btn z-btn-ghost z-btn-sm" id="btn-qr-card-test" type="button" style="display:inline-flex; align-items:center; gap:6px;">
               <span>🧪</span> Test Current QR
             </button>
           </div>
         </div>
 
         <!-- AREA C: MANAGEMENT QR SCANNER PANEL (DIAGNOSTIC ONLY) -->
-        <div class="card" style="padding:24px; display:flex; flex-direction:column;">
+        <div class="z-card" style="padding:24px; display:flex; flex-direction:column;">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
             <div>
-              <span class="badge-tag badge-info" style="font-size:10px; font-weight:800;">DIAGNOSTIC SCANNER</span>
+              <span class="z-badge z-badge-info" style="font-size:10px; font-weight:800;">DIAGNOSTIC SCANNER</span>
               <h3 style="font-size:16px; font-weight:700; margin:4px 0 0; color:var(--ink);">Verification Scanner</h3>
               <p style="font-size:12px; color:var(--muted); margin:2px 0 0;">
                 Audits QR decode, camera readiness &amp; café resolution without creating attendance punches.
               </p>
             </div>
             <div id="scanner-status-badge">
-              <span class="status info" style="font-size:11px;">${pageState.scannerStatus}</span>
+              <span class="z-badge info" style="font-size:11px;">${pageState.scannerStatus}</span>
             </div>
           </div>
 
@@ -203,19 +203,19 @@ export function renderAttendanceQrScannerPage() {
 
           <!-- Scanner Controls Strip -->
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-            <button class="btn btn-primary btn-sm" id="btn-mgmt-open-scanner" type="button" style="display:inline-flex; align-items:center; gap:6px;">
+            <button class="z-btn z-btn-primary z-btn-sm" id="btn-mgmt-open-scanner" type="button" style="display:inline-flex; align-items:center; gap:6px;">
               <span>📷</span> Open Scanner
             </button>
-            <button class="btn btn-secondary btn-sm" id="btn-mgmt-close-scanner" type="button" style="display:none; align-items:center; gap:6px;">
+            <button class="z-btn z-btn-secondary z-btn-sm" id="btn-mgmt-close-scanner" type="button" style="display:none; align-items:center; gap:6px;">
               <span>✕</span> Close Scanner
             </button>
-            <button class="btn btn-ghost btn-sm" id="btn-mgmt-toggle-facing" type="button" style="display:none; align-items:center; gap:6px;">
+            <button class="z-btn z-btn-ghost z-btn-sm" id="btn-mgmt-toggle-facing" type="button" style="display:none; align-items:center; gap:6px;">
               <span>🔄</span> Flip Camera
             </button>
-            <button class="btn btn-ghost btn-sm" id="btn-mgmt-toggle-torch" type="button" style="display:none; align-items:center; gap:6px;">
+            <button class="z-btn z-btn-ghost z-btn-sm" id="btn-mgmt-toggle-torch" type="button" style="display:none; align-items:center; gap:6px;">
               <span>🔦</span> Torch
             </button>
-            <button class="btn btn-ghost btn-sm" id="btn-mgmt-test-camera" type="button" style="margin-left:auto; font-size:11.5px;">
+            <button class="z-btn z-btn-ghost z-btn-sm" id="btn-mgmt-test-camera" type="button" style="margin-left:auto; font-size:11.5px;">
               Test Camera
             </button>
           </div>
@@ -246,7 +246,7 @@ export function renderAttendanceQrScannerPage() {
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); gap:20px;">
         
         <!-- AREA E: ATTENDANCE LOCATION / GEOFENCE STATUS CARD -->
-        <div class="card" style="padding:20px;">
+        <div class="z-card" style="padding:20px;">
           <h3 style="font-size:15px; font-weight:700; margin:0 0 12px; color:var(--ink); display:flex; justify-content:space-between; align-items:center;">
             <span>Attendance Location &amp; Geofence Verification</span>
             <span style="font-size:11px; font-weight:700; color:var(--bronze-600);">POLICY: STRICT</span>
@@ -258,10 +258,10 @@ export function renderAttendanceQrScannerPage() {
         </div>
 
         <!-- AREA G: DIAGNOSTICS & LAST TEST RESULT -->
-        <div class="card" style="padding:20px; display:flex; flex-direction:column;">
+        <div class="z-card" style="padding:20px; display:flex; flex-direction:column;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
             <h3 style="font-size:15px; font-weight:700; margin:0; color:var(--ink);">Diagnostics &amp; Last Test</h3>
-            <span class="badge-tag badge-accent" style="font-size:10px;">IDOR-SAFE</span>
+            <span class="z-badge z-badge-accent" style="font-size:10px;">IDOR-SAFE</span>
           </div>
 
           <div id="diagnostic-results-box" style="flex:1; background:var(--surface-sunken); border:1px solid var(--line); border-radius:8px; padding:14px; font-size:12.5px;">
@@ -282,24 +282,24 @@ export function renderAttendanceQrScannerPage() {
 function _renderStatusBadge(status) {
   switch (status) {
     case 'ACTIVE':
-      return `<span class="status success" style="font-size:11px; font-weight:700;">● ACTIVE</span>`;
+      return `<span class="z-badge success" style="font-size:11px; font-weight:700;">● ACTIVE</span>`;
     case 'REFRESHING':
-      return `<span class="status info" style="font-size:11px; font-weight:700;">🔄 REFRESHING</span>`;
+      return `<span class="z-badge info" style="font-size:11px; font-weight:700;">🔄 REFRESHING</span>`;
     case 'EXPIRED':
-      return `<span class="status danger" style="font-size:11px; font-weight:700;">⚠ EXPIRED</span>`;
+      return `<span class="z-badge danger" style="font-size:11px; font-weight:700;">⚠ EXPIRED</span>`;
     default:
-      return `<span class="status warning" style="font-size:11px; font-weight:700;">${status}</span>`;
+      return `<span class="z-badge warning" style="font-size:11px; font-weight:700;">${status}</span>`;
   }
 }
 
 function _renderHealthCard(title, val, badgeType) {
-  const badgeClass = badgeType === 'success' ? 'badge-success' : badgeType === 'danger' ? 'badge-danger' : badgeType === 'warning' ? 'badge-warning' : 'badge-info';
+  const badgeClass = badgeType === 'success' ? 'z-badge-success' : badgeType === 'danger' ? 'z-badge-danger' : badgeType === 'warning' ? 'z-badge-warning' : 'z-badge-info';
   return `
-    <div class="card" style="padding:14px; background:var(--surface); border:1px solid var(--line); border-radius:8px;">
+    <div class="z-card" style="padding:14px; background:var(--surface); border:1px solid var(--line); border-radius:8px;">
       <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted); letter-spacing:0.5px;">${title}</div>
       <div style="margin-top:6px; display:flex; align-items:center; justify-content:space-between;">
         <strong style="font-size:13.5px; color:var(--ink);">${val}</strong>
-        <span class="badge-tag ${badgeClass}" style="font-size:10px;">${badgeType === 'success' ? 'VERIFIED' : val === 'Not Checked' ? 'STANDBY' : 'ACTION'}</span>
+        <span class="z-badge ${badgeClass}" style="font-size:10px;">${badgeType === 'success' ? 'VERIFIED' : val === 'Not Checked' ? 'STANDBY' : 'ACTION'}</span>
       </div>
     </div>
   `;
@@ -310,14 +310,14 @@ function _renderCafeSelectorHtml(role, isPrimary, isMaster, isOwner, isCafeOps) 
     const name = _getCafeDisplayName(pageState.selectedCafeId);
     return `
       <span style="font-size:14px; font-weight:800; color:var(--ink);">${name}</span>
-      <span class="badge-tag badge-info" style="font-size:10px; margin-left:6px;">BOUND OUTLET (LOCKED)</span>
+      <span class="z-badge z-badge-info" style="font-size:10px; margin-left:6px;">BOUND OUTLET (LOCKED)</span>
     `;
   }
 
   // Master & Owner get dropdown
   const cafes = pageState.cafesList || [];
   return `
-    <select id="qr-cafe-selector" class="form-control" style="font-size:13px; font-weight:700; padding:4px 8px; max-width:280px;">
+    <select id="qr-cafe-selector" class="z-input" style="font-size:13px; font-weight:700; padding:4px 8px; max-width:280px;">
       ${cafes.map(c => `
         <option value="${c.cafeId}" ${c.cafeId === pageState.selectedCafeId ? 'selected' : ''}>
           ${c.name} (${c.cafeId})
@@ -386,7 +386,7 @@ function _renderDiagnosticLastTestHtml() {
     <div style="display:flex; flex-direction:column; gap:8px;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <span style="font-size:11px; color:var(--muted); font-family:var(--font-mono);">${t.timestamp}</span>
-        <span class="badge-tag ${isSuccess ? 'badge-success' : 'badge-danger'}" style="font-size:11px; font-weight:800;">
+        <span class="z-badge ${isSuccess ? 'z-badge-success' : 'z-badge-danger'}" style="font-size:11px; font-weight:800;">
           ${t.status}
         </span>
       </div>
@@ -677,7 +677,7 @@ async function _startDiagnosticScanner(container) {
 
   try {
     pageState.scannerStatus = 'Scanning';
-    if (statusBadge) statusBadge.innerHTML = `<span class="status info" style="font-size:11px;">Scanning...</span>`;
+    if (statusBadge) statusBadge.innerHTML = `<span class="z-badge info" style="font-size:11px;">Scanning...</span>`;
 
     const stream = await openCamera(videoEl, { facingMode: pageState.cameraFacing });
     pageState.scannerStream = stream;
@@ -707,14 +707,14 @@ async function _startDiagnosticScanner(container) {
       .catch((err) => {
         if (err?.code !== 'SCAN_CANCELLED') {
           pageState.scannerStatus = 'Scan Error';
-          if (statusBadge) statusBadge.innerHTML = `<span class="status warning" style="font-size:11px;">Error</span>`;
+          if (statusBadge) statusBadge.innerHTML = `<span class="z-badge warning" style="font-size:11px;">Error</span>`;
         }
       });
   } catch (err) {
     const friendly = friendlyCameraError(err);
     pageState.cameraPermissionState = 'Permission Required';
     pageState.scannerStatus = 'Permission Required';
-    if (statusBadge) statusBadge.innerHTML = `<span class="status danger" style="font-size:11px;">Permission Required</span>`;
+    if (statusBadge) statusBadge.innerHTML = `<span class="z-badge danger" style="font-size:11px;">Permission Required</span>`;
     alert(friendly.message);
   }
 }
@@ -797,7 +797,7 @@ async function _performDiagnosticScan(qrToken, container) {
         expiresAt: res.data.expiresAt,
       };
       pageState.scannerStatus = 'QR Valid';
-      if (scannerStatusBadge) scannerStatusBadge.innerHTML = `<span class="status success" style="font-size:11px;">✓ QR Valid</span>`;
+      if (scannerStatusBadge) scannerStatusBadge.innerHTML = `<span class="z-badge success" style="font-size:11px;">✓ QR Valid</span>`;
     } else {
       throw new Error(res?.error?.message || 'Validation failed');
     }
@@ -813,7 +813,7 @@ async function _performDiagnosticScan(qrToken, container) {
       expiresAt: null,
     };
     pageState.scannerStatus = status;
-    if (scannerStatusBadge) scannerStatusBadge.innerHTML = `<span class="status danger" style="font-size:11px;">${status}</span>`;
+    if (scannerStatusBadge) scannerStatusBadge.innerHTML = `<span class="z-badge danger" style="font-size:11px;">${status}</span>`;
   }
 
   if (diagBox) {

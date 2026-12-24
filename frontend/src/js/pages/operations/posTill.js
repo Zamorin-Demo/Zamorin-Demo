@@ -364,12 +364,12 @@ function renderTerminalView() {
       ${state.isTrainingMode ? `
         <div id="pos-training-banner" style="display:flex;background:#fffbeb;border:1px solid #fde68a;color:#b45309;padding:8px 14px;border-radius:var(--radius-sm);align-items:center;justify-content:space-between;font-size:12px;font-weight:700;">
           <span>⚠️ ISOLATED TRAINING MODE ACTIVE — Practice orders do not post to live General Ledger or register cash.</span>
-          <button id="exit-training-mode-banner-btn" class="btn btn-sm" style="font-size:11px;padding:2px 8px;background:#f59e0b;color:#ffffff;font-weight:700;" type="button">Exit Training</button>
+          <button id="exit-training-mode-banner-btn" class="z-btn z-btn-sm" style="font-size:11px;padding:2px 8px;background:#f59e0b;color:#ffffff;font-weight:700;" type="button">Exit Training</button>
         </div>
       ` : ""}
 
       <!-- Area 1: Fixed Operational Context Bar (§10, §17, §18) -->
-      <div class="card" style="padding:10px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:var(--surface);border:1px solid var(--line);">
+      <div class="z-card" style="padding:10px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:var(--surface);border:1px solid var(--line);">
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
           <div style="display:flex;align-items:center;gap:8px;">
             <span style="font-size:20px;">⚡</span>
@@ -429,21 +429,21 @@ function renderTerminalView() {
           <!-- Dine-In / Takeaway / Special Metadata Controls -->
           ${activeServiceMode === "DINE_IN" ? `
             <div style="display:flex;align-items:center;gap:6px;">
-              <select id="pos-dining-area-picker" class="select" style="font-size:11.5px;padding:3px 8px;font-weight:700;" title="Dining Area Pricing (F045)">
+              <select id="pos-dining-area-picker" class="z-input z-select" style="font-size:11.5px;padding:3px 8px;font-weight:700;" title="Dining Area Pricing (F045)">
                 <option value="DEFAULT" ${activeDiningAreaId === "DEFAULT" ? "selected" : ""}>Main Area</option>
                 <option value="AREA-ROOFTOP" ${activeDiningAreaId === "AREA-ROOFTOP" ? "selected" : ""}>Rooftop (+Area Price)</option>
                 <option value="AREA-GARDEN" ${activeDiningAreaId === "AREA-GARDEN" ? "selected" : ""}>Garden</option>
               </select>
-              <select id="pos-table-picker" class="select" style="font-size:11.5px;padding:3px 8px;font-weight:700;">
+              <select id="pos-table-picker" class="z-input z-select" style="font-size:11.5px;padding:3px 8px;font-weight:700;">
                 ${posTableOptionsHtml()}
               </select>
-              <select id="pos-covers-picker" class="select" style="font-size:11.5px;padding:3px 6px;">
+              <select id="pos-covers-picker" class="z-input z-select" style="font-size:11.5px;padding:3px 6px;">
                 ${[1, 2, 3, 4, 5, 6, 8].map((c) => `<option value="${c}" ${guestCovers === c ? "selected" : ""}>${c}p</option>`).join("")}
               </select>
-              <button class="btn btn-sm btn-ghost" id="pos-shift-table-btn" type="button" style="padding:2px 8px;font-size:11px;font-weight:700;" title="Shift Table (A022)">
+              <button class="z-btn z-btn-sm z-btn-ghost" id="pos-shift-table-btn" type="button" style="padding:2px 8px;font-size:11px;font-weight:700;" title="Shift Table (A022)">
                 🔄 Shift
               </button>
-              <button class="btn btn-sm btn-ghost" id="pos-merge-table-btn" type="button" style="padding:2px 8px;font-size:11px;font-weight:700;" title="Merge Tables (F027)">
+              <button class="z-btn z-btn-sm z-btn-ghost" id="pos-merge-table-btn" type="button" style="padding:2px 8px;font-size:11px;font-weight:700;" title="Merge Tables (F027)">
                 🔗 Merge
               </button>
             </div>
@@ -474,7 +474,7 @@ function renderTerminalView() {
             🎓 ${state.isTrainingMode ? 'Training ACTIVE' : 'Training Mode'}
           </button>
           <button class="pos-service-mode-btn" id="open-tickets-btn" style="padding:6px 12px;font-size:12px;" type="button">
-            📋 Open Tickets ${openTicketsList.length ? `<span class="badge warning" style="font-size:9.5px;margin-left:4px;">${openTicketsList.length}</span>` : ""}
+            📋 Open Tickets ${openTicketsList.length ? `<span class="z-badge z-badge-warning" style="font-size:9.5px;margin-left:4px;">${openTicketsList.length}</span>` : ""}
           </button>
           <button class="pos-service-mode-btn" id="register-session-btn" style="padding:6px 12px;font-size:12px;" type="button">
             💵 Cash Drawer
@@ -482,7 +482,7 @@ function renderTerminalView() {
           <button class="pos-service-mode-btn" id="pos-reprint-last-btn" style="padding:6px 12px;font-size:12px;" title="Reprint Last Finalized Receipt" type="button">
             🔁 Reprint Last
           </button>
-          <button class="btn btn-sm btn-secondary" id="view-past-orders-btn" style="font-size:12px;padding:6px 12px;font-weight:700;min-height:32px;" type="button">
+          <button class="z-btn z-btn-sm z-btn-secondary" id="view-past-orders-btn" style="font-size:12px;padding:6px 12px;font-weight:700;min-height:32px;" type="button">
             📜 Past Orders
           </button>
           <button class="pos-service-mode-btn" id="toggle-density-btn" style="padding:6px 10px;font-size:12px;" title="Toggle Compact Mode" type="button">
@@ -532,7 +532,7 @@ function renderTerminalView() {
       <!-- Main Split Selling Layout (§107–§112) -->
       <div class="pos-grid-layout" style="display:grid;grid-template-columns:1fr 390px;gap:14px;flex:1;align-items:start;">
         <!-- Left Column: Menu Search, Categories, Product Cards -->
-        <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);">
+        <div class="z-card" style="padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);">
           ${isNumpadVisible ? `
             <div id="pos-touch-numpad" style="background:var(--surface-sunken);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -541,7 +541,7 @@ function renderTerminalView() {
               </div>
               <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:6px;">
                 ${['7','8','9','⌫','4','5','6','CLR','1','2','3','ENT','.','0','+','−'].map((k) => `
-                  <button class="btn btn-secondary pos-numpad-key" data-numpad-key="${k}" style="padding:10px;font-size:14px;font-weight:800;min-height:42px;border-radius:8px;" type="button">
+                  <button class="z-btn z-btn-secondary pos-numpad-key" data-numpad-key="${k}" style="padding:10px;font-size:14px;font-weight:800;min-height:42px;border-radius:8px;" type="button">
                     ${k}
                   </button>
                 `).join('')}
@@ -552,7 +552,7 @@ function renderTerminalView() {
           <!-- Search & Category Filter Bar (§24–§27) -->
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <div style="position:relative;flex:1;min-width:220px;">
-              <input type="text" id="pos-menu-search" class="input" placeholder="Search menu, code (PO-01), KOT# (A019), slip (A020)..." value="${escapeHtml(searchQuery)}" style="font-size:12.5px;padding:6px 28px 6px 30px;" />
+              <input type="text" id="pos-menu-search" class="z-input" placeholder="Search menu, code (PO-01), KOT# (A019), slip (A020)..." value="${escapeHtml(searchQuery)}" style="font-size:12.5px;padding:6px 28px 6px 30px;" />
               <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);">🔍</span>
               ${searchQuery ? `
                 <button id="pos-clear-search" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;" type="button">✕</button>
@@ -593,10 +593,10 @@ function renderTerminalView() {
           <!-- Product Cards Responsive Grid (§28–§31) -->
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(${isCompactMode ? "140px" : "175px"},1fr));gap:10px;overflow-y:auto;max-height:calc(100vh - 255px);padding-right:2px;">
             ${filteredItems.length ? filteredItems.map((item) => `
-              <div class="card interactive pos-item-card" data-select-product="${item.id}" style="padding:${isCompactMode ? "8px" : "12px"};cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;border:1.5px solid var(--line);background:var(--surface);transition:all 0.12s ease;border-radius:8px;min-height:96px;box-shadow:var(--shadow-xs);">
+              <div class="z-card z-card-pad interactive pos-item-card" data-select-product="${item.id}" style="padding:${isCompactMode ? "8px" : "12px"};cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;border:1.5px solid var(--line);background:var(--surface);transition:all 0.12s ease;border-radius:8px;min-height:96px;box-shadow:var(--shadow-xs);">
                 <div>
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-                    <span class="status ${item.foodType === "Non-Veg" ? "danger" : "success"}" style="font-size:9px;padding:1px 4px;font-weight:800;border-radius:3px;">
+                    <span class="z-badge ${item.foodType === "Non-Veg" ? "danger" : "success"}" style="font-size:9px;padding:1px 4px;font-weight:800;border-radius:3px;">
                       ${item.foodType}
                     </span>
                     <span style="font-family:var(--font-mono);font-size:10px;color:var(--muted);">${item.code}</span>
@@ -606,14 +606,14 @@ function renderTerminalView() {
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;border-top:1px dashed var(--line);padding-top:5px;">
                   <span style="font-family:var(--font-mono);font-weight:800;font-size:14px;color:var(--ink);">₹${item.price}</span>
-                  <span class="btn btn-sm btn-primary" style="padding:2px 8px;font-size:10.5px;font-weight:700;border-radius:6px;">+ Add</span>
+                  <span class="z-btn z-btn-sm z-btn-primary" style="padding:2px 8px;font-size:10.5px;font-weight:700;border-radius:6px;">+ Add</span>
                 </div>
               </div>
             `).join("") : `
               <div style="grid-column:1/-1;text-align:center;padding:48px 10px;color:var(--muted);">
                 ${searchQuery ? `
                   <p style="font-size:13px;margin:0;">No menu items match "<strong>${escapeHtml(searchQuery)}</strong>"</p>
-                  <button class="btn btn-sm btn-secondary" id="pos-reset-search-btn" style="margin-top:8px;font-size:11.5px;" type="button">Clear Search</button>
+                  <button class="z-btn z-btn-sm z-btn-secondary" id="pos-reset-search-btn" style="margin-top:8px;font-size:11.5px;" type="button">Clear Search</button>
                 ` : `
                   <div style="font-size:32px;margin-bottom:8px;">☕</div>
                   <strong style="font-size:14px;display:block;color:var(--ink);">No Menu Products Configured</strong>
@@ -625,7 +625,7 @@ function renderTerminalView() {
         </div>
 
         <!-- Right Column: Active Order Ticket & Checkout Assistant (§42–§85) -->
-        <div class="card pos-ticket-panel" style="padding:16px;display:flex;flex-direction:column;justify-content:space-between;background:var(--surface);border:1px solid var(--line);position:sticky;top:70px;border-radius:12px;box-shadow:var(--shadow-sm);">
+        <div class="z-card z-card-pad pos-ticket-panel" style="padding:16px;display:flex;flex-direction:column;justify-content:space-between;background:var(--surface);border:1px solid var(--line);position:sticky;top:70px;border-radius:12px;box-shadow:var(--shadow-sm);">
           <div>
             <!-- Ticket Header & Quick Actions (§48–§50, A014, A041, A013) -->
             <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line);gap:6px;flex-wrap:wrap;">
@@ -660,17 +660,17 @@ function renderTerminalView() {
                   <span>👤</span>
                   <strong style="color:var(--ink);">${escapeHtml(activeCustomer.name)}</strong>
                   <span style="font-family:var(--font-mono);color:var(--muted);">${escapeHtml(activeCustomer.phone)}</span>
-                  <span class="badge" style="font-size:9px;padding:1px 5px;background:var(--bronze-500);color:#ffffff;">${activeCustomer.tier || 'BRONZE'}</span>
+                  <span class="z-badge" style="font-size:9px;padding:1px 5px;background:var(--bronze-500);color:#ffffff;">${activeCustomer.tier || 'BRONZE'}</span>
                 </div>
                 <div style="display:flex;gap:4px;align-items:center;">
                   ${activeCustomer.isPhoneMasked ? `
-                    <button class="btn btn-sm btn-ghost" id="pos-unmask-customer-btn" type="button" style="font-size:10px;padding:1px 5px;font-weight:700;color:var(--bronze-600);" title="Verify OTP to Unmask (F066)">📲 OTP</button>
+                    <button class="z-btn z-btn-sm z-btn-ghost" id="pos-unmask-customer-btn" type="button" style="font-size:10px;padding:1px 5px;font-weight:700;color:var(--bronze-600);" title="Verify OTP to Unmask (F066)">📲 OTP</button>
                   ` : ""}
-                  <button class="btn btn-sm btn-ghost" id="pos-remove-customer-btn" type="button" style="font-size:10px;padding:1px 4px;color:var(--danger);" title="Remove Customer">✕</button>
+                  <button class="z-btn z-btn-sm z-btn-ghost" id="pos-remove-customer-btn" type="button" style="font-size:10px;padding:1px 4px;color:var(--danger);" title="Remove Customer">✕</button>
                 </div>
               ` : `
                 <span style="color:var(--muted);">No Customer Attached</span>
-                <button class="btn btn-sm btn-ghost" id="pos-attach-customer-btn" type="button" style="font-size:10.5px;padding:2px 6px;font-weight:700;color:var(--bronze-600);">
+                <button class="z-btn z-btn-sm z-btn-ghost" id="pos-attach-customer-btn" type="button" style="font-size:10.5px;padding:2px 6px;font-weight:700;color:var(--bronze-600);">
                   👤 + Customer / Loyalty
                 </button>
               `}
@@ -687,7 +687,7 @@ function renderTerminalView() {
                     <div style="font-weight:800;color:#92400e;font-size:11.5px;line-height:1.2;">${escapeHtml(occ.title)}</div>
                     <div style="font-size:10.5px;color:#78350f;margin-top:2px;">${escapeHtml(occ.message)}</div>
                   </div>
-                  <button class="btn btn-sm" id="pos-occasion-treat-btn" type="button" style="background:#b45309;color:#ffffff;font-size:10.5px;padding:2px 8px;font-weight:700;border:none;border-radius:4px;white-space:nowrap;">
+                  <button class="z-btn z-btn-sm" id="pos-occasion-treat-btn" type="button" style="background:#b45309;color:#ffffff;font-size:10.5px;padding:2px 8px;font-weight:700;border:none;border-radius:4px;white-space:nowrap;">
                     🎁 ${escapeHtml(occ.suggestedAction)}
                   </button>
                 </div>
@@ -717,7 +717,7 @@ function renderTerminalView() {
                           <span style="font-size:9.5px;padding:1px 5px;background:rgba(217,119,6,0.15);color:#d97706;font-weight:700;border-radius:4px;">Open</span>
                         ` : ""}
                         ${line.item.hasModifiers ? `
-                          <button class="btn btn-sm btn-ghost" data-edit-line-mods="${line.lineId}" style="padding:0 4px;font-size:10px;color:var(--bronze-600);height:18px;" type="button">✎ Edit</button>
+                          <button class="z-btn z-btn-sm z-btn-ghost" data-edit-line-mods="${line.lineId}" style="padding:0 4px;font-size:10px;color:var(--bronze-600);height:18px;" type="button">✎ Edit</button>
                         ` : ""}
                       </div>
                       ${modSummary ? `<div style="font-size:10.5px;color:var(--bronze-600);font-weight:600;line-height:1.2;">↳ ${modSummary}</div>` : ""}
@@ -725,12 +725,12 @@ function renderTerminalView() {
                       <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-top:2px;">₹${unitTotal} × ${line.qty}</div>
                     </div>
                     <div style="display:flex;align-items:center;gap:3px;">
-                      <button class="btn btn-sm btn-ghost" data-dec-line="${line.lineId}" style="padding:1px 6px;font-size:11px;min-height:26px;" type="button">−</button>
+                      <button class="z-btn z-btn-sm z-btn-ghost" data-dec-line="${line.lineId}" style="padding:1px 6px;font-size:11px;min-height:26px;" type="button">−</button>
                       <span data-qty-line="${line.lineId}" title="Click to enter decimal qty/weight (F050)" style="font-family:var(--font-mono);font-weight:800;font-size:12.5px;min-width:14px;text-align:center;cursor:pointer;text-decoration:underline dotted;">${line.qty}</span>
-                      <button class="btn btn-sm btn-ghost" data-inc-line="${line.lineId}" style="padding:1px 6px;font-size:11px;min-height:26px;" type="button">+</button>
+                      <button class="z-btn z-btn-sm z-btn-ghost" data-inc-line="${line.lineId}" style="padding:1px 6px;font-size:11px;min-height:26px;" type="button">+</button>
 
                       <span style="font-family:var(--font-mono);font-weight:800;font-size:13.5px;min-width:55px;text-align:right;color:var(--ink);">₹${lineTotal}</span>
-                      <button class="btn btn-sm btn-ghost" data-edit-line-shortcut="${line.lineId}" title="Edit order line shortcut (A123)" style="padding:1px 4px;font-size:11px;min-height:24px;color:var(--bronze-600);cursor:pointer;" type="button">✏️</button>
+                      <button class="z-btn z-btn-sm z-btn-ghost" data-edit-line-shortcut="${line.lineId}" title="Edit order line shortcut (A123)" style="padding:1px 4px;font-size:11px;min-height:24px;color:var(--bronze-600);cursor:pointer;" type="button">✏️</button>
                     </div>
                   </div>
                 `;
@@ -756,7 +756,7 @@ function renderTerminalView() {
                 <span>Discount (${escapeHtml(discountReason || "Applied")})</span>
                 <div style="display:flex;align-items:center;gap:4px;">
                   <span style="font-family:var(--font-mono);">-₹${discount.toLocaleString("en-IN")}</span>
-                  <button class="btn btn-sm btn-ghost" id="remove-discount-btn" style="padding:0 4px;font-size:10px;color:var(--danger);height:16px;" title="Remove discount" type="button">✕</button>
+                  <button class="z-btn z-btn-sm z-btn-ghost" id="remove-discount-btn" style="padding:0 4px;font-size:10px;color:var(--danger);height:16px;" title="Remove discount" type="button">✕</button>
                 </div>
               </div>
             ` : ""}
@@ -842,17 +842,17 @@ function renderTerminalView() {
                 </div>
                 <div style="margin-bottom:6px;">
                   <label style="font-size:11px;font-weight:700;display:block;margin-bottom:2px;color:var(--ink);">Card Tender Type (A119 Surcharge):</label>
-                  <select id="pos-card-type-select" class="select" style="width:100%;font-size:11.5px;padding:4px 8px;">
+                  <select id="pos-card-type-select" class="z-input z-select" style="width:100%;font-size:11.5px;padding:4px 8px;">
                     <option value="DOMESTIC" ${activeCardType === "DOMESTIC" ? "selected" : ""}>Domestic Debit Card (0% Surcharge)</option>
                     <option value="CREDIT" ${activeCardType === "CREDIT" ? "selected" : ""}>Domestic Credit Card (+1.0% Surcharge)</option>
                     <option value="INTERNATIONAL" ${activeCardType === "INTERNATIONAL" ? "selected" : ""}>International Card (+2.5% Surcharge)</option>
                   </select>
                 </div>
                 <div style="display:flex;gap:6px;">
-                  <button class="btn btn-secondary btn-sm" id="pos-edc-push-btn" style="flex:1;font-size:11.5px;padding:6px;font-weight:700;" type="button">
+                  <button class="z-btn z-btn-secondary z-btn-sm" id="pos-edc-push-btn" style="flex:1;font-size:11.5px;padding:6px;font-weight:700;" type="button">
                     📲 Push ₹${grandTotal} to EDC
                   </button>
-                  <button class="btn btn-secondary btn-sm" id="pos-edc-status-btn" style="font-size:11.5px;padding:6px;display:none;" type="button">
+                  <button class="z-btn z-btn-secondary z-btn-sm" id="pos-edc-status-btn" style="font-size:11.5px;padding:6px;display:none;" type="button">
                     ⏳ Check Status
                   </button>
                 </div>
@@ -870,7 +870,7 @@ function renderTerminalView() {
                 ${!activeCustomer ? `
                   <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:var(--surface);border-radius:6px;border:1px dashed var(--line);">
                     <span style="font-size:11px;color:var(--muted);">Attach a customer profile to redeem wallet credits.</span>
-                    <button class="btn btn-sm btn-primary" id="pos-wallet-attach-btn" type="button" style="font-size:11px;padding:2px 8px;font-weight:700;">👤 Attach</button>
+                    <button class="z-btn z-btn-sm z-btn-primary" id="pos-wallet-attach-btn" type="button" style="font-size:11px;padding:2px 8px;font-weight:700;">👤 Attach</button>
                   </div>
                 ` : `
                   <div style="display:flex;flex-direction:column;gap:6px;">
@@ -883,10 +883,10 @@ function renderTerminalView() {
                         <span style="font-size:11px;color:var(--success);font-weight:800;display:inline-flex;align-items:center;gap:4px;">
                           ✅ SMS OTP Verified & Authorized
                         </span>
-                        <span class="badge" style="font-size:9.5px;background:var(--success);color:#ffffff;">READY</span>
+                        <span class="z-badge" style="font-size:9.5px;background:var(--success);color:#ffffff;">READY</span>
                       ` : `
                         <span style="font-size:11px;color:var(--muted);">Security Challenge Required</span>
-                        <button class="btn btn-sm btn-secondary" id="pos-wallet-otp-challenge-btn" type="button" style="font-size:11px;padding:3px 8px;font-weight:700;color:var(--bronze-600);">
+                        <button class="z-btn z-btn-sm z-btn-secondary" id="pos-wallet-otp-challenge-btn" type="button" style="font-size:11px;padding:3px 8px;font-weight:700;color:var(--bronze-600);">
                           🔐 Verify 4-Digit OTP
                         </button>
                       `}
@@ -899,13 +899,13 @@ function renderTerminalView() {
 
             <!-- Action Buttons Grid: Preview, Save, and Save & Print with Duplicate-Lock -->
             <div style="display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:6px;">
-              <button class="btn btn-secondary" id="preview-receipt-btn" ${!cart.length || (grandTotal <= 0 && !isZeroCollectMode) ? "disabled" : ""} style="padding:10px 4px;font-size:12px;font-weight:700;min-height:46px;border-radius:8px;" type="button">
+              <button class="z-btn z-btn-secondary" id="preview-receipt-btn" ${!cart.length || (grandTotal <= 0 && !isZeroCollectMode) ? "disabled" : ""} style="padding:10px 4px;font-size:12px;font-weight:700;min-height:46px;border-radius:8px;" type="button">
                 👁️ Preview
               </button>
-              <button class="btn btn-secondary" id="pos-save-only-btn" ${!cart.length || (grandTotal <= 0 && !isZeroCollectMode) || isPaymentInProgress ? "disabled" : ""} style="padding:10px 4px;font-size:12px;font-weight:700;min-height:46px;border-radius:8px;" type="button">
+              <button class="z-btn z-btn-secondary" id="pos-save-only-btn" ${!cart.length || (grandTotal <= 0 && !isZeroCollectMode) || isPaymentInProgress ? "disabled" : ""} style="padding:10px 4px;font-size:12px;font-weight:700;min-height:46px;border-radius:8px;" type="button">
                 💾 Save
               </button>
-              <button class="btn btn-primary" id="process-charge-btn" ${!cart.length || (grandTotal <= 0 && !isZeroCollectMode) || isPaymentInProgress ? "disabled" : ""} style="padding:10px 6px;font-size:12.5px;font-weight:800;min-height:46px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.15);" type="button">
+              <button class="z-btn z-btn-primary" id="process-charge-btn" ${!cart.length || (grandTotal <= 0 && !isZeroCollectMode) || isPaymentInProgress ? "disabled" : ""} style="padding:10px 6px;font-size:12.5px;font-weight:800;min-height:46px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.15);" type="button">
                 ${isPaymentInProgress ? "Finalizing…" : (isZeroCollectMode ? `🎁 Finalize ${activeServiceMode === 'STAFF_MEAL' ? 'Staff Meal' : 'Complimentary'}` : `⚡ Save & Print ₹${grandTotal.toLocaleString("en-IN")}`)}
               </button>
             </div>
@@ -920,7 +920,7 @@ function renderTerminalView() {
           <strong style="font-size:14px;color:var(--ink);display:block;">${totalItemCount} items · ₹${grandTotal.toLocaleString("en-IN")}</strong>
           <span style="font-size:11px;color:var(--muted);">${activeServiceMode}</span>
         </div>
-        <button class="btn btn-sm btn-primary" id="mobile-view-ticket-btn" style="padding:6px 14px;font-weight:800;font-size:13px;" type="button">
+        <button class="z-btn z-btn-sm z-btn-primary" id="mobile-view-ticket-btn" style="padding:6px 14px;font-weight:800;font-size:13px;" type="button">
           View Ticket 🛒
         </button>
       </div>
@@ -950,7 +950,7 @@ function renderPastOrdersView() {
           <p style="font-size:12.5px;color:var(--muted);margin:0;">Authoritative transaction audit, thermal receipt reprint, refunds, and daily close records.</p>
         </div>
         <div style="display:flex;gap:8px;">
-          <button class="btn btn-sm btn-primary" id="back-to-pos-btn" style="font-size:12.5px;padding:6px 14px;font-weight:700;" type="button">
+          <button class="z-btn z-btn-sm z-btn-primary" id="back-to-pos-btn" style="font-size:12.5px;padding:6px 14px;font-weight:700;" type="button">
             ⬅ Return to Live POS
           </button>
         </div>
@@ -958,7 +958,7 @@ function renderPastOrdersView() {
 
       <!-- 4 Primary KPI Summary Cards -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
-        <div class="card" style="padding:14px;border-left:4px solid var(--bronze-500);background:var(--surface);">
+        <div class="z-card" style="padding:14px;border-left:4px solid var(--bronze-500);background:var(--surface);">
           <span style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;">Orders Today</span>
           <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;">
             <strong style="font-size:22px;font-family:var(--font-mono);color:var(--ink);">${stats.today.orderCount}</strong>
@@ -967,7 +967,7 @@ function renderPastOrdersView() {
           <span style="font-size:10.5px;color:var(--muted);margin-top:2px;display:block;">Avg Bill: ₹${(stats.today.averageBillPaisa / 100).toFixed(0)}</span>
         </div>
 
-        <div class="card" style="padding:14px;border-left:4px solid var(--mint-500);background:var(--surface);">
+        <div class="z-card" style="padding:14px;border-left:4px solid var(--mint-500);background:var(--surface);">
           <span style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;">Orders This Month</span>
           <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;">
             <strong style="font-size:22px;font-family:var(--font-mono);color:var(--ink);">${stats.thisMonth.orderCount}</strong>
@@ -976,7 +976,7 @@ function renderPastOrdersView() {
           <span style="font-size:10.5px;color:var(--muted);margin-top:2px;display:block;">Avg Bill: ₹${(stats.thisMonth.averageBillPaisa / 100).toFixed(0)}</span>
         </div>
 
-        <div class="card" style="padding:14px;border-left:4px solid var(--lavender-500);background:var(--surface);">
+        <div class="z-card" style="padding:14px;border-left:4px solid var(--lavender-500);background:var(--surface);">
           <span style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;">Orders This Year</span>
           <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;">
             <strong style="font-size:22px;font-family:var(--font-mono);color:var(--ink);">${stats.thisYear.orderCount}</strong>
@@ -985,7 +985,7 @@ function renderPastOrdersView() {
           <span style="font-size:10.5px;color:var(--muted);margin-top:2px;display:block;">Avg Bill: ₹${(stats.thisYear.averageBillPaisa / 100).toFixed(0)}</span>
         </div>
 
-        <div class="card" style="padding:14px;border-left:4px solid var(--amber-500);background:var(--surface);">
+        <div class="z-card" style="padding:14px;border-left:4px solid var(--amber-500);background:var(--surface);">
           <span style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;">Current ${stats.currentFY.label}</span>
           <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;">
             <strong style="font-size:22px;font-family:var(--font-mono);color:var(--ink);">${stats.currentFY.orderCount}</strong>
@@ -1001,7 +1001,7 @@ function renderPastOrdersView() {
           { id: "ORDERS", label: "📜 Orders Register" },
           { id: "CALENDAR", label: "📅 Sales Calendar" },
         ].map((tab) => `
-          <button class="btn btn-sm ${pastOrdersTab === tab.id ? "btn-primary" : "btn-ghost"}" data-past-tab="${tab.id}" style="font-size:12px;padding:5px 12px;font-weight:600;" type="button">
+          <button class="z-btn z-btn-sm ${pastOrdersTab === tab.id ? "z-btn-primary" : "z-btn-ghost"}" data-past-tab="${tab.id}" style="font-size:12px;padding:5px 12px;font-weight:600;" type="button">
             ${tab.label}
           </button>
         `).join("")}
@@ -1024,20 +1024,20 @@ function renderPastOrdersListSubTab(isMaster) {
   });
 
   return `
-    <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);">
+    <div class="z-card" style="padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);">
       <!-- Filter Bar -->
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div style="display:flex;gap:8px;flex:1;min-width:240px;">
-          <input type="text" id="past-orders-search" class="input" placeholder="Search by Bill #, Invoice #, Table or Customer..." value="${escapeHtml(pastOrdersSearch)}" style="font-size:12.5px;padding:5px 10px;" />
+          <input type="text" id="past-orders-search" class="z-input" placeholder="Search by Bill #, Invoice #, Table or Customer..." value="${escapeHtml(pastOrdersSearch)}" style="font-size:12.5px;padding:5px 10px;" />
         </div>
         <div style="display:flex;gap:6px;align-items:center;">
-          <input type="text" id="pos-barcode-lookup-input" class="input" placeholder="Scan Barcode / QR (A034)..." style="font-size:12px;padding:5px 8px;width:190px;font-family:var(--font-mono);" />
-          <button class="btn btn-sm btn-secondary" id="pos-barcode-lookup-btn" type="button" style="font-size:11.5px;font-weight:700;padding:5px 10px;">
+          <input type="text" id="pos-barcode-lookup-input" class="z-input" placeholder="Scan Barcode / QR (A034)..." style="font-size:12px;padding:5px 8px;width:190px;font-family:var(--font-mono);" />
+          <button class="z-btn z-btn-sm z-btn-secondary" id="pos-barcode-lookup-btn" type="button" style="font-size:11.5px;font-weight:700;padding:5px 10px;">
             🔍 Scan
           </button>
         </div>
         <div style="display:flex;gap:6px;">
-          <select id="past-orders-status-filter" class="select" style="font-size:12px;padding:4px 8px;">
+          <select id="past-orders-status-filter" class="z-input z-select" style="font-size:12px;padding:4px 8px;">
             <option value="ALL" ${pastOrdersStatus === "ALL" ? "selected" : ""}>All Statuses</option>
             <option value="COMPLETED" ${pastOrdersStatus === "COMPLETED" ? "selected" : ""}>Completed</option>
             <option value="PARTIALLY_REFUNDED" ${pastOrdersStatus === "PARTIALLY_REFUNDED" ? "selected" : ""}>Partially Refunded</option>
@@ -1049,7 +1049,7 @@ function renderPastOrdersListSubTab(isMaster) {
 
       <!-- Orders Table -->
       <div style="overflow-x:auto;">
-        <table class="table" style="width:100%;font-size:12px;">
+        <table class="z-data-table" style="width:100%;font-size:12px;">
           <thead>
             <tr>
               <th>Bill / Invoice #</th>
@@ -1071,29 +1071,29 @@ function renderPastOrdersListSubTab(isMaster) {
                   <strong style="font-family:var(--font-mono);color:var(--ink);">${o.invoiceNumber || o.billId}</strong>
                 </td>
                 <td style="color:var(--muted);">${new Date(o.createdAt || Date.now()).toLocaleDateString("en-IN", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</td>
-                <td><span class="badge secondary" style="font-size:10px;">${o.serviceMode || o.orderType || "QUICK_SALE"}</span></td>
+                <td><span class="z-badge z-badge-dark" style="font-size:10px;">${o.serviceMode || o.orderType || "QUICK_SALE"}</span></td>
                 <td>${o.tableNumber || o.tableToken || "Counter"}</td>
                 <td>${o.lineItems?.length || 1} items</td>
                 <td style="text-align:right;font-family:var(--font-mono);">₹${((o.subtotalPaisa + (o.taxPaisa || 0)) / 100).toFixed(0)}</td>
                 <td style="text-align:right;font-family:var(--font-mono);font-weight:800;color:var(--ink);">₹${(o.totalPaisa / 100).toFixed(0)}</td>
-                <td><span class="badge" style="font-size:10px;">${o.paymentMethod || "CASH"}</span></td>
+                <td><span class="z-badge" style="font-size:10px;">${o.paymentMethod || "CASH"}</span></td>
                 <td>
-                  <span class="status ${o.status === "COMPLETED" ? "success" : o.status === "REFUNDED" ? "danger" : o.status === "VOIDED" ? "danger" : "warning"}" style="font-size:9.5px;">
+                  <span class="z-badge ${o.status === "COMPLETED" ? "success" : o.status === "REFUNDED" ? "danger" : o.status === "VOIDED" ? "danger" : "warning"}" style="font-size:9.5px;">
                     ${o.status}
                   </span>
                 </td>
                 <td style="text-align:right;">
                   <div style="display:flex;gap:3px;justify-content:flex-end;">
-                    <button class="btn btn-sm btn-ghost" data-inspect-bill="${o.billId}" style="padding:2px 5px;font-size:11px;" title="View 360 Detail" type="button">👁️</button>
-                    <button class="btn btn-sm btn-ghost" data-reprint-bill="${o.billId}" style="padding:2px 5px;font-size:11px;" title="Reprint Receipt" type="button">🖨️</button>
+                    <button class="z-btn z-btn-sm z-btn-ghost" data-inspect-bill="${o.billId}" style="padding:2px 5px;font-size:11px;" title="View 360 Detail" type="button">👁️</button>
+                    <button class="z-btn z-btn-sm z-btn-ghost" data-reprint-bill="${o.billId}" style="padding:2px 5px;font-size:11px;" title="Reprint Receipt" type="button">🖨️</button>
                     ${o.status === "COMPLETED" || o.status === "SAVED" ? `
-                      <button class="btn btn-sm btn-ghost" data-split-bill="${o.billId}" style="padding:2px 5px;font-size:11px;color:var(--bronze-600);" title="Split Bill (F028–F031)" type="button">✂️</button>
+                      <button class="z-btn z-btn-sm z-btn-ghost" data-split-bill="${o.billId}" style="padding:2px 5px;font-size:11px;color:var(--bronze-600);" title="Split Bill (F028–F031)" type="button">✂️</button>
                     ` : ""}
                     ${o.status === "COMPLETED" ? `
-                      <button class="btn btn-sm btn-ghost" data-refund-bill="${o.billId}" style="padding:2px 5px;font-size:11px;color:var(--danger);" title="Issue Refund" type="button">↩️</button>
+                      <button class="z-btn z-btn-sm z-btn-ghost" data-refund-bill="${o.billId}" style="padding:2px 5px;font-size:11px;color:var(--danger);" title="Issue Refund" type="button">↩️</button>
                     ` : ""}
                     ${(isMaster || state.role === ROLES.CAFE_ADMIN) && o.status === "COMPLETED" ? `
-                      <button class="btn btn-sm btn-ghost" data-void-bill="${o.billId}" style="padding:2px 5px;font-size:11px;color:var(--danger);" title="Void Bill (A008)" type="button">🚫</button>
+                      <button class="z-btn z-btn-sm z-btn-ghost" data-void-bill="${o.billId}" style="padding:2px 5px;font-size:11px;color:var(--danger);" title="Void Bill (A008)" type="button">🚫</button>
                     ` : ""}
                   </div>
                 </td>
@@ -1113,13 +1113,13 @@ function renderPastOrdersListSubTab(isMaster) {
 function renderSalesCalendarSubTab() {
   const days = salesCalendarData?.days || [];
   return `
-    <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);">
+    <div class="z-card" style="padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);">
       <h3 style="font-size:15px;font-weight:700;margin:0;color:var(--ink);">Daily Sales Matrix</h3>
       <p style="font-size:12px;color:var(--muted);margin:0;">Aggregated sales count and revenue per operational business date.</p>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px;">
         ${days.length ? days.map((d) => `
-          <div class="card" style="padding:10px;background:var(--surface-sunken);border:1px solid var(--line);text-align:center;">
+          <div class="z-card" style="padding:10px;background:var(--surface-sunken);border:1px solid var(--line);text-align:center;">
             <span style="font-size:10.5px;font-weight:700;color:var(--muted);display:block;">${d.date}</span>
             <strong style="font-size:16px;font-family:var(--font-mono);color:var(--ink);display:block;margin:2px 0;">${d.orderCount} orders</strong>
             <span style="font-size:12.5px;font-weight:700;color:var(--bronze-600);">₹${(d.netSalesPaisa / 100).toLocaleString("en-IN")}</span>
@@ -1161,13 +1161,13 @@ function renderKdsView() {
         <div>
           <div style="display:flex;align-items:center;gap:10px;">
             <h1 class="page-title" style="font-size:20px;font-weight:800;margin:0;color:var(--ink);">Kitchen Display System (KDS)</h1>
-            <span class="badge" style="background:rgba(217,119,6,0.15);color:#d97706;font-weight:700;font-size:11px;padding:3px 8px;border-radius:6px;">Station Line Cook</span>
+            <span class="z-badge" style="background:rgba(217,119,6,0.15);color:#d97706;font-weight:700;font-size:11px;padding:3px 8px;border-radius:6px;">Station Line Cook</span>
           </div>
           <p style="font-size:12.5px;color:var(--muted);margin:2px 0 0;">Live order routing, prep timers, allergen alerts & station bump progression.</p>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <button class="btn btn-sm btn-secondary" id="kds-refresh-btn" type="button" style="font-weight:700;">🔄 Refresh</button>
-          <button class="btn btn-sm btn-primary" id="back-to-pos-from-kds-btn" style="font-size:12.5px;padding:6px 14px;font-weight:700;" type="button">
+          <button class="z-btn z-btn-sm z-btn-secondary" id="kds-refresh-btn" type="button" style="font-weight:700;">🔄 Refresh</button>
+          <button class="z-btn z-btn-sm z-btn-primary" id="back-to-pos-from-kds-btn" style="font-size:12.5px;padding:6px 14px;font-weight:700;" type="button">
             ⬅ Return to Live POS
           </button>
         </div>
@@ -1177,7 +1177,7 @@ function renderKdsView() {
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:var(--surface);padding:10px 14px;border-radius:10px;border:1px solid var(--line);">
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           ${stations.map(st => `
-            <button class="btn btn-sm ${kdsStationFilter === st.id ? 'btn-primary' : 'btn-ghost'}" data-kds-station="${st.id}" style="font-size:12px;font-weight:700;" type="button">
+            <button class="z-btn z-btn-sm ${kdsStationFilter === st.id ? 'z-btn-primary' : 'z-btn-ghost'}" data-kds-station="${st.id}" style="font-size:12px;font-weight:700;" type="button">
               ${st.label}
             </button>
           `).join('')}
@@ -1205,7 +1205,7 @@ function renderKdsView() {
           const statusColor = ticket.status === 'READY' ? '#10b981' : ticket.status === 'PREPARING' ? '#d97706' : '#2563eb';
 
           return `
-            <div class="card kds-ticket-card" style="padding:14px;background:var(--surface);border:1.5px solid ${isOverdue ? '#ef4444' : 'var(--line)'};border-radius:10px;display:flex;flex-direction:column;gap:10px;">
+            <div class="z-card z-card-pad kds-ticket-card" style="padding:14px;background:var(--surface);border:1.5px solid ${isOverdue ? '#ef4444' : 'var(--line)'};border-radius:10px;display:flex;flex-direction:column;gap:10px;">
               <!-- Ticket Header -->
               <div style="display:flex;justify-content:space-between;align-items:flex-start;">
                 <div>
@@ -1254,7 +1254,7 @@ function renderKdsView() {
                         </div>
                       </div>
                       ${!it.isVoided ? `
-                        <button class="btn btn-xs ${isDone ? 'btn-secondary' : 'btn-ghost'}" data-bump-item="${ticket.ticketId}" data-item-idx="${idx}" style="font-size:10.5px;padding:2px 6px;" type="button">
+                        <button class="z-btn z-btn-xs ${isDone ? 'z-btn-secondary' : 'z-btn-ghost'}" data-bump-item="${ticket.ticketId}" data-item-idx="${idx}" style="font-size:10.5px;padding:2px 6px;" type="button">
                           ${isDone ? '✓ Done' : '○ Mark'}
                         </button>
                       ` : '<span style="font-size:10px;color:#ef4444;font-weight:700;">VOID</span>'}
@@ -1266,15 +1266,15 @@ function renderKdsView() {
               <!-- Ticket Bottom Controls -->
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                 ${ticket.status === 'RECEIVED' ? `
-                  <button class="btn btn-sm btn-primary" data-bump-ticket="${ticket.ticketId}" data-next-status="PREPARING" style="flex:1;font-weight:700;" type="button">
+                  <button class="z-btn z-btn-sm z-btn-primary" data-bump-ticket="${ticket.ticketId}" data-next-status="PREPARING" style="flex:1;font-weight:700;" type="button">
                     ▶ Start Prep
                   </button>
                 ` : ticket.status === 'PREPARING' ? `
-                  <button class="btn btn-sm btn-success" data-bump-ticket="${ticket.ticketId}" data-next-status="READY" style="flex:1;font-weight:700;background:#10b981;color:#fff;" type="button">
+                  <button class="z-btn z-btn-sm z-btn-success" data-bump-ticket="${ticket.ticketId}" data-next-status="READY" style="flex:1;font-weight:700;background:#10b981;color:#fff;" type="button">
                     ✓ Mark Ready
                   </button>
                 ` : ticket.status === 'READY' ? `
-                  <button class="btn btn-sm btn-secondary" data-bump-ticket="${ticket.ticketId}" data-next-status="COLLECTED" style="flex:1;font-weight:700;" type="button">
+                  <button class="z-btn z-btn-sm z-btn-secondary" data-bump-ticket="${ticket.ticketId}" data-next-status="COLLECTED" style="flex:1;font-weight:700;" type="button">
                     📦 Collected / Dispatched
                   </button>
                 ` : ''}
@@ -1535,7 +1535,7 @@ function wirePOSEventListeners(root) {
           <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;background:rgba(239,68,68,0.12);color:#dc2626;">
             ${online ? "⚠️ Reconnected" : "🔴 Degraded Mode"} (${pending} queued)
           </span>
-          ${online && pending > 0 ? `<button class="btn btn-sm btn-primary" id="pos-sync-offline-btn" style="margin-left:4px;padding:2px 8px;font-size:10.5px;" type="button">Sync</button>` : ""}
+          ${online && pending > 0 ? `<button class="z-btn z-btn-sm z-btn-primary" id="pos-sync-offline-btn" style="margin-left:4px;padding:2px 8px;font-size:10.5px;" type="button">Sync</button>` : ""}
         `;
         c.querySelector("#pos-sync-offline-btn")?.addEventListener("click", async () => {
           showToast("Replaying queued offline bills...", "info");
@@ -2419,7 +2419,7 @@ function openSoundboxSettingsModal(root) {
         <div style="font-size:12px;color:var(--muted);">Configure regional voice announcements for payment receipt confirmation (Web Speech API / Connected Soundbox).</div>
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;">Speech Language</label>
-          <select id="soundbox-lang-select" class="select" style="width:100%;">
+          <select id="soundbox-lang-select" class="z-input z-select" style="width:100%;">
             <option value="en" ${soundboxLanguage === "en" ? "selected" : ""}>English ("Received X rupees on BHIM UPI")</option>
             <option value="ml" ${soundboxLanguage === "ml" ? "selected" : ""}>Malayalam ("ഭീം യുപിഐ വഴി X രൂപ ലഭിച്ചു")</option>
             <option value="hi" ${soundboxLanguage === "hi" ? "selected" : ""}>Hindi ("भीम यूपीआई पर X रुपये प्राप्त हुए")</option>
@@ -2428,7 +2428,7 @@ function openSoundboxSettingsModal(root) {
         </div>
         <div style="padding:10px;background:var(--surface-sunken);border-radius:6px;border:1px solid var(--line);">
           <div style="font-size:11.5px;color:var(--ink);font-weight:700;margin-bottom:6px;">Audio Diagnostic Test</div>
-          <button class="btn btn-sm btn-secondary" id="soundbox-test-speech-btn" type="button" style="width:100%;">
+          <button class="z-btn z-btn-sm z-btn-secondary" id="soundbox-test-speech-btn" type="button" style="width:100%;">
             📢 Test Soundbox Announcement (₹150)
           </button>
         </div>
@@ -2463,7 +2463,7 @@ function openPartnerVoucherModal(root) {
         <div style="font-size:12px;color:var(--muted);">Verify 4-digit guest voucher from partner apps (Hubb Pay, Uengage, EazyDiner) to apply merchant dining discount.</div>
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;">Partner Dining Platform</label>
-          <select id="voucher-platform-select" class="select" style="width:100%;">
+          <select id="voucher-platform-select" class="z-input z-select" style="width:100%;">
             <option value="HUBB_PAY">Hubb Pay Dining (A058)</option>
             <option value="UENGAGE">Uengage Loyalty (A059)</option>
             <option value="EAZYDINER">EazyDiner Prime</option>
@@ -2471,7 +2471,7 @@ function openPartnerVoucherModal(root) {
         </div>
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;">4-Digit Customer Voucher Code *</label>
-          <input type="text" id="voucher-code-input" class="input" placeholder="e.g. 7482" maxlength="8" style="font-size:16px;letter-spacing:4px;font-weight:800;text-align:center;" />
+          <input type="text" id="voucher-code-input" class="z-input" placeholder="e.g. 7482" maxlength="8" style="font-size:16px;letter-spacing:4px;font-weight:800;text-align:center;" />
         </div>
       </div>
     `,
@@ -2502,7 +2502,7 @@ function openCaptainPairingModal(root) {
     body: `
       <div style="display:flex;flex-direction:column;gap:12px;padding:8px;">
         <div style="font-size:12px;color:var(--muted);">Open this address on the waiter's phone and sign in. There is no local bridge or automatic pairing; the handheld talks to the same server as this till.</div>
-        <input class="input" readonly value="${escapeHtml(pairingUri)}" onclick="this.select()" style="width:100%;font-size:12px;" />
+        <input class="z-input" readonly value="${escapeHtml(pairingUri)}" onclick="this.select()" style="width:100%;font-size:12px;" />
         <div style="font-size:12px;">Outlet: <strong>${escapeHtml(cafeId || "not selected")}</strong></div>
       </div>
     `,
@@ -2541,7 +2541,7 @@ function lockTerminalScreen(root) {
         <div style="font-size:13px;color:var(--muted);">Terminal locked due to cashier inactivity or lock command. Active cart ticket is preserved safely in memory.</div>
         <div>
           <label style="display:block;font-weight:700;margin-bottom:4px;font-size:12px;text-align:left;">Cashier PIN to Unlock *</label>
-          <input type="password" id="pos-unlock-pin" class="input" placeholder="Enter PIN (e.g. 1234 or 9999)" style="text-align:center;font-size:18px;letter-spacing:6px;font-weight:800;" />
+          <input type="password" id="pos-unlock-pin" class="z-input" placeholder="Enter PIN (e.g. 1234 or 9999)" style="text-align:center;font-size:18px;letter-spacing:6px;font-weight:800;" />
         </div>
       </div>
     `,
@@ -2587,8 +2587,8 @@ function openModifierModal(product, existingLine = null, root) {
         <div>
           <label style="font-weight:700;color:var(--ink);display:block;margin-bottom:4px;">Size</label>
           <div style="display:flex;gap:6px;">
-            <button class="btn btn-sm ${selectedSize === "Regular" ? "btn-primary" : "btn-ghost"} mod-opt" data-group="size" data-val="Regular" data-price="0" type="button">Regular (₹0)</button>
-            <button class="btn btn-sm ${selectedSize === "Large" ? "btn-primary" : "btn-ghost"} mod-opt" data-group="size" data-val="Large" data-price="40" type="button">Large (+₹40)</button>
+            <button class="z-btn z-btn-sm ${selectedSize === "Regular" ? "z-btn-primary" : "z-btn-ghost"} mod-opt" data-group="size" data-val="Regular" data-price="0" type="button">Regular (₹0)</button>
+            <button class="z-btn z-btn-sm ${selectedSize === "Large" ? "z-btn-primary" : "z-btn-ghost"} mod-opt" data-group="size" data-val="Large" data-price="40" type="button">Large (+₹40)</button>
           </div>
         </div>
 
@@ -2596,10 +2596,10 @@ function openModifierModal(product, existingLine = null, root) {
         <div>
           <label style="font-weight:700;color:var(--ink);display:block;margin-bottom:4px;">Milk Choice</label>
           <div style="display:flex;gap:5px;flex-wrap:wrap;">
-            <button class="btn btn-sm ${selectedMilk === "Standard" ? "btn-primary" : "btn-ghost"} mod-opt" data-group="milk" data-val="Standard" data-price="0" type="button">Standard Dairy</button>
-            <button class="btn btn-sm ${selectedMilk === "Oat Milk" ? "btn-primary" : "btn-ghost"} mod-opt" data-group="milk" data-val="Oat Milk" data-price="50" type="button">Oat Milk (+₹50)</button>
-            <button class="btn btn-sm ${selectedMilk === "Almond Milk" ? "btn-primary" : "btn-ghost"} mod-opt" data-group="milk" data-val="Almond Milk" data-price="50" type="button">Almond (+₹50)</button>
-            <button class="btn btn-sm ${selectedMilk === "Soy Milk" ? "btn-primary" : "btn-ghost"} mod-opt" data-group="milk" data-val="Soy Milk" data-price="40" type="button">Soy (+₹40)</button>
+            <button class="z-btn z-btn-sm ${selectedMilk === "Standard" ? "z-btn-primary" : "z-btn-ghost"} mod-opt" data-group="milk" data-val="Standard" data-price="0" type="button">Standard Dairy</button>
+            <button class="z-btn z-btn-sm ${selectedMilk === "Oat Milk" ? "z-btn-primary" : "z-btn-ghost"} mod-opt" data-group="milk" data-val="Oat Milk" data-price="50" type="button">Oat Milk (+₹50)</button>
+            <button class="z-btn z-btn-sm ${selectedMilk === "Almond Milk" ? "z-btn-primary" : "z-btn-ghost"} mod-opt" data-group="milk" data-val="Almond Milk" data-price="50" type="button">Almond (+₹50)</button>
+            <button class="z-btn z-btn-sm ${selectedMilk === "Soy Milk" ? "z-btn-primary" : "z-btn-ghost"} mod-opt" data-group="milk" data-val="Soy Milk" data-price="40" type="button">Soy (+₹40)</button>
           </div>
         </div>
 
@@ -2607,8 +2607,8 @@ function openModifierModal(product, existingLine = null, root) {
         <div>
           <label style="font-weight:700;color:var(--ink);display:block;margin-bottom:4px;">Temperature</label>
           <div style="display:flex;gap:6px;">
-            <button class="btn btn-sm ${selectedTemp === "Hot" ? "btn-primary" : "btn-ghost"} mod-opt" data-group="temp" data-val="Hot" data-price="0" type="button">Hot</button>
-            <button class="btn btn-sm ${selectedTemp === "Iced" ? "btn-primary" : "btn-ghost"} mod-opt" data-group="temp" data-val="Iced" data-price="20" type="button">Iced (+₹20)</button>
+            <button class="z-btn z-btn-sm ${selectedTemp === "Hot" ? "z-btn-primary" : "z-btn-ghost"} mod-opt" data-group="temp" data-val="Hot" data-price="0" type="button">Hot</button>
+            <button class="z-btn z-btn-sm ${selectedTemp === "Iced" ? "z-btn-primary" : "z-btn-ghost"} mod-opt" data-group="temp" data-val="Iced" data-price="20" type="button">Iced (+₹20)</button>
           </div>
         </div>
 
@@ -2616,9 +2616,9 @@ function openModifierModal(product, existingLine = null, root) {
         <div>
           <label style="font-weight:700;color:var(--ink);display:block;margin-bottom:4px;">Sweetness</label>
           <div style="display:flex;gap:5px;flex-wrap:wrap;">
-            <button class="btn btn-sm ${selectedSweet === "No Sugar" ? "btn-primary" : "btn-ghost"} mod-opt" data-group="sweet" data-val="No Sugar" type="button">No Sugar</button>
-            <button class="btn btn-sm ${selectedSweet === "Less Sugar" ? "btn-primary" : "btn-ghost"} mod-opt" data-group="sweet" data-val="Less Sugar" type="button">Less Sugar</button>
-            <button class="btn btn-sm ${selectedSweet === "Regular" ? "btn-primary" : "btn-ghost"} mod-opt" data-group="sweet" data-val="Regular" type="button">Regular</button>
+            <button class="z-btn z-btn-sm ${selectedSweet === "No Sugar" ? "z-btn-primary" : "z-btn-ghost"} mod-opt" data-group="sweet" data-val="No Sugar" type="button">No Sugar</button>
+            <button class="z-btn z-btn-sm ${selectedSweet === "Less Sugar" ? "z-btn-primary" : "z-btn-ghost"} mod-opt" data-group="sweet" data-val="Less Sugar" type="button">Less Sugar</button>
+            <button class="z-btn z-btn-sm ${selectedSweet === "Regular" ? "z-btn-primary" : "z-btn-ghost"} mod-opt" data-group="sweet" data-val="Regular" type="button">Regular</button>
           </div>
         </div>
 
@@ -2641,7 +2641,7 @@ function openModifierModal(product, existingLine = null, root) {
         <!-- Special Notes -->
         <div>
           <label style="font-weight:700;color:var(--ink);display:block;margin-bottom:4px;">Special Note</label>
-          <input type="text" id="mod-notes-input" class="input" placeholder="e.g. Extra hot, oat milk froth..." value="${escapeHtml(itemNotes)}" style="font-size:12px;padding:5px 8px;" />
+          <input type="text" id="mod-notes-input" class="z-input" placeholder="e.g. Extra hot, oat milk froth..." value="${escapeHtml(itemNotes)}" style="font-size:12px;padding:5px 8px;" />
         </div>
       </div>
     `,
@@ -2707,7 +2707,7 @@ function openModifierModal(product, existingLine = null, root) {
       if (group === "sweet") selectedSweet = val;
 
       document.querySelectorAll(`[data-group="${group}"]`).forEach((b) => {
-        b.className = b.dataset.val === val ? "btn btn-sm btn-primary mod-opt" : "btn btn-sm btn-ghost mod-opt";
+        b.className = b.dataset.val === val ? "z-btn z-btn-sm z-btn-primary mod-opt" : "z-btn z-btn-sm z-btn-ghost mod-opt";
       });
     });
   });
@@ -2876,12 +2876,12 @@ function openSplitPaymentModal(root, posAction = "SAVE_AND_PRINT") {
 
         <div style="display:flex;justify-content:space-between;align-items:center;background:var(--surface-sunken);padding:8px 12px;border-radius:var(--radius-sm);">
           <label style="font-weight:700;">💵 Cash Portion (₹)</label>
-          <input type="number" id="split-cash-input" class="input" value="${cashPart}" min="0" max="${grandTotal}" style="width:120px;font-weight:800;font-family:var(--font-mono);font-size:14px;" />
+          <input type="number" id="split-cash-input" class="z-input" value="${cashPart}" min="0" max="${grandTotal}" style="width:120px;font-weight:800;font-family:var(--font-mono);font-size:14px;" />
         </div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;background:var(--surface-sunken);padding:8px 12px;border-radius:var(--radius-sm);">
           <label style="font-weight:700;">📱 UPI Portion (₹)</label>
-          <input type="number" id="split-upi-input" class="input" value="${upiPart}" min="0" max="${grandTotal}" style="width:120px;font-weight:800;font-family:var(--font-mono);font-size:14px;" />
+          <input type="number" id="split-upi-input" class="z-input" value="${upiPart}" min="0" max="${grandTotal}" style="width:120px;font-weight:800;font-family:var(--font-mono);font-size:14px;" />
         </div>
 
         <div style="border-top:1px dashed var(--line);padding-top:8px;display:flex;justify-content:space-between;font-weight:800;font-size:14px;">
@@ -3315,9 +3315,9 @@ function openReceiptModal(bill, isReprint = false) {
       <div class="receipt-profile-toggle-bar" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:6px 12px;background:var(--surface-sunken);border-radius:6px;border:1px solid var(--line);">
         <span style="font-size:11.5px;font-weight:700;color:var(--ink);">Format / Paper Profile:</span>
         <div style="display:inline-flex;gap:6px;">
-          <button type="button" class="btn btn-sm btn-outline" id="posViewToggleA4" style="padding:3px 10px;font-size:11px;font-weight:700;">📄 A4 Corporate</button>
-          <button type="button" class="btn btn-sm ${currentPaperWidth === '80' ? 'btn-primary' : 'btn-outline'}" id="posPaperToggle80" data-width="80" style="padding:3px 10px;font-size:11px;font-weight:700;">80mm Thermal</button>
-          <button type="button" class="btn btn-sm ${currentPaperWidth === '58' ? 'btn-primary' : 'btn-outline'}" id="posPaperToggle58" data-width="58" style="padding:3px 10px;font-size:11px;font-weight:700;">58mm Compact</button>
+          <button type="button" class="z-btn z-btn-ghost z-btn-sm" id="posViewToggleA4" style="padding:3px 10px;font-size:11px;font-weight:700;">📄 A4 Corporate</button>
+          <button type="button" class="z-btn z-btn-sm ${currentPaperWidth === '80' ? 'z-btn-primary' : 'z-btn-ghost'}" id="posPaperToggle80" data-width="80" style="padding:3px 10px;font-size:11px;font-weight:700;">80mm Thermal</button>
+          <button type="button" class="z-btn z-btn-sm ${currentPaperWidth === '58' ? 'z-btn-primary' : 'z-btn-ghost'}" id="posPaperToggle58" data-width="58" style="padding:3px 10px;font-size:11px;font-weight:700;">58mm Compact</button>
         </div>
       </div>
 
@@ -3333,16 +3333,16 @@ function openReceiptModal(bill, isReprint = false) {
 
       <!-- Action Panel -->
       <div class="receipt-action-panel" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;">
-        <button type="button" class="btn btn-sm btn-secondary" id="posReceiptSaveBtn" style="justify-content:center;">
+        <button type="button" class="z-btn z-btn-sm z-btn-secondary" id="posReceiptSaveBtn" style="justify-content:center;">
           💾 Save A4 PDF
         </button>
-        <button type="button" class="btn btn-sm btn-secondary" id="posReceiptPrintBtn" style="justify-content:center;">
+        <button type="button" class="z-btn z-btn-sm z-btn-secondary" id="posReceiptPrintBtn" style="justify-content:center;">
           🖨️ Thermal Print
         </button>
-        <button type="button" class="btn btn-sm btn-primary" id="posReceiptSaveAndPrintBtn" style="justify-content:center;">
+        <button type="button" class="z-btn z-btn-sm z-btn-primary" id="posReceiptSaveAndPrintBtn" style="justify-content:center;">
           ⚡ Save & Print
         </button>
-        <button type="button" class="btn btn-sm btn-outline" id="posReceiptReprintBtn" style="justify-content:center;">
+        <button type="button" class="z-btn z-btn-ghost z-btn-sm" id="posReceiptReprintBtn" style="justify-content:center;">
           🔁 Reprint Receipt
         </button>
       </div>
@@ -3370,9 +3370,9 @@ function openReceiptModal(bill, isReprint = false) {
       }
       const modalCard = modalEl.querySelector(".modal-card");
       if (modalCard) modalCard.style.maxWidth = "820px";
-      if (toggleA4) toggleA4.className = "btn btn-sm btn-primary";
-      if (toggle80) toggle80.className = "btn btn-sm btn-outline";
-      if (toggle58) toggle58.className = "btn btn-sm btn-outline";
+      if (toggleA4) toggleA4.className = "z-btn z-btn-sm z-btn-primary";
+      if (toggle80) toggle80.className = "z-btn z-btn-sm z-btn-outline";
+      if (toggle58) toggle58.className = "z-btn z-btn-sm z-btn-outline";
     };
 
     const setPaperWidth = (w) => {
@@ -3385,14 +3385,14 @@ function openReceiptModal(bill, isReprint = false) {
       }
       const modalCard = modalEl.querySelector(".modal-card");
       if (modalCard) modalCard.style.maxWidth = "500px";
-      if (toggleA4) toggleA4.className = "btn btn-sm btn-outline";
+      if (toggleA4) toggleA4.className = "z-btn z-btn-sm z-btn-outline";
       if (toggle80 && toggle58) {
         if (w === "80") {
-          toggle80.className = "btn btn-sm btn-primary";
-          toggle58.className = "btn btn-sm btn-outline";
+          toggle80.className = "z-btn z-btn-sm z-btn-primary";
+          toggle58.className = "z-btn z-btn-sm z-btn-outline";
         } else {
-          toggle58.className = "btn btn-sm btn-primary";
-          toggle80.className = "btn btn-sm btn-outline";
+          toggle58.className = "z-btn z-btn-sm z-btn-primary";
+          toggle80.className = "z-btn z-btn-sm z-btn-outline";
         }
       }
     };
@@ -3446,16 +3446,16 @@ function openOpenTicketsModal(root) {
     body: `
       <div style="display:flex;flex-direction:column;gap:10px;">
         ${openTicketsList.length ? openTicketsList.map((t) => `
-          <div class="card" style="padding:10px;display:flex;justify-content:space-between;align-items:center;background:var(--surface-sunken);border:1px solid var(--line);">
+          <div class="z-card" style="padding:10px;display:flex;justify-content:space-between;align-items:center;background:var(--surface-sunken);border:1px solid var(--line);">
             <div>
               <strong style="font-size:13px;color:var(--ink);">${t.holdName || t.tableNumber || t.tableToken || t.billId}</strong>
               <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">${t.lineItems?.length || 0} items · ₹${(t.totalPaisa / 100).toFixed(0)}</div>
             </div>
             <div style="display:flex;gap:6px;">
-              <button class="btn btn-sm btn-ghost" data-split-ticket="${t.billId}" style="font-size:11px;padding:3px 8px;color:var(--bronze-600);" type="button" title="Split Bill (F028–F031)">
+              <button class="z-btn z-btn-sm z-btn-ghost" data-split-ticket="${t.billId}" style="font-size:11px;padding:3px 8px;color:var(--bronze-600);" type="button" title="Split Bill (F028–F031)">
                 ✂️ Split
               </button>
-              <button class="btn btn-sm btn-primary" data-resume-ticket="${t.billId}" style="font-size:11px;padding:3px 8px;" type="button">
+              <button class="z-btn z-btn-sm z-btn-primary" data-resume-ticket="${t.billId}" style="font-size:11px;padding:3px 8px;" type="button">
                 Resume Ticket
               </button>
             </div>
@@ -3564,12 +3564,12 @@ function openRefundModal(order, root) {
 
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;">Refund Amount (₹)</label>
-          <input type="number" id="refund-amount-input" class="input" value="${(order.totalPaisa / 100).toFixed(0)}" max="${(order.totalPaisa / 100).toFixed(0)}" min="1" style="font-size:13px;font-weight:700;" />
+          <input type="number" id="refund-amount-input" class="z-input" value="${(order.totalPaisa / 100).toFixed(0)}" max="${(order.totalPaisa / 100).toFixed(0)}" min="1" style="font-size:13px;font-weight:700;" />
         </div>
 
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;">Mandatory Reason</label>
-          <select id="refund-reason-select" class="select" style="font-size:12px;width:100%;">
+          <select id="refund-reason-select" class="z-input z-select" style="font-size:12px;width:100%;">
             <option value="Customer Complaint">Customer Complaint / Quality Issue</option>
             <option value="Incorrect Item">Incorrect Item Prepared</option>
             <option value="Order Entry Error">Order Entry Error</option>
@@ -3610,7 +3610,7 @@ function openVoidModal(order, root) {
         
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;">Standard Cancellation Reason (F033) *</label>
-          <select id="void-reason-select" class="select" style="font-size:12.5px;width:100%;">
+          <select id="void-reason-select" class="z-input z-select" style="font-size:12.5px;width:100%;">
             <option value="MISTAKE_ENTRY">Mistake / Duplicate Order Entry</option>
             <option value="CUSTOMER_WALKOUT">Customer Left / Walkout</option>
             <option value="FOOD_QUALITY_ISSUE">Food / Drink Quality Issue</option>
@@ -3622,20 +3622,20 @@ function openVoidModal(order, root) {
 
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;">Audit Notes</label>
-          <input type="text" id="void-reason-notes" class="input" placeholder="e.g. Guest canceled after 2 min, table switched" style="font-size:12px;" />
+          <input type="text" id="void-reason-notes" class="z-input" placeholder="e.g. Guest canceled after 2 min, table switched" style="font-size:12px;" />
         </div>
 
         <div style="background:var(--surface-sunken);border:1px solid var(--line);border-radius:8px;padding:10px;">
           <div style="font-weight:700;margin-bottom:6px;color:var(--ink);">Manager Security Challenge (A008)</div>
           <div style="display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;">
-            <input type="password" id="void-supervisor-pin" class="input" placeholder="Manager PIN (e.g. 9999)" style="font-size:12px;" />
-            <button class="btn btn-sm btn-secondary" id="void-request-otp-btn" type="button" style="font-weight:700;font-size:11px;">
+            <input type="password" id="void-supervisor-pin" class="z-input" placeholder="Manager PIN (e.g. 9999)" style="font-size:12px;" />
+            <button class="z-btn z-btn-sm z-btn-secondary" id="void-request-otp-btn" type="button" style="font-weight:700;font-size:11px;">
               📲 Request OTP
             </button>
           </div>
           <div id="void-otp-box" style="display:none;margin-top:8px;">
             <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:2px;">Cancellation OTP Dispatched:</label>
-            <input type="text" id="void-otp-input" class="input" placeholder="Enter 6-digit OTP" style="font-size:12px;font-family:var(--font-mono);font-weight:800;" />
+            <input type="text" id="void-otp-input" class="z-input" placeholder="Enter 6-digit OTP" style="font-size:12px;font-family:var(--font-mono);font-weight:800;" />
           </div>
         </div>
       </div>
@@ -3726,7 +3726,7 @@ function openHeldCartsModal(root) {
           const ageMin = Math.max(0, Math.floor((Date.now() - (h.timestamp || Date.now())) / 60000));
           const totalAmt = (h.totalPaisa || 0) / 100;
           return `
-            <div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;background:var(--surface-sunken);border:1px solid var(--line);border-radius:8px;">
+            <div class="z-card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;background:var(--surface-sunken);border:1px solid var(--line);border-radius:8px;">
               <div style="flex:1;padding-right:10px;">
                 <div style="display:flex;align-items:center;gap:6px;">
                   <strong style="font-size:13px;color:var(--ink);">${escapeHtml(h.holdName || `Held Cart #${idx + 1}`)}</strong>
@@ -3738,10 +3738,10 @@ function openHeldCartsModal(root) {
                 <div style="font-size:12.5px;font-weight:800;color:var(--bronze-600);margin-top:2px;">₹${totalAmt.toLocaleString("en-IN")}</div>
               </div>
               <div style="display:flex;gap:6px;">
-                <button class="btn btn-sm btn-primary" data-resume-held="${h.id}" style="font-size:11.5px;padding:4px 10px;font-weight:700;" type="button">
+                <button class="z-btn z-btn-sm z-btn-primary" data-resume-held="${h.id}" style="font-size:11.5px;padding:4px 10px;font-weight:700;" type="button">
                   Resume
                 </button>
-                <button class="btn btn-sm btn-ghost" data-discard-held="${h.id}" style="font-size:11.5px;padding:4px 8px;color:var(--danger);" type="button" title="Discard">
+                <button class="z-btn z-btn-sm z-btn-ghost" data-discard-held="${h.id}" style="font-size:11.5px;padding:4px 8px;color:var(--danger);" type="button" title="Discard">
                   ✕
                 </button>
               </div>
@@ -3830,17 +3830,17 @@ function openOpenItemModal(root) {
 
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;color:var(--ink);">Item Name / Description *</label>
-          <input type="text" id="open-item-name" class="input" placeholder="e.g. Special Chef Platter / Customized Brew" style="font-size:12.5px;" />
+          <input type="text" id="open-item-name" class="z-input" placeholder="e.g. Special Chef Platter / Customized Brew" style="font-size:12.5px;" />
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div>
             <label style="font-weight:700;display:block;margin-bottom:3px;color:var(--ink);">Price in ₹ *</label>
-            <input type="number" id="open-item-price" class="input" placeholder="e.g. 250" min="1" step="1" style="font-size:13px;font-weight:700;font-family:var(--font-mono);" />
+            <input type="number" id="open-item-price" class="z-input" placeholder="e.g. 250" min="1" step="1" style="font-size:13px;font-weight:700;font-family:var(--font-mono);" />
           </div>
           <div>
             <label style="font-weight:700;display:block;margin-bottom:3px;color:var(--ink);">GST Slab</label>
-            <select id="open-item-tax" class="select" style="font-size:12.5px;width:100%;">
+            <select id="open-item-tax" class="z-input z-select" style="font-size:12.5px;width:100%;">
               <option value="5" selected>5% (Food & Bev)</option>
               <option value="0">0% (Exempt)</option>
               <option value="12">12% (Packaged)</option>
@@ -3851,7 +3851,7 @@ function openOpenItemModal(root) {
 
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;color:var(--ink);">Kitchen Station</label>
-          <select id="open-item-station" class="select" style="font-size:12.5px;width:100%;">
+          <select id="open-item-station" class="z-input z-select" style="font-size:12.5px;width:100%;">
             <option value="Kitchen" selected>Main Kitchen</option>
             <option value="Bar">Coffee & Beverage Bar</option>
             <option value="Bakery">Bakery & Pastry Station</option>
@@ -3860,13 +3860,13 @@ function openOpenItemModal(root) {
 
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;color:var(--ink);">Special Instructions / Preparation Note</label>
-          <input type="text" id="open-item-notes" class="input" placeholder="e.g. Less sugar, extra crispy, gluten sensitive" style="font-size:12px;" />
+          <input type="text" id="open-item-notes" class="z-input" placeholder="e.g. Less sugar, extra crispy, gluten sensitive" style="font-size:12px;" />
         </div>
 
         <div id="open-item-supervisor-box" style="display:none;background:rgba(239,68,68,0.08);border:1px solid var(--danger);padding:10px;border-radius:8px;">
           <div style="font-size:11.5px;font-weight:800;color:var(--danger);margin-bottom:4px;">⚠️ Supervisor Authorization Required (> ₹5,000)</div>
           <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:3px;">Manager PIN / Passcode</label>
-          <input type="password" id="open-item-supervisor-pin" class="input" placeholder="Enter PIN (e.g. 9999)" style="font-size:12px;" />
+          <input type="password" id="open-item-supervisor-pin" class="z-input" placeholder="Enter PIN (e.g. 9999)" style="font-size:12px;" />
         </div>
       </div>
     `,
@@ -3968,14 +3968,14 @@ function openDiscountModal(root) {
         <div>
           <label style="font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Discount Mode</label>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-            <button class="btn btn-sm btn-primary" id="disc-mode-pct" type="button">Percentage (%)</button>
-            <button class="btn btn-sm btn-ghost" id="disc-mode-flat" type="button">Flat Amount (₹)</button>
+            <button class="z-btn z-btn-sm z-btn-primary" id="disc-mode-pct" type="button">Percentage (%)</button>
+            <button class="z-btn z-btn-sm z-btn-ghost" id="disc-mode-flat" type="button">Flat Amount (₹)</button>
           </div>
         </div>
 
         <div id="disc-presets-row" style="display:flex;gap:6px;">
           ${[5, 10, 15, 20].map(pct => `
-            <button class="btn btn-sm ${pct === 10 ? 'btn-primary' : 'btn-ghost'} disc-preset-btn" data-pct="${pct}" type="button" style="flex:1;font-weight:700;">
+            <button class="z-btn z-btn-sm ${pct === 10 ? 'z-btn-primary' : 'z-btn-ghost'} disc-preset-btn" data-pct="${pct}" type="button" style="flex:1;font-weight:700;">
               ${pct}%
             </button>
           `).join("")}
@@ -3983,7 +3983,7 @@ function openDiscountModal(root) {
 
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;color:var(--ink);" id="disc-input-label">Discount Percentage (%)</label>
-          <input type="number" id="disc-value-input" class="input" value="${currentPct}" min="0" max="100" style="font-size:14px;font-weight:700;font-family:var(--font-mono);" />
+          <input type="number" id="disc-value-input" class="z-input" value="${currentPct}" min="0" max="100" style="font-size:14px;font-weight:700;font-family:var(--font-mono);" />
           <div style="font-size:11px;color:var(--muted);margin-top:2px;" id="disc-calc-preview">
             Discount Amount: ₹${Math.round(subtotal * 0.1)}
           </div>
@@ -3991,7 +3991,7 @@ function openDiscountModal(root) {
 
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;color:var(--ink);">Mandatory Reason *</label>
-          <select id="disc-reason-select" class="select" style="font-size:12.5px;width:100%;margin-bottom:4px;">
+          <select id="disc-reason-select" class="z-input z-select" style="font-size:12.5px;width:100%;margin-bottom:4px;">
             <option value="Customer Goodwill">Customer Goodwill / Hospitality</option>
             <option value="Staff Meal Discount">Staff Meal / Partner Allowance</option>
             <option value="Manager Discretion">Manager Discretion</option>
@@ -3999,13 +3999,13 @@ function openDiscountModal(root) {
             <option value="Quality Concern">Food / Service Quality Goodwill</option>
             <option value="Other">Other (Audit Specified)</option>
           </select>
-          <input type="text" id="disc-reason-custom" class="input" placeholder="Additional audit remarks (optional)" style="font-size:12px;" />
+          <input type="text" id="disc-reason-custom" class="z-input" placeholder="Additional audit remarks (optional)" style="font-size:12px;" />
         </div>
 
         <div id="disc-supervisor-box" style="display:none;background:rgba(239,68,68,0.08);border:1px solid var(--danger);padding:10px;border-radius:8px;">
           <div style="font-size:11.5px;font-weight:800;color:var(--danger);margin-bottom:4px;">⚠️ Supervisor Authorization Required (> 10% ceiling)</div>
           <p style="font-size:11px;color:var(--muted);margin:0 0 4px;">Cashier discounts above 10% strictly require supervisor PIN override (A013).</p>
-          <input type="password" id="disc-supervisor-pin" class="input" placeholder="Enter Supervisor PIN (e.g. 9999)" style="font-size:12px;" />
+          <input type="password" id="disc-supervisor-pin" class="z-input" placeholder="Enter Supervisor PIN (e.g. 9999)" style="font-size:12px;" />
         </div>
       </div>
     `,
@@ -4070,8 +4070,8 @@ function openDiscountModal(root) {
 
   document.querySelector("#disc-mode-pct")?.addEventListener("click", () => {
     discountType = "PERCENT";
-    document.querySelector("#disc-mode-pct").className = "btn btn-sm btn-primary";
-    document.querySelector("#disc-mode-flat").className = "btn btn-sm btn-ghost";
+    document.querySelector("#disc-mode-pct").className = "z-btn z-btn-sm z-btn-primary";
+    document.querySelector("#disc-mode-flat").className = "z-btn z-btn-sm z-btn-ghost";
     document.querySelector("#disc-presets-row").style.display = "flex";
     document.querySelector("#disc-input-label").textContent = "Discount Percentage (%)";
     document.querySelector("#disc-value-input").value = "10";
@@ -4081,8 +4081,8 @@ function openDiscountModal(root) {
 
   document.querySelector("#disc-mode-flat")?.addEventListener("click", () => {
     discountType = "FLAT";
-    document.querySelector("#disc-mode-pct").className = "btn btn-sm btn-ghost";
-    document.querySelector("#disc-mode-flat").className = "btn btn-sm btn-primary";
+    document.querySelector("#disc-mode-pct").className = "z-btn z-btn-sm z-btn-ghost";
+    document.querySelector("#disc-mode-flat").className = "z-btn z-btn-sm z-btn-primary";
     document.querySelector("#disc-presets-row").style.display = "none";
     document.querySelector("#disc-input-label").textContent = "Discount Flat Amount (₹)";
     document.querySelector("#disc-value-input").value = Math.round(subtotal * 0.1);
@@ -4094,7 +4094,7 @@ function openDiscountModal(root) {
     btn.addEventListener("click", () => {
       const pct = Number(btn.dataset.pct);
       document.querySelector("#disc-value-input").value = pct;
-      document.querySelectorAll(".disc-preset-btn").forEach(b => b.className = b === btn ? "btn btn-sm btn-primary disc-preset-btn" : "btn btn-sm btn-ghost disc-preset-btn");
+      document.querySelectorAll(".disc-preset-btn").forEach(b => b.className = b === btn ? "z-btn z-btn-sm z-btn-primary disc-preset-btn" : "z-btn z-btn-sm z-btn-ghost disc-preset-btn");
       updatePreview();
     });
   });
@@ -4121,9 +4121,9 @@ function openSplitBillModal(bill, root) {
 
         <!-- Split Mode Navigation -->
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
-          <button class="btn btn-sm btn-primary" id="split-tab-even" type="button" style="font-weight:700;">Even Split (F029)</button>
-          <button class="btn btn-sm btn-ghost" id="split-tab-foodbev" type="button" style="font-weight:700;">Food & Bev (F031)</button>
-          <button class="btn btn-sm btn-ghost" id="split-tab-items" type="button" style="font-weight:700;">By-Item (F028)</button>
+          <button class="z-btn z-btn-sm z-btn-primary" id="split-tab-even" type="button" style="font-weight:700;">Even Split (F029)</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" id="split-tab-foodbev" type="button" style="font-weight:700;">Food & Bev (F031)</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" id="split-tab-items" type="button" style="font-weight:700;">By-Item (F028)</button>
         </div>
 
         <!-- Tab 1: Even Split Content -->
@@ -4132,7 +4132,7 @@ function openSplitBillModal(bill, root) {
             <label style="font-weight:700;display:block;margin-bottom:4px;">Split Count (Guests)</label>
             <div style="display:flex;gap:6px;">
               ${[2, 3, 4, 5, 6].map(num => `
-                <button class="btn btn-sm ${num === 2 ? 'btn-primary' : 'btn-ghost'} split-count-btn" data-count="${num}" type="button" style="flex:1;font-weight:800;">
+                <button class="z-btn z-btn-sm ${num === 2 ? 'z-btn-primary' : 'z-btn-ghost'} split-count-btn" data-count="${num}" type="button" style="flex:1;font-weight:800;">
                   ${num}
                 </button>
               `).join("")}
@@ -4154,7 +4154,7 @@ function openSplitBillModal(bill, root) {
               return `
                 <div style="display:flex;justify-content:space-between;padding:2px 0;">
                   <span>${l.quantity}x ${name}</span>
-                  <span class="badge" style="font-size:9.5px;padding:1px 6px;background:${isBev ? 'rgba(59,130,246,0.15);color:#2563eb' : 'rgba(217,119,6,0.15);color:#d97706'};">
+                  <span class="z-badge" style="font-size:9.5px;padding:1px 6px;background:${isBev ? 'rgba(59,130,246,0.15);color:#2563eb' : 'rgba(217,119,6,0.15);color:#d97706'};">
                     ${isBev ? "🥤 Beverage" : "🍽️ Food"}
                   </span>
                 </div>
@@ -4173,7 +4173,7 @@ function openSplitBillModal(bill, root) {
                   <strong style="color:var(--ink);font-size:12px;">${l.quantity}x ${l.itemNameSnapshot || l.item?.name || "Item"}</strong>
                   <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono);">₹${(((l.unitPricePaisa || 0) * l.quantity) / 100).toFixed(0)}</div>
                 </div>
-                <select class="select item-split-assign" data-line-idx="${idx}" style="font-size:11px;padding:2px 6px;">
+                <select class="z-input z-select item-split-assign" data-line-idx="${idx}" style="font-size:11px;padding:2px 6px;">
                   <option value="A" selected>Bill A</option>
                   <option value="B">Bill B</option>
                 </select>
@@ -4387,9 +4387,9 @@ function openSplitBillModal(bill, root) {
 
   document.querySelector("#split-tab-even")?.addEventListener("click", () => {
     splitMode = "EVEN";
-    document.querySelector("#split-tab-even").className = "btn btn-sm btn-primary";
-    document.querySelector("#split-tab-foodbev").className = "btn btn-sm btn-ghost";
-    document.querySelector("#split-tab-items").className = "btn btn-sm btn-ghost";
+    document.querySelector("#split-tab-even").className = "z-btn z-btn-sm z-btn-primary";
+    document.querySelector("#split-tab-foodbev").className = "z-btn z-btn-sm z-btn-ghost";
+    document.querySelector("#split-tab-items").className = "z-btn z-btn-sm z-btn-ghost";
     document.querySelector("#split-content-even").style.display = "flex";
     document.querySelector("#split-content-foodbev").style.display = "none";
     document.querySelector("#split-content-items").style.display = "none";
@@ -4397,9 +4397,9 @@ function openSplitBillModal(bill, root) {
 
   document.querySelector("#split-tab-foodbev")?.addEventListener("click", () => {
     splitMode = "FOOD_BEV";
-    document.querySelector("#split-tab-even").className = "btn btn-sm btn-ghost";
-    document.querySelector("#split-tab-foodbev").className = "btn btn-sm btn-primary";
-    document.querySelector("#split-tab-items").className = "btn btn-sm btn-ghost";
+    document.querySelector("#split-tab-even").className = "z-btn z-btn-sm z-btn-ghost";
+    document.querySelector("#split-tab-foodbev").className = "z-btn z-btn-sm z-btn-primary";
+    document.querySelector("#split-tab-items").className = "z-btn z-btn-sm z-btn-ghost";
     document.querySelector("#split-content-even").style.display = "none";
     document.querySelector("#split-content-foodbev").style.display = "flex";
     document.querySelector("#split-content-items").style.display = "none";
@@ -4407,9 +4407,9 @@ function openSplitBillModal(bill, root) {
 
   document.querySelector("#split-tab-items")?.addEventListener("click", () => {
     splitMode = "ITEMS";
-    document.querySelector("#split-tab-even").className = "btn btn-sm btn-ghost";
-    document.querySelector("#split-tab-foodbev").className = "btn btn-sm btn-ghost";
-    document.querySelector("#split-tab-items").className = "btn btn-sm btn-primary";
+    document.querySelector("#split-tab-even").className = "z-btn z-btn-sm z-btn-ghost";
+    document.querySelector("#split-tab-foodbev").className = "z-btn z-btn-sm z-btn-ghost";
+    document.querySelector("#split-tab-items").className = "z-btn z-btn-sm z-btn-primary";
     document.querySelector("#split-content-even").style.display = "none";
     document.querySelector("#split-content-foodbev").style.display = "none";
     document.querySelector("#split-content-items").style.display = "flex";
@@ -4418,7 +4418,7 @@ function openSplitBillModal(bill, root) {
   document.querySelectorAll(".split-count-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       evenCount = Number(btn.dataset.count);
-      document.querySelectorAll(".split-count-btn").forEach(b => b.className = b === btn ? "btn btn-sm btn-primary split-count-btn" : "btn btn-sm btn-ghost split-count-btn");
+      document.querySelectorAll(".split-count-btn").forEach(b => b.className = b === btn ? "z-btn z-btn-sm z-btn-primary split-count-btn" : "z-btn z-btn-sm z-btn-ghost split-count-btn");
       updateEvenPreview();
     });
   });
@@ -4466,8 +4466,8 @@ function openAttachCustomerModal(root) {
     body: `
       <div style="display:flex;flex-direction:column;gap:12px;font-size:12.5px;">
         <div style="display:flex;gap:6px;">
-          <input type="text" id="cust-search-input" class="input" placeholder="Search customer by mobile or name..." style="font-size:12.5px;flex:1;" />
-          <button class="btn btn-sm btn-primary" id="cust-search-btn" type="button" style="font-weight:700;">🔍 Search</button>
+          <input type="text" id="cust-search-input" class="z-input" placeholder="Search customer by mobile or name..." style="font-size:12.5px;flex:1;" />
+          <button class="z-btn z-btn-sm z-btn-primary" id="cust-search-btn" type="button" style="font-weight:700;">🔍 Search</button>
         </div>
 
         <div id="cust-search-results" style="max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;">
@@ -4478,7 +4478,7 @@ function openAttachCustomerModal(root) {
 
         <div style="border-top:1px dashed var(--line);padding-top:10px;display:flex;justify-content:space-between;align-items:center;">
           <span style="font-size:11.5px;color:var(--muted);">New customer?</span>
-          <button class="btn btn-sm btn-ghost" id="cust-quick-create-btn" type="button" style="font-size:11.5px;font-weight:700;color:var(--bronze-600);">
+          <button class="z-btn z-btn-sm z-btn-ghost" id="cust-quick-create-btn" type="button" style="font-size:11.5px;font-weight:700;color:var(--bronze-600);">
             ➕ Quick Enrol Member
           </button>
         </div>
@@ -4503,17 +4503,17 @@ function openAttachCustomerModal(root) {
         return;
       }
       resultsContainer.innerHTML = list.map((c) => `
-        <div class="card" style="padding:10px;display:flex;justify-content:space-between;align-items:center;background:var(--surface-sunken);border:1px solid var(--line);border-radius:6px;">
+        <div class="z-card" style="padding:10px;display:flex;justify-content:space-between;align-items:center;background:var(--surface-sunken);border:1px solid var(--line);border-radius:6px;">
           <div>
             <div style="display:flex;align-items:center;gap:6px;">
               <strong style="color:var(--ink);">${escapeHtml(c.name)}</strong>
-              <span class="badge" style="font-size:9.5px;padding:1px 5px;background:var(--bronze-500);color:#ffffff;">${c.tier || 'BRONZE'}</span>
+              <span class="z-badge" style="font-size:9.5px;padding:1px 5px;background:var(--bronze-500);color:#ffffff;">${c.tier || 'BRONZE'}</span>
             </div>
             <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-top:2px;">
               ${escapeHtml(c.phone)} · ${c.pointsBalance || 0} pts · ₹${((c.walletBalancePaise || 0) / 100).toFixed(0)} wallet
             </div>
           </div>
-          <button class="btn btn-sm btn-primary select-cust-attach-btn" data-cust-id="${c.customerId}" type="button" style="font-size:11px;padding:3px 10px;font-weight:700;">
+          <button class="z-btn z-btn-sm z-btn-primary select-cust-attach-btn" data-cust-id="${c.customerId}" type="button" style="font-size:11px;padding:3px 10px;font-weight:700;">
             Attach
           </button>
         </div>
@@ -4559,15 +4559,15 @@ function openQuickEnrolModal(root) {
       <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;">
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;color:var(--ink);">Customer Name *</label>
-          <input type="text" id="quick-cust-name" class="input" placeholder="e.g. Rahul Sharma" style="font-size:12.5px;" />
+          <input type="text" id="quick-cust-name" class="z-input" placeholder="e.g. Rahul Sharma" style="font-size:12.5px;" />
         </div>
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;color:var(--ink);">Mobile Number *</label>
-          <input type="tel" id="quick-cust-phone" class="input" placeholder="e.g. 9876543210" style="font-size:12.5px;font-family:var(--font-mono);" />
+          <input type="tel" id="quick-cust-phone" class="z-input" placeholder="e.g. 9876543210" style="font-size:12.5px;font-family:var(--font-mono);" />
         </div>
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;color:var(--ink);">Email (Optional)</label>
-          <input type="email" id="quick-cust-email" class="input" placeholder="e.g. rahul@example.com" style="font-size:12.5px;" />
+          <input type="email" id="quick-cust-email" class="z-input" placeholder="e.g. rahul@example.com" style="font-size:12.5px;" />
         </div>
       </div>
     `,
@@ -4613,14 +4613,14 @@ function openCustomerOtpModal(customer, root) {
 
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span style="font-weight:700;color:var(--ink);">Send 6-Digit Challenge</span>
-          <button class="btn btn-sm btn-secondary" id="pos-send-otp-btn" type="button" style="font-weight:700;font-size:11.5px;">
+          <button class="z-btn z-btn-sm z-btn-secondary" id="pos-send-otp-btn" type="button" style="font-weight:700;font-size:11.5px;">
             📲 Send OTP
           </button>
         </div>
 
         <div id="pos-otp-entry-section" style="display:none;flex-direction:column;gap:8px;">
           <label style="font-weight:700;color:var(--ink);display:block;">Enter 6-Digit Verification OTP *</label>
-          <input type="text" id="pos-customer-otp-input" class="input" placeholder="e.g. 123456" maxlength="6" style="font-size:14px;font-family:var(--font-mono);font-weight:800;letter-spacing:4px;text-align:center;" />
+          <input type="text" id="pos-customer-otp-input" class="z-input" placeholder="e.g. 123456" maxlength="6" style="font-size:14px;font-family:var(--font-mono);font-weight:800;letter-spacing:4px;text-align:center;" />
         </div>
       </div>
     `,
@@ -4793,10 +4793,10 @@ export function triggerNegativeFeedbackSiren(feedbackData = {}) {
       </div>
     </div>
     <div style="display:flex;gap:8px;">
-      <button class="btn btn-sm" id="pos-siren-recover-btn" style="background:#ffffff;color:#dc2626;font-weight:800;border:none;padding:6px 14px;cursor:pointer;border-radius:6px;">
+      <button class="z-btn z-btn-sm" id="pos-siren-recover-btn" style="background:#ffffff;color:#dc2626;font-weight:800;border:none;padding:6px 14px;cursor:pointer;border-radius:6px;">
         🏃 Dispatch Manager Tableside
       </button>
-      <button class="btn btn-sm" id="pos-siren-silence-btn" style="background:rgba(0,0,0,0.3);color:#ffffff;border:1px solid rgba(255,255,255,0.4);padding:6px 12px;cursor:pointer;border-radius:6px;">
+      <button class="z-btn z-btn-sm" id="pos-siren-silence-btn" style="background:rgba(0,0,0,0.3);color:#ffffff;border:1px solid rgba(255,255,255,0.4);padding:6px 12px;cursor:pointer;border-radius:6px;">
         🔇 Silence Siren
       </button>
     </div>
@@ -4848,12 +4848,12 @@ function openWalletOtpChallengeModal(customer, root, amount, onVerified) {
         <div style="font-size:11.5px;color:var(--muted);line-height:1.4;">Using wallet money needs a one-time code that the customer receives. The server checks the code.</div>
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span style="font-weight:700;color:var(--ink);">Send code to customer:</span>
-          <button class="btn btn-sm btn-secondary" id="pos-send-wallet-otp-btn" type="button" style="font-weight:700;font-size:11.5px;">Send code</button>
+          <button class="z-btn z-btn-sm z-btn-secondary" id="pos-send-wallet-otp-btn" type="button" style="font-weight:700;font-size:11.5px;">Send code</button>
         </div>
         <div id="pos-wallet-otp-status" role="status" aria-live="polite" style="display:none;font-size:11.5px;padding:6px 8px;border-radius:4px;"></div>
         <div>
           <label style="font-weight:700;display:block;margin-bottom:4px;color:var(--ink);" for="pos-wallet-otp-input">Enter the 6-digit code *</label>
-          <input type="text" inputmode="numeric" autocomplete="one-time-code" id="pos-wallet-otp-input" class="input" maxlength="6"
+          <input type="text" inputmode="numeric" autocomplete="one-time-code" id="pos-wallet-otp-input" class="z-input" maxlength="6"
             style="font-size:18px;letter-spacing:6px;text-align:center;font-weight:800;font-family:var(--font-mono);" />
         </div>
       </div>
@@ -4948,17 +4948,17 @@ function openShiftTableModal(root) {
         </div>
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;color:var(--ink);">Origin Table</label>
-          <input type="text" class="input" value="${escapeHtml(activeTable)}" disabled style="font-size:12.5px;background:var(--surface-sunken);" />
+          <input type="text" class="z-input" value="${escapeHtml(activeTable)}" disabled style="font-size:12.5px;background:var(--surface-sunken);" />
         </div>
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;color:var(--ink);">Destination Table *</label>
-          <select id="shift-destination-table" class="select" style="font-size:12.5px;width:100%;">
+          <select id="shift-destination-table" class="z-input z-select" style="font-size:12.5px;width:100%;">
             ${availableTables.map((table) => `<option value="${escapeHtml(table.tableId)}">${escapeHtml(table.tableNumber)}${table.section ? ` · ${escapeHtml(table.section)}` : ""}</option>`).join("")}
           </select>
         </div>
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;color:var(--ink);">Reason for Shift</label>
-          <select id="shift-reason-select" class="select" style="font-size:12px;width:100%;">
+          <select id="shift-reason-select" class="z-input z-select" style="font-size:12px;width:100%;">
             <option value="Guest requested patio / window table">Guest requested patio / window table</option>
             <option value="Larger party joined — table size upgrade">Larger party joined — table size upgrade</option>
             <option value="Air conditioning / comfort adjustment">Air conditioning / comfort adjustment</option>
@@ -5029,7 +5029,7 @@ function openMergeTableModal(root) {
         </div>
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;color:var(--ink);">Target Table (Retains Consolidated Bill)</label>
-          <input type="text" class="input" value="${escapeHtml(activeTable)}" disabled style="font-size:12.5px;background:var(--surface-sunken);" />
+          <input type="text" class="z-input" value="${escapeHtml(activeTable)}" disabled style="font-size:12.5px;background:var(--surface-sunken);" />
         </div>
         <div>
           <label style="font-weight:700;display:block;margin-bottom:4px;color:var(--ink);">Select Source Table(s) to Merge In *</label>
@@ -5079,7 +5079,7 @@ function openRegisterModal(root) {
           <div style="background:var(--surface-sunken);padding:10px;border-radius:var(--radius-sm);border:1px solid var(--line);">
             <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
               <span>Session: <strong>${activeRegisterSession.registerSessionId}</strong></span>
-              <span class="status success">ACTIVE</span>
+              <span class="z-badge success">ACTIVE</span>
             </div>
             <div>Opening Float: <strong>₹${(activeRegisterSession.openingFloatPaisa / 100).toFixed(0)}</strong></div>
             <div>Cash Sales: <strong>₹${(activeRegisterSession.totalCashSalesPaisa / 100).toFixed(0)}</strong></div>
@@ -5088,14 +5088,14 @@ function openRegisterModal(root) {
 
           <div>
             <label style="font-weight:700;display:block;margin-bottom:3px;">Blind Cash Close (Counted Cash in Drawer)</label>
-            <input type="number" id="counted-cash-input" class="input" placeholder="Enter physical cash count in ₹..." style="font-size:13px;font-weight:700;" />
+            <input type="number" id="counted-cash-input" class="z-input" placeholder="Enter physical cash count in ₹..." style="font-size:13px;font-weight:700;" />
           </div>
         ` : `
           <div style="text-align:center;padding:16px 0;">
             <p style="color:var(--muted);margin-bottom:10px;">No register currently open for this terminal.</p>
             <div>
               <label style="font-weight:700;display:block;margin-bottom:3px;text-align:left;">Opening Float (₹)</label>
-              <input type="number" id="opening-float-input" class="input" value="2000" style="font-size:13px;font-weight:700;margin-bottom:10px;" />
+              <input type="number" id="opening-float-input" class="z-input" value="2000" style="font-size:13px;font-weight:700;margin-bottom:10px;" />
             </div>
           </div>
         `}

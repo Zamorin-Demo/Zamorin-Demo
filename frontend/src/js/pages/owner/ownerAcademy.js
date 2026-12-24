@@ -38,7 +38,7 @@ export function renderOwnerAcademy() {
         </div>
 
         <div style="display:flex;gap:10px;align-items:center;">
-          <button id="oa-btn-new-sop" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;">
+          <button id="oa-btn-new-sop" class="z-btn z-btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gold-500,#96733a);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;">
             ${icon('edit')} Create New SOP
           </button>
         </div>
@@ -118,7 +118,7 @@ async function loadActiveSectionContent() {
       <div style="padding:30px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:12px;text-align:center;color:#fca5a5;">
         <div style="font-weight:700;font-size:16px;margin-bottom:8px;">Failed to load Academy data</div>
         <div style="font-size:13px;margin-bottom:16px;">${err.message || 'Server error or access denied.'}</div>
-        <button id="oa-btn-retry" class="btn btn-secondary" style="padding:6px 14px;border-radius:6px;">Retry</button>
+        <button id="oa-btn-retry" class="z-btn z-btn-secondary" style="padding:6px 14px;border-radius:6px;">Retry</button>
       </div>
     `;
     const retryBtn = document.getElementById('oa-btn-retry');
@@ -253,15 +253,15 @@ function openCreateSopModal() {
     <div style="display:flex;flex-direction:column;gap:14px;">
       <div>
         <label style="font-size:12px;font-weight:700;color:#fff;">SOP ID *</label>
-        <input id="oa-modal-sop-id" type="text" class="form-control" placeholder="e.g. SOP-FOOD-001" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;">
+        <input id="oa-modal-sop-id" type="text" class="z-input" placeholder="e.g. SOP-FOOD-001" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;">
       </div>
       <div>
         <label style="font-size:12px;font-weight:700;color:#fff;">Title *</label>
-        <input id="oa-modal-title" type="text" class="form-control" placeholder="Standard procedure title" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;">
+        <input id="oa-modal-title" type="text" class="z-input" placeholder="Standard procedure title" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;">
       </div>
       <div>
         <label style="font-size:12px;font-weight:700;color:#fff;">Domain *</label>
-        <select id="oa-modal-domain" class="form-select" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;">
+        <select id="oa-modal-domain" class="z-input z-select" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;">
           <option value="FOOD_SAFETY">Food Safety</option>
           <option value="POS_BILLING">POS & Billing</option>
           <option value="CASH_HANDLING">Cash Handling</option>
@@ -275,7 +275,7 @@ function openCreateSopModal() {
       </div>
       <div>
         <label style="font-size:12px;font-weight:700;color:#fff;">Procedure Content *</label>
-        <textarea id="oa-modal-content" rows="4" class="form-control" placeholder="Detailed procedure steps and standards" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;"></textarea>
+        <textarea id="oa-modal-content" rows="4" class="z-input" placeholder="Detailed procedure steps and standards" style="width:100%;padding:8px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid #475569;border-radius:6px;"></textarea>
       </div>
     </div>
   `;

@@ -89,16 +89,16 @@ export function renderOwnerBills(subroute) {
   const isMaster = state.role === ROLES.MASTER || state.user?.role === "MASTER";
 
   let badgeLabel = "OPERATIONAL MASTER";
-  let badgeClass = "status info";
+  let badgeClass = "z-badge info";
   if (isPrimary) {
     badgeLabel = "PRIMARY MASTER";
-    badgeClass = "status success";
+    badgeClass = "z-badge success";
   } else if (isOwner) {
     badgeLabel = "OWNER PORTAL";
-    badgeClass = "status info";
+    badgeClass = "z-badge info";
   } else if (state.role === ROLES.CAFE_ADMIN || state.user?.role === "CAFE_ADMIN") {
     badgeLabel = "CAFE ADMIN";
-    badgeClass = "status info";
+    badgeClass = "z-badge info";
   }
 
   return `
@@ -108,7 +108,7 @@ export function renderOwnerBills(subroute) {
         <div>
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
             <h1 class="page-title" style="font-size:24px; font-weight:800; margin:0; color:var(--ink); letter-spacing:-0.3px;">Sales Bills &amp; Tax Receipts</h1>
-            <span class="status info" style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">SCR-005</span>
+            <span class="z-badge info" style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">SCR-005</span>
             <span class="${badgeClass}" style="font-size:10px; font-weight:700;">${badgeLabel}</span>
           </div>
           <p style="font-size:13px; color:var(--muted); margin:0;">
@@ -120,21 +120,21 @@ export function renderOwnerBills(subroute) {
           <div style="font-size:11.5px; color:var(--muted);">
             Updated <strong style="color:var(--ink);">${getIstTimeString(lastRefreshedTime)} IST</strong>
           </div>
-          <button class="btn btn-ghost" id="refresh-bills-btn" type="button" style="font-size:12.5px; padding:6px 14px;">
+          <button class="z-btn z-btn-ghost" id="refresh-bills-btn" type="button" style="font-size:12.5px; padding:6px 14px;">
             ↻ Refresh
           </button>
-          <button class="btn btn-primary" id="upload-invoice-btn" type="button" style="font-size:12.5px; padding:6px 16px; font-weight:600; display:inline-flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-primary" id="upload-invoice-btn" type="button" style="font-size:12.5px; padding:6px 16px; font-weight:600; display:inline-flex; align-items:center; gap:6px;">
             <span>📤 Upload Invoice / Receipt</span>
           </button>
           ${
             isMaster
               ? `
-            <button class="btn btn-secondary" id="open-eod-close-btn" type="button" style="font-size:12.5px; padding:6px 16px; font-weight:600;">
+            <button class="z-btn z-btn-secondary" id="open-eod-close-btn" type="button" style="font-size:12.5px; padding:6px 16px; font-weight:600;">
               EOD Billing Close
             </button>
           `
               : `
-            <button class="btn btn-ghost" id="review-eod-readiness-btn" type="button" style="font-size:12.5px; padding:6px 14px; color:var(--color-accent-amber); border:1px solid rgba(200,157,92,0.3);">
+            <button class="z-btn z-btn-ghost" id="review-eod-readiness-btn" type="button" style="font-size:12.5px; padding:6px 14px; color:var(--color-accent-amber); border:1px solid rgba(200,157,92,0.3);">
               🛡️ Review EOD Readiness
             </button>
           `
@@ -143,11 +143,11 @@ export function renderOwnerBills(subroute) {
       </div>
 
       <!-- Scope, Business Date, Period & Comparison Bar -->
-      <div class="card" style="padding:12px 18px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div class="z-card" style="padding:12px 18px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
         <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
           <div style="display:flex; align-items:center; gap:6px;">
             <label style="font-size:12px; color:var(--muted); font-weight:600;">Café Scope:</label>
-            <select id="scope-cafe-selector" class="select select-sm" style="font-size:12px;">
+            <select id="scope-cafe-selector" class="z-input z-select select-sm" style="font-size:12px;">
               <option value="ALL" ${selectedCafeFilter === "ALL" ? "selected" : ""}>All Authorized Cafés</option>
               ${cachedCafes.map((c) => `<option value="${escapeHtml(c.cafeId)}" ${selectedCafeFilter === c.cafeId ? "selected" : ""}>${escapeHtml(c.cafeId)} · ${escapeHtml(c.name || c.cafeId)}</option>`).join("")}
             </select>
@@ -155,12 +155,12 @@ export function renderOwnerBills(subroute) {
 
           <div style="display:flex; align-items:center; gap:6px;">
             <label style="font-size:12px; color:var(--muted); font-weight:600;">Business Date:</label>
-            <input type="date" id="scope-business-date" class="input input-sm" value="${selectedBusinessDate}" style="font-size:12px; width:135px;" />
+            <input type="date" id="scope-business-date" class="z-input input-sm" value="${selectedBusinessDate}" style="font-size:12px; width:135px;" />
           </div>
 
           <div style="display:flex; align-items:center; gap:6px;">
             <label style="font-size:12px; color:var(--muted); font-weight:600;">Period:</label>
-            <select id="scope-period-selector" class="select select-sm" style="font-size:12px;">
+            <select id="scope-period-selector" class="z-input z-select select-sm" style="font-size:12px;">
               <option value="TODAY" ${selectedPeriod === "TODAY" ? "selected" : ""}>Today</option>
               <option value="YESTERDAY" ${selectedPeriod === "YESTERDAY" ? "selected" : ""}>Yesterday</option>
               <option value="LAST_7_DAYS" ${selectedPeriod === "LAST_7_DAYS" ? "selected" : ""}>Last 7 Days</option>
@@ -174,7 +174,7 @@ export function renderOwnerBills(subroute) {
 
           <div style="display:flex; align-items:center; gap:6px;">
             <label style="font-size:12px; color:var(--muted); font-weight:600;">Compare:</label>
-            <select id="scope-comparison-selector" class="select select-sm" style="font-size:12px;">
+            <select id="scope-comparison-selector" class="z-input z-select select-sm" style="font-size:12px;">
               <option value="VS_YESTERDAY" ${selectedComparison === "VS_YESTERDAY" ? "selected" : ""}>vs Yesterday</option>
               <option value="VS_PREV_PERIOD" ${selectedComparison === "VS_PREV_PERIOD" ? "selected" : ""}>vs Previous Period</option>
               <option value="VS_PREV_WEEK" ${selectedComparison === "VS_PREV_WEEK" ? "selected" : ""}>vs Previous Week</option>
@@ -275,7 +275,7 @@ function renderUploadSubpanel() {
   return `
     <div style="display:flex; flex-direction:column; gap:24px;" class="upload-subpanel-container">
       <!-- 1. Top Section: Upload Form (Adjusted Full-Width Card) -->
-      <div class="card" style="padding:24px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg, 12px); box-shadow:var(--shadow-xs);">
+      <div class="z-card" style="padding:24px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg, 12px); box-shadow:var(--shadow-xs);">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; border-bottom:1px solid var(--border-subtle); padding-bottom:12px;">
           <div>
             <h3 style="font-size:16px; font-weight:800; color:var(--ink); margin:0; display:flex; align-items:center; gap:8px;">
@@ -283,7 +283,7 @@ function renderUploadSubpanel() {
             </h3>
             <p style="font-size:12px; color:var(--muted); margin:3px 0 0;">Ingest vendor invoices, bills, utility receipts or credit notes directly into ERP records.</p>
           </div>
-          <span class="badge badge-accent" style="font-size:11px; font-weight:700;">Document Ingestion</span>
+          <span class="z-badge z-badge-accent" style="font-size:11px; font-weight:700;">Document Ingestion</span>
         </div>
 
         <form id="upload-invoice-form" style="display:flex; flex-direction:column; gap:16px;">
@@ -299,7 +299,7 @@ function renderUploadSubpanel() {
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:14px;">
             <div>
               <label style="font-size:12px; font-weight:700; color:var(--ink); display:block; margin-bottom:6px;">Document Type *</label>
-              <select id="bill-doc-type" class="select" style="width:100%; font-size:12.5px; height:38px;">
+              <select id="bill-doc-type" class="z-input z-select" style="width:100%; font-size:12.5px; height:38px;">
                 <option value="VENDOR_INVOICE">Vendor Tax Invoice</option>
                 <option value="UTILITY_BILL">Electricity / Water / Rent</option>
                 <option value="PURCHASE_RECEIPT">Store Purchase Receipt</option>
@@ -309,7 +309,7 @@ function renderUploadSubpanel() {
             </div>
             <div>
               <label style="font-size:12px; font-weight:700; color:var(--ink); display:block; margin-bottom:6px;">Café Outlet *</label>
-              <select id="bill-doc-cafe" class="select" style="width:100%; font-size:12.5px; height:38px;">
+              <select id="bill-doc-cafe" class="z-input z-select" style="width:100%; font-size:12.5px; height:38px;">
                 ${cachedCafes.length > 0 ? cachedCafes.map((c) => `<option value="${escapeHtml(c.cafeId)}">${escapeHtml(c.cafeId)} · ${escapeHtml(c.name || c.cafeId)}</option>`).join("") : '<option value="">No active cafés</option>'}
               </select>
             </div>
@@ -318,33 +318,33 @@ function renderUploadSubpanel() {
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:14px;">
             <div>
               <label style="font-size:12px; font-weight:700; color:var(--ink); display:block; margin-bottom:6px;">Vendor / Supplier Name *</label>
-              <input type="text" id="bill-doc-vendor" class="input" placeholder="e.g. Vendor Name" required style="width:100%; font-size:12.5px; height:38px;" />
+              <input type="text" id="bill-doc-vendor" class="z-input" placeholder="e.g. Vendor Name" required style="width:100%; font-size:12.5px; height:38px;" />
             </div>
             <div>
               <label style="font-size:12px; font-weight:700; color:var(--ink); display:block; margin-bottom:6px;">Invoice / Bill Number *</label>
-              <input type="text" id="bill-doc-num" class="input" placeholder="e.g. INV-2026-9812" required style="width:100%; font-size:12.5px; height:38px;" />
+              <input type="text" id="bill-doc-num" class="z-input" placeholder="e.g. INV-2026-9812" required style="width:100%; font-size:12.5px; height:38px;" />
             </div>
           </div>
 
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:14px;">
             <div>
               <label style="font-size:12px; font-weight:700; color:var(--ink); display:block; margin-bottom:6px;">Bill Date *</label>
-              <input type="date" id="bill-doc-date" class="input" value="${new Date().toISOString().split('T')[0]}" style="width:100%; font-size:12.5px; height:38px;" />
+              <input type="date" id="bill-doc-date" class="z-input" value="${new Date().toISOString().split('T')[0]}" style="width:100%; font-size:12.5px; height:38px;" />
             </div>
             <div>
               <label style="font-size:12px; font-weight:700; color:var(--ink); display:block; margin-bottom:6px;">Payment Due Date</label>
-              <input type="date" id="bill-doc-duedate" class="input" value="${new Date(Date.now() + 15 * 86400000).toISOString().split('T')[0]}" style="width:100%; font-size:12.5px; height:38px;" />
+              <input type="date" id="bill-doc-duedate" class="z-input" value="${new Date(Date.now() + 15 * 86400000).toISOString().split('T')[0]}" style="width:100%; font-size:12.5px; height:38px;" />
             </div>
           </div>
 
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:14px;">
             <div>
               <label style="font-size:12px; font-weight:700; color:var(--ink); display:block; margin-bottom:6px;">Subtotal (₹) *</label>
-              <input type="number" id="bill-doc-subtotal" class="input" placeholder="0.00" step="0.01" style="width:100%; font-size:12.5px; height:38px;" />
+              <input type="number" id="bill-doc-subtotal" class="z-input" placeholder="0.00" step="0.01" style="width:100%; font-size:12.5px; height:38px;" />
             </div>
             <div>
               <label style="font-size:12px; font-weight:700; color:var(--ink); display:block; margin-bottom:6px;">GST Rate</label>
-              <select id="bill-doc-gstrate" class="select" style="width:100%; font-size:12.5px; height:38px;">
+              <select id="bill-doc-gstrate" class="z-input z-select" style="width:100%; font-size:12.5px; height:38px;">
                 <option value="5">5% GST</option>
                 <option value="18">18% GST</option>
                 <option value="12">12% GST</option>
@@ -353,14 +353,14 @@ function renderUploadSubpanel() {
             </div>
             <div>
               <label style="font-size:12px; font-weight:700; color:var(--ink); display:block; margin-bottom:6px;">Total Bill (₹) *</label>
-              <input type="number" id="bill-doc-total" class="input" placeholder="0.00" step="0.01" style="width:100%; font-size:12.5px; height:38px; font-weight:800; color:var(--brand-gold, #c89d5c);" />
+              <input type="number" id="bill-doc-total" class="z-input" placeholder="0.00" step="0.01" style="width:100%; font-size:12.5px; height:38px; font-weight:800; color:var(--brand-gold, #c89d5c);" />
             </div>
           </div>
 
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:14px;">
             <div>
               <label style="font-size:12px; font-weight:700; color:var(--ink); display:block; margin-bottom:6px;">Expense / COGS Category</label>
-              <select id="bill-doc-category" class="select" style="width:100%; font-size:12.5px; height:38px;">
+              <select id="bill-doc-category" class="z-input z-select" style="width:100%; font-size:12.5px; height:38px;">
                 <option value="COFFEE_BEANS">Coffee Beans &amp; Roastery Raw</option>
                 <option value="DAIRY_MILK">Dairy &amp; Fresh Milk Supplies</option>
                 <option value="PACKAGING">Packaging &amp; Disposables</option>
@@ -371,7 +371,7 @@ function renderUploadSubpanel() {
             </div>
             <div>
               <label style="font-size:12px; font-weight:700; color:var(--ink); display:block; margin-bottom:6px;">Payment Status</label>
-              <select id="bill-doc-paystatus" class="select" style="width:100%; font-size:12.5px; height:38px;">
+              <select id="bill-doc-paystatus" class="z-input z-select" style="width:100%; font-size:12.5px; height:38px;">
                 <option value="UNPAID">Unpaid (Awaiting Settlement)</option>
                 <option value="PAID">Paid (Bank / UPI Settled)</option>
                 <option value="PARTIALLY_PAID">Partially Paid</option>
@@ -381,12 +381,12 @@ function renderUploadSubpanel() {
 
           <div>
             <label style="font-size:12px; font-weight:700; color:var(--ink); display:block; margin-bottom:6px;">Notes &amp; Line Item Narration</label>
-            <textarea id="bill-doc-notes" class="input" rows="2" placeholder="Optional invoice description or PO reference..." style="width:100%; font-size:12.5px; resize:vertical;"></textarea>
+            <textarea id="bill-doc-notes" class="z-input" rows="2" placeholder="Optional invoice description or PO reference..." style="width:100%; font-size:12.5px; resize:vertical;"></textarea>
           </div>
 
           <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:6px;">
-            <button type="reset" class="btn btn-secondary" style="padding:8px 18px;">Clear</button>
-            <button type="button" id="submit-upload-bill-btn" class="btn btn-primary" style="font-weight:700; padding:8px 22px;">
+            <button type="reset" class="z-btn z-btn-secondary" style="padding:8px 18px;">Clear</button>
+            <button type="button" id="submit-upload-bill-btn" class="z-btn z-btn-primary" style="font-weight:700; padding:8px 22px;">
               💾 Save &amp; Ingest Bill
             </button>
           </div>
@@ -394,7 +394,7 @@ function renderUploadSubpanel() {
       </div>
 
       <!-- 2. Bottom Section: Digital Invoices & Receipts Register (Full-Width Table) -->
-      <div class="card" style="padding:24px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg, 12px); box-shadow:var(--shadow-xs);">
+      <div class="z-card" style="padding:24px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg, 12px); box-shadow:var(--shadow-xs);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; border-bottom:1px solid var(--border-subtle); padding-bottom:12px; flex-wrap:wrap; gap:10px;">
           <div>
             <h3 style="font-size:16px; font-weight:800; color:var(--ink); margin:0; display:flex; align-items:center; gap:8px;">
@@ -402,11 +402,11 @@ function renderUploadSubpanel() {
             </h3>
             <p style="font-size:12px; color:var(--muted); margin:3px 0 0;">Authoritative register of uploaded documents with file proof verification and audit trail.</p>
           </div>
-          <span class="badge badge-accent" style="font-size:11.5px; font-weight:700; padding:4px 10px;">${uploadedList.length} Uploaded Documents</span>
+          <span class="z-badge z-badge-accent" style="font-size:11.5px; font-weight:700; padding:4px 10px;">${uploadedList.length} Uploaded Documents</span>
         </div>
 
         <div class="table-wrap" style="width:100%; overflow-x:auto;">
-          <table class="data-table" style="width:100%; font-size:12.5px; border-collapse:collapse; min-width:860px;">
+          <table class="z-data-table" style="width:100%; font-size:12.5px; border-collapse:collapse; min-width:860px;">
             <thead>
               <tr style="border-bottom:2px solid var(--border-subtle); text-align:left; background:var(--surface-sunken);">
                 <th style="padding:10px 14px; font-weight:700; color:var(--ink); font-size:11.5px; text-transform:uppercase; letter-spacing:0.5px;">Invoice # / Ref</th>
@@ -430,23 +430,23 @@ function renderUploadSubpanel() {
                     <div style="font-size:11px; color:var(--muted); margin-top:2px;">📍 ${CAFE_NAMES[doc.cafeId] || doc.cafeId}</div>
                   </td>
                   <td style="padding:12px 14px;">
-                    <span class="badge badge-subtle" style="font-size:11px; font-weight:600; padding:3px 8px;">${doc.category}</span>
+                    <span class="z-badge z-badge-dark" style="font-size:11px; font-weight:600; padding:3px 8px;">${doc.category}</span>
                   </td>
                   <td style="padding:12px 14px; text-align:right; font-family:var(--font-mono); font-weight:800; font-size:13.5px; color:var(--ink);">
                     ₹${(doc.amount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </td>
                   <td style="padding:12px 14px; text-align:center;">
-                    <button class="btn btn-xs btn-ghost view-doc-attachment-btn" data-doc-name="${doc.fileName || 'invoice.pdf'}" type="button" title="View attached document" style="color:var(--brand-gold, #c89d5c); display:inline-flex; align-items:center; gap:6px; background:rgba(200,157,92,0.08); padding:5px 10px; border-radius:6px; border:1px solid rgba(200,157,92,0.25);">
+                    <button class="z-btn z-btn-xs z-btn-ghost view-doc-attachment-btn" data-doc-name="${doc.fileName || 'invoice.pdf'}" type="button" title="View attached document" style="color:var(--brand-gold, #c89d5c); display:inline-flex; align-items:center; gap:6px; background:rgba(200,157,92,0.08); padding:5px 10px; border-radius:6px; border:1px solid rgba(200,157,92,0.25);">
                       <span>📄</span> <span style="text-decoration:underline; font-weight:600;">${doc.fileName || 'Attached'}</span>
                     </button>
                   </td>
                   <td style="padding:12px 14px; text-align:center;">
-                    <span class="badge ${doc.paymentStatus === 'PAID' ? 'badge-success' : 'badge-warning'}" style="font-size:11px; font-weight:700; padding:4px 10px;">
+                    <span class="z-badge ${doc.paymentStatus === 'PAID' ? 'z-badge-success' : 'z-badge-warning'}" style="font-size:11px; font-weight:700; padding:4px 10px;">
                       ${doc.paymentStatus || 'UNPAID'}
                     </span>
                   </td>
                   <td style="padding:12px 14px; text-align:center;">
-                    <button class="btn btn-xs btn-secondary view-uploaded-bill-detail-btn" data-bill-id="${doc.id}" type="button" style="padding:5px 12px; font-weight:700; white-space:nowrap;">
+                    <button class="z-btn z-btn-xs z-btn-secondary view-uploaded-bill-detail-btn" data-bill-id="${doc.id}" type="button" style="padding:5px 12px; font-weight:700; white-space:nowrap;">
                       👁️ View
                     </button>
                   </td>
@@ -540,7 +540,7 @@ function renderOverviewSubpanel() {
     <!-- Gross-to-Net Revenue Bridge & Integrity Ribbon -->
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px; margin-bottom:24px;">
       <!-- Revenue Bridge -->
-      <div class="card" style="padding:16px 20px;">
+      <div class="z-card" style="padding:16px 20px;">
         <h4 style="font-size:13px; font-weight:700; margin:0 0 10px; color:var(--ink); display:flex; justify-content:space-between;">
           <span>📊 Gross-to-Net Revenue Bridge</span>
           <span style="font-weight:500; font-size:11.5px; color:var(--muted);">Audited Integrity</span>
@@ -564,29 +564,29 @@ function renderOverviewSubpanel() {
       </div>
 
       <!-- Financial Integrity Ribbon -->
-      <div class="card" style="padding:16px 20px;">
+      <div class="z-card" style="padding:16px 20px;">
         <h4 style="font-size:13px; font-weight:700; margin:0 0 10px; color:var(--ink); display:flex; justify-content:space-between;">
           <span>🛡️ Financial Integrity Ribbon</span>
-          <button class="btn btn-xs btn-ghost" id="drill-reconciliation-btn" type="button" style="color:var(--color-accent-amber); font-size:11px;">
+          <button class="z-btn z-btn-xs z-btn-ghost" id="drill-reconciliation-btn" type="button" style="color:var(--color-accent-amber); font-size:11px;">
             Reconciliation Details →
           </button>
         </h4>
         <div style="display:flex; flex-direction:column; gap:8px; font-size:12.5px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span>Invoice Sequence Integrity:</span>
-            <span class="status success" style="font-size:11px; font-weight:700;">✓ HEALTHY (NO GAPS)</span>
+            <span class="z-badge success" style="font-size:11px; font-weight:700;">✓ HEALTHY (NO GAPS)</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span>Tender Reconciliation:</span>
-            <span class="status success" style="font-size:11px; font-weight:700;">✓ MATCHED · ₹0 VARIANCE</span>
+            <span class="z-badge success" style="font-size:11px; font-weight:700;">✓ MATCHED · ₹0 VARIANCE</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span>GST Output Classification:</span>
-            <span class="status success" style="font-size:11px; font-weight:700;">✓ 100% CLASSIFIED</span>
+            <span class="z-badge success" style="font-size:11px; font-weight:700;">✓ 100% CLASSIFIED</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span>EOD Portfolio Readiness:</span>
-            <span class="status info" style="font-size:11px; font-weight:700;">● ${filteredCafes.length}/${filteredCafes.length} READY FOR EOD</span>
+            <span class="z-badge info" style="font-size:11px; font-weight:700;">● ${filteredCafes.length}/${filteredCafes.length} READY FOR EOD</span>
           </div>
         </div>
       </div>
@@ -602,7 +602,7 @@ function renderOverviewSubpanel() {
       ${filteredCafes
         .map(
           (c) => `
-        <div class="card" style="padding:18px;">
+        <div class="z-card" style="padding:18px;">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
             <div>
               <strong style="color:var(--ink); font-size:14.5px;">${c.cafeName}</strong>
@@ -630,14 +630,14 @@ function renderOverviewSubpanel() {
           <!-- Cash Drawer & EOD State -->
           <div style="border-top:1px solid var(--border-subtle); padding-top:10px; font-size:11.5px; display:flex; justify-content:space-between; align-items:center;">
             <div style="display:flex; align-items:center; gap:6px;">
-              <span class="status ${c.drawerStatus === "RECONCILED" ? "success" : "info"}" style="font-size:10px;">
+              <span class="z-badge ${c.drawerStatus === "RECONCILED" ? "success" : "info"}" style="font-size:10px;">
                 Drawer: ${c.drawerStatus}
               </span>
-              <a href="#cash-drawers" class="btn btn-xs btn-ghost" style="font-size:10.5px; padding:2px 6px; color:var(--color-accent-amber);">
+              <a href="#cash-drawers" class="z-btn z-btn-xs z-btn-ghost" style="font-size:10.5px; padding:2px 6px; color:var(--color-accent-amber);">
                 View Drawer →
               </a>
             </div>
-            <span class="status ${c.eodStatus === "CLOSED" ? "success" : "info"}" style="font-size:10px;">
+            <span class="z-badge ${c.eodStatus === "CLOSED" ? "success" : "info"}" style="font-size:10px;">
               EOD: ${c.eodStatus}
             </span>
           </div>
@@ -675,22 +675,22 @@ function renderReceiptsSubpanel() {
     <div style="display:flex; flex-direction:column; gap:16px;">
       <!-- Top KPI Strip for Receipts -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
-        <div class="kpi-card glass" style="padding:14px;">
+        <div class="z-kpi-card z-card" style="padding:14px;">
           <div class="kpi-label" style="font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase;">Total Receipts</div>
           <div class="kpi-value" style="font-size:20px; font-weight:800; color:var(--ink); margin:4px 0;">${totalReceipts}</div>
           <div style="font-size:11.5px; color:var(--muted);">Audited Payment Slips</div>
         </div>
-        <div class="kpi-card glass" style="padding:14px;">
+        <div class="z-kpi-card z-card" style="padding:14px;">
           <div class="kpi-label" style="font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase;">Total Retained Value</div>
           <div class="kpi-value" style="font-size:20px; font-weight:800; color:var(--color-accent-mint-bright, #15803d); margin:4px 0;">₹${totalReceiptsValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div>
           <div style="font-size:11.5px; color:var(--muted);">All payment tenders</div>
         </div>
-        <div class="kpi-card glass" style="padding:14px;">
+        <div class="z-kpi-card z-card" style="padding:14px;">
           <div class="kpi-label" style="font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase;">Digital Proofs</div>
           <div class="kpi-value" style="font-size:20px; font-weight:800; color:var(--ink); margin:4px 0;">100%</div>
           <div style="font-size:11.5px; color:var(--muted);">SHA-256 Vault Verified</div>
         </div>
-        <div class="kpi-card glass" style="padding:14px;">
+        <div class="z-kpi-card z-card" style="padding:14px;">
           <div class="kpi-label" style="font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase;">Reconciliation</div>
           <div class="kpi-value" style="font-size:20px; font-weight:800; color:var(--color-accent-mint-bright, #15803d); margin:4px 0;">Matched</div>
           <div style="font-size:11.5px; color:var(--muted);">0 Unlinked Tenders</div>
@@ -698,24 +698,24 @@ function renderReceiptsSubpanel() {
       </div>
 
       <!-- Receipts Register -->
-      <div class="card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md, 10px);">
+      <div class="z-card" style="padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md, 10px);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
           <div>
             <h3 style="font-size:15px; font-weight:700; color:var(--ink); margin:0;">Authoritative Payment Receipts Register</h3>
             <p style="font-size:11.5px; color:var(--muted); margin:2px 0 0;">Customer payment receipts, digital slips, tender vouchers, and bank settlement evidence.</p>
           </div>
           <div style="display:flex; gap:8px; align-items:center;">
-            <button id="btn-upload-receipt-modal" class="btn btn-sm btn-primary" style="font-weight:700; display:flex; align-items:center; gap:6px;">
+            <button id="btn-upload-receipt-modal" class="z-btn z-btn-sm z-btn-primary" style="font-weight:700; display:flex; align-items:center; gap:6px;">
               <span>📤</span> Upload Receipt
             </button>
-            <button id="btn-export-receipts-csv" class="btn btn-sm btn-secondary" style="font-weight:600;">
+            <button id="btn-export-receipts-csv" class="z-btn z-btn-sm z-btn-secondary" style="font-weight:600;">
               Export XLSX
             </button>
           </div>
         </div>
 
         <div class="table-wrap" style="overflow-x:auto;">
-          <table class="data-table" style="width:100%; font-size:12.5px; border-collapse:collapse;">
+          <table class="z-data-table" style="width:100%; font-size:12.5px; border-collapse:collapse;">
             <thead>
               <tr style="border-bottom:1px solid var(--border-subtle); text-align:left; background:var(--surface-sunken);">
                 <th style="padding:8px 10px; font-weight:700; color:var(--ink);">Receipt ID</th>
@@ -739,21 +739,21 @@ function renderReceiptsSubpanel() {
                   <td style="padding:8px 10px;">${CAFE_NAMES[r.cafeId] || r.cafeId}</td>
                   <td style="padding:8px 10px; font-weight:600; color:var(--ink);">${r.customerName}</td>
                   <td style="padding:8px 10px;">
-                    <span class="badge ${r.paymentMethod === 'UPI' ? 'badge-accent' : r.paymentMethod === 'CARD' ? 'badge-info' : 'badge-subtle'}" style="font-size:10.5px;">${r.paymentMethod}</span>
+                    <span class="z-badge ${r.paymentMethod === 'UPI' ? 'z-badge-accent' : r.paymentMethod === 'CARD' ? 'z-badge-info' : 'z-badge-dark'}" style="font-size:10.5px;">${r.paymentMethod}</span>
                   </td>
                   <td style="padding:8px 10px; text-align:right; font-family:var(--font-mono); font-weight:700; color:var(--ink);">
                     ₹${r.amount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </td>
                   <td style="padding:8px 10px; text-align:center;">
-                    <button class="btn btn-xs btn-ghost view-doc-attachment-btn" data-doc-name="${r.proofName}" type="button" style="color:var(--brand-gold, #c89d5c); display:inline-flex; align-items:center; gap:4px;">
+                    <button class="z-btn z-btn-xs z-btn-ghost view-doc-attachment-btn" data-doc-name="${r.proofName}" type="button" style="color:var(--brand-gold, #c89d5c); display:inline-flex; align-items:center; gap:4px;">
                       <span>📄</span> <span style="text-decoration:underline;">Proof.pdf</span>
                     </button>
                   </td>
                   <td style="padding:8px 10px; text-align:center;">
-                    <span class="badge badge-success" style="font-size:10px;">MATCHED</span>
+                    <span class="z-badge z-badge-success" style="font-size:10px;">MATCHED</span>
                   </td>
                   <td style="padding:8px 10px; text-align:center;">
-                    <button class="btn btn-xs btn-ghost view-bill-detail-btn" data-bill-id="${r.billId}" type="button" style="padding:3px 8px; font-weight:600;">
+                    <button class="z-btn z-btn-xs z-btn-ghost view-bill-detail-btn" data-bill-id="${r.billId}" type="button" style="padding:3px 8px; font-weight:600;">
                       👁️ View Bill
                     </button>
                   </td>
@@ -798,12 +798,12 @@ function renderBillsSubpanel() {
   }
 
   return `
-    <div class="card" style="padding:24px;">
+    <div class="z-card" style="padding:24px;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
-        <input type="text" class="input" id="bills-search-input" placeholder="Search by Invoice #, Bill ID, Table, Customer, Operator..." value="${billsSearchQuery}" style="max-width:380px; font-size:13px;">
+        <input type="text" class="z-input" id="bills-search-input" placeholder="Search by Invoice #, Bill ID, Table, Customer, Operator..." value="${billsSearchQuery}" style="max-width:380px; font-size:13px;">
 
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <select class="select select-sm" id="bills-status-filter" style="font-size:12px;">
+          <select class="z-input z-select select-sm" id="bills-status-filter" style="font-size:12px;">
             <option value="ALL" ${billsStatusFilter === "ALL" ? "selected" : ""}>All Statuses</option>
             <option value="COMPLETED" ${billsStatusFilter === "COMPLETED" ? "selected" : ""}>Completed / Finalised</option>
             <option value="PARTIALLY_REFUNDED" ${billsStatusFilter === "PARTIALLY_REFUNDED" ? "selected" : ""}>Partially Refunded</option>
@@ -811,7 +811,7 @@ function renderBillsSubpanel() {
             <option value="VOIDED" ${billsStatusFilter === "VOIDED" ? "selected" : ""}>Voided / Cancelled</option>
           </select>
 
-          <select class="select select-sm" id="bills-payment-filter" style="font-size:12px;">
+          <select class="z-input z-select select-sm" id="bills-payment-filter" style="font-size:12px;">
             <option value="ALL" ${billsPaymentFilter === "ALL" ? "selected" : ""}>All Tenders</option>
             <option value="UPI" ${billsPaymentFilter === "UPI" ? "selected" : ""}>UPI / Digital (QR)</option>
             <option value="CARD" ${billsPaymentFilter === "CARD" ? "selected" : ""}>Card (EDC Terminal)</option>
@@ -819,7 +819,7 @@ function renderBillsSubpanel() {
             <option value="SPLIT" ${billsPaymentFilter === "SPLIT" ? "selected" : ""}>Split Tender</option>
           </select>
 
-          <select class="select select-sm" id="bills-sort-filter" style="font-size:12px;">
+          <select class="z-input z-select select-sm" id="bills-sort-filter" style="font-size:12px;">
             <option value="NEWEST" ${billsSortBy === "NEWEST" ? "selected" : ""}>Sort: Newest First</option>
             <option value="AMOUNT_HIGH" ${billsSortBy === "AMOUNT_HIGH" ? "selected" : ""}>Sort: Amount (High to Low)</option>
             <option value="AMOUNT_LOW" ${billsSortBy === "AMOUNT_LOW" ? "selected" : ""}>Sort: Amount (Low to High)</option>
@@ -829,7 +829,7 @@ function renderBillsSubpanel() {
       </div>
 
       <div class="table-wrap">
-        <table class="table" style="width:100%;">
+        <table class="z-data-table" style="width:100%;">
           <thead>
             <tr>
               <th>Invoice #</th>
@@ -871,22 +871,22 @@ function renderBillsSubpanel() {
                         </td>
                         <td>
                           <div style="font-weight:600; font-size:12.5px; color:var(--ink);">${CAFE_NAMES[b.cafeId] || b.cafeId}</div>
-                          <span class="status info" style="font-size:10px; font-family:var(--font-mono);">${b.cafeId}</span>
+                          <span class="z-badge info" style="font-size:10px; font-family:var(--font-mono);">${b.cafeId}</span>
                         </td>
                         <td style="font-size:12.5px; max-width:260px; color:var(--ink); line-height:1.4;">${itemsSummary}</td>
                         <td><strong style="font-size:12.5px; color:var(--ink);">${b.paymentMethod}</strong></td>
                         <td style="font-family:var(--font-mono); font-weight:800; font-size:14.5px; color:var(--ink);">₹${total}</td>
                         <td>
-                          <span class="status ${b.status === "COMPLETED" ? "success" : b.status === "VOIDED" ? "danger" : "warning"}" style="font-size:11px; font-weight:700;">
+                          <span class="z-badge ${b.status === "COMPLETED" ? "success" : b.status === "VOIDED" ? "danger" : "warning"}" style="font-size:11px; font-weight:700;">
                             ${b.status}
                           </span>
                         </td>
                         <td style="text-align:right;">
                           <div style="display:inline-flex; gap:6px;">
-                            <button class="btn btn-ghost preview-receipt-btn" data-bill="${b.billId}" type="button" style="font-size:12px; padding:4px 10px;">
+                            <button class="z-btn z-btn-ghost preview-receipt-btn" data-bill="${b.billId}" type="button" style="font-size:12px; padding:4px 10px;">
                               Receipt
                             </button>
-                            <button class="btn btn-ghost view-bill-360-btn" data-bill="${b.billId}" type="button" style="font-size:12px; padding:4px 10px;">
+                            <button class="z-btn z-btn-ghost view-bill-360-btn" data-bill="${b.billId}" type="button" style="font-size:12px; padding:4px 10px;">
                               Detail
                             </button>
                           </div>
@@ -921,22 +921,22 @@ function renderAdjustmentsSubpanel() {
     <div style="display:flex; flex-direction:column; gap:20px;">
       <!-- Adjustment Metrics Summary -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
-        <div class="card" style="padding:14px 16px;">
+        <div class="z-card" style="padding:14px 16px;">
           <div style="font-size:11.5px; color:var(--muted); font-weight:600;">Total Voids Count</div>
           <div style="font-size:20px; font-weight:800; color:var(--color-danger); font-family:var(--font-mono); margin:2px 0;">${voidCount} Void${voidCount === 1 ? '' : 's'}</div>
           <div style="font-size:11px; color:var(--muted);">Audited Invoices</div>
         </div>
-        <div class="card" style="padding:14px 16px;">
+        <div class="z-card" style="padding:14px 16px;">
           <div style="font-size:11.5px; color:var(--muted); font-weight:600;">Total Voided Value</div>
           <div style="font-size:20px; font-weight:800; color:var(--color-danger); font-family:var(--font-mono); margin:2px 0;">₹${voidValue.toFixed(2)}</div>
           <div style="font-size:11px; color:var(--muted);">${voidPercent}% of Gross</div>
         </div>
-        <div class="card" style="padding:14px 16px;">
+        <div class="z-card" style="padding:14px 16px;">
           <div style="font-size:11.5px; color:var(--muted); font-weight:600;">Total Refunds Count</div>
           <div style="font-size:20px; font-weight:800; color:var(--color-warning); font-family:var(--font-mono); margin:2px 0;">${refundCount} Refund${refundCount === 1 ? '' : 's'}</div>
           <div style="font-size:11px; color:var(--muted);">POS Credit Note</div>
         </div>
-        <div class="card" style="padding:14px 16px;">
+        <div class="z-card" style="padding:14px 16px;">
           <div style="font-size:11.5px; color:var(--muted); font-weight:600;">Total Refunded Value</div>
           <div style="font-size:20px; font-weight:800; color:var(--color-warning); font-family:var(--font-mono); margin:2px 0;">₹${refundValue.toFixed(2)}</div>
           <div style="font-size:11px; color:var(--muted);">${refundPercent}% of Gross</div>
@@ -946,13 +946,13 @@ function renderAdjustmentsSubpanel() {
       <!-- Adjustment Registers Grid -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(440px, 1fr)); gap:20px;">
         <!-- Post-Sale Voids Register -->
-        <div class="card" style="padding:20px;">
+        <div class="z-card" style="padding:20px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
             <div>
               <h3 style="font-size:15px; font-weight:700; margin:0 0 2px; color:var(--ink);">Controlled Post-Sale Voids</h3>
               <p style="font-size:12px; color:var(--muted); margin:0;">Post-sale invoice voids: Primary Master authority only</p>
             </div>
-            <span class="status danger" style="font-size:11px;">Audited Action</span>
+            <span class="z-badge danger" style="font-size:11px;">Audited Action</span>
           </div>
 
           ${(() => {
@@ -968,7 +968,7 @@ function renderAdjustmentsSubpanel() {
               <div style="padding:12px; border:1px solid var(--border-subtle); border-radius:6px; margin-bottom:12px;">
                 <div style="display:flex; justify-content:space-between; font-size:13px;">
                   <strong>${escapeHtml(b.invoiceNumber || b.billId)} · ₹${((b.totalPaisa || 0) / 100).toFixed(2)}</strong>
-                  <span class="status danger" style="font-size:10.5px;">VOIDED</span>
+                  <span class="z-badge danger" style="font-size:10.5px;">VOIDED</span>
                 </div>
                 <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">
                   Branch: ${escapeHtml(CAFE_NAMES[b.cafeId] || b.cafeId || "—")} · Operator: ${escapeHtml(b.cashierUserId || "Staff")} · Reason: ${escapeHtml(b.voidReason || "Voided during audit")}
@@ -983,13 +983,13 @@ function renderAdjustmentsSubpanel() {
         </div>
 
         <!-- Refunds & Credit Notes Register -->
-        <div class="card" style="padding:20px;">
+        <div class="z-card" style="padding:20px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
             <div>
               <h3 style="font-size:15px; font-weight:700; margin:0 0 2px; color:var(--ink);">Refunds &amp; Credit Notes</h3>
               <p style="font-size:12px; color:var(--muted); margin:0;">Full &amp; partial refunds with refundable limit enforcement</p>
             </div>
-            <span class="status info" style="font-size:11px;">100% Traceable</span>
+            <span class="z-badge info" style="font-size:11px;">100% Traceable</span>
           </div>
 
           ${(() => {
@@ -1005,7 +1005,7 @@ function renderAdjustmentsSubpanel() {
               <div style="padding:12px; border:1px solid var(--border-subtle); border-radius:6px; margin-bottom:12px;">
                 <div style="display:flex; justify-content:space-between; font-size:13px;">
                   <strong>${escapeHtml(b.refundRef || b.invoiceNumber || b.billId)} · ₹${((b.refundAmountPaisa || b.totalPaisa || 0) / 100).toFixed(2)}</strong>
-                  <span class="status success" style="font-size:10.5px;">COMPLETED</span>
+                  <span class="z-badge success" style="font-size:10.5px;">COMPLETED</span>
                 </div>
                 <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">
                   Orig Bill: ${escapeHtml(b.invoiceNumber || b.billId)} · Tender: ${escapeHtml(b.paymentMethod || "—")} · Reason: ${escapeHtml(b.refundReason || "Customer refund")}
@@ -1051,30 +1051,30 @@ function renderPaymentsSubpanel() {
     <div style="display:flex; flex-direction:column; gap:20px;">
       <!-- Top Tender KPI Cards -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px;">
-        <div class="card" style="padding:20px;">
+        <div class="z-card" style="padding:20px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
             <h3 style="font-size:15px; font-weight:700; margin:0; color:var(--ink);">UPI / Digital Payments</h3>
-            <span class="status success" style="font-size:11px;">${weightedUpi}% Weighted Mix</span>
+            <span class="z-badge success" style="font-size:11px;">${weightedUpi}% Weighted Mix</span>
           </div>
           <p style="font-size:12px; color:var(--muted); margin:0 0 14px;">BHIM / GPay / PhonePe direct QR settlement</p>
           <div style="font-size:28px; font-weight:800; color:var(--color-accent-amber); font-family:var(--font-mono);">₹${totalUpiAmount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
           <div style="font-size:12px; color:var(--muted); margin-top:6px;">Instant Bank Settlement · 0 Gateway Mismatches</div>
         </div>
 
-        <div class="card" style="padding:20px;">
+        <div class="z-card" style="padding:20px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
             <h3 style="font-size:15px; font-weight:700; margin:0; color:var(--ink);">Card Terminals (EDC)</h3>
-            <span class="status info" style="font-size:11px;">${weightedCard}% Weighted Mix</span>
+            <span class="z-badge info" style="font-size:11px;">${weightedCard}% Weighted Mix</span>
           </div>
           <p style="font-size:12px; color:var(--muted); margin:0 0 14px;">Visa / Mastercard / RuPay swipe &amp; tap</p>
           <div style="font-size:28px; font-weight:800; color:var(--ink); font-family:var(--font-mono);">₹${totalCardAmount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
           <div style="font-size:12px; color:var(--muted); margin-top:6px;">Batch Close T+1 · Terminal Slip Verified</div>
         </div>
 
-        <div class="card" style="padding:20px;">
+        <div class="z-card" style="padding:20px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
             <h3 style="font-size:15px; font-weight:700; margin:0; color:var(--ink);">Cash Till Transactions</h3>
-            <span class="status success" style="font-size:11px;">${weightedCash}% Weighted Mix</span>
+            <span class="z-badge success" style="font-size:11px;">${weightedCash}% Weighted Mix</span>
           </div>
           <p style="font-size:12px; color:var(--muted); margin:0 0 14px;">Physical cash verified in drawer session</p>
           <div style="font-size:28px; font-weight:800; color:var(--color-success); font-family:var(--font-mono);">₹${totalCashAmount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
@@ -1083,7 +1083,7 @@ function renderPaymentsSubpanel() {
       </div>
 
       <!-- Tender Mismatch & Variance Register -->
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
           <h3 style="font-size:15px; font-weight:700; margin:0; color:var(--ink);">Tender Mismatch &amp; Reconciliation Register</h3>
           <div style="font-size:12px; color:var(--color-success); font-weight:600;">
@@ -1091,7 +1091,7 @@ function renderPaymentsSubpanel() {
           </div>
         </div>
         <div class="table-wrap">
-          <table class="table" style="width:100%;">
+          <table class="z-data-table" style="width:100%;">
             <thead>
               <tr>
                 <th>Café Location</th>
@@ -1129,14 +1129,14 @@ function renderTaxSubpanel() {
   };
 
   return `
-    <div class="card" style="padding:24px;">
+    <div class="z-card" style="padding:24px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:12px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0 0 2px; color:var(--ink);">Sales Tax &amp; GST Source Register</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:0;">Authoritative tax records mapped to Legal Registrations (Karnataka 29AABCT1332L1ZV &amp; Kerala 32AABCT1332L1ZW)</p>
         </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn btn-ghost" id="export-gst-xlsx-btn" type="button" style="font-size:12.5px; padding:6px 14px;">
+          <button class="z-btn z-btn-ghost" id="export-gst-xlsx-btn" type="button" style="font-size:12.5px; padding:6px 14px;">
             ⬇ Export Excel
           </button>
         </div>
@@ -1164,7 +1164,7 @@ function renderTaxSubpanel() {
 
       <!-- Tax Table -->
       <div class="table-wrap">
-        <table class="table" style="width:100%;">
+        <table class="z-data-table" style="width:100%;">
           <thead>
             <tr>
               <th>Invoice #</th>
@@ -1216,13 +1216,13 @@ function renderTaxSubpanel() {
 // 6. RECONCILIATION & EOD
 function renderReconciliationSubpanel() {
   return `
-    <div class="card" style="padding:24px; max-width:880px; margin:0 auto;">
+    <div class="z-card" style="padding:24px; max-width:880px; margin:0 auto;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0 0 2px; color:var(--ink);">Operational Reconciliation &amp; EOD Close Gate</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:0;">Bills ↔ Tenders ↔ Cash Sessions ↔ Provider Settlement</p>
         </div>
-        <span class="status success" style="font-size:11px; font-weight:700;">READY TO CLOSE</span>
+        <span class="z-badge success" style="font-size:11px; font-weight:700;">READY TO CLOSE</span>
       </div>
 
       <div style="padding:16px; border:1px solid var(--border-subtle); border-radius:8px; margin-bottom:20px; font-size:13px;">
@@ -1244,7 +1244,7 @@ function renderReconciliationSubpanel() {
 // 7. REPORTS & EXPORT
 function renderReportsSubpanel() {
   return `
-    <div class="card" style="padding:24px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg, 12px); box-shadow:var(--shadow-xs);">
+    <div class="z-card" style="padding:24px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg, 12px); box-shadow:var(--shadow-xs);">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1px solid var(--border-subtle); padding-bottom:12px; flex-wrap:wrap; gap:10px;">
         <div>
           <h3 style="font-size:16px; font-weight:800; margin:0 0 4px; color:var(--ink); display:flex; align-items:center; gap:8px;">
@@ -1252,75 +1252,75 @@ function renderReportsSubpanel() {
           </h3>
           <p style="font-size:12px; color:var(--muted); margin:0;">Download reconciled billing, tax, and tender summaries in standard audit-ready formats.</p>
         </div>
-        <span class="badge badge-accent" style="font-size:11.5px; font-weight:700; padding:4px 10px;">Audit Ready · FY 26-27</span>
+        <span class="z-badge z-badge-accent" style="font-size:11.5px; font-weight:700; padding:4px 10px;">Audit Ready · FY 26-27</span>
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px;">
         <!-- Card 1: Daily Sales & Billing Summary -->
-        <div class="card" style="padding:18px; border:1px solid var(--border-subtle); border-radius:var(--radius-md, 10px); background:var(--surface-sunken); display:flex; flex-direction:column; justify-content:space-between;">
+        <div class="z-card" style="padding:18px; border:1px solid var(--border-subtle); border-radius:var(--radius-md, 10px); background:var(--surface-sunken); display:flex; flex-direction:column; justify-content:space-between;">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
               <h4 style="font-size:14px; font-weight:700; margin:0; color:var(--ink); display:flex; align-items:center; gap:6px;">
                 <span>📊</span> Daily Sales &amp; Billing
               </h4>
-              <span class="badge badge-subtle" style="font-size:10px;">Daily</span>
+              <span class="z-badge z-badge-dark" style="font-size:10px;">Daily</span>
             </div>
             <p style="font-size:12px; color:var(--muted); margin:0 0 16px; line-height:1.5;">Consolidated Gross, Net, ABV, Tenders, and Category Mix across outlets.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; padding-top:12px; border-top:1px solid var(--border-subtle);">
-            <button class="btn btn-sm btn-secondary export-action-btn" data-export="sales-pdf" type="button" style="font-weight:600; padding:5px 12px;">📄 PDF Report</button>
-            <button class="btn btn-sm btn-secondary export-action-btn" data-export="sales-xlsx" type="button" style="font-weight:600; padding:5px 12px;">📗 Modern Excel</button>
+            <button class="z-btn z-btn-sm z-btn-secondary export-action-btn" data-export="sales-pdf" type="button" style="font-weight:600; padding:5px 12px;">📄 PDF Report</button>
+            <button class="z-btn z-btn-sm z-btn-secondary export-action-btn" data-export="sales-xlsx" type="button" style="font-weight:600; padding:5px 12px;">📗 Modern Excel</button>
           </div>
         </div>
 
         <!-- Card 2: GST & Tax Source Register -->
-        <div class="card" style="padding:18px; border:1px solid var(--border-subtle); border-radius:var(--radius-md, 10px); background:var(--surface-sunken); display:flex; flex-direction:column; justify-content:space-between;">
+        <div class="z-card" style="padding:18px; border:1px solid var(--border-subtle); border-radius:var(--radius-md, 10px); background:var(--surface-sunken); display:flex; flex-direction:column; justify-content:space-between;">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
               <h4 style="font-size:14px; font-weight:700; margin:0; color:var(--ink); display:flex; align-items:center; gap:6px;">
                 <span>📜</span> GST &amp; Tax Source Register
               </h4>
-              <span class="badge badge-subtle" style="font-size:10px;">Statutory</span>
+              <span class="z-badge z-badge-dark" style="font-size:10px;">Statutory</span>
             </div>
             <p style="font-size:12px; color:var(--muted); margin:0 0 16px; line-height:1.5;">Line-by-line GST output, CGST, SGST, IGST, and HSN codes for GSTR-1 filings.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; padding-top:12px; border-top:1px solid var(--border-subtle);">
-            <button class="btn btn-sm btn-secondary export-action-btn" data-export="gst-pdf" type="button" style="font-weight:600; padding:5px 12px;">📄 PDF Register</button>
-            <button class="btn btn-sm btn-secondary export-action-btn" data-export="gst-xlsx" type="button" style="font-weight:600; padding:5px 12px;">📗 GST Excel Workbook</button>
+            <button class="z-btn z-btn-sm z-btn-secondary export-action-btn" data-export="gst-pdf" type="button" style="font-weight:600; padding:5px 12px;">📄 PDF Register</button>
+            <button class="z-btn z-btn-sm z-btn-secondary export-action-btn" data-export="gst-xlsx" type="button" style="font-weight:600; padding:5px 12px;">📗 GST Excel Workbook</button>
           </div>
         </div>
 
         <!-- Card 3: Daily Tender Reconciliation -->
-        <div class="card" style="padding:18px; border:1px solid var(--border-subtle); border-radius:var(--radius-md, 10px); background:var(--surface-sunken); display:flex; flex-direction:column; justify-content:space-between;">
+        <div class="z-card" style="padding:18px; border:1px solid var(--border-subtle); border-radius:var(--radius-md, 10px); background:var(--surface-sunken); display:flex; flex-direction:column; justify-content:space-between;">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
               <h4 style="font-size:14px; font-weight:700; margin:0; color:var(--ink); display:flex; align-items:center; gap:6px;">
                 <span>⚖️</span> Daily Tender Reconciliation
               </h4>
-              <span class="badge badge-subtle" style="font-size:10px;">Audit</span>
+              <span class="z-badge z-badge-dark" style="font-size:10px;">Audit</span>
             </div>
             <p style="font-size:12px; color:var(--muted); margin:0 0 16px; line-height:1.5;">Till vs Expected Tender verification, drawer variance, and bank clearing ledger.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; padding-top:12px; border-top:1px solid var(--border-subtle);">
-            <button class="btn btn-sm btn-secondary export-action-btn" data-export="reconciliation-pdf" type="button" style="font-weight:600; padding:5px 12px;">🛡️ PDF Audit</button>
-            <button class="btn btn-sm btn-secondary export-action-btn" data-export="reconciliation-xlsx" type="button" style="font-weight:600; padding:5px 12px;">📗 Reconcile Excel</button>
+            <button class="z-btn z-btn-sm z-btn-secondary export-action-btn" data-export="reconciliation-pdf" type="button" style="font-weight:600; padding:5px 12px;">🛡️ PDF Audit</button>
+            <button class="z-btn z-btn-sm z-btn-secondary export-action-btn" data-export="reconciliation-xlsx" type="button" style="font-weight:600; padding:5px 12px;">📗 Reconcile Excel</button>
           </div>
         </div>
 
         <!-- Card 4: Adjustments & Voids Audit Report -->
-        <div class="card" style="padding:18px; border:1px solid var(--border-subtle); border-radius:var(--radius-md, 10px); background:var(--surface-sunken); display:flex; flex-direction:column; justify-content:space-between;">
+        <div class="z-card" style="padding:18px; border:1px solid var(--border-subtle); border-radius:var(--radius-md, 10px); background:var(--surface-sunken); display:flex; flex-direction:column; justify-content:space-between;">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
               <h4 style="font-size:14px; font-weight:700; margin:0; color:var(--ink); display:flex; align-items:center; gap:6px;">
                 <span>🔄</span> Adjustments &amp; Voids Audit
               </h4>
-              <span class="badge badge-subtle" style="font-size:10px;">Forensic</span>
+              <span class="z-badge z-badge-dark" style="font-size:10px;">Forensic</span>
             </div>
             <p style="font-size:12px; color:var(--muted); margin:0 0 16px; line-height:1.5;">Post-sale voids, credit notes, refunds, cashier explanations, and audit trail.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; padding-top:12px; border-top:1px solid var(--border-subtle);">
-            <button class="btn btn-sm btn-secondary export-action-btn" data-export="adjustments-pdf" type="button" style="font-weight:600; padding:5px 12px;">📄 PDF Report</button>
-            <button class="btn btn-sm btn-secondary export-action-btn" data-export="adjustments-xlsx" type="button" style="font-weight:600; padding:5px 12px;">📗 Voids Audit Excel</button>
+            <button class="z-btn z-btn-sm z-btn-secondary export-action-btn" data-export="adjustments-pdf" type="button" style="font-weight:600; padding:5px 12px;">📄 PDF Report</button>
+            <button class="z-btn z-btn-sm z-btn-secondary export-action-btn" data-export="adjustments-xlsx" type="button" style="font-weight:600; padding:5px 12px;">📗 Voids Audit Excel</button>
           </div>
         </div>
       </div>
@@ -1329,7 +1329,7 @@ function renderReportsSubpanel() {
 }
 function kpiCard(title, val, sub, color, tooltip = "") {
   return `
-    <div class="card" style="padding:14px 16px; position:relative;" title="${tooltip}">
+    <div class="z-card" style="padding:14px 16px; position:relative;" title="${tooltip}">
       <div style="font-size:11.5px; color:var(--muted); font-weight:600; margin-bottom:4px;">${title}</div>
       <div style="font-size:20px; font-weight:800; color:${color}; font-family:var(--font-mono); line-height:1.2; margin-bottom:2px;">${val}</div>
       <div style="font-size:11px; color:var(--muted);">${sub}</div>
@@ -1674,7 +1674,7 @@ function wireSubpanelActions(root) {
               <div>• <strong>Retention:</strong> Statutory 8 Years (FY 2026-2034)</div>
               <div>• <strong>Authorization:</strong> Primary Master &amp; Owner Cleared</div>
             </div>
-            <button class="btn btn-primary" id="btn-download-vault-doc" type="button">
+            <button class="z-btn z-btn-primary" id="btn-download-vault-doc" type="button">
               📥 Download Document File
             </button>
           </div>
@@ -1709,7 +1709,7 @@ function wireSubpanelActions(root) {
   const exportReceiptsCsvBtn = root.querySelector("#btn-export-receipts-csv");
   if (exportReceiptsCsvBtn) {
     exportReceiptsCsvBtn.addEventListener("click", () => {
-      const ok = exportDomTable(root.querySelector("#btn-export-receipts-csv").closest(".card, section, div[class*='card']")?.parentElement || root, { title: "Payment Receipts Register" });
+      const ok = exportDomTable(root.querySelector("#btn-export-receipts-csv").closest(".z-card, section, div[class*='card']")?.parentElement || root, { title: "Payment Receipts Register" });
       showToast(ok ? "Payment receipts register exported (XLSX)." : "No receipts to export.", ok ? "success" : "info");
     });
   }
@@ -1730,7 +1730,7 @@ function wireSubpanelActions(root) {
                 <strong style="font-size:14px;">${doc.vendor}</strong>
                 <div style="font-size:11.5px; color:var(--muted);">${CAFE_NAMES[doc.cafeId] || doc.cafeId}</div>
               </div>
-              <span class="badge ${doc.paymentStatus === 'PAID' ? 'badge-success' : 'badge-warning'}">${doc.paymentStatus}</span>
+              <span class="z-badge ${doc.paymentStatus === 'PAID' ? 'z-badge-success' : 'z-badge-warning'}">${doc.paymentStatus}</span>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
               <div><span style="color:var(--muted);">Invoice #:</span> <strong>${doc.invoiceNumber}</strong></div>
@@ -1856,8 +1856,8 @@ function handleExportReport(exportType) {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button class="btn btn-secondary" id="btn-print-audit-report" type="button">🖨️ Print Report</button>
-          <button class="btn btn-primary" id="btn-download-audit-pdf" type="button" style="font-weight:700;">📥 Download Official PDF</button>
+          <button class="z-btn z-btn-secondary" id="btn-print-audit-report" type="button">🖨️ Print Report</button>
+          <button class="z-btn z-btn-primary" id="btn-download-audit-pdf" type="button" style="font-weight:700;">📥 Download Official PDF</button>
         </div>
       </div>
     `,
@@ -1919,15 +1919,15 @@ async function openReceiptModal(billId) {
         <div style="display:flex;align-items:center;gap:8px;">
           <span style="font-size:12px;font-weight:700;color:var(--ink, #1e293b);">Format View:</span>
           <div style="display:inline-flex;gap:6px;">
-            <button type="button" class="btn btn-sm btn-primary" id="btn-toggle-format-a4" style="padding:4px 12px;font-size:11.5px;font-weight:700;">📄 A4 Corporate Invoice</button>
-            <button type="button" class="btn btn-sm btn-outline" id="btn-toggle-format-thermal" style="padding:4px 12px;font-size:11.5px;font-weight:700;">🧾 Thermal Slip</button>
+            <button type="button" class="z-btn z-btn-sm z-btn-primary" id="btn-toggle-format-a4" style="padding:4px 12px;font-size:11.5px;font-weight:700;">📄 A4 Corporate Invoice</button>
+            <button type="button" class="z-btn z-btn-ghost z-btn-sm" id="btn-toggle-format-thermal" style="padding:4px 12px;font-size:11.5px;font-weight:700;">🧾 Thermal Slip</button>
           </div>
         </div>
         <div style="display:inline-flex;gap:8px;">
-          <button type="button" class="btn btn-sm btn-secondary" id="btn-modal-download-a4-pdf" style="font-size:11.5px;font-weight:700;">
+          <button type="button" class="z-btn z-btn-sm z-btn-secondary" id="btn-modal-download-a4-pdf" style="font-size:11.5px;font-weight:700;">
             💾 Download Official PDF
           </button>
-          <button type="button" class="btn btn-sm btn-primary" onclick="window.print()" style="font-size:11.5px;font-weight:700;">
+          <button type="button" class="z-btn z-btn-sm z-btn-primary" onclick="window.print()" style="font-size:11.5px;font-weight:700;">
             🖨️ Print
           </button>
         </div>
@@ -1941,13 +1941,13 @@ async function openReceiptModal(billId) {
       <!-- Action Footer -->
       <div style="display:flex; flex-direction:column; gap:8px; margin-top:20px; border-top:1px solid var(--border-subtle, #e2e8f0); padding-top:14px;">
         <div style="display:flex; justify-content:space-between; gap:8px;">
-          <button class="btn btn-sm btn-ghost" id="btn-modal-reprint-receipt" type="button" style="font-size:11.5px; border:1px solid var(--border-subtle); flex:1;">
+          <button class="z-btn z-btn-sm z-btn-ghost" id="btn-modal-reprint-receipt" type="button" style="font-size:11.5px; border:1px solid var(--border-subtle); flex:1;">
             🖨️ Log &amp; Audit Reprint
           </button>
-          <button class="btn btn-sm btn-secondary" id="btn-modal-export-einvoice" type="button" style="font-size:11px; flex:1;" title="Export Statutory NIC E-Invoice JSON Payload (A003)">
+          <button class="z-btn z-btn-sm z-btn-secondary" id="btn-modal-export-einvoice" type="button" style="font-size:11px; flex:1;" title="Export Statutory NIC E-Invoice JSON Payload (A003)">
             📄 E-Invoice JSON (INV-01)
           </button>
-          <button class="btn btn-sm btn-secondary" id="btn-modal-export-ewaybill" type="button" style="font-size:11px; flex:1;" title="Generate Statutory NIC E-Way Bill JSON Payload (A003)">
+          <button class="z-btn z-btn-sm z-btn-secondary" id="btn-modal-export-ewaybill" type="button" style="font-size:11px; flex:1;" title="Generate Statutory NIC E-Way Bill JSON Payload (A003)">
             🚛 E-Way Bill (EWB-01)
           </button>
         </div>
@@ -1965,14 +1965,14 @@ async function openReceiptModal(billId) {
 
     btnA4?.addEventListener("click", () => {
       if (container) container.innerHTML = corporateMarkup;
-      btnA4.className = "btn btn-sm btn-primary";
-      btnThermal.className = "btn btn-sm btn-outline";
+      btnA4.className = "z-btn z-btn-sm z-btn-primary";
+      btnThermal.className = "z-btn z-btn-sm z-btn-outline";
     });
 
     btnThermal?.addEventListener("click", () => {
       if (container) container.innerHTML = thermalMarkup;
-      btnThermal.className = "btn btn-sm btn-primary";
-      btnA4.className = "btn btn-sm btn-outline";
+      btnThermal.className = "z-btn z-btn-sm z-btn-primary";
+      btnA4.className = "z-btn z-btn-sm z-btn-outline";
     });
 
     btnPdf?.addEventListener("click", () => {
@@ -2079,7 +2079,7 @@ async function openBillDetailModal(billId) {
             ${bill.gstRegistrationNumber ? `<div style="font-size:11px; color:var(--muted);">Outlet GSTIN: <strong>${escapeHtml(bill.gstRegistrationNumber)}</strong></div>` : ''}
           </div>
           <div style="text-align:right;">
-            <span class="status ${bill.status === "COMPLETED" ? "success" : bill.status === "VOIDED" ? "danger" : "info"}">${bill.status}</span>
+            <span class="z-badge ${bill.status === "COMPLETED" ? "success" : bill.status === "VOIDED" ? "danger" : "info"}">${bill.status}</span>
             <div style="font-size:11px; color:var(--muted); margin-top:4px;">${escapeHtml(bill.businessDate || '')}</div>
           </div>
         </div>
@@ -2151,7 +2151,7 @@ async function openBillDetailModal(billId) {
         ` : ''}
 
         <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
-          <button class="btn btn-secondary btn-sm" id="btn-view-receipt-from-360" type="button">
+          <button class="z-btn z-btn-secondary z-btn-sm" id="btn-view-receipt-from-360" type="button">
             View Receipt Form
           </button>
         </div>

@@ -27,7 +27,7 @@ async function loadCafesList() {
 
 function renderLoadError(wrap, err) {
   const msg = String(err?.message || "Request failed.").replace(/[<>&]/g, "");
-  wrap.innerHTML = `<div class="glass-card" style="padding:18px;" role="alert"><strong>This data could not be loaded.</strong><p style="margin:6px 0 0;color:var(--muted);">${msg} Nothing is shown rather than showing wrong figures. Refresh to try again.</p></div>`;
+  wrap.innerHTML = `<div class="z-card" style="padding:18px;" role="alert"><strong>This data could not be loaded.</strong><p style="margin:6px 0 0;color:var(--muted);">${msg} Nothing is shown rather than showing wrong figures. Refresh to try again.</p></div>`;
 }
 const NOT_SAVED = "Not connected: this form is not linked to the server yet. Nothing was saved.";
 
@@ -98,19 +98,19 @@ export function renderFinance(subroute) {
         <div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <h1 class="page-title" style="font-size:26px; font-weight:700; color:var(--ink); margin:0;">Finance &amp; Accounts</h1>
-            <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-010 FIN</span>
+            <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-010 FIN</span>
             ${
               isPrimaryMaster
-                ? '<span class="badge" style="background:rgba(201,154,92,0.2); color:#c99a5c; font-weight:800; font-size:11px; padding:4px 8px; border-radius:12px;">PRIMARY MASTER</span>'
+                ? '<span class="z-badge" style="background:rgba(201,154,92,0.2); color:#c99a5c; font-weight:800; font-size:11px; padding:4px 8px; border-radius:12px;">PRIMARY MASTER</span>'
                 : isOwner
-                ? '<span class="badge badge-accent" style="font-size:11px; padding:4px 8px; font-weight:700; border-radius:12px;">OWNER GOVERNANCE</span>'
-                : '<span class="badge badge-neutral" style="font-size:11px; padding:4px 8px; font-weight:700; border-radius:12px;">FINANCIAL OPERATIONS</span>'
+                ? '<span class="z-badge z-badge-accent" style="font-size:11px; padding:4px 8px; font-weight:700; border-radius:12px;">OWNER GOVERNANCE</span>'
+                : '<span class="z-badge z-badge-neutral" style="font-size:11px; padding:4px 8px; font-weight:700; border-radius:12px;">FINANCIAL OPERATIONS</span>'
             }
           </div>
           <p class="page-subtitle" style="font-size:14px; color:var(--muted); margin:4px 0 0;">General ledger, sales audit, accounts payable, receivables, bank reconciliation, GST review, and certified financial statements.</p>
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <button id="btn-refresh-finance" class="btn btn-secondary" style="display:flex; align-items:center; gap:6px; font-weight:600;">
+          <button id="btn-refresh-finance" class="z-btn z-btn-secondary" style="display:flex; align-items:center; gap:6px; font-weight:600;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             Sync Ledgers
           </button>
@@ -241,67 +241,67 @@ function renderCurrentWorkspace(wrap) {
       title: "Sales Audit & Revenue",
       icon: "🧾",
       desc: "Real-time POS finalized checks, tax outputs, discounts, voids and net retained revenue.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-sync-sales" type="button">Sync POS Sales</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-sync-sales" type="button">Sync POS Sales</button>`
     },
     "gl-journals": {
       title: "General Ledger & Journals",
       icon: "📜",
       desc: "Double-entry Chart of Accounts, manual journal entries and debit/credit ledger balance.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-new-journal" type="button">+ New Journal Entry</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-new-journal" type="button">+ New Journal Entry</button>`
     },
     "ap-payments": {
       title: "Accounts Payable",
       icon: "💸",
       desc: "Vendor invoices, GRN 3-way matching, payment scheduling and aged payables.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-new-ap-bill" type="button">+ Record AP Bill</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-new-ap-bill" type="button">+ Record AP Bill</button>`
     },
     "ar-collections": {
       title: "Accounts Receivable",
       icon: "📥",
       desc: "B2B catering invoices, corporate accounts, receivables aging and credit notes.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-new-ar-inv" type="button">+ Record AR Collection</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-new-ar-inv" type="button">+ Record AR Collection</button>`
     },
     "marketplaces": {
       title: "Marketplace Settlements",
       icon: "🛵",
       desc: "Swiggy and Zomato order settlements, commission deduction audits and bank payouts.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-fetch-settlements" type="button">Fetch Settlements</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-fetch-settlements" type="button">Fetch Settlements</button>`
     },
     "cash-bank": {
       title: "Cash & Bank Reconciled",
       icon: "🏦",
       desc: "Physical cash drawer balancing, bank statement feeds and automated reconciliation.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-new-bank-acct" type="button">+ Add Bank Account</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-new-bank-acct" type="button">+ Add Bank Account</button>`
     },
     "budgets": {
       title: "Budgets & Forecasts",
       icon: "📊",
       desc: "Departmental budget allocations, burn rates, variance analysis and CAPEX controls.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-new-budget" type="button">+ Allocate Budget</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-new-budget" type="button">+ Allocate Budget</button>`
     },
     "tax-review": {
       title: "Tax Review (GST/TDS)",
       icon: "🏛️",
       desc: "5% Composite GST, CGST/SGST ledger, GSTR-3B audit and TDS deduction summaries.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-gen-gstr" type="button">Generate GSTR-3B</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-gen-gstr" type="button">Generate GSTR-3B</button>`
     },
     "period-close": {
       title: "Period Close Workflow",
       icon: "🔒",
       desc: "Month-end closing checklist, depreciation runs, revenue cut-off and period locks.",
-      actionsHtml: `<button class="btn btn-sm btn-danger" id="btn-child-exec-close" type="button">Execute Month-End Close</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-danger" id="btn-child-exec-close" type="button">Execute Month-End Close</button>`
     },
     "statements": {
       title: "Financial Statements",
       icon: "📑",
       desc: "Audited Profit & Loss Statement, Balance Sheet, Cash Flow and Trial Balance.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-export-stmts" type="button">Export Statements (XLSX)</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-export-stmts" type="button">Export Statements (XLSX)</button>`
     },
     "integrity": {
       title: "Finance Integrity Audit",
       icon: "🛡️",
       desc: "Ledger balance invariance, negative cash checks and financial sanity audits.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-run-fin-audit" type="button">Run Audit Verification</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-run-fin-audit" type="button">Run Audit Verification</button>`
     },
   };
 
@@ -309,7 +309,7 @@ function renderCurrentWorkspace(wrap) {
 
   wrap.innerHTML = `
     <div style="display:flex; flex-direction:column; gap:16px;">
-      <div class="card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+      <div class="z-card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
           <div>
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; font-size:12.5px; color:var(--muted);">
@@ -464,32 +464,32 @@ function renderOverviewTab(wrap) {
 
       <!-- Top KPI Grid -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px;">
-        <div class="kpi-card glass" style="padding:16px;">
+        <div class="z-kpi-card z-card" style="padding:16px;">
           <div class="kpi-label" style="font-size:11.5px; color:var(--muted); font-weight:600; text-transform:uppercase;">Revenue (MTD)</div>
           <div class="kpi-value" style="font-size:22px; font-weight:800; color:var(--color-accent-mint-bright); margin:4px 0;">${fmtInr(kpis.revenueMtdPaisa)}</div>
           <div style="font-size:12px; color:var(--muted);">Certified Gross Sales</div>
         </div>
-        <div class="kpi-card glass" style="padding:16px;">
+        <div class="z-kpi-card z-card" style="padding:16px;">
           <div class="kpi-label" style="font-size:11.5px; color:var(--muted); font-weight:600; text-transform:uppercase;">Operating Expenses</div>
           <div class="kpi-value" style="font-size:22px; font-weight:800; color:var(--ink); margin:4px 0;">${fmtInr(kpis.expensesMtdPaisa)}</div>
           <div style="font-size:12px; color:var(--muted);">Posted OpEx &amp; COGS</div>
         </div>
-        <div class="kpi-card glass" style="padding:16px;">
+        <div class="z-kpi-card z-card" style="padding:16px;">
           <div class="kpi-label" style="font-size:11.5px; color:var(--muted); font-weight:600; text-transform:uppercase;">Gross Profit (MTD)</div>
           <div class="kpi-value" style="font-size:22px; font-weight:800; color:var(--color-accent-mint-bright); margin:4px 0;">${fmtInr(kpis.grossProfitMtdPaisa)}</div>
           <div style="font-size:12px; color:var(--muted);">68% Operating Margin</div>
         </div>
-        <div class="kpi-card glass" style="padding:16px;">
+        <div class="z-kpi-card z-card" style="padding:16px;">
           <div class="kpi-label" style="font-size:11.5px; color:var(--muted); font-weight:600; text-transform:uppercase;">Net Operating Result</div>
           <div class="kpi-value" style="font-size:22px; font-weight:800; color:var(--color-accent-gold-bright); margin:4px 0;">${fmtInr(kpis.netOperatingResultMtdPaisa)}</div>
           <div style="font-size:12px; color:var(--muted);">Net Earnings</div>
         </div>
-        <div class="kpi-card glass" style="padding:16px;">
+        <div class="z-kpi-card z-card" style="padding:16px;">
           <div class="kpi-label" style="font-size:11.5px; color:var(--muted); font-weight:600; text-transform:uppercase;">Cash &amp; Bank Available</div>
           <div class="kpi-value" style="font-size:22px; font-weight:800; color:var(--ink); margin:4px 0;">${fmtInr(kpis.totalBankBalancePaisa)}</div>
           <div style="font-size:12px; color:var(--muted);">Book Liquidity</div>
         </div>
-        <div class="kpi-card glass" style="padding:16px;">
+        <div class="z-kpi-card z-card" style="padding:16px;">
           <div class="kpi-label" style="font-size:11.5px; color:var(--muted); font-weight:600; text-transform:uppercase;">Payables Outstanding</div>
           <div class="kpi-value" style="font-size:22px; font-weight:800; color:var(--danger); margin:4px 0;">${fmtInr(kpis.payablesOutstandingPaisa)}</div>
           <div style="font-size:12px; color:var(--muted);">Due this week: ${fmtInr(kpis.dueThisWeekPaisa)}</div>
@@ -497,7 +497,7 @@ function renderOverviewTab(wrap) {
       </div>
 
       <!-- Secondary Actionable Control Strip & Exception Queue -->
-      <div class="card" style="padding:18px 20px; border-radius:var(--radius-lg, 12px); border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow-xs);">
+      <div class="z-card" style="padding:18px 20px; border-radius:var(--radius-lg, 12px); border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow-xs);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
           <div style="display:flex; align-items:center; gap:10px;">
             <div style="width:30px; height:30px; border-radius:8px; background:rgba(217,119,6,0.14); color:var(--color-accent-gold-bright, #f59e0b); display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:700;">
@@ -509,7 +509,7 @@ function renderOverviewTab(wrap) {
             </div>
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
-            <span class="badge-tag badge-neutral" style="font-size:11px; display:inline-flex; align-items:center; gap:6px; padding:3px 9px;">
+            <span class="z-badge z-badge-neutral" style="font-size:11px; display:inline-flex; align-items:center; gap:6px; padding:3px 9px;">
               <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#10b981;"></span>
               Auto-Reconciliation Active
             </span>
@@ -520,7 +520,7 @@ function renderOverviewTab(wrap) {
           <button class="fin-action-pill ${cs.payablesDueCount > 0 ? "is-pending" : "is-clear"}" data-fin-action-tab="ap-payments" type="button" style="width:100%; text-align:left;">
             <div style="display:flex; justify-content:space-between; align-items:center; width:100%; margin-bottom:4px;">
               <span style="font-size:14px;">💸</span>
-              <span class="badge-tag ${cs.payablesDueCount > 0 ? "badge-danger" : "badge-success"}" style="font-size:10.5px; font-weight:700;">${cs.payablesDueCount} DUE</span>
+              <span class="z-badge ${cs.payablesDueCount > 0 ? "z-badge-danger" : "z-badge-success"}" style="font-size:10.5px; font-weight:700;">${cs.payablesDueCount} DUE</span>
             </div>
             <div style="font-size:12.5px; font-weight:700; color:var(--ink);">Payables Run</div>
             <div style="font-size:11px; color:var(--muted); margin-top:2px;">Scheduled vendor invoices</div>
@@ -529,7 +529,7 @@ function renderOverviewTab(wrap) {
           <button class="fin-action-pill ${cs.salesAuditExceptionsCount > 0 ? "is-pending" : "is-clear"}" data-fin-action-tab="sales-audit" type="button" style="width:100%; text-align:left;">
             <div style="display:flex; justify-content:space-between; align-items:center; width:100%; margin-bottom:4px;">
               <span style="font-size:14px;">🧾</span>
-              <span class="badge-tag ${cs.salesAuditExceptionsCount > 0 ? "badge-warning" : "badge-success"}" style="font-size:10.5px; font-weight:700;">${cs.salesAuditExceptionsCount} FLAG</span>
+              <span class="z-badge ${cs.salesAuditExceptionsCount > 0 ? "z-badge-warning" : "z-badge-success"}" style="font-size:10.5px; font-weight:700;">${cs.salesAuditExceptionsCount} FLAG</span>
             </div>
             <div style="font-size:12.5px; font-weight:700; color:var(--ink);">Sales Audit</div>
             <div style="font-size:11px; color:var(--muted); margin-top:2px;">Till cash variance review</div>
@@ -538,7 +538,7 @@ function renderOverviewTab(wrap) {
           <button class="fin-action-pill ${cs.marketplaceExceptionsCount > 0 ? "is-pending" : "is-clear"}" data-fin-action-tab="marketplaces" type="button" style="width:100%; text-align:left;">
             <div style="display:flex; justify-content:space-between; align-items:center; width:100%; margin-bottom:4px;">
               <span style="font-size:14px;">🛵</span>
-              <span class="badge-tag ${cs.marketplaceExceptionsCount > 0 ? "badge-warning" : "badge-success"}" style="font-size:10.5px; font-weight:700;">${cs.marketplaceExceptionsCount} BATCHES</span>
+              <span class="z-badge ${cs.marketplaceExceptionsCount > 0 ? "z-badge-warning" : "z-badge-success"}" style="font-size:10.5px; font-weight:700;">${cs.marketplaceExceptionsCount} BATCHES</span>
             </div>
             <div style="font-size:12.5px; font-weight:700; color:var(--ink);">Marketplace Payouts</div>
             <div style="font-size:11px; color:var(--muted); margin-top:2px;">Swiggy / Zomato deductions</div>
@@ -547,7 +547,7 @@ function renderOverviewTab(wrap) {
           <button class="fin-action-pill ${cs.journalsPendingCount > 0 ? "is-pending" : "is-clear"}" data-fin-action-tab="gl-journals" type="button" style="width:100%; text-align:left;">
             <div style="display:flex; justify-content:space-between; align-items:center; width:100%; margin-bottom:4px;">
               <span style="font-size:14px;">📜</span>
-              <span class="badge-tag ${cs.journalsPendingCount > 0 ? "badge-accent" : "badge-success"}" style="font-size:10.5px; font-weight:700;">${cs.journalsPendingCount} DRAFTS</span>
+              <span class="z-badge ${cs.journalsPendingCount > 0 ? "z-badge-accent" : "z-badge-success"}" style="font-size:10.5px; font-weight:700;">${cs.journalsPendingCount} DRAFTS</span>
             </div>
             <div style="font-size:12.5px; font-weight:700; color:var(--ink);">Journal Postings</div>
             <div style="font-size:11px; color:var(--muted); margin-top:2px;">Maker-Checker approval</div>
@@ -556,7 +556,7 @@ function renderOverviewTab(wrap) {
           <button class="fin-action-pill ${cs.gstReviewCount > 0 ? "is-pending" : "is-clear"}" data-fin-action-tab="tax-review" type="button" style="width:100%; text-align:left;">
             <div style="display:flex; justify-content:space-between; align-items:center; width:100%; margin-bottom:4px;">
               <span style="font-size:14px;">🏛️</span>
-              <span class="badge-tag ${cs.gstReviewCount > 0 ? "badge-success" : "badge-neutral"}" style="font-size:10.5px; font-weight:700;">GSTR READY</span>
+              <span class="z-badge ${cs.gstReviewCount > 0 ? "z-badge-success" : "z-badge-neutral"}" style="font-size:10.5px; font-weight:700;">GSTR READY</span>
             </div>
             <div style="font-size:12.5px; font-weight:700; color:var(--ink);">Tax Review</div>
             <div style="font-size:11px; color:var(--muted); margin-top:2px;">5% GST filing schedule</div>
@@ -565,7 +565,7 @@ function renderOverviewTab(wrap) {
           <button class="fin-action-pill is-clear" data-fin-action-tab="period-close" type="button" style="width:100%; text-align:left;">
             <div style="display:flex; justify-content:space-between; align-items:center; width:100%; margin-bottom:4px;">
               <span style="font-size:14px;">🔒</span>
-              <span class="badge-tag badge-success" style="font-size:10.5px; font-weight:700;">0 BLOCKERS</span>
+              <span class="z-badge z-badge-success" style="font-size:10.5px; font-weight:700;">0 BLOCKERS</span>
             </div>
             <div style="font-size:12.5px; font-weight:700; color:var(--ink);">Period Close</div>
             <div style="font-size:11px; color:var(--muted); margin-top:2px;">Month-end readiness 100%</div>
@@ -578,13 +578,13 @@ function renderOverviewTab(wrap) {
         <h3 style="font-size:16px; font-weight:700; color:var(--ink); margin:0 0 12px;">Café Operating Financial Performance</h3>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px;">
           ${cafes.map((c) => `
-            <div class="glass-card" style="padding:18px;">
+            <div class="z-card" style="padding:18px;">
               <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
                 <div>
                   <h4 style="font-size:15px; font-weight:700; margin:0; color:var(--ink);">${c.name}</h4>
                   <span style="font-size:12px; color:var(--muted);">${c.cafeId}</span>
                 </div>
-                <span class="badge badge-success">${c.settlementStatus}</span>
+                <span class="z-badge z-badge-success">${c.settlementStatus}</span>
               </div>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:13px;">
                 <div>
@@ -641,7 +641,7 @@ async function renderSalesAuditTab(wrap) {
   }
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:20px;">
+    <div class="z-card" style="padding:20px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink);">Store Day Sales Audit &amp; Revenue Assurance</h3>
@@ -650,7 +650,7 @@ async function renderSalesAuditTab(wrap) {
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:10px;">Store Day ID</th>
@@ -672,10 +672,10 @@ async function renderSalesAuditTab(wrap) {
                 <td style="padding:10px;">${fmtInr(s.grossSalesPaisa)}</td>
                 <td style="padding:10px; font-weight:700; color:var(--color-accent-mint-bright);">${fmtInr(s.netSalesPaisa)}</td>
                 <td style="padding:10px; font-weight:700; color:${s.cashVariancePaisa === 0 ? "var(--ink)" : "var(--danger)"};">${fmtInr(s.cashVariancePaisa)}</td>
-                <td style="padding:10px;"><span class="badge ${s.status === "FINANCE_CLEARED" ? "badge-success" : s.status === "AUDIT_REQUIRED" ? "badge-danger" : "badge-warning"}">${s.status}</span></td>
+                <td style="padding:10px;"><span class="z-badge ${s.status === "FINANCE_CLEARED" ? "z-badge-success" : s.status === "AUDIT_REQUIRED" ? "z-badge-danger" : "z-badge-warning"}">${s.status}</span></td>
                 <td style="padding:10px; text-align:right;">
                   ${s.status !== "FINANCE_CLEARED" ? `
-                    <button class="btn btn-sm btn-primary btn-clear-store-day" data-id="${s.storeDayId}">Clear Day</button>
+                    <button class="z-btn z-btn-sm z-btn-primary btn-clear-store-day" data-id="${s.storeDayId}">Clear Day</button>
                   ` : `<span style="font-size:11.5px; color:var(--muted);">Cleared by ${s.clearedBy || 'Finance'}</span>`}
                 </td>
               </tr>
@@ -712,17 +712,17 @@ async function renderJournalsTab(wrap) {
   }
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:20px;">
+    <div class="z-card" style="padding:20px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink);">General Ledger — Journal Register</h3>
           <p style="font-size:13px; color:var(--muted); margin:2px 0 0;">Double-entry journal transactions with Maker-Checker validation and immutable drillbacks.</p>
         </div>
-        <button id="btn-tab-new-journal" class="btn btn-primary btn-sm">+ New Journal</button>
+        <button id="btn-tab-new-journal" class="z-btn z-btn-primary z-btn-sm">+ New Journal</button>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:10px;">Journal ID</th>
@@ -740,14 +740,14 @@ async function renderJournalsTab(wrap) {
               <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
                 <td style="padding:10px; font-weight:700; font-family:monospace;">${j.journalId}</td>
                 <td style="padding:10px;">${j.journalDate} (${j.periodId})</td>
-                <td style="padding:10px;"><span class="badge badge-neutral">${j.journalType}</span> <span style="font-size:11px; color:var(--muted);">${j.sourceModule}</span></td>
+                <td style="padding:10px;"><span class="z-badge z-badge-neutral">${j.journalType}</span> <span style="font-size:11px; color:var(--muted);">${j.sourceModule}</span></td>
                 <td style="padding:10px;">${j.description}</td>
                 <td style="padding:10px; text-align:right; font-weight:700;">${fmtInr(j.totalDebitPaisa)}</td>
                 <td style="padding:10px; text-align:right; font-weight:700;">${fmtInr(j.totalCreditPaisa)}</td>
-                <td style="padding:10px;"><span class="badge ${j.status === "POSTED" ? "badge-success" : j.status === "DRAFT" ? "badge-warning" : "badge-neutral"}">${j.status}</span></td>
+                <td style="padding:10px;"><span class="z-badge ${j.status === "POSTED" ? "z-badge-success" : j.status === "DRAFT" ? "z-badge-warning" : "z-badge-neutral"}">${j.status}</span></td>
                 <td style="padding:10px; text-align:right;">
-                  ${j.status === "DRAFT" ? `<button class="btn btn-sm btn-primary btn-post-journal" data-id="${j.journalId}">Post</button>` : ''}
-                  ${j.status === "POSTED" ? `<button class="btn btn-sm btn-secondary btn-reverse-journal" data-id="${j.journalId}">Reverse</button>` : ''}
+                  ${j.status === "DRAFT" ? `<button class="z-btn z-btn-sm z-btn-primary btn-post-journal" data-id="${j.journalId}">Post</button>` : ''}
+                  ${j.status === "POSTED" ? `<button class="z-btn z-btn-sm z-btn-secondary btn-reverse-journal" data-id="${j.journalId}">Reverse</button>` : ''}
                 </td>
               </tr>
             `).join("")}
@@ -813,22 +813,22 @@ async function renderAPTab(wrap) {
   }
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:20px;">
+    <div class="z-card" style="padding:20px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink);">Accounts Payable — Supplier Invoices</h3>
           <p style="font-size:13px; color:var(--muted); margin:2px 0 0;">3-way PO matching, supplier liability tracking, hold management, and payment execution.</p>
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
-          <button id="btn-goto-vendor-ap-subledger" class="btn btn-secondary btn-sm" type="button" style="font-weight:600;">
+          <button id="btn-goto-vendor-ap-subledger" class="z-btn z-btn-secondary z-btn-sm" type="button" style="font-weight:600;">
             🏛️ Open Supplier AP Subledger
           </button>
-          <button id="btn-tab-new-ap-bill" class="btn btn-primary btn-sm">+ Record AP Bill</button>
+          <button id="btn-tab-new-ap-bill" class="z-btn z-btn-primary z-btn-sm">+ Record AP Bill</button>
         </div>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:10px;">AP Invoice ID</th>
@@ -848,10 +848,10 @@ async function renderAPTab(wrap) {
                 <td style="padding:10px;">${i.dueDate}</td>
                 <td style="padding:10px; text-align:right; font-weight:700;">${fmtInr(i.totalPaisa)}</td>
                 <td style="padding:10px; text-align:right; font-weight:700; color:${i.outstandingPaisa > 0 ? "var(--danger)" : "var(--color-accent-mint-bright)"};">${fmtInr(i.outstandingPaisa)}</td>
-                <td style="padding:10px;"><span class="badge ${i.paymentStatus === "PAID" ? "badge-success" : i.paymentStatus === "UNPAID" ? "badge-danger" : "badge-warning"}">${i.paymentStatus}</span></td>
+                <td style="padding:10px;"><span class="z-badge ${i.paymentStatus === "PAID" ? "z-badge-success" : i.paymentStatus === "UNPAID" ? "z-badge-danger" : "z-badge-warning"}">${i.paymentStatus}</span></td>
                 <td style="padding:10px; text-align:right;">
                   ${i.paymentStatus === "UNPAID" ? `
-                    <button class="btn btn-sm btn-primary btn-pay-ap-bill" data-id="${i.invoiceId}">Pay Bill</button>
+                    <button class="z-btn z-btn-sm z-btn-primary btn-pay-ap-bill" data-id="${i.invoiceId}">Pay Bill</button>
                   ` : `<span style="font-size:11.5px; color:var(--muted);">Disbursed</span>`}
                 </td>
               </tr>
@@ -892,17 +892,17 @@ async function renderARTab(wrap) {
   }
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:20px;">
+    <div class="z-card" style="padding:20px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink);">Accounts Receivable — Institutional Credit Ledger</h3>
           <p style="font-size:13px; color:var(--muted); margin:2px 0 0;">Institutional customer balances, Department Orders credit tracking, and collection receipts.</p>
         </div>
-        <button id="btn-tab-new-ar-inv" class="btn btn-primary btn-sm">+ Record AR Collection</button>
+        <button id="btn-tab-new-ar-inv" class="z-btn z-btn-primary z-btn-sm">+ Record AR Collection</button>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:10px;">Receivable ID</th>
@@ -922,10 +922,10 @@ async function renderARTab(wrap) {
                 <td style="padding:10px;">${r.invoiceDate} (${r.cafeId})</td>
                 <td style="padding:10px; text-align:right; font-weight:700; color:var(--color-accent-mint-bright);">${fmtInr(r.amountPaisa)}</td>
                 <td style="padding:10px;">${r.dueDate || '—'}</td>
-                <td style="padding:10px;"><span class="badge ${r.status === "SETTLED" ? "badge-success" : "badge-warning"}">${r.status}</span></td>
+                <td style="padding:10px;"><span class="z-badge ${r.status === "SETTLED" ? "z-badge-success" : "z-badge-warning"}">${r.status}</span></td>
                 <td style="padding:10px; text-align:right;">
                   ${r.status !== "SETTLED" ? `
-                    <button class="btn btn-sm btn-primary btn-settle-ar" data-id="${r.receivableId}">Collect</button>
+                    <button class="z-btn z-btn-sm z-btn-primary btn-settle-ar" data-id="${r.receivableId}">Collect</button>
                   ` : `<span style="font-size:11.5px; color:var(--muted);">Settled</span>`}
                 </td>
               </tr>
@@ -946,9 +946,9 @@ async function renderARTab(wrap) {
       const key = `ar-${id}-${Date.now()}`;
       openModal({
         title: `Collect payment · ${id}`, saveLabel: "Record collection", maxWidth: "420px",
-        body: `<label class="form-label">Amount (INR)</label><input id="ar-amt" class="form-input" type="number" step="0.01" min="0.01" value="${((target.amountPaisa || 0) / 100).toFixed(2)}">
-          <label class="form-label" style="margin-top:8px">Paid by</label><select id="ar-pm" class="form-input">${["CASH","UPI","CARD","BANK_TRANSFER","CHEQUE"].map((m) => `<option>${m}</option>`).join("")}</select>
-          <label class="form-label" style="margin-top:8px">Reference (UTR / cheque no.)</label><input id="ar-ref" class="form-input" maxlength="60">`,
+        body: `<label class="z-form-label">Amount (INR)</label><input id="ar-amt" class="z-input" type="number" step="0.01" min="0.01" value="${((target.amountPaisa || 0) / 100).toFixed(2)}">
+          <label class="z-form-label" style="margin-top:8px">Paid by</label><select id="ar-pm" class="z-input">${["CASH","UPI","CARD","BANK_TRANSFER","CHEQUE"].map((m) => `<option>${m}</option>`).join("")}</select>
+          <label class="z-form-label" style="margin-top:8px">Reference (UTR / cheque no.)</label><input id="ar-ref" class="z-input" maxlength="60">`,
         onSave: async () => {
           const amountPaisa = Math.round(Number(document.querySelector("#ar-amt")?.value || 0) * 100);
           if (!(amountPaisa > 0)) { showToast("Enter an amount above zero.", "error"); return false; }
@@ -977,17 +977,17 @@ async function renderMarketplacesTab(wrap) {
   }
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:20px;">
+    <div class="z-card" style="padding:20px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink);">Marketplace Settlements (Zomato &amp; Swiggy)</h3>
           <p style="font-size:13px; color:var(--muted); margin:2px 0 0;">Gross sales, commissions, marketing deductions, and net bank settlement reconciliation.</p>
         </div>
-        <button id="btn-tab-fetch-settlements" class="btn btn-secondary btn-sm">Fetch Settlements</button>
+        <button id="btn-tab-fetch-settlements" class="z-btn z-btn-secondary z-btn-sm">Fetch Settlements</button>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:10px;">Settlement ID</th>
@@ -1006,7 +1006,7 @@ async function renderMarketplacesTab(wrap) {
                 <td style="padding:10px; text-align:right;">${fmtInr(m.grossSalesPaisa)}</td>
                 <td style="padding:10px; text-align:right; color:var(--danger);">${fmtInr((m.commissionPaisa || 0) + (m.platformFeesPaisa || 0))}</td>
                 <td style="padding:10px; text-align:right; font-weight:700; color:var(--color-accent-mint-bright);">${fmtInr(m.netSettlementPaisa)}</td>
-                <td style="padding:10px;"><span class="badge ${m.status === "RECONCILED" ? "badge-success" : "badge-warning"}">${m.status}</span></td>
+                <td style="padding:10px;"><span class="z-badge ${m.status === "RECONCILED" ? "z-badge-success" : "z-badge-warning"}">${m.status}</span></td>
               </tr>
             `).join("")}
           </tbody>
@@ -1033,21 +1033,21 @@ async function renderCashBankTab(wrap) {
   }
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:20px;">
+    <div class="z-card" style="padding:20px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink);">Cash &amp; Bank Accounts</h3>
           <p style="font-size:13px; color:var(--muted); margin:2px 0 0;">Authorized bank accounts, book balances, masked identifiers, and statement reconciliation.</p>
         </div>
-        <button id="btn-tab-new-bank-acct" class="btn btn-primary btn-sm">+ Add Bank Account</button>
+        <button id="btn-tab-new-bank-acct" class="z-btn z-btn-primary z-btn-sm">+ Add Bank Account</button>
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px;">
         ${accounts.map((a) => `
-          <div class="glass" style="padding:18px; border-radius:8px;">
+          <div class="z-card" style="padding:18px; border-radius:8px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
               <h4 style="font-size:15px; font-weight:700; margin:0; color:var(--ink);">${a.accountAlias}</h4>
-              <span class="badge badge-success">${a.status}</span>
+              <span class="z-badge z-badge-success">${a.status}</span>
             </div>
             <div style="font-size:13px; color:var(--muted); margin-bottom:12px;">${a.bankName} • ${a.maskedAccountNumber}</div>
             <div style="font-size:11.5px; color:var(--muted); text-transform:uppercase;">Book Balance</div>
@@ -1075,17 +1075,17 @@ async function renderBudgetsTab(wrap) {
   }
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:20px;">
+    <div class="z-card" style="padding:20px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink);">Operating Budgets &amp; Commitments</h3>
           <p style="font-size:13px; color:var(--muted); margin:2px 0 0;">Budgeted vs committed vs actual expenses with variance alerts.</p>
         </div>
-        <button id="btn-tab-new-budget" class="btn btn-primary btn-sm">+ Allocate Budget</button>
+        <button id="btn-tab-new-budget" class="z-btn z-btn-primary z-btn-sm">+ Allocate Budget</button>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:10px;">Category</th>
@@ -1131,38 +1131,38 @@ async function renderTaxTab(wrap) {
   const tds = data.tdsRegister || DEFAULT_TAX_DATA.tdsRegister;
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:20px;">
+    <div class="z-card" style="padding:20px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink);">Tax &amp; Statutory Review (GST &amp; TDS)</h3>
           <p style="font-size:13px; color:var(--muted); margin:2px 0 0;">Outward sales tax readiness (GSTR-1), purchase tax reconciliation (GSTR-2B), and TDS control.</p>
         </div>
-        <button id="btn-tab-gen-gstr" class="btn btn-secondary btn-sm">Generate GSTR-3B</button>
+        <button id="btn-tab-gen-gstr" class="z-btn z-btn-secondary z-btn-sm">Generate GSTR-3B</button>
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px;">
-        <div class="glass" style="padding:18px;">
+        <div class="z-card" style="padding:18px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <h4 style="font-size:14.5px; font-weight:700; margin:0; color:var(--ink);">GSTR-1 Outward Readiness</h4>
-            <span class="badge badge-success">${gstr1.status}</span>
+            <span class="z-badge z-badge-success">${gstr1.status}</span>
           </div>
           <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">Taxable Turnover: <strong>${fmtInr(gstr1.outwardTaxablePaisa)}</strong></div>
           <div style="font-size:13px; color:var(--muted);">Total GST Output: <strong style="color:var(--color-accent-gold-bright);">${fmtInr(gstr1.totalTaxPaisa)}</strong></div>
         </div>
 
-        <div class="glass" style="padding:18px;">
+        <div class="z-card" style="padding:18px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <h4 style="font-size:14.5px; font-weight:700; margin:0; color:var(--ink);">GSTR-2B Inward Match</h4>
-            <span class="badge badge-accent">MATCHED (98%)</span>
+            <span class="z-badge z-badge-accent">MATCHED (98%)</span>
           </div>
           <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">Inward Invoices: <strong>${gstr2b.totalInwardInvoices}</strong> (Matched: ${gstr2b.matchedCount})</div>
           <div style="font-size:13px; color:var(--muted);">Eligible ITC: <strong style="color:var(--color-accent-mint-bright);">${fmtInr(gstr2b.itcEligiblePaisa)}</strong></div>
         </div>
 
-        <div class="glass" style="padding:18px;">
+        <div class="z-card" style="padding:18px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <h4 style="font-size:14.5px; font-weight:700; margin:0; color:var(--ink);">TDS Withholding Register</h4>
-            <span class="badge badge-success">${tds.status}</span>
+            <span class="z-badge z-badge-success">${tds.status}</span>
           </div>
           <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">TDS Deducted: <strong>${fmtInr(tds.totalDeductedPaisa)}</strong></div>
           <div style="font-size:13px; color:var(--muted);">Deposited / Challan: <strong style="color:var(--ink);">${fmtInr(tds.depositedPaisa)}</strong></div>
@@ -1189,16 +1189,16 @@ async function renderPeriodCloseTab(wrap) {
   }
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:20px;">
+    <div class="z-card" style="padding:20px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink);">Financial Accounting Period Close</h3>
-          <p style="font-size:13px; color:var(--muted); margin:2px 0 0;">Period: <strong>${period.periodName || period.periodId}</strong> • Status: <span class="badge badge-success">${period.status}</span></p>
+          <p style="font-size:13px; color:var(--muted); margin:2px 0 0;">Period: <strong>${period.periodName || period.periodId}</strong> • Status: <span class="z-badge z-badge-success">${period.status}</span></p>
         </div>
         ${period.status === "OPEN" ? `
-          <button id="btn-close-period" class="btn btn-danger" data-id="${period.periodId}">Close &amp; Lock Period</button>
+          <button id="btn-close-period" class="z-btn z-btn-danger" data-id="${period.periodId}">Close &amp; Lock Period</button>
         ` : `
-          <button id="btn-reopen-period" class="btn btn-secondary" data-id="${period.periodId}">Reopen for Adjustments</button>
+          <button id="btn-reopen-period" class="z-btn z-btn-secondary" data-id="${period.periodId}">Reopen for Adjustments</button>
         `}
       </div>
 
@@ -1206,9 +1206,9 @@ async function renderPeriodCloseTab(wrap) {
         <h4 style="font-size:14px; font-weight:700; color:var(--ink); margin:0 0 10px;">Subledger Readiness &amp; Dependencies</h4>
         <div style="display:grid; grid-template-columns:1fr; gap:8px;">
           ${checklist.map((c) => `
-            <div class="glass" style="padding:10px 14px; display:flex; justify-content:space-between; align-items:center; border-radius:6px;">
+            <div class="z-card" style="padding:10px 14px; display:flex; justify-content:space-between; align-items:center; border-radius:6px;">
               <span style="font-size:13px; font-weight:600; color:var(--ink);">${c.task}</span>
-              <span class="badge ${c.status === "COMPLETED" ? "badge-success" : "badge-warning"}">${c.status}</span>
+              <span class="z-badge ${c.status === "COMPLETED" ? "z-badge-success" : "z-badge-warning"}">${c.status}</span>
             </div>
           `).join("")}
         </div>
@@ -1257,18 +1257,18 @@ async function renderStatementsTab(wrap) {
   const bs = data.balanceSheet || DEFAULT_STATEMENTS_DATA.balanceSheet;
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:20px;">
+    <div class="z-card" style="padding:20px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:12px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink);">Authoritative Financial Statements</h3>
           <p style="font-size:13px; color:var(--muted); margin:2px 0 0;">Basis: ${pnl.basis} • Period: ${pnl.period}</p>
         </div>
-        <button id="btn-tab-export-stmts" class="btn btn-secondary btn-sm">Export Statements (XLSX)</button>
+        <button id="btn-tab-export-stmts" class="z-btn z-btn-secondary z-btn-sm">Export Statements (XLSX)</button>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
         <!-- Profit & Loss Statement -->
-        <div class="glass" style="padding:18px;">
+        <div class="z-card" style="padding:18px;">
           <h4 style="font-size:15px; font-weight:700; color:var(--ink); margin:0 0 12px; border-bottom:1px solid var(--border-color); padding-bottom:8px;">Statement of Profit &amp; Loss</h4>
           <div style="display:flex; flex-direction:column; gap:8px; font-size:13px;">
             <div style="display:flex; justify-content:space-between;">
@@ -1295,7 +1295,7 @@ async function renderStatementsTab(wrap) {
         </div>
 
         <!-- Balance Sheet Summary -->
-        <div class="glass" style="padding:18px;">
+        <div class="z-card" style="padding:18px;">
           <h4 style="font-size:15px; font-weight:700; color:var(--ink); margin:0 0 12px; border-bottom:1px solid var(--border-color); padding-bottom:8px;">Balance Sheet Summary</h4>
           <div style="display:flex; flex-direction:column; gap:8px; font-size:13px;">
             <div style="display:flex; justify-content:space-between;">
@@ -1336,29 +1336,29 @@ async function renderIntegrityTab(wrap) {
   const issues = res.issues || [];
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:20px;">
+    <div class="z-card" style="padding:20px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0; color:var(--ink);">Finance Integrity &amp; Reconciliation Engine</h3>
           <p style="font-size:13px; color:var(--muted); margin:2px 0 0;">18-point automated audit of unbalanced journals, AP/AR discrepancies, and bank reconciliation exceptions.</p>
         </div>
-        <button id="btn-tab-run-audit" class="btn btn-secondary btn-sm">Run Audit Verification</button>
+        <button id="btn-tab-run-audit" class="z-btn z-btn-secondary z-btn-sm">Run Audit Verification</button>
       </div>
 
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
-        <span class="badge ${res.status === "HEALTHY" ? "badge-success" : res.status === "CRITICAL" ? "badge-danger" : "badge-warning"}" style="font-size:13px; padding:4px 12px;">
+        <span class="z-badge ${res.status === "HEALTHY" ? "z-badge-success" : res.status === "CRITICAL" ? "z-badge-danger" : "z-badge-warning"}" style="font-size:13px; padding:4px 12px;">
           SYSTEM STATUS: ${res.status}
         </span>
         <span style="font-size:13px; color:var(--muted);">${res.checksEvaluated} checks evaluated • ${res.issuesFound} issues flagged</span>
       </div>
 
       <div style="display:flex; flex-direction:column; gap:10px;">
-        ${issues.length === 0 ? `<div class="glass" style="padding:16px; color:var(--color-accent-mint-bright); font-weight:600;">✓ All 18 financial accounting integrity checks passed with zero discrepancies. General Ledger is invariant.</div>` : ''}
+        ${issues.length === 0 ? `<div class="z-card" style="padding:16px; color:var(--color-accent-mint-bright); font-weight:600;">✓ All 18 financial accounting integrity checks passed with zero discrepancies. General Ledger is invariant.</div>` : ''}
         ${issues.map((i) => `
-          <div class="glass" style="padding:12px 16px; border-left:4px solid ${i.severity === "CRITICAL" ? "var(--danger)" : "var(--color-accent-gold-bright)"};">
+          <div class="z-card" style="padding:12px 16px; border-left:4px solid ${i.severity === "CRITICAL" ? "var(--danger)" : "var(--color-accent-gold-bright)"};">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
               <strong style="font-size:13.5px; color:var(--ink); font-family:monospace;">${i.check}</strong>
-              <span class="badge ${i.severity === "CRITICAL" ? "badge-danger" : "badge-warning"}">${i.severity}</span>
+              <span class="z-badge ${i.severity === "CRITICAL" ? "z-badge-danger" : "z-badge-warning"}">${i.severity}</span>
             </div>
             <div style="font-size:13px; color:var(--muted);">${i.description}</div>
           </div>
@@ -1388,23 +1388,23 @@ async function openNewJournalModal(wrap) {
       <form id="form-new-journal">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Journal Date</label>
-            <input type="date" name="journalDate" class="form-input" required value="${new Date().toISOString().slice(0, 10)}">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Journal Date</label>
+            <input type="date" name="journalDate" class="z-input" required value="${new Date().toISOString().slice(0, 10)}">
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Period ID</label>
-            <input type="text" name="periodId" class="form-input" required value="FY2026-P05">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Period ID</label>
+            <input type="text" name="periodId" class="z-input" required value="FY2026-P05">
           </div>
         </div>
 
         <div style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Description / Business Purpose</label>
-          <input type="text" name="description" class="form-input" required placeholder="e.g. Monthly Roastery rent payment adjustment">
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Description / Business Purpose</label>
+          <input type="text" name="description" class="z-input" required placeholder="e.g. Monthly Roastery rent payment adjustment">
         </div>
 
         <div style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Café Location</label>
-          <select name="cafeId" class="form-input">
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Café Location</label>
+          <select name="cafeId" class="z-input">
             <option value="">Global / Corporate HQ</option>
             ${cafeOpts}
           </select>
@@ -1414,21 +1414,21 @@ async function openNewJournalModal(wrap) {
           <div style="font-size:13px; font-weight:700; margin-bottom:8px; color:var(--ink);">Double-Entry Lines (Debits = Credits)</div>
 
           <div style="display:grid; grid-template-columns:2fr 1fr 1fr; gap:8px; margin-bottom:6px;">
-            <input type="text" name="acc1" class="form-input" placeholder="Debit Account Code (e.g. 6020-OPEX-RENT)" value="6020-OPEX-RENT" required>
-            <input type="number" name="dr1" class="form-input" placeholder="Debit (₹)" value="15000" required>
-            <input type="number" name="cr1" class="form-input" placeholder="Credit (₹)" value="0" readonly>
+            <input type="text" name="acc1" class="z-input" placeholder="Debit Account Code (e.g. 6020-OPEX-RENT)" value="6020-OPEX-RENT" required>
+            <input type="number" name="dr1" class="z-input" placeholder="Debit (₹)" value="15000" required>
+            <input type="number" name="cr1" class="z-input" placeholder="Credit (₹)" value="0" readonly>
           </div>
 
           <div style="display:grid; grid-template-columns:2fr 1fr 1fr; gap:8px;">
-            <input type="text" name="acc2" class="form-input" placeholder="Credit Account Code (e.g. 1020-BANK-HDFC)" value="1020-BANK-HDFC" required>
-            <input type="number" name="dr2" class="form-input" placeholder="Debit (₹)" value="0" readonly>
-            <input type="number" name="cr2" class="form-input" placeholder="Credit (₹)" value="15000" required>
+            <input type="text" name="acc2" class="z-input" placeholder="Credit Account Code (e.g. 1020-BANK-HDFC)" value="1020-BANK-HDFC" required>
+            <input type="number" name="dr2" class="z-input" placeholder="Debit (₹)" value="0" readonly>
+            <input type="number" name="cr2" class="z-input" placeholder="Credit (₹)" value="15000" required>
           </div>
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
-          <button type="button" class="btn btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
-          <button type="submit" class="btn btn-primary">Create Draft Journal</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Create Draft Journal</button>
         </div>
       </form>
     </div>
@@ -1483,37 +1483,37 @@ async function openNewAPBillModal(wrap) {
       <h3 style="font-size:18px; font-weight:800; margin:0 0 16px; color:var(--ink);">Record Accounts Payable Supplier Bill</h3>
       <form id="form-new-ap-bill">
         <div style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Vendor / Supplier Name</label>
-          <input type="text" name="vendorName" class="form-input" required placeholder="e.g. Vendor or Supplier Legal Entity Name" value="">
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Vendor / Supplier Name</label>
+          <input type="text" name="vendorName" class="z-input" required placeholder="e.g. Vendor or Supplier Legal Entity Name" value="">
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Supplier Invoice #</label>
-            <input type="text" name="invoiceNum" class="form-input" required placeholder="INV-2026-99" value="">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Supplier Invoice #</label>
+            <input type="text" name="invoiceNum" class="z-input" required placeholder="INV-2026-99" value="">
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Due Date</label>
-            <input type="date" name="dueDate" class="form-input" required value="${new Date(Date.now() + 7*86400000).toISOString().slice(0, 10)}">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Due Date</label>
+            <input type="date" name="dueDate" class="z-input" required value="${new Date(Date.now() + 7*86400000).toISOString().slice(0, 10)}">
           </div>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Bill Amount (₹)</label>
-            <input type="number" name="amount" class="form-input" required value="24500">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Bill Amount (₹)</label>
+            <input type="number" name="amount" class="z-input" required value="24500">
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Café Allocation</label>
-            <select name="cafeId" class="form-input">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Café Allocation</label>
+            <select name="cafeId" class="z-input">
               ${cafeOpts || '<option value="">No Active Cafes</option>'}
             </select>
           </div>
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
-          <button type="button" class="btn btn-secondary" onclick="document.querySelector("#modal-root").innerHTML=''">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save AP Bill</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector("#modal-root").innerHTML=''">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Save AP Bill</button>
         </div>
       </form>
     </div>
@@ -1557,18 +1557,18 @@ function openNewARCollectionModal(wrap) {
       <h3 style="font-size:18px; font-weight:800; margin:0 0 16px; color:var(--ink);">Record Accounts Receivable Collection</h3>
       <form id="form-new-ar-collection">
         <div style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Corporate / Catering Client</label>
-          <input type="text" name="customerName" class="form-input" required placeholder="e.g. Goldman Sachs Catering Event" value="Razorpay Tech Park Café Subsidies">
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Corporate / Catering Client</label>
+          <input type="text" name="customerName" class="z-input" required placeholder="e.g. Goldman Sachs Catering Event" value="Razorpay Tech Park Café Subsidies">
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Collection Amount (₹)</label>
-            <input type="number" name="amount" class="form-input" required value="35000">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Collection Amount (₹)</label>
+            <input type="number" name="amount" class="z-input" required value="35000">
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Receiving Bank Account</label>
-            <select name="bank" class="form-input">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Receiving Bank Account</label>
+            <select name="bank" class="z-input">
               <option value="HDFC">HDFC Bank Primary (•••• 4491)</option>
               <option value="ICICI">ICICI Bank Operations (•••• 8820)</option>
             </select>
@@ -1576,8 +1576,8 @@ function openNewARCollectionModal(wrap) {
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
-          <button type="button" class="btn btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
-          <button type="submit" class="btn btn-primary">Book AR Collection</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Book AR Collection</button>
         </div>
       </form>
     </div>
@@ -1617,39 +1617,39 @@ function openAddBankAccountModal(wrap) {
       <h3 style="font-size:18px; font-weight:800; margin:0 0 16px; color:var(--ink);">Add Authorized Bank Account</h3>
       <form id="form-new-bank-acct">
         <div style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Account Alias</label>
-          <input type="text" name="alias" class="form-input" required placeholder="e.g. Calicut Beach Outlet Petty Bank" value="Calicut Beach Petty Bank Float">
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Account Alias</label>
+          <input type="text" name="alias" class="z-input" required placeholder="e.g. Calicut Beach Outlet Petty Bank" value="Calicut Beach Petty Bank Float">
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Bank Name</label>
-            <input type="text" name="bankName" class="form-input" required value="Axis Bank Ltd">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Bank Name</label>
+            <input type="text" name="bankName" class="z-input" required value="Axis Bank Ltd">
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Masked Account #</label>
-            <input type="text" name="accountNum" class="form-input" required value="•••• •••• 5590">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Masked Account #</label>
+            <input type="text" name="accountNum" class="z-input" required value="•••• •••• 5590">
           </div>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Opening Book Balance (₹)</label>
-            <input type="number" name="balance" class="form-input" required value="50000">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Opening Book Balance (₹)</label>
+            <input type="number" name="balance" class="z-input" required value="50000">
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">IFSC Code</label>
-            <input type="text" name="ifscCode" class="form-input" required value="UTIB0001234">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">IFSC Code</label>
+            <input type="text" name="ifscCode" class="z-input" required value="UTIB0001234">
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">GL Account Code</label>
-            <input type="text" name="glCode" class="form-input" required value="1024-BANK-AXIS">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">GL Account Code</label>
+            <input type="text" name="glCode" class="z-input" required value="1024-BANK-AXIS">
           </div>
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
-          <button type="button" class="btn btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
-          <button type="submit" class="btn btn-primary">Register Bank Account</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Register Bank Account</button>
         </div>
       </form>
     </div>
@@ -1692,18 +1692,18 @@ function openAllocateBudgetModal(wrap) {
       <h3 style="font-size:18px; font-weight:800; margin:0 0 16px; color:var(--ink);">Allocate Departmental Operating Budget</h3>
       <form id="form-new-budget">
         <div style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Expense Category</label>
-          <input type="text" name="category" class="form-input" required placeholder="e.g. Barista Training & Education" value="Barista Training & Specialty Cupping">
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Expense Category</label>
+          <input type="text" name="category" class="z-input" required placeholder="e.g. Barista Training & Education" value="Barista Training & Specialty Cupping">
         </div>
 
         <div style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Monthly Budget Cap (₹)</label>
-          <input type="number" name="budget" class="form-input" required value="250000">
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Monthly Budget Cap (₹)</label>
+          <input type="number" name="budget" class="z-input" required value="250000">
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
-          <button type="button" class="btn btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
-          <button type="submit" class="btn btn-primary">Set Budget Cap</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Set Budget Cap</button>
         </div>
       </form>
     </div>
@@ -1739,7 +1739,7 @@ function openGSTR3BModal() {
   const modalHtml = `
     <div style="padding:6px;">
       <h3 style="font-size:18px; font-weight:800; margin:0 0 16px; color:var(--ink);">GSTR-3B Composite 5% GST Summary</h3>
-      <div class="glass" style="padding:14px; margin-bottom:14px; font-size:13px; display:flex; flex-direction:column; gap:8px;">
+      <div class="z-card" style="padding:14px; margin-bottom:14px; font-size:13px; display:flex; flex-direction:column; gap:8px;">
         <div style="display:flex; justify-content:space-between;">
           <span>Outward Taxable Supplies (Gross Sales):</span>
           <strong>₹1,48,520.00</strong>
@@ -1758,8 +1758,8 @@ function openGSTR3BModal() {
         </div>
       </div>
       <div style="display:flex; justify-content:flex-end; gap:10px;">
-        <button type="button" class="btn btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Close</button>
-        <button type="button" class="btn btn-primary" onclick="showToast('GSTR-3B JSON exported for GSTN Portal upload.', 'success'); document.querySelector('#modal-root').innerHTML='';">Download Filing JSON</button>
+        <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Close</button>
+        <button type="button" class="z-btn z-btn-primary" onclick="showToast('GSTR-3B JSON exported for GSTN Portal upload.', 'success'); document.querySelector('#modal-root').innerHTML='';">Download Filing JSON</button>
       </div>
     </div>
   `;
@@ -1774,13 +1774,13 @@ function openMonthEndCloseModal(wrap) {
       <p style="font-size:13px; color:var(--muted); margin:0 0 16px;">This authoritative action will lock all subledgers for <strong>FY2026-P05 (August 2026)</strong>. No further edits or retroactive postings can be made without Master unlocking.</p>
       
       <div style="margin-bottom:14px;">
-        <label class="form-label" style="font-size:12px; font-weight:600;">Sign-Off &amp; Audit Notes</label>
-        <input type="text" id="close-notes-input" class="form-input" placeholder="e.g. Month-end reconciled with physical bank statements and physical inventory counts" value="All stores reconciled, till cash verified, bank balances matched.">
+        <label class="z-form-label" style="font-size:12px; font-weight:600;">Sign-Off &amp; Audit Notes</label>
+        <input type="text" id="close-notes-input" class="z-input" placeholder="e.g. Month-end reconciled with physical bank statements and physical inventory counts" value="All stores reconciled, till cash verified, bank balances matched.">
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px;">
-        <button type="button" class="btn btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
-        <button type="button" class="btn btn-danger" id="btn-confirm-exec-close">Confirm &amp; Lock Period</button>
+        <button type="button" class="z-btn z-btn-secondary" onclick="document.querySelector('#modal-root').innerHTML=''">Cancel</button>
+        <button type="button" class="z-btn z-btn-danger" id="btn-confirm-exec-close">Confirm &amp; Lock Period</button>
       </div>
     </div>
   `;

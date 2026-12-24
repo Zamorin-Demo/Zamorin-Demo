@@ -58,7 +58,7 @@ export function renderRevenueShare(subroute) {
             <h1 class="page-title" style="font-size:26px; font-weight:700; color:var(--ink); margin:0;">
               Revenue Share &amp; Leased Outlets
             </h1>
-            <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">
+            <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">
               SCR-026 REV-SHARE
             </span>
           </div>
@@ -67,10 +67,10 @@ export function renderRevenueShare(subroute) {
           </p>
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <button class="btn btn-primary" id="btn-export-zurf" style="display:flex; align-items:center; gap:6px; font-weight:700;">
+          <button class="z-btn z-btn-primary" id="btn-export-zurf" style="display:flex; align-items:center; gap:6px; font-weight:700;">
             ${icon('reports')} ZURF v1 Compliance Export
           </button>
-          <button class="btn btn-secondary" id="btn-refresh-rs" style="display:flex; align-items:center; gap:6px; font-weight:600;">
+          <button class="z-btn z-btn-secondary" id="btn-refresh-rs" style="display:flex; align-items:center; gap:6px; font-weight:600;">
             ${icon('refresh')} Refresh
           </button>
         </div>
@@ -78,31 +78,31 @@ export function renderRevenueShare(subroute) {
 
       <!-- Top Metric KPI Bar -->
       <div class="kpi-grid" id="rs-kpi-bar" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:24px;">
-        <div class="kpi-card" style="background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:var(--shadow-xs);">
+        <div class="z-kpi-card" style="background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:var(--shadow-xs);">
           <div style="font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase;">Gross Sales (Reported)</div>
           <div style="font-size:22px; font-weight:800; color:var(--info); margin:6px 0;" id="kpi-gross-sales">₹0.00</div>
           <div style="font-size:11px; color:var(--muted);">Aggregated across all outlets</div>
         </div>
 
-        <div class="kpi-card" style="background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:var(--shadow-xs);">
+        <div class="z-kpi-card" style="background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:var(--shadow-xs);">
           <div style="font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase;">Revenue Share Earned</div>
           <div style="font-size:22px; font-weight:800; color:var(--success); margin:6px 0;" id="kpi-earned">₹0.00</div>
           <div style="font-size:11px; color:var(--muted);">Authoritative computed settlements</div>
         </div>
 
-        <div class="kpi-card" style="background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:var(--shadow-xs);">
+        <div class="z-kpi-card" style="background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:var(--shadow-xs);">
           <div style="font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase;">Outstanding Receivable</div>
           <div style="font-size:22px; font-weight:800; color:var(--danger); margin:6px 0;" id="kpi-outstanding">₹0.00</div>
           <div style="font-size:11px; color:var(--muted);">Balance pending operator collection</div>
         </div>
 
-        <div class="kpi-card" style="background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:var(--shadow-xs);">
+        <div class="z-kpi-card" style="background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:var(--shadow-xs);">
           <div style="font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase;">Collection Efficiency</div>
           <div style="font-size:22px; font-weight:800; color:var(--info); margin:6px 0;" id="kpi-collection-rate">100%</div>
           <div style="font-size:11px; color:var(--muted);">Total paid vs net payable</div>
         </div>
 
-        <div class="kpi-card" style="background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:var(--shadow-xs);">
+        <div class="z-kpi-card" style="background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:var(--shadow-xs);">
           <div style="font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase;">Active Outlets &amp; Leases</div>
           <div style="font-size:22px; font-weight:800; color:var(--warning); margin:6px 0;" id="kpi-active-outlets">0 Outlets</div>
           <div style="font-size:11px; color:var(--muted);">Commercial spaces occupied</div>
@@ -372,49 +372,49 @@ function renderActiveTab() {
       title: 'Commercial Spaces & Outlets',
       icon: '🏪',
       desc: 'Leased kiosks, food court counters, pop-ups and square footage.',
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-add-space" data-rs-action="add-outlet" type="button">+ Add Commercial Space</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-add-space" data-rs-action="add-outlet" type="button">+ Add Commercial Space</button>`
     },
     operators: {
       title: 'Third-Party Operators Directory',
       icon: '🏢',
       desc: 'Partner entities, authorized representatives, GSTIN and contracts.',
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-reg-operator" data-rs-action="add-operator" type="button">+ Register Operator</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-reg-operator" data-rs-action="add-operator" type="button">+ Register Operator</button>`
     },
     agreements: {
       title: 'Agreements & Rate Schedules',
       icon: '📜',
       desc: 'Commercial terms, calculation methods, minimum guarantees and caps.',
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-new-agreement" data-rs-action="add-agreement" type="button">+ Create Agreement</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-new-agreement" data-rs-action="add-agreement" type="button">+ Create Agreement</button>`
     },
     sales: {
       title: 'Operator Sales Returns',
       icon: '📥',
       desc: 'Periodic gross sales figures, cashier verifications and audit logs.',
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-submit-sales" data-rs-action="submit-sales" type="button">+ Submit Sales Return</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-submit-sales" data-rs-action="submit-sales" type="button">+ Submit Sales Return</button>`
     },
     settlements: {
       title: 'Settlement Engine & Simulator',
       icon: '🧮',
       desc: 'Mathematical share computations, simulations and Master approvals.',
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-run-settle" data-rs-action="create-settlement" type="button">Run Settlement Calc</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-run-settle" data-rs-action="create-settlement" type="button">Run Settlement Calc</button>`
     },
     payments: {
       title: 'Collections & Receivable Ageing',
       icon: '💳',
       desc: 'Operator payment receipts, bank credits and aging risk schedules.',
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-rec-payment" data-rs-action="record-payment" type="button">+ Record Payment Receipt</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-rec-payment" data-rs-action="record-payment" type="button">+ Record Payment Receipt</button>`
     },
     recoveries: {
       title: 'Utility & CAM Recoveries',
       icon: '⚡',
       desc: 'Electricity sub-meters, water allocations and direct recoveries.',
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-log-recovery" data-rs-action="log-recovery" type="button">+ Record Meter Reading</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-log-recovery" data-rs-action="log-recovery" type="button">+ Record Meter Reading</button>`
     },
     deposits: {
       title: 'Security Deposits & Disputes',
       icon: '🛡️',
       desc: 'Held deposit balances, deductions, claims and arbitration registers.',
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-rec-deposit" data-rs-action="record-deposit" type="button">+ Record Deposit</button> <button class="btn btn-sm btn-primary" id="btn-child-add-dispute" data-rs-action="add-dispute" style="background:#dc2626; color:#fff;" type="button">+ Register Dispute Case</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-rec-deposit" data-rs-action="record-deposit" type="button">+ Record Deposit</button> <button class="z-btn z-btn-sm z-btn-primary" id="btn-child-add-dispute" data-rs-action="add-dispute" style="background:#dc2626; color:#fff;" type="button">+ Register Dispute Case</button>`
     },
   };
 
@@ -422,7 +422,7 @@ function renderActiveTab() {
 
   content.innerHTML = `
     <div style="display:flex; flex-direction:column; gap:16px;">
-      <div class="card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+      <div class="z-card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
           <div>
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; font-size:12.5px; color:var(--muted);">
@@ -539,7 +539,7 @@ function renderOverviewTab() {
       <div style="display:grid; grid-template-columns:2fr 1fr; gap:20px; margin-top:16px;">
         <div>
           <h4 style="font-size:14px; font-weight:600; color:var(--muted); margin-bottom:12px;">Recent Computed Settlements</h4>
-          <table class="data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+          <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
             <thead>
               <tr style="background:var(--surface-sunken); border-bottom:2px solid var(--line); text-align:left;">
                 <th style="padding:10px;">Settlement ID</th>
@@ -561,7 +561,7 @@ function renderOverviewTab() {
                       <td style="padding:10px;">${s.periodKey}</td>
                       <td style="padding:10px; text-align:right; font-weight:700; color:var(--ink);">₹${((s.netPayablePaisa || 0) / 100).toFixed(2)}</td>
                       <td style="padding:10px; text-align:center;">
-                        <span class="badge" style="background:${s.status === 'APPROVED' ? 'var(--success-soft)' : 'var(--warning-soft)'}; color:${s.status === 'APPROVED' ? 'var(--success)' : 'var(--warning)'}; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600;">
+                        <span class="z-badge" style="background:${s.status === 'APPROVED' ? 'var(--success-soft)' : 'var(--warning-soft)'}; color:${s.status === 'APPROVED' ? 'var(--success)' : 'var(--warning)'}; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600;">
                           ${s.status}
                         </span>
                       </td>
@@ -622,7 +622,7 @@ function openRsModal({ title, subtitle = '', icon: modalIcon = '✨', contentHtm
 
   modalRoot.innerHTML = `
     <div class="modal-overlay rs-modal-overlay" style="position:fixed; inset:0; background:rgba(0,0,0,0.65); backdrop-filter:blur(4px); display:flex; justify-content:center; align-items:center; z-index:99999; padding:20px; animation:fadeIn 0.15s ease-out;">
-      <div class="glass-card rs-modal-card" style="background:var(--surface, #1e293b); color:var(--ink, #f8fafc); border:1px solid var(--line, rgba(255,255,255,0.1)); border-radius:16px; width:520px; max-width:96%; max-height:90vh; overflow-y:auto; padding:24px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);">
+      <div class="z-card rs-modal-card" style="background:var(--surface, #1e293b); color:var(--ink, #f8fafc); border:1px solid var(--line, rgba(255,255,255,0.1)); border-radius:16px; width:520px; max-width:96%; max-height:90vh; overflow-y:auto; padding:24px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid var(--line, rgba(255,255,255,0.08));">
           <div>
             <h3 style="margin:0; font-size:18px; font-weight:800; color:var(--ink); display:flex; align-items:center; gap:8px;">
@@ -630,7 +630,7 @@ function openRsModal({ title, subtitle = '', icon: modalIcon = '✨', contentHtm
             </h3>
             ${subtitle ? `<p style="margin:4px 0 0; font-size:12.5px; color:var(--muted);">${subtitle}</p>` : ''}
           </div>
-          <button type="button" id="rs-modal-close-btn" class="btn btn-sm btn-ghost" style="font-size:16px; line-height:1; padding:4px 8px; border-radius:6px; color:var(--muted); cursor:pointer;">✕</button>
+          <button type="button" id="rs-modal-close-btn" class="z-btn z-btn-sm z-btn-ghost" style="font-size:16px; line-height:1; padding:4px 8px; border-radius:6px; color:var(--muted); cursor:pointer;">✕</button>
         </div>
         <div id="rs-modal-body">${contentHtml}</div>
       </div>
@@ -663,19 +663,19 @@ function openRsModal({ title, subtitle = '', icon: modalIcon = '✨', contentHtm
 
 function renderOutletsTab() {
   return `
-    <div class="glass-card" style="padding:22px; border:1px solid var(--line); border-radius:var(--radius-lg, 12px);">
+    <div class="z-card" style="padding:22px; border:1px solid var(--line); border-radius:var(--radius-lg, 12px);">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
         <div>
           <h3 style="font-size:17.5px; font-weight:800; color:var(--ink); margin:0;">Leased Commercial Space Register</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:3px 0 0;">Manage commercial floor locations, food court kiosks, and square footage.</p>
         </div>
-        <button class="btn btn-primary" id="btn-add-outlet" data-rs-action="add-outlet" style="display:flex; align-items:center; gap:6px;">
+        <button class="z-btn z-btn-primary" id="btn-add-outlet" data-rs-action="add-outlet" style="display:flex; align-items:center; gap:6px;">
           + Register Commercial Space
         </button>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:10px;">Outlet ID</th>
@@ -695,12 +695,12 @@ function renderOutletsTab() {
                   <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
                     <td style="padding:10px; font-weight:700; font-family:var(--font-mono, monospace); color:var(--primary);">${o.outletId}</td>
                     <td style="padding:10px; font-weight:700; color:var(--ink);">${o.name}</td>
-                    <td style="padding:10px;"><span class="badge badge-neutral">${o.spaceType}</span></td>
+                    <td style="padding:10px;"><span class="z-badge z-badge-neutral">${o.spaceType}</span></td>
                     <td style="padding:10px;">${o.zoneFloor || 'Ground'} ${o.stallNumber ? `(#${o.stallNumber})` : ''}</td>
                     <td style="padding:10px; font-family:var(--font-mono, monospace);">${o.areaSqFt} sq ft</td>
                     <td style="padding:10px; font-weight:600; color:var(--ink);">${o.currentOperatorId || '— (Vacant)'}</td>
                     <td style="padding:10px; text-align:center;">
-                      <span class="badge ${o.status === 'OCCUPIED' ? 'badge-success' : 'badge-neutral'}">
+                      <span class="z-badge ${o.status === 'OCCUPIED' ? 'z-badge-success' : 'z-badge-neutral'}">
                         ${o.status}
                       </span>
                     </td>
@@ -729,12 +729,12 @@ function showCreateOutletModal() {
       <form id="form-create-outlet">
         <div style="margin-bottom:14px;">
           <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Space Name *</label>
-          <input type="text" id="out-name" class="form-input" required placeholder="e.g. Main Atrium Specialty Kiosk" style="width:100%;" />
+          <input type="text" id="out-name" class="z-input" required placeholder="e.g. Main Atrium Specialty Kiosk" style="width:100%;" />
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Space Type</label>
-            <select id="out-type" class="form-select" style="width:100%;">
+            <select id="out-type" class="z-input z-select" style="width:100%;">
               <option value="KIOSK">KIOSK</option>
               <option value="COUNTER" selected>COUNTER</option>
               <option value="STALL">STALL</option>
@@ -744,22 +744,22 @@ function showCreateOutletModal() {
           </div>
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Area (sq ft)</label>
-            <input type="number" id="out-area" class="form-input" value="120" style="width:100%;" />
+            <input type="number" id="out-area" class="z-input" value="120" style="width:100%;" />
           </div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px;">
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Zone / Floor</label>
-            <input type="text" id="out-zone" class="form-input" value="Ground Floor" style="width:100%;" />
+            <input type="text" id="out-zone" class="z-input" value="Ground Floor" style="width:100%;" />
           </div>
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Stall / Counter #</label>
-            <input type="text" id="out-stall" class="form-input" placeholder="e.g. C-01" style="width:100%;" />
+            <input type="text" id="out-stall" class="z-input" placeholder="e.g. C-01" style="width:100%;" />
           </div>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; padding-top:14px; border-top:1px solid var(--line);">
-          <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Commercial Space</button>
+          <button type="button" class="z-btn z-btn-secondary" id="btn-cancel-modal">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Save Commercial Space</button>
         </div>
       </form>
     `,
@@ -811,19 +811,19 @@ function showCreateOutletModal() {
 
 function renderOperatorsTab() {
   return `
-    <div class="glass-card" style="padding:22px; border:1px solid var(--line); border-radius:var(--radius-lg, 12px);">
+    <div class="z-card" style="padding:22px; border:1px solid var(--line); border-radius:var(--radius-lg, 12px);">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
         <div>
           <h3 style="font-size:17.5px; font-weight:800; color:var(--ink); margin:0;">Operator Master &amp; 360° Profiles</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:3px 0 0;">Partner commercial entities, legal names, GSTIN, PAN, and authorized reps.</p>
         </div>
-        <button class="btn btn-primary" id="btn-add-operator" data-rs-action="add-operator" style="display:flex; align-items:center; gap:6px;">
+        <button class="z-btn z-btn-primary" id="btn-add-operator" data-rs-action="add-operator" style="display:flex; align-items:center; gap:6px;">
           + Onboard Operator
         </button>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:10px;">Operator ID</th>
@@ -846,7 +846,7 @@ function renderOperatorsTab() {
                     <td style="padding:10px; font-family:var(--font-mono, monospace);">${op.gstin || '—'}</td>
                     <td style="padding:10px; font-family:var(--font-mono, monospace);">${op.panNumber || '—'}</td>
                     <td style="padding:10px; text-align:center;">
-                      <span class="badge badge-success">
+                      <span class="z-badge z-badge-success">
                         ${op.status || 'ACTIVE'}
                       </span>
                     </td>
@@ -875,25 +875,25 @@ function showCreateOperatorModal() {
       <form id="form-create-operator">
         <div style="margin-bottom:14px;">
           <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Legal Entity Name *</label>
-          <input type="text" id="op-name" class="form-input" required placeholder="e.g. Registered Operator Legal Entity" style="width:100%;" />
+          <input type="text" id="op-name" class="z-input" required placeholder="e.g. Registered Operator Legal Entity" style="width:100%;" />
         </div>
         <div style="margin-bottom:14px;">
           <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Trade / Brand Name</label>
-          <input type="text" id="op-trade" class="form-input" placeholder="e.g. Operator Brand Name" style="width:100%;" />
+          <input type="text" id="op-trade" class="z-input" placeholder="e.g. Operator Brand Name" style="width:100%;" />
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px;">
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">GSTIN</label>
-            <input type="text" id="op-gst" class="form-input" placeholder="32AABCU9603R1ZM" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="text" id="op-gst" class="z-input" placeholder="32AABCU9603R1ZM" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">PAN Number</label>
-            <input type="text" id="op-pan" class="form-input" placeholder="AABCU9603R" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="text" id="op-pan" class="z-input" placeholder="AABCU9603R" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; padding-top:14px; border-top:1px solid var(--line);">
-          <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Onboard Operator</button>
+          <button type="button" class="z-btn z-btn-secondary" id="btn-cancel-modal">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Onboard Operator</button>
         </div>
       </form>
     `,
@@ -943,22 +943,22 @@ function showCreateOperatorModal() {
 function renderAgreementsTab() {
   return `
     <div style="display:flex; flex-direction:column; gap:20px;">
-      <div class="glass-card" style="padding:22px; border:1px solid var(--line); border-radius:var(--radius-lg, 12px);">
+      <div class="z-card" style="padding:22px; border:1px solid var(--line); border-radius:var(--radius-lg, 12px);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
           <div>
             <h3 style="font-size:17.5px; font-weight:800; color:var(--ink); margin:0;">Agreements &amp; Effective Rate Schedules</h3>
             <p style="font-size:12.5px; color:var(--muted); margin:3px 0 0;">10 mathematical calculation methods, minimum guarantees, and term rules.</p>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn btn-secondary" id="btn-add-rate-rule" data-rs-action="add-rate-rule">+ Add Rate Rule</button>
-            <button class="btn btn-primary" id="btn-add-agreement" data-rs-action="add-agreement">+ New Agreement</button>
+            <button class="z-btn z-btn-secondary" id="btn-add-rate-rule" data-rs-action="add-rate-rule">+ Add Rate Rule</button>
+            <button class="z-btn z-btn-primary" id="btn-add-agreement" data-rs-action="add-agreement">+ New Agreement</button>
           </div>
         </div>
 
         <div style="margin-bottom:24px;">
           <h4 style="font-size:13px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:10px;">Active Revenue Share Agreements</h4>
           <div style="overflow-x:auto;">
-            <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+            <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
               <thead>
                 <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
                   <th style="padding:10px;">Agreement ID</th>
@@ -983,7 +983,7 @@ function renderAgreementsTab() {
                         <td style="padding:10px; font-weight:800; font-family:var(--font-mono, monospace); color:var(--success);">${ag.sharePercentage || ag.rateValue}%</td>
                         <td style="padding:10px; font-family:var(--font-mono, monospace);">₹${((ag.minimumGuaranteeMonthlyPaisa || ag.flatFeePaisa || 0) / 100).toFixed(2)}/mo</td>
                         <td style="padding:10px; text-align:center;">
-                          <span class="badge badge-success">
+                          <span class="z-badge z-badge-success">
                             ${ag.status}
                           </span>
                         </td>
@@ -998,7 +998,7 @@ function renderAgreementsTab() {
         <div>
           <h4 style="font-size:13px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:10px;">Effective-Dated Calculation Rate Rules (All 10 Methods)</h4>
           <div style="overflow-x:auto;">
-            <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+            <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
               <thead>
                 <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
                   <th style="padding:10px;">Rule ID</th>
@@ -1017,11 +1017,11 @@ function renderAgreementsTab() {
                       <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
                         <td style="padding:10px; font-weight:700; font-family:var(--font-mono, monospace); color:var(--primary);">${rr.rateRuleId}</td>
                         <td style="padding:10px; font-weight:700; color:var(--ink);">${rr.outletId}</td>
-                        <td style="padding:10px;"><span class="badge badge-accent">${rr.calculationMethod}</span></td>
+                        <td style="padding:10px;"><span class="z-badge z-badge-accent">${rr.calculationMethod}</span></td>
                         <td style="padding:10px;">${rr.calculationBasis}</td>
                         <td style="padding:10px; font-size:12px; font-family:var(--font-mono, monospace);">${rr.effectiveFrom} → ${rr.effectiveTo || 'Ongoing'}</td>
                         <td style="padding:10px; text-align:center;">
-                          <span class="badge ${rr.status === 'ACTIVE' ? 'badge-success' : 'badge-neutral'}">
+                          <span class="z-badge ${rr.status === 'ACTIVE' ? 'z-badge-success' : 'z-badge-neutral'}">
                             ${rr.status}
                           </span>
                         </td>
@@ -1056,13 +1056,13 @@ function showCreateAgreementModal() {
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Outlet *</label>
-            <select id="agr-outlet" class="form-select" style="width:100%;">
+            <select id="agr-outlet" class="z-input z-select" style="width:100%;">
               ${outletsList.map((o) => `<option value="${o.outletId}">${o.outletId} - ${o.name}</option>`).join('')}
             </select>
           </div>
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Operator *</label>
-            <select id="agr-operator" class="form-select" style="width:100%;">
+            <select id="agr-operator" class="z-input z-select" style="width:100%;">
               ${operatorsList.map((op) => `<option value="${op.operatorId}">${op.operatorId} - ${op.legalName || op.name}</option>`).join('')}
             </select>
           </div>
@@ -1070,21 +1070,21 @@ function showCreateAgreementModal() {
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Commencement Date *</label>
-            <input type="date" id="agr-commence" class="form-input" required value="${new Date().toISOString().split('T')[0]}" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="date" id="agr-commence" class="z-input" required value="${new Date().toISOString().split('T')[0]}" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Expiry Date *</label>
-            <input type="date" id="agr-expiry" class="form-input" required value="${new Date(Date.now() + 86400000 * 365).toISOString().split('T')[0]}" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="date" id="agr-expiry" class="z-input" required value="${new Date(Date.now() + 86400000 * 365).toISOString().split('T')[0]}" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Share Percentage (%) *</label>
-            <input type="number" step="0.1" id="agr-share" class="form-input" required value="12.0" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="number" step="0.1" id="agr-share" class="z-input" required value="12.0" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Monthly MG (₹)</label>
-            <input type="number" step="100" id="agr-mg" class="form-input" value="45000" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="number" step="100" id="agr-mg" class="z-input" value="45000" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
         </div>
         <div style="margin-bottom:18px;">
@@ -1095,8 +1095,8 @@ function showCreateAgreementModal() {
           <span style="font-size:11px; color:var(--muted); display:block; margin-left:24px;">Excludes customer customizations and paid add-ons from revenue share calculation base.</span>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; padding-top:14px; border-top:1px solid var(--line);">
-          <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Create Agreement</button>
+          <button type="button" class="z-btn z-btn-secondary" id="btn-cancel-modal">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Create Agreement</button>
         </div>
       </form>
     `,
@@ -1160,14 +1160,14 @@ function showAddRateRuleModal() {
       <form id="form-add-rate-rule">
         <div style="margin-bottom:14px;">
           <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Outlet *</label>
-          <select id="rr-outlet" class="form-select" style="width:100%;">
+          <select id="rr-outlet" class="z-input z-select" style="width:100%;">
             ${outletsList.map((o) => `<option value="${o.outletId}">${o.outletId} - ${o.name}</option>`).join('')}
           </select>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Calculation Method</label>
-            <select id="rr-method" class="form-select" style="width:100%;">
+            <select id="rr-method" class="z-input z-select" style="width:100%;">
               <option value="FLAT_PERCENTAGE">Flat Percentage</option>
               <option value="TIERED_VOLUME">Tiered Volume</option>
               <option value="MINIMUM_GUARANTEE_PLUS_PERCENT">MG + Percentage</option>
@@ -1177,12 +1177,12 @@ function showAddRateRuleModal() {
           </div>
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Effective From</label>
-            <input type="date" id="rr-from" class="form-input" required value="${new Date().toISOString().split('T')[0]}" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="date" id="rr-from" class="z-input" required value="${new Date().toISOString().split('T')[0]}" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; padding-top:14px; border-top:1px solid var(--line);">
-          <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Rate Rule</button>
+          <button type="button" class="z-btn z-btn-secondary" id="btn-cancel-modal">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Save Rate Rule</button>
         </div>
       </form>
     `,
@@ -1232,19 +1232,19 @@ function showAddRateRuleModal() {
 
 function renderSalesTab() {
   return `
-    <div class="glass-card" style="padding:22px; border:1px solid var(--line); border-radius:var(--radius-lg, 12px);">
+    <div class="z-card" style="padding:22px; border:1px solid var(--line); border-radius:var(--radius-lg, 12px);">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
         <div>
           <h3 style="font-size:17.5px; font-weight:800; color:var(--ink); margin:0;">Sales Reporting &amp; Certification</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:3px 0 0;">Periodic gross sales returns, tax deductions, and cashier certifications.</p>
         </div>
-        <button class="btn btn-primary" id="btn-submit-sales" data-rs-action="submit-sales" style="display:flex; align-items:center; gap:6px;">
+        <button class="z-btn z-btn-primary" id="btn-submit-sales" data-rs-action="submit-sales" style="display:flex; align-items:center; gap:6px;">
           + Submit Sales Report
         </button>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:10px;">Submission ID</th>
@@ -1268,16 +1268,16 @@ function renderSalesTab() {
                     <td style="padding:10px; font-family:var(--font-mono, monospace);">${s.businessDate || `${s.periodFrom} → ${s.periodTo}`}</td>
                     <td style="padding:10px; text-align:right; font-weight:700; font-family:var(--font-mono, monospace); color:var(--ink);">₹${((s.grossSalesPaisa || 0) / 100).toFixed(2)}</td>
                     <td style="padding:10px; text-align:right; font-weight:800; font-family:var(--font-mono, monospace); color:var(--success);">₹${((s.netEligibleRevenuePaisa || s.revenueShareDuePaisa || 0) / 100).toFixed(2)}</td>
-                    <td style="padding:10px; text-align:center;"><span class="badge badge-neutral">${s.source || 'PORTAL'}</span></td>
+                    <td style="padding:10px; text-align:center;"><span class="z-badge z-badge-neutral">${s.source || 'PORTAL'}</span></td>
                     <td style="padding:10px; text-align:center;">
-                      <span class="badge ${s.status === 'APPROVED' || s.status === 'CERTIFIED' ? 'badge-success' : 'badge-warning'}">
+                      <span class="z-badge ${s.status === 'APPROVED' || s.status === 'CERTIFIED' ? 'z-badge-success' : 'z-badge-warning'}">
                         ${s.status}
                       </span>
                     </td>
                     <td style="padding:10px; text-align:center;">
                       ${
                         s.status === 'SUBMITTED' || s.status === 'DRAFT'
-                          ? `<button class="btn btn-sm btn-primary btn-approve-sale" data-id="${s.submissionId}" style="padding:3px 8px; font-size:11px;">✓ Approve</button>`
+                          ? `<button class="z-btn z-btn-sm z-btn-primary btn-approve-sale" data-id="${s.submissionId}" style="padding:3px 8px; font-size:11px;">✓ Approve</button>`
                           : `<span style="color:var(--muted); font-size:11.5px; font-weight:600;">✓ Verified</span>`
                       }
                     </td>
@@ -1322,32 +1322,32 @@ function showSubmitSalesModal() {
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Outlet *</label>
-            <select id="ss-outlet" class="form-select" style="width:100%;">
+            <select id="ss-outlet" class="z-input z-select" style="width:100%;">
               ${outletsList.map((o) => `<option value="${o.outletId}">${o.outletId} - ${o.name}</option>`).join('')}
             </select>
           </div>
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Business Date *</label>
-            <input type="date" id="ss-date" class="form-input" required value="${new Date().toISOString().split('T')[0]}" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="date" id="ss-date" class="z-input" required value="${new Date().toISOString().split('T')[0]}" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
         </div>
         <div style="margin-bottom:14px;">
           <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Gross Sales (₹) *</label>
-          <input type="number" step="0.01" id="ss-gross" class="form-input" required placeholder="50000.00" value="75000.00" style="width:100%; font-family:var(--font-mono, monospace);" />
+          <input type="number" step="0.01" id="ss-gross" class="z-input" required placeholder="50000.00" value="75000.00" style="width:100%; font-family:var(--font-mono, monospace);" />
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px;">
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Discounts / Returns (₹)</label>
-            <input type="number" step="0.01" id="ss-disc" class="form-input" value="0.00" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="number" step="0.01" id="ss-disc" class="z-input" value="0.00" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">GST / Tax (₹)</label>
-            <input type="number" step="0.01" id="ss-gst" class="form-input" value="3750.00" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="number" step="0.01" id="ss-gst" class="z-input" value="3750.00" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; padding-top:14px; border-top:1px solid var(--line);">
-          <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Submit Report</button>
+          <button type="button" class="z-btn z-btn-secondary" id="btn-cancel-modal">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Submit Report</button>
         </div>
       </form>
     `,
@@ -1404,17 +1404,17 @@ function showSubmitSalesModal() {
 
 function renderSettlementsTab() {
   return `
-    <div class="glass-card" style="padding:22px; border:1px solid var(--line); border-radius:var(--radius-lg, 12px);">
+    <div class="z-card" style="padding:22px; border:1px solid var(--line); border-radius:var(--radius-lg, 12px);">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
         <div>
           <h3 style="font-size:17.5px; font-weight:800; color:var(--ink); margin:0;">Settlements &amp; Financial Calculations</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:3px 0 0;">Simulate what-if scenarios or generate authoritative Finance postings.</p>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-secondary" id="btn-simulate-settlement" data-rs-action="simulate-settlement" style="display:flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-secondary" id="btn-simulate-settlement" data-rs-action="simulate-settlement" style="display:flex; align-items:center; gap:6px;">
             🧮 Simulate Calculation
           </button>
-          <button class="btn btn-primary" id="btn-create-settlement" data-rs-action="create-settlement" style="display:flex; align-items:center; gap:6px;">
+          <button class="z-btn z-btn-primary" id="btn-create-settlement" data-rs-action="create-settlement" style="display:flex; align-items:center; gap:6px;">
             + Generate Settlement
           </button>
         </div>
@@ -1424,7 +1424,7 @@ function renderSettlementsTab() {
       <div id="simulation-banner-container"></div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:10px;">Settlement ID</th>
@@ -1450,14 +1450,14 @@ function renderSettlementsTab() {
                     <td style="padding:10px; text-align:right; font-weight:800; font-family:var(--font-mono, monospace); color:var(--ink);">₹${((st.netPayablePaisa || 0) / 100).toFixed(2)}</td>
                     <td style="padding:10px; text-align:right; font-weight:800; font-family:var(--font-mono, monospace); color:var(--danger);">₹${((st.balanceOutstandingPaisa || 0) / 100).toFixed(2)}</td>
                     <td style="padding:10px; text-align:center;">
-                      <span class="badge ${st.status === 'APPROVED' || st.status === 'POSTED' ? 'badge-success' : 'badge-warning'}">
+                      <span class="z-badge ${st.status === 'APPROVED' || st.status === 'POSTED' ? 'z-badge-success' : 'z-badge-warning'}">
                         ${st.status}
                       </span>
                     </td>
                     <td style="padding:10px; text-align:center;">
                       ${
                         st.status === 'CALCULATED' || st.status === 'DRAFT'
-                          ? `<button class="btn btn-sm btn-primary btn-approve-settlement" data-id="${st.settlementId}" style="padding:4px 10px; font-size:11px;">✓ Approve &amp; Post</button>`
+                          ? `<button class="z-btn z-btn-sm z-btn-primary btn-approve-settlement" data-id="${st.settlementId}" style="padding:4px 10px; font-size:11px;">✓ Approve &amp; Post</button>`
                           : `<span style="color:var(--success); font-weight:700; font-size:11.5px;">✓ Posted (${st.financePosting?.financeInvoiceId || 'GL-AR-001'})</span>`
                       }
                     </td>
@@ -1515,23 +1515,23 @@ function showSimulateSettlementModal() {
       <form id="form-sim-settlement">
         <div style="margin-bottom:14px;">
           <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Outlet *</label>
-          <select id="sim-outlet" class="form-select" style="width:100%;">
+          <select id="sim-outlet" class="z-input z-select" style="width:100%;">
             ${outletsList.map((o) => `<option value="${o.outletId}">${o.outletId} - ${o.name}</option>`).join('')}
           </select>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px;">
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Period Start *</label>
-            <input type="date" id="sim-start" class="form-input" required value="2026-08-01" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="date" id="sim-start" class="z-input" required value="2026-08-01" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Period End *</label>
-            <input type="date" id="sim-end" class="form-input" required value="2026-08-31" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="date" id="sim-end" class="z-input" required value="2026-08-31" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; padding-top:14px; border-top:1px solid var(--line);">
-          <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Run Simulation</button>
+          <button type="button" class="z-btn z-btn-secondary" id="btn-cancel-modal">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Run Simulation</button>
         </div>
       </form>
     `,
@@ -1570,12 +1570,12 @@ function renderSimulationBanner(sim) {
   if (!container) return;
 
   container.innerHTML = `
-    <div class="glass-card" style="background:rgba(59, 130, 246, 0.08); border:1.5px dashed var(--primary, #3b82f6); border-radius:12px; padding:18px; margin-bottom:18px; animation:fadeIn 0.2s ease-in;">
+    <div class="z-card" style="background:rgba(59, 130, 246, 0.08); border:1.5px dashed var(--primary, #3b82f6); border-radius:12px; padding:18px; margin-bottom:18px; animation:fadeIn 0.2s ease-in;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <h4 style="margin:0; color:var(--primary); font-size:14.5px; font-weight:800; display:flex; align-items:center; gap:8px;">
           <span>🔬</span> <span>Calculation Simulation Snapshot (${sim.outletId} • ${sim.periodStart} to ${sim.periodEnd})</span>
         </h4>
-        <span class="badge badge-accent" style="font-size:11px; font-weight:800;">DRY RUN (NO DB WRITE)</span>
+        <span class="z-badge z-badge-accent" style="font-size:11px; font-weight:800;">DRY RUN (NO DB WRITE)</span>
       </div>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:14px; margin-top:14px; font-size:12.5px;">
         <div style="padding:8px 12px; background:rgba(0,0,0,0.15); border-radius:8px;">
@@ -1612,27 +1612,27 @@ function showCreateSettlementModal() {
       <form id="form-create-settlement">
         <div style="margin-bottom:14px;">
           <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Outlet *</label>
-          <select id="st-outlet" class="form-select" style="width:100%;">
+          <select id="st-outlet" class="z-input z-select" style="width:100%;">
             ${outletsList.map((o) => `<option value="${o.outletId}">${o.outletId} - ${o.name}</option>`).join('')}
           </select>
         </div>
         <div style="margin-bottom:14px;">
           <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Period Key * (e.g. 2026-08)</label>
-          <input type="text" id="st-key" class="form-input" required value="2026-08" style="width:100%; font-family:var(--font-mono, monospace);" />
+          <input type="text" id="st-key" class="z-input" required value="2026-08" style="width:100%; font-family:var(--font-mono, monospace);" />
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px;">
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Period Start *</label>
-            <input type="date" id="st-start" class="form-input" required value="2026-08-01" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="date" id="st-start" class="z-input" required value="2026-08-01" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Period End *</label>
-            <input type="date" id="st-end" class="form-input" required value="2026-08-31" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="date" id="st-end" class="z-input" required value="2026-08-31" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; padding-top:14px; border-top:1px solid var(--line);">
-          <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Calculate &amp; Save</button>
+          <button type="button" class="z-btn z-btn-secondary" id="btn-cancel-modal">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Calculate &amp; Save</button>
         </div>
       </form>
     `,
@@ -1683,19 +1683,19 @@ function showCreateSettlementModal() {
 
 function renderPaymentsTab() {
   return `
-    <div class="glass-card" style="padding:22px; border:1px solid var(--line); border-radius:var(--radius-lg, 12px);">
+    <div class="z-card" style="padding:22px; border:1px solid var(--line); border-radius:var(--radius-lg, 12px);">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
         <div>
           <h3 style="font-size:17.5px; font-weight:800; color:var(--ink); margin:0;">Collections, Payments &amp; 7-Bucket Ageing</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:3px 0 0;">Inward bank remittances, NEFT/RTGS, UPI receipts, and clearing reconciliations.</p>
         </div>
-        <button class="btn btn-primary" id="btn-record-payment" data-rs-action="record-payment" style="display:flex; align-items:center; gap:6px;">
+        <button class="z-btn z-btn-primary" id="btn-record-payment" data-rs-action="record-payment" style="display:flex; align-items:center; gap:6px;">
           + Record Payment Receipt
         </button>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:10px;">Payment ID</th>
@@ -1717,10 +1717,10 @@ function renderPaymentsTab() {
                     <td style="padding:10px; font-weight:700; color:var(--ink);">${p.operatorId}</td>
                     <td style="padding:10px; font-family:var(--font-mono, monospace);">${p.paymentDate}</td>
                     <td style="padding:10px; text-align:right; font-weight:800; font-family:var(--font-mono, monospace); color:var(--success);">₹${((p.amountPaisa || 0) / 100).toFixed(2)}</td>
-                    <td style="padding:10px;"><span class="badge badge-neutral">${p.paymentMode}</span></td>
+                    <td style="padding:10px;"><span class="z-badge z-badge-neutral">${p.paymentMode}</span></td>
                     <td style="padding:10px; font-family:var(--font-mono, monospace); font-size:12px;">${p.transactionReferenceUtr || '—'}</td>
                     <td style="padding:10px; text-align:center;">
-                      <span class="badge badge-success">
+                      <span class="z-badge z-badge-success">
                         ${p.status || 'CLEARED'}
                       </span>
                     </td>
@@ -1750,23 +1750,23 @@ function showRecordPaymentModal() {
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Operator *</label>
-            <select id="pay-operator" class="form-select" style="width:100%;">
+            <select id="pay-operator" class="z-input z-select" style="width:100%;">
               ${operatorsList.map((op) => `<option value="${op.operatorId}">${op.operatorId} - ${op.legalName || op.name}</option>`).join('')}
             </select>
           </div>
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Payment Date *</label>
-            <input type="date" id="pay-date" class="form-input" required value="${new Date().toISOString().split('T')[0]}" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="date" id="pay-date" class="z-input" required value="${new Date().toISOString().split('T')[0]}" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Amount (₹) *</label>
-            <input type="number" step="0.01" id="pay-amount" class="form-input" required placeholder="50000.00" value="58200.00" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="number" step="0.01" id="pay-amount" class="z-input" required placeholder="50000.00" value="58200.00" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Payment Mode</label>
-            <select id="pay-mode" class="form-select" style="width:100%;">
+            <select id="pay-mode" class="z-input z-select" style="width:100%;">
               <option value="BANK_TRANSFER_NEFT_RTGS">NEFT / RTGS</option>
               <option value="UPI">UPI Payment</option>
               <option value="CHEQUE">Bank Cheque</option>
@@ -1776,11 +1776,11 @@ function showRecordPaymentModal() {
         </div>
         <div style="margin-bottom:18px;">
           <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">UTR / Transaction Reference</label>
-          <input type="text" id="pay-utr" class="form-input" placeholder="e.g. UTR-2026-0814-9901" value="UTR-2026-0814-9901" style="width:100%; font-family:var(--font-mono, monospace);" />
+          <input type="text" id="pay-utr" class="z-input" placeholder="e.g. UTR-2026-0814-9901" value="UTR-2026-0814-9901" style="width:100%; font-family:var(--font-mono, monospace);" />
         </div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; padding-top:14px; border-top:1px solid var(--line);">
-          <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Record Payment</button>
+          <button type="button" class="z-btn z-btn-secondary" id="btn-cancel-modal">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Record Payment</button>
         </div>
       </form>
     `,
@@ -1832,17 +1832,17 @@ function showRecordPaymentModal() {
 
 function renderRecoveriesTab() {
   return `
-    <div class="glass-card" style="padding:22px; border:1px solid var(--line); border-radius:var(--radius-lg, 12px);">
+    <div class="z-card" style="padding:22px; border:1px solid var(--line); border-radius:var(--radius-lg, 12px);">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
         <div>
           <h3 style="font-size:17.5px; font-weight:800; color:var(--ink); margin:0;">Utility Meters &amp; Pass-Through Recoveries</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:3px 0 0;">Sub-meter electricity, water, CAM, and HVAC usage billing.</p>
         </div>
-        <button class="btn btn-primary" id="btn-record-meter" data-rs-action="log-recovery">+ Record Meter Reading</button>
+        <button class="z-btn z-btn-primary" id="btn-record-meter" data-rs-action="log-recovery">+ Record Meter Reading</button>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:10px;">Recovery ID</th>
@@ -1862,12 +1862,12 @@ function renderRecoveriesTab() {
                   <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
                     <td style="padding:10px; font-weight:700; font-family:var(--font-mono, monospace); color:var(--primary);">${r.recoveryId}</td>
                     <td style="padding:10px; font-weight:700; color:var(--ink);">${r.outletId}</td>
-                    <td style="padding:10px;"><span class="badge badge-accent">${r.utilityType}</span></td>
+                    <td style="padding:10px;"><span class="z-badge z-badge-accent">${r.utilityType}</span></td>
                     <td style="padding:10px; font-family:var(--font-mono, monospace);">${r.periodKey}</td>
                     <td style="padding:10px; text-align:right; font-family:var(--font-mono, monospace);">${r.unitsConsumed || 0} units</td>
                     <td style="padding:10px; text-align:right; font-weight:800; font-family:var(--font-mono, monospace); color:var(--ink);">₹${((r.amountPaisa || 0) / 100).toFixed(2)}</td>
                     <td style="padding:10px; text-align:center;">
-                      <span class="badge badge-success">
+                      <span class="z-badge z-badge-success">
                         ${r.status}
                       </span>
                     </td>
@@ -1897,13 +1897,13 @@ function showLogRecoveryModal() {
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Outlet *</label>
-            <select id="rec-outlet" class="form-select" style="width:100%;">
+            <select id="rec-outlet" class="z-input z-select" style="width:100%;">
               ${outletsList.map((o) => `<option value="${o.outletId}">${o.outletId} - ${o.name}</option>`).join('')}
             </select>
           </div>
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Utility Type</label>
-            <select id="rec-type" class="form-select" style="width:100%;">
+            <select id="rec-type" class="z-input z-select" style="width:100%;">
               <option value="ELECTRICITY">Electricity (kWh)</option>
               <option value="WATER">Water (KL)</option>
               <option value="CAM_CHARGES">Common Area Maintenance (CAM)</option>
@@ -1914,20 +1914,20 @@ function showLogRecoveryModal() {
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Period Key *</label>
-            <input type="text" id="rec-period" class="form-input" value="2026-08" required style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="text" id="rec-period" class="z-input" value="2026-08" required style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Units Consumed</label>
-            <input type="number" step="0.1" id="rec-units" class="form-input" value="120" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="number" step="0.1" id="rec-units" class="z-input" value="120" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
         </div>
         <div style="margin-bottom:18px;">
           <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Charge Amount (₹) *</label>
-          <input type="number" step="0.01" id="rec-amount" class="form-input" required value="1440.00" style="width:100%; font-family:var(--font-mono, monospace);" />
+          <input type="number" step="0.01" id="rec-amount" class="z-input" required value="1440.00" style="width:100%; font-family:var(--font-mono, monospace);" />
         </div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; padding-top:14px; border-top:1px solid var(--line);">
-          <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Utility Charge</button>
+          <button type="button" class="z-btn z-btn-secondary" id="btn-cancel-modal">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Save Utility Charge</button>
         </div>
       </form>
     `,
@@ -1981,22 +1981,22 @@ function showLogRecoveryModal() {
 function renderDepositsTab() {
   return `
     <div style="display:flex; flex-direction:column; gap:20px;">
-      <div class="glass-card" style="padding:22px; border:1px solid var(--line); border-radius:var(--radius-lg, 12px);">
+      <div class="z-card" style="padding:22px; border:1px solid var(--line); border-radius:var(--radius-lg, 12px);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
           <div>
             <h3 style="font-size:17.5px; font-weight:800; color:var(--ink); margin:0;">Security Deposits &amp; Dispute Resolution</h3>
             <p style="font-size:12.5px; color:var(--muted); margin:3px 0 0;">Escrow balances, bank guarantees, and contract breach notices.</p>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn btn-secondary" id="btn-record-deposit" data-rs-action="record-deposit">+ Record Deposit</button>
-            <button class="btn btn-primary" id="btn-add-dispute" data-rs-action="add-dispute" style="background:#dc2626; color:#fff;">+ Register Dispute Case</button>
+            <button class="z-btn z-btn-secondary" id="btn-record-deposit" data-rs-action="record-deposit">+ Record Deposit</button>
+            <button class="z-btn z-btn-primary" id="btn-add-dispute" data-rs-action="add-dispute" style="background:#dc2626; color:#fff;">+ Register Dispute Case</button>
           </div>
         </div>
 
         <div style="margin-bottom:24px;">
           <h4 style="font-size:13px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:10px;">Security Deposits Ledger</h4>
           <div style="overflow-x:auto;">
-            <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+            <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
               <thead>
                 <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
                   <th style="padding:10px;">Deposit ID</th>
@@ -2019,7 +2019,7 @@ function renderDepositsTab() {
                         <td style="padding:10px; text-align:right; font-family:var(--font-mono, monospace);">₹${((d.requiredAmountPaisa || 0) / 100).toFixed(2)}</td>
                         <td style="padding:10px; text-align:right; font-weight:800; font-family:var(--font-mono, monospace); color:var(--success);">₹${((d.heldBalancePaisa || 0) / 100).toFixed(2)}</td>
                         <td style="padding:10px; text-align:center;">
-                          <span class="badge badge-success">
+                          <span class="z-badge z-badge-success">
                             ${d.status}
                           </span>
                         </td>
@@ -2034,7 +2034,7 @@ function renderDepositsTab() {
         <div>
           <h4 style="font-size:13px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:10px;">Dispute Cases &amp; Breach Notices</h4>
           <div style="overflow-x:auto;">
-            <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+            <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
               <thead>
                 <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
                   <th style="padding:10px;">Dispute ID</th>
@@ -2053,11 +2053,11 @@ function renderDepositsTab() {
                       <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
                         <td style="padding:10px; font-weight:700; font-family:var(--font-mono, monospace); color:var(--danger);">${dp.disputeId}</td>
                         <td style="padding:10px; font-weight:700; color:var(--ink);">${dp.outletId}</td>
-                        <td style="padding:10px;"><span class="badge badge-neutral">${dp.caseType}</span></td>
+                        <td style="padding:10px;"><span class="z-badge z-badge-neutral">${dp.caseType}</span></td>
                         <td style="padding:10px; text-align:right; font-weight:800; font-family:var(--font-mono, monospace); color:var(--danger);">₹${((dp.disputedAmountPaisa || 0) / 100).toFixed(2)}</td>
                         <td style="padding:10px; font-size:12px;">${dp.reason}</td>
                         <td style="padding:10px; text-align:center;">
-                          <span class="badge badge-warning">
+                          <span class="z-badge z-badge-warning">
                             ${dp.status}
                           </span>
                         </td>
@@ -2091,23 +2091,23 @@ function showRecordDepositModal() {
       <form id="form-rec-deposit">
         <div style="margin-bottom:14px;">
           <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Operator *</label>
-          <select id="dep-operator" class="form-select" style="width:100%;">
+          <select id="dep-operator" class="z-input z-select" style="width:100%;">
             ${operatorsList.map((op) => `<option value="${op.operatorId}">${op.operatorId} - ${op.legalName || op.name}</option>`).join('')}
           </select>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px;">
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Deposit Amount (₹) *</label>
-            <input type="number" step="100" id="dep-amount" class="form-input" required value="100000" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="number" step="100" id="dep-amount" class="z-input" required value="100000" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Holding Bank Account</label>
-            <input type="text" id="dep-bank" class="form-input" value="Escrow Account #9921" style="width:100%;" />
+            <input type="text" id="dep-bank" class="z-input" value="Escrow Account #9921" style="width:100%;" />
           </div>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; padding-top:14px; border-top:1px solid var(--line);">
-          <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Record Deposit</button>
+          <button type="button" class="z-btn z-btn-secondary" id="btn-cancel-modal">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Record Deposit</button>
         </div>
       </form>
     `,
@@ -2161,14 +2161,14 @@ function showAddDisputeModal() {
       <form id="form-add-dispute">
         <div style="margin-bottom:14px;">
           <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Outlet *</label>
-          <select id="disp-outlet" class="form-select" style="width:100%;">
+          <select id="disp-outlet" class="z-input z-select" style="width:100%;">
             ${outletsList.map((o) => `<option value="${o.outletId}">${o.outletId} - ${o.name}</option>`).join('')}
           </select>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Case Type</label>
-            <select id="disp-type" class="form-select" style="width:100%;">
+            <select id="disp-type" class="z-input z-select" style="width:100%;">
               <option value="SALES_UNDERREPORTING">Sales Underreporting</option>
               <option value="UTILITY_DISPUTE">Utility Meter Dispute</option>
               <option value="LATE_PAYMENT">Persistent Late Settlement</option>
@@ -2177,16 +2177,16 @@ function showAddDisputeModal() {
           </div>
           <div>
             <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Disputed Amount (₹)</label>
-            <input type="number" step="0.01" id="disp-amount" class="form-input" value="12500" style="width:100%; font-family:var(--font-mono, monospace);" />
+            <input type="number" step="0.01" id="disp-amount" class="z-input" value="12500" style="width:100%; font-family:var(--font-mono, monospace);" />
           </div>
         </div>
         <div style="margin-bottom:18px;">
           <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--ink);">Reason / Summary *</label>
-          <textarea id="disp-reason" class="form-input" required rows="2" style="width:100%; resize:none;">Audit variance detected between register audit and POS returns.</textarea>
+          <textarea id="disp-reason" class="z-input" required rows="2" style="width:100%; resize:none;">Audit variance detected between register audit and POS returns.</textarea>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; padding-top:14px; border-top:1px solid var(--line);">
-          <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancel</button>
-          <button type="submit" class="btn btn-primary" style="background:#dc2626; color:#fff;">Register Dispute</button>
+          <button type="button" class="z-btn z-btn-secondary" id="btn-cancel-modal">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary" style="background:#dc2626; color:#fff;">Register Dispute</button>
         </div>
       </form>
     `,

@@ -76,7 +76,7 @@ export function renderCafeGatewayPage() {
 
   return `
     <div class="login-screen" data-page="cafe-gateway" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg-app, #121110);padding:16px;">
-      <div class="login-card card" style="width:440px;max-width:96vw;background:var(--surface-raised, #242220);border:1px solid var(--line-strong, #3d3935);box-shadow:var(--shadow-2xl, 0 20px 25px -5px rgba(0,0,0,0.5));border-radius:14px;padding:32px;color:var(--ink, #ede8e1);">
+      <div class="login-card z-card" style="width:440px;max-width:96vw;background:var(--surface-raised, #242220);border:1px solid var(--line-strong, #3d3935);box-shadow:var(--shadow-2xl, 0 20px 25px -5px rgba(0,0,0,0.5));border-radius:14px;padding:32px;color:var(--ink, #ede8e1);">
         
         <!-- Zamorin Brand Header -->
         <div class="login-brand" style="text-align:center;margin-bottom:24px;">
@@ -105,8 +105,8 @@ export function renderCafeGatewayPage() {
               <div style="font-size:12px;font-weight:700;color:var(--bronze-400, #d4a359);margin-bottom:4px;">Initial Outlet Commissioning</div>
               <div style="font-size:11.5px;color:var(--muted);margin-bottom:12px;">If you have a one-time short-lived setup code for new register setup, enter it below:</div>
               <div style="display:flex;gap:8px;">
-                <input type="text" id="gw-setup-code-input" class="input" placeholder="Enter setup code" maxlength="12" style="flex:1;text-align:center;font-family:var(--font-mono);letter-spacing:0.1em;background:var(--surface-sunken, #121110);border:1px solid var(--line-strong, #3d3935);color:var(--ink);border-radius:6px;padding:8px;" />
-                <button type="button" id="gw-setup-code-submit-btn" class="btn btn-primary" style="padding:8px 16px;font-weight:700;">Resolve</button>
+                <input type="text" id="gw-setup-code-input" class="z-input" placeholder="Enter setup code" maxlength="12" style="flex:1;text-align:center;font-family:var(--font-mono);letter-spacing:0.1em;background:var(--surface-sunken, #121110);border:1px solid var(--line-strong, #3d3935);color:var(--ink);border-radius:6px;padding:8px;" />
+                <button type="button" id="gw-setup-code-submit-btn" class="z-btn z-btn-primary" style="padding:8px 16px;font-weight:700;">Resolve</button>
               </div>
             </div>
 
@@ -139,14 +139,14 @@ export function renderCafeGatewayPage() {
 
             <!-- Employee Credentials Form -->
             <form id="gw-employee-form" autocomplete="off">
-              <div class="form-group" style="margin-bottom:16px;">
+              <div class="z-form-group" style="margin-bottom:16px;">
                 <label for="gw-emp-id" style="font-size:12px;font-weight:700;display:block;margin-bottom:6px;color:var(--ink);">
                   Employee Identifier
                 </label>
                 <input
                   type="text"
                   id="gw-emp-id"
-                  class="form-control"
+                  class="z-input"
                   placeholder="e.g. EMP-001 or MU-0001"
                   value="${escHtml(employeeId)}"
                   required
@@ -155,7 +155,7 @@ export function renderCafeGatewayPage() {
               </div>
 
               <!-- Operator PIN Keypad / Input -->
-              <div class="form-group" style="margin-bottom:20px;">
+              <div class="z-form-group" style="margin-bottom:20px;">
                 <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px;color:var(--ink);text-align:center;">
                   Operator PIN (6 Digits)
                 </label>
@@ -166,17 +166,17 @@ export function renderCafeGatewayPage() {
                 <!-- Keypad -->
                 <div id="gw-keypad" style="display:grid;grid-template-columns:repeat(3, 1fr);gap:8px;max-width:260px;margin:0 auto;">
                   ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `
-                    <button type="button" class="btn btn-secondary gw-key-btn" data-key="${n}" style="height:46px;font-size:17px;font-weight:700;border-radius:8px;background:var(--surface, #1e1d1b);border:1px solid var(--line, #33302c);color:var(--ink);">
+                    <button type="button" class="z-btn z-btn-secondary gw-key-btn" data-key="${n}" style="height:46px;font-size:17px;font-weight:700;border-radius:8px;background:var(--surface, #1e1d1b);border:1px solid var(--line, #33302c);color:var(--ink);">
                       ${n}
                     </button>
                   `).join('')}
-                  <button type="button" class="btn btn-ghost gw-key-btn" data-key="clear" style="height:46px;font-size:11px;font-weight:600;border-radius:8px;color:var(--muted);">
+                  <button type="button" class="z-btn z-btn-ghost gw-key-btn" data-key="clear" style="height:46px;font-size:11px;font-weight:600;border-radius:8px;color:var(--muted);">
                     CLEAR
                   </button>
-                  <button type="button" class="btn btn-secondary gw-key-btn" data-key="0" style="height:46px;font-size:17px;font-weight:700;border-radius:8px;background:var(--surface, #1e1d1b);border:1px solid var(--line, #33302c);color:var(--ink);">
+                  <button type="button" class="z-btn z-btn-secondary gw-key-btn" data-key="0" style="height:46px;font-size:17px;font-weight:700;border-radius:8px;background:var(--surface, #1e1d1b);border:1px solid var(--line, #33302c);color:var(--ink);">
                     0
                   </button>
-                  <button type="button" class="btn btn-secondary gw-key-btn" data-key="back" style="height:46px;font-size:16px;border-radius:8px;background:var(--surface, #1e1d1b);border:1px solid var(--line, #33302c);color:var(--ink);">
+                  <button type="button" class="z-btn z-btn-secondary gw-key-btn" data-key="back" style="height:46px;font-size:16px;border-radius:8px;background:var(--surface, #1e1d1b);border:1px solid var(--line, #33302c);color:var(--ink);">
                     ⌫
                   </button>
                 </div>
@@ -186,7 +186,7 @@ export function renderCafeGatewayPage() {
               <button
                 type="submit"
                 id="gw-signin-submit-btn"
-                class="btn btn-primary"
+                class="z-btn z-btn-primary"
                 ${busy || pinCount !== 6 ? 'disabled' : ''}
                 style="width:100%;height:44px;font-weight:700;font-size:14px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;"
               >
@@ -198,10 +198,10 @@ export function renderCafeGatewayPage() {
             </form>
 
             <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line, #33302c);padding-top:14px;margin-top:18px;">
-              <button type="button" id="gw-switch-pin-btn" class="btn btn-xs btn-ghost" style="color:var(--muted);font-size:12px;">
+              <button type="button" id="gw-switch-pin-btn" class="z-btn z-btn-xs z-btn-ghost" style="color:var(--muted);font-size:12px;">
                 ↻ Change Location / PIN
               </button>
-              <button type="button" id="gw-login-staff-btn" class="btn btn-xs btn-ghost" style="font-size:12px;color:var(--bronze-400, #d4a359);font-weight:600;cursor:pointer;">
+              <button type="button" id="gw-login-staff-btn" class="z-btn z-btn-xs z-btn-ghost" style="font-size:12px;color:var(--bronze-400, #d4a359);font-weight:600;cursor:pointer;">
                 Staff &amp; Manager Login →
               </button>
             </div>
@@ -440,7 +440,7 @@ export async function mountPublicCafeGateway(mountParent, { method, token } = {}
     // Show resolving state
     container.innerHTML = `
       <div class="login-screen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg-app, #121110);">
-        <div class="login-card card" style="width:400px;max-width:96vw;background:var(--surface-raised, #242220);border:1px solid var(--line-strong, #3d3935);border-radius:12px;padding:32px;text-align:center;color:var(--ink, #ede8e1);">
+        <div class="login-card z-card" style="width:400px;max-width:96vw;background:var(--surface-raised, #242220);border:1px solid var(--line-strong, #3d3935);border-radius:12px;padding:32px;text-align:center;color:var(--ink, #ede8e1);">
           <div style="width:40px;height:40px;border:3px solid var(--bronze-500, #b17d38);border-right-color:transparent;border-radius:50%;animation:spin 0.6s linear infinite;margin:0 auto 16px auto;"></div>
           <h3 style="margin:0 0 6px 0;font-size:17px;font-weight:700;color:var(--ink);">Connecting to Café Gateway…</h3>
           <p style="margin:0;font-size:12px;color:var(--muted);">Validating secure access credential</p>

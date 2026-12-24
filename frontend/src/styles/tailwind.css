@@ -129,7 +129,10 @@
    midnight, noir, azure, verdigris). No class collisions with the frozen design
    system (.btn, .card, .kpi-card, .login-*, etc.) or Login 2.0.
    ============================================================================= */
-@layer components {
+/* Component classes below are intentionally UNLAYERED so they win over
+   legacy unlayered app.css element rules (e.g. `button { font: inherit; color:
+   inherit; }`). Cascade layers would otherwise make them lose regardless of
+   specificity. */
 
   /* ------------------------------------------------------------------ BUTTONS */
   .z-btn {
@@ -171,19 +174,28 @@
   .z-btn-primary:hover { background: var(--brand-hover, var(--brand)); border-color: var(--brand-hover, var(--brand)); }
   .z-btn-gold {
     background: var(--bronze-500, var(--brand));
-    color: #fff;
+    color: var(--brand-ink, #fff);
     border-color: var(--bronze-600, var(--brand-hover));
     box-shadow: 0 2px 8px rgba(177,125,56,0.25);
   }
   .z-btn-gold:hover { background: var(--bronze-600, var(--brand-hover)); border-color: var(--bronze-700, var(--brand-hover)); box-shadow: 0 4px 12px rgba(177,125,56,0.35); }
-  .z-btn-danger { color: #fff; background: var(--err); border-color: var(--err); }
-  .z-btn-danger:hover { background: #9a322d; border-color: #9a322d; }
-  .z-btn-success { color: #fff; background: var(--ok); border-color: var(--ok); }
-  .z-btn-success:hover { background: #186b40; border-color: #186b40; }
-  .z-btn-ghost { background: transparent; border-color: var(--line); }
-  .z-btn-ghost:hover { background: var(--surface-2); box-shadow: none; }
-  .z-btn-secondary { background: var(--surface-2); border-color: var(--line); color: var(--ink); }
+  .z-btn-danger { color: var(--on-danger, #fff); background: var(--err); border-color: var(--err); }
+  .z-btn-danger:hover { filter: brightness(0.92); }
+  .z-btn-success { color: var(--on-success, #fff); background: var(--ok); border-color: var(--ok); }
+  .z-btn-success:hover { filter: brightness(0.92); }
+  .z-btn-ghost, .z-btn-outline { background: transparent; border-color: var(--line); color: var(--ink); font-weight: 600; }
+  .z-btn-ghost:hover, .z-btn-outline:hover { background: var(--surface-2); border-color: var(--line-strong); box-shadow: none; }
+  .z-btn-coral { color: var(--on-danger, #fff); background: var(--err); border-color: var(--err); }
+  .z-btn-coral:hover { filter: brightness(0.92); }
+  .z-btn-warning { color: var(--brand-ink, #fff); background: var(--warn); border-color: var(--warn); }
+  .z-btn-warning:hover { filter: brightness(0.95); }
+  .z-btn-link { background: transparent; border-color: transparent; color: var(--brand-text, var(--brand)); padding: 0; min-height: 0; box-shadow: none; }
+  .z-btn-link:hover { text-decoration: underline; box-shadow: none; transform: none; background: transparent; }
+  .z-btn-soft { background: var(--brand-soft); color: var(--brand-text, var(--brand)); border-color: transparent; }
+  .z-btn-secondary { background: var(--surface-2); border-color: var(--line-strong); color: var(--ink); font-weight: 600; }
   .z-btn-secondary:hover { background: var(--line); color: var(--ink); }
+  .z-btn-xs { min-height: 28px; padding: 0 8px; font-size: 0.72rem; border-radius: var(--radius-xs, 6px); gap: 4px; }
+  .z-btn-xs svg { width: 12px; height: 12px; }
   .z-btn-sm { min-height: 32px; padding: 5px 11px; font-size: 0.78rem; border-radius: var(--radius-xs, 6px); gap: 5px; }
   .z-btn-sm svg { width: 14px; height: 14px; }
   .z-btn-lg { min-height: 48px; padding: 12px 22px; font-size: 0.95rem; }
@@ -204,6 +216,7 @@
   .z-card.interactive:hover { transform: translateY(-2px); box-shadow: var(--shadow-md, 0 8px 24px rgba(23,20,15,.08)); border-color: var(--line-strong); }
   .z-card-pad { padding: 18px; }
   .z-card-head {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -211,7 +224,20 @@
     padding: 16px 18px 14px;
     flex-wrap: wrap;
   }
+  .z-card-head::after {
+    content: "";
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 0;
+    height: 3px;
+    background:
+      linear-gradient(to right, var(--line) 0 100%) top / 100% 1px no-repeat,
+      repeating-linear-gradient(to right, var(--line-strong) 0 4px, transparent 4px 8px) bottom / 100% 1px no-repeat;
+  }
   .z-card-head h2, .z-card-head h3 { margin: 0; font-size: 0.96rem; font-weight: 650; letter-spacing: -0.005em; color: var(--ink); }
+  .z-card-head a { color: var(--bronze-600); font-size: 0.76rem; font-weight: 650; text-decoration: none; }
+  .z-card-head a:hover { text-decoration: underline; }
 
   /* --------------------------------------------------------------- KPI CARDS */
   .z-kpi-card {
@@ -277,11 +303,40 @@
     transition: border-color var(--motion-fast, 120ms) var(--ease), box-shadow var(--motion-fast, 120ms) var(--ease);
     box-sizing: border-box;
   }
+  .z-input:hover { border-color: var(--faint); }
   .z-input:focus { outline: 0; border-color: var(--brand); box-shadow: 0 0 0 4px var(--ring, rgba(177,125,56,.12)); }
+  .z-input:disabled { background: var(--surface-2); color: var(--faint); cursor: not-allowed; }
   .z-input[aria-invalid="true"], .z-input.is-invalid { border-color: var(--err); background-color: var(--err-soft); }
   .z-input::placeholder { color: var(--mute); }
+  .z-input.z-input-sm { min-height: 32px; height: 32px; padding: 4px 8px; font-size: 12px; }
   .z-textarea { min-height: 90px; resize: vertical; }
-  .z-select { min-width: 140px; cursor: pointer; }
+  .z-select {
+    min-width: 140px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 40px;
+    background-color: var(--surface);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238795AD' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 14px center;
+    background-repeat: no-repeat;
+  }
+  /* Keep the dropdown chevron even when legacy inline styles set a
+     `background` shorthand or a tight horizontal padding on the select. */
+  .z-input.z-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238795AD' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") !important;
+    background-position: right 14px center !important;
+    background-repeat: no-repeat !important;
+    padding-right: 40px !important;
+  }
+  .z-input.z-select.z-input-sm {
+    min-height: 32px;
+    height: 32px;
+    padding: 4px 30px 4px 8px !important;
+    font-size: 12px;
+    background-position: right 9px center !important;
+    background-size: 12px 12px !important;
+  }
 
   /* ------------------------------------------------------------------ BADGES / PILLS */
   .z-pill, .z-badge {
@@ -297,13 +352,22 @@
     border: 1px solid transparent;
     letter-spacing: 0.01em;
   }
-  .z-pill-mint, .z-badge-success { background: var(--ok-soft); color: var(--ok); border-color: rgba(30,122,76,0.18); }
-  .z-pill-amber, .z-badge-warning { background: var(--warn-soft); color: var(--warn); border-color: rgba(169,116,26,0.18); }
-  .z-pill-coral, .z-badge-danger { background: var(--err-soft); color: var(--err); border-color: rgba(178,59,53,0.18); }
-  .z-pill-info, .z-badge-info { background: var(--info-soft); color: var(--info); border-color: rgba(44,92,158,0.18); }
+  .z-pill-mint, .z-badge-success, .z-badge-mint { background: var(--ok-soft); color: var(--ok); border-color: rgba(30,122,76,0.18); }
+  .z-pill-amber, .z-badge-warning, .z-badge-overdue { background: var(--warn-soft); color: var(--warn); border-color: rgba(169,116,26,0.18); }
+  .z-pill-coral, .z-badge-danger, .z-badge-coral { background: var(--err-soft); color: var(--err); border-color: rgba(178,59,53,0.18); }
+  .z-pill-info, .z-badge-info, .z-pill-sky { background: var(--info-soft); color: var(--info); border-color: rgba(44,92,158,0.18); }
   .z-pill-purple { background: var(--info-soft); color: var(--info); border-color: rgba(106,78,158,0.18); }
-  .z-pill-dark { background: var(--ink-900, var(--ink)); color: #ffffff; }
-  .z-pill-gold { background: var(--bronze-100, var(--brand-soft)); color: var(--bronze-700, var(--brand)); border-color: rgba(177,125,56,0.2); }
+  .z-pill-dark, .z-badge-dark { background: var(--ink-900, var(--ink)); color: #ffffff; }
+  .z-pill-gold, .z-badge-gold { background: var(--bronze-100, var(--brand-soft)); color: var(--bronze-700, var(--brand)); border-color: rgba(177,125,56,0.2); }
+  .z-badge-accent { background: var(--brand-soft); color: var(--brand-text, var(--brand)); border-color: rgba(177,125,56,0.2); }
+  .z-badge-critical { background: var(--err-soft); color: var(--err); border-color: rgba(178,59,53,0.25); }
+  .z-badge-neutral, .z-badge-subtle, .z-pill-slate, .z-pill-neutral, .z-pill-muted { background: var(--surface-2); color: var(--mute); border-color: var(--line); }
+  /* status variant modifiers (legacy markup: class="status success") */
+  .z-badge.success, .z-badge.ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(30,122,76,0.18); }
+  .z-badge.warning { background: var(--warn-soft); color: var(--warn); border-color: rgba(169,116,26,0.18); }
+  .z-badge.danger, .z-badge.error { background: var(--err-soft); color: var(--err); border-color: rgba(178,59,53,0.18); }
+  .z-badge.info { background: var(--info-soft); color: var(--info); border-color: rgba(44,92,158,0.18); }
+  .z-badge.neutral { background: var(--surface-2); color: var(--mute); border-color: var(--line); }
 
   /* --------------------------------------------------------------- TABLES */
   .z-table-wrap, .z-data-table-wrap {
@@ -477,6 +541,7 @@
 
   /* --------------------------------------------------------------- GRID */
   .z-grid { display: grid; gap: 16px; min-width: 0; width: 100%; }
+  .z-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
   .z-grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
   .z-grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
   .z-grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
@@ -593,4 +658,32 @@
     from { opacity: 0; transform: translateY(14px) scale(0.96); }
     to   { opacity: 1; transform: translateY(0) scale(1); }
   }
-}
+
+  /* ---------------------------------------------------- DARK THEME READABILITY */
+  [data-theme="midnight"] .z-tab.active,
+  [data-theme="noir"] .z-tab.active {
+    background: var(--bronze-500);
+    border-color: var(--bronze-500);
+    color: #191207;
+  }
+  [data-theme="midnight"] .z-pill-dark,
+  [data-theme="noir"] .z-pill-dark,
+  [data-theme="midnight"] .z-badge-dark,
+  [data-theme="noir"] .z-badge-dark {
+    background: rgba(255,255,255,0.14);
+    color: var(--ink);
+    border-color: rgba(255,255,255,0.25);
+  }
+  [data-theme="midnight"] .z-avatar,
+  [data-theme="noir"] .z-avatar {
+    background: var(--bronze-500);
+    color: #191207;
+  }
+  [data-theme="midnight"] .z-switch.on,
+  [data-theme="noir"] .z-switch.on {
+    background: var(--bronze-500);
+  }
+  [data-theme="midnight"] .z-switch.on::after,
+  [data-theme="noir"] .z-switch.on::after {
+    background: #191207;
+  }

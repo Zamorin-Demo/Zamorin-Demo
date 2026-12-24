@@ -30,14 +30,14 @@ let currentCalendarMonth = "2026-08";
 
 export function renderStaffLeave() {
   return `
-    <div class="page-enter staff-leave-root" id="staff-leave-page-container" style="max-width:1160px; margin:0 auto; padding:12px 16px 60px 16px;">
+    <div class="page-enter staff-leave-root" id="staff-leave-page-container" style="padding-bottom:60px;">
       <!-- Header Mount -->
       <div id="leave-header-mount">
         ${renderHeader()}
       </div>
 
       <!-- Navigation Tabs -->
-      <div class="card" style="padding:8px 12px; margin-bottom:20px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm);">
+      <div class="z-card" style="padding:8px 12px; margin-bottom:20px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm);">
         <div class="flex items-center gap-xs flex-wrap" id="leave-nav-tabs">
           ${renderNavTab("OVERVIEW", "Overview &amp; Apply 🌴")}
           ${renderNavTab("CALENDAR", "My Leave Calendar 📅")}
@@ -61,13 +61,13 @@ function renderHeader() {
       <div>
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <h1 style="font-size:24px; font-weight:700; margin:0; color:var(--ink);">My Leave Self-Service</h1>
-          <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px; white-space:nowrap;">${state.user?.badgeId || state.user?.userId || "STAFF"}</span>
+          <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px; white-space:nowrap;">${state.user?.badgeId || state.user?.userId || "STAFF"}</span>
         </div>
         <p style="font-size:13px; color:var(--muted); margin:4px 0 0;">${state.user?.primaryCafeName || "Assigned Outlet"} · Employee Leave Entitlement &amp; Requests</p>
       </div>
 
       <!-- Total Available Balance Pill -->
-      <div class="card" style="padding:8px 14px; background:var(--surface); border-radius:10px; border:1px solid var(--line); box-shadow:var(--shadow-xs); display:flex; align-items:center; gap:12px; flex-shrink:0;">
+      <div class="z-card" style="padding:8px 14px; background:var(--surface); border-radius:10px; border:1px solid var(--line); box-shadow:var(--shadow-xs); display:flex; align-items:center; gap:12px; flex-shrink:0;">
         <div>
           <div style="font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em;">
             TOTAL AVAILABLE BALANCE
@@ -85,7 +85,7 @@ function renderHeader() {
 function renderNavTab(tabId, label) {
   const isActive = activeTab === tabId;
   return `
-    <button class="btn btn-sm ${isActive ? "btn-primary" : "btn-ghost"}" data-tab-id="${tabId}" type="button" style="border-radius:var(--radius-md); font-weight:${isActive ? "700" : "500"}; font-size:12.5px; padding:6px 14px;">
+    <button class="z-btn z-btn-sm ${isActive ? "z-btn-primary" : "z-btn-ghost"}" data-tab-id="${tabId}" type="button" style="border-radius:var(--radius-md); font-weight:${isActive ? "700" : "500"}; font-size:12.5px; padding:6px 14px;">
       ${label}
     </button>
   `;
@@ -114,37 +114,37 @@ function renderOverviewTab() {
     <div style="margin-bottom:24px;">
       <!-- Leave Balance Cards Grid (By Type) -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-bottom:20px;">
-        <div class="kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
+        <div class="z-kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div style="font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.4px;">Casual Leave</div>
-            <span class="badge-tag" style="background:var(--surface-sunken); color:var(--ink); font-size:10px; font-weight:700; padding:1px 6px; border-radius:4px;">PAID</span>
+            <span class="z-badge" style="background:var(--surface-sunken); color:var(--ink); font-size:10px; font-weight:700; padding:1px 6px; border-radius:4px;">PAID</span>
           </div>
           <div style="font-size:26px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-top:4px;">${(cachedBalances.casual ?? 0).toFixed(1)} <span style="font-size:13px; font-weight:500; color:var(--muted);">days</span></div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Casual leave balance</div>
         </div>
 
-        <div class="kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
+        <div class="z-kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div style="font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.4px;">Sick Leave</div>
-            <span class="badge-tag" style="background:var(--surface-sunken); color:var(--ink); font-size:10px; font-weight:700; padding:1px 6px; border-radius:4px;">PAID</span>
+            <span class="z-badge" style="background:var(--surface-sunken); color:var(--ink); font-size:10px; font-weight:700; padding:1px 6px; border-radius:4px;">PAID</span>
           </div>
           <div style="font-size:26px; font-weight:800; color:#059669; font-family:var(--font-heading); margin-top:4px;">${(cachedBalances.sick ?? 0).toFixed(1)} <span style="font-size:13px; font-weight:500; color:var(--muted);">days</span></div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Sick &amp; medical leave balance</div>
         </div>
 
-        <div class="kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
+        <div class="z-kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div style="font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.4px;">Earned Leave</div>
-            <span class="badge-tag" style="background:var(--surface-sunken); color:var(--ink); font-size:10px; font-weight:700; padding:1px 6px; border-radius:4px;">PAID</span>
+            <span class="z-badge" style="background:var(--surface-sunken); color:var(--ink); font-size:10px; font-weight:700; padding:1px 6px; border-radius:4px;">PAID</span>
           </div>
           <div style="font-size:26px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-top:4px;">${(cachedBalances.earned ?? 0).toFixed(1)} <span style="font-size:13px; font-weight:500; color:var(--muted);">days</span></div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Annual accrued privilege balance</div>
         </div>
 
-        <div class="kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
+        <div class="z-kpi-card" style="background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); padding:16px 18px; box-shadow:var(--shadow-xs);">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div style="font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.4px;">Comp-Off</div>
-            <span class="badge-tag" style="background:var(--surface-sunken); color:var(--ink); font-size:10px; font-weight:700; padding:1px 6px; border-radius:4px;">PAID</span>
+            <span class="z-badge" style="background:var(--surface-sunken); color:var(--ink); font-size:10px; font-weight:700; padding:1px 6px; border-radius:4px;">PAID</span>
           </div>
           <div style="font-size:26px; font-weight:800; color:var(--ink); font-family:var(--font-heading); margin-top:4px;">${(cachedBalances.compOff ?? 0).toFixed(1)} <span style="font-size:13px; font-weight:500; color:var(--muted);">days</span></div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Compensatory off balance</div>
@@ -154,7 +154,7 @@ function renderOverviewTab() {
       <!-- Main Two-Column Row: Apply Form (Left) & Upcoming / Action Required (Right) -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:20px;">
         <!-- Apply For Leave Form -->
-        <div class="card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle);">
+        <div class="z-card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle);">
           <div style="font-size:16px; font-weight:800; color:var(--text-primary); margin-bottom:16px; display:flex; align-items:center; gap:8px;">
             <span>✍️</span>
             <span>Apply For Leave</span>
@@ -167,7 +167,7 @@ function renderOverviewTab() {
                 <label style="font-size:12px; font-weight:600; color:var(--text-secondary); margin-bottom:4px; display:block;">
                   Leave Type *
                 </label>
-                <select id="leave-type-select" class="input" style="width:100%;">
+                <select id="leave-type-select" class="z-input" style="width:100%;">
                   <option value="CASUAL" selected>Casual Leave (${(cachedBalances.casual ?? 0).toFixed(1)} days available)</option>
                   <option value="SICK">Sick Leave (${(cachedBalances.sick ?? 0).toFixed(1)} days available)</option>
                   <option value="EARNED">Earned / Privilege Leave (${(cachedBalances.earned ?? 0).toFixed(1)} days available)</option>
@@ -183,13 +183,13 @@ function renderOverviewTab() {
                   <label style="font-size:12px; font-weight:600; color:var(--text-secondary); margin-bottom:4px; display:block;">
                     From Date *
                   </label>
-                  <input type="date" id="leave-start-date" class="input" style="width:100%;" value="${new Date().toISOString().substring(0, 10)}" />
+                  <input type="date" id="leave-start-date" class="z-input" style="width:100%;" value="${new Date().toISOString().substring(0, 10)}" />
                 </div>
                 <div>
                   <label style="font-size:12px; font-weight:600; color:var(--text-secondary); margin-bottom:4px; display:block;">
                     To Date *
                   </label>
-                  <input type="date" id="leave-end-date" class="input" style="width:100%;" value="${new Date().toISOString().substring(0, 10)}" />
+                  <input type="date" id="leave-end-date" class="z-input" style="width:100%;" value="${new Date().toISOString().substring(0, 10)}" />
                 </div>
               </div>
 
@@ -199,13 +199,13 @@ function renderOverviewTab() {
                   Duration Unit
                 </label>
                 <div class="flex items-center gap-xs">
-                  <label class="btn btn-xs ${selectedDurationUnit === "FULL_DAY" ? "btn-primary" : "btn-ghost"}" id="btn-unit-full" data-unit="FULL_DAY" style="cursor:pointer; padding:6px 12px;">
+                  <label class="z-btn z-btn-xs ${selectedDurationUnit === "FULL_DAY" ? "z-btn-primary" : "z-btn-ghost"}" id="btn-unit-full" data-unit="FULL_DAY" style="cursor:pointer; padding:6px 12px;">
                     <input type="radio" name="durationUnit" value="FULL_DAY" ${selectedDurationUnit === "FULL_DAY" ? "checked" : ""} style="display:none;" /> Full Day
                   </label>
-                  <label class="btn btn-xs ${selectedDurationUnit === "FIRST_HALF" ? "btn-primary" : "btn-ghost"}" id="btn-unit-first" data-unit="FIRST_HALF" style="cursor:pointer; padding:6px 12px;">
+                  <label class="z-btn z-btn-xs ${selectedDurationUnit === "FIRST_HALF" ? "z-btn-primary" : "z-btn-ghost"}" id="btn-unit-first" data-unit="FIRST_HALF" style="cursor:pointer; padding:6px 12px;">
                     <input type="radio" name="durationUnit" value="FIRST_HALF" ${selectedDurationUnit === "FIRST_HALF" ? "checked" : ""} style="display:none;" /> First Half (0.5)
                   </label>
-                  <label class="btn btn-xs ${selectedDurationUnit === "SECOND_HALF" ? "btn-primary" : "btn-ghost"}" id="btn-unit-second" data-unit="SECOND_HALF" style="cursor:pointer; padding:6px 12px;">
+                  <label class="z-btn z-btn-xs ${selectedDurationUnit === "SECOND_HALF" ? "z-btn-primary" : "z-btn-ghost"}" id="btn-unit-second" data-unit="SECOND_HALF" style="cursor:pointer; padding:6px 12px;">
                     <input type="radio" name="durationUnit" value="SECOND_HALF" ${selectedDurationUnit === "SECOND_HALF" ? "checked" : ""} style="display:none;" /> Second Half (0.5)
                   </label>
                 </div>
@@ -236,7 +236,7 @@ function renderOverviewTab() {
                 <label style="font-size:12px; font-weight:600; color:var(--text-secondary); margin-bottom:4px; display:block;">
                   Mandatory Reason *
                 </label>
-                <textarea id="leave-reason-input" class="input" rows="2" placeholder="State the reason for leave request..." style="width:100%; resize:none;"></textarea>
+                <textarea id="leave-reason-input" class="z-input" rows="2" placeholder="State the reason for leave request..." style="width:100%; resize:none;"></textarea>
               </div>
 
               <!-- Supporting Document Picker (Optional) -->
@@ -244,11 +244,11 @@ function renderOverviewTab() {
                 <label style="font-size:12px; font-weight:600; color:var(--text-secondary); margin-bottom:4px; display:block;">
                   Supporting Proof (Optional, for Medical/Sick &gt; 2 Days)
                 </label>
-                <input type="file" id="leave-file-input" class="input" accept=".pdf,.png,.jpg,.jpeg" style="width:100%; padding:6px;" />
+                <input type="file" id="leave-file-input" class="z-input" accept=".pdf,.png,.jpg,.jpeg" style="width:100%; padding:6px;" />
               </div>
 
               <!-- Submit Button -->
-              <button class="btn btn-primary btn-block" id="btn-submit-leave" style="padding:12px; font-weight:800; font-size:14px; margin-top:4px;">
+              <button class="z-btn z-btn-primary z-btn-block" id="btn-submit-leave" style="padding:12px; font-weight:800; font-size:14px; margin-top:4px;">
                 Submit Leave Request
               </button>
             </div>
@@ -258,13 +258,13 @@ function renderOverviewTab() {
         <!-- Right Side: Upcoming Leave & Action Required -->
         <div style="display:flex; flex-direction:column; gap:20px;">
           <!-- Upcoming Approved Leave Card -->
-          <div class="card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle);">
+          <div class="z-card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle);">
             <div class="flex items-center justify-between" style="margin-bottom:14px;">
               <div style="font-size:14px; font-weight:800; color:var(--text-primary); display:flex; align-items:center; gap:6px;">
                 <span>📅</span>
                 <span>Upcoming Approved Leave</span>
               </div>
-              <span class="badge badge-mint" style="font-size:10px;">APPROVED</span>
+              <span class="z-badge z-badge-mint" style="font-size:10px;">APPROVED</span>
             </div>
 
             ${(() => {
@@ -293,13 +293,13 @@ function renderOverviewTab() {
           </div>
 
           <!-- Pending Requests Snapshot -->
-          <div class="card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle); flex:1;">
+          <div class="z-card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle); flex:1;">
             <div class="flex items-center justify-between" style="margin-bottom:14px;">
               <div style="font-size:14px; font-weight:800; color:var(--text-primary); display:flex; align-items:center; gap:6px;">
                 <span>⏳</span>
                 <span>Active Pending Requests</span>
               </div>
-              <button class="btn btn-xs btn-ghost" id="btn-view-all-requests" style="color:var(--brand-gold);">
+              <button class="z-btn z-btn-xs z-btn-ghost" id="btn-view-all-requests" style="color:var(--brand-gold);">
                 View All →
               </button>
             </div>
@@ -321,9 +321,9 @@ function renderOverviewTab() {
                       <div style="font-size:11.5px; color:var(--text-muted);">${r.dates}${r.reason ? ` · Reason: ${r.reason}` : ""}</div>
                     </div>
                     <div class="flex items-center gap-xs">
-                      <span class="badge badge-gold" style="font-size:10px;">PENDING</span>
+                      <span class="z-badge z-badge-gold" style="font-size:10px;">PENDING</span>
                       ${r.canWithdraw ? `
-                        <button class="btn btn-xs btn-ghost btn-withdraw-request" data-leave-id="${r.id}" style="color:var(--color-accent-coral); padding:2px 6px;">
+                        <button class="z-btn z-btn-xs z-btn-ghost btn-withdraw-request" data-leave-id="${r.id}" style="color:var(--color-accent-coral); padding:2px 6px;">
                           Withdraw
                         </button>
                       ` : ""}
@@ -349,7 +349,7 @@ function renderCalendarTab() {
   const fullMonthDisplay = `${fullMonthNames[mIndex]} ${year}`;
 
   return `
-    <div class="card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle); margin-bottom:24px;">
+    <div class="z-card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle); margin-bottom:24px;">
       <div class="flex items-center justify-between flex-wrap gap-sm" style="margin-bottom:18px;">
         <div>
           <div style="font-size:16px; font-weight:800; color:var(--text-primary);">
@@ -360,9 +360,9 @@ function renderCalendarTab() {
           </div>
         </div>
         <div class="flex items-center gap-xs">
-          <button class="btn btn-xs btn-ghost" id="btn-lcal-prev">◀</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" id="btn-lcal-prev">◀</button>
           <span style="font-size:12.5px; font-weight:700; color:var(--brand-gold);">${monthDisplay}</span>
-          <button class="btn btn-xs btn-ghost" id="btn-lcal-next">▶</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" id="btn-lcal-next">▶</button>
         </div>
       </div>
 
@@ -445,7 +445,7 @@ function renderLeaveCalendarDays() {
 function renderRequestsTab() {
   return `
     <div style="margin-bottom:24px;">
-      <div class="card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle);">
+      <div class="z-card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle);">
         <div class="flex items-center justify-between flex-wrap gap-sm" style="margin-bottom:16px;">
           <div>
             <div style="font-size:16px; font-weight:800; color:var(--text-primary);">
@@ -456,7 +456,7 @@ function renderRequestsTab() {
             </div>
           </div>
           <div class="flex items-center gap-xs">
-            <select class="input" id="sel-req-status-filter" style="padding:4px 8px; font-size:12px;">
+            <select class="z-input" id="sel-req-status-filter" style="padding:4px 8px; font-size:12px;">
               <option value="ALL" ${selectedLeaveFilter === "ALL" ? "selected" : ""}>All Statuses</option>
               <option value="PENDING" ${selectedLeaveFilter === "PENDING" ? "selected" : ""}>Pending Only</option>
               <option value="APPROVED" ${selectedLeaveFilter === "APPROVED" ? "selected" : ""}>Approved Only</option>
@@ -466,7 +466,7 @@ function renderRequestsTab() {
         </div>
 
         <div style="overflow-x:auto;">
-          <table class="table" style="width:100%; font-size:12.5px; border-collapse:collapse;">
+          <table class="z-data-table" style="width:100%; font-size:12.5px; border-collapse:collapse;">
             <thead>
               <tr style="border-bottom:1px solid var(--border-subtle); color:var(--text-secondary); text-align:left;">
                 <th style="padding:8px;">Request ID</th>
@@ -511,18 +511,18 @@ function renderRequestRows() {
       <td style="padding:10px 8px; color:var(--text-secondary);">${r.dates}</td>
       <td style="padding:10px 8px; font-weight:700; color:var(--brand-gold);">${r.days}</td>
       <td style="padding:10px 8px;">
-        <span class="badge ${r.status === "APPROVED" ? "badge-mint" : r.status === "PENDING" ? "badge-gold" : r.status === "WITHDRAWN" ? "badge-subtle" : "badge-coral"}" style="font-size:10.5px;">
+        <span class="z-badge ${r.status === "APPROVED" ? "z-badge-mint" : r.status === "PENDING" ? "z-badge-gold" : r.status === "WITHDRAWN" ? "z-badge-subtle" : "z-badge-coral"}" style="font-size:10.5px;">
           ${r.status}
         </span>
       </td>
       <td style="padding:10px 8px; color:var(--text-muted);">${r.submitted}</td>
       <td style="padding:10px 8px; text-align:right;">
         <div class="flex items-center justify-end gap-xs">
-          <button class="btn btn-xs btn-ghost btn-view-leave-detail" data-leave-id="${r.id}">
+          <button class="z-btn z-btn-xs z-btn-ghost btn-view-leave-detail" data-leave-id="${r.id}">
             Details
           </button>
-          ${r.canWithdraw || r.status === "PENDING" ? `<button class="btn btn-xs btn-coral btn-withdraw-request" data-leave-id="${r.id}" style="padding:2px 6px;">Withdraw</button>` : ""}
-          ${r.canCancel || r.status === "APPROVED" ? `<button class="btn btn-xs btn-secondary btn-cancel-leave" data-leave-id="${r.id}" style="padding:2px 6px;">Cancel</button>` : ""}
+          ${r.canWithdraw || r.status === "PENDING" ? `<button class="z-btn z-btn-xs z-btn-coral btn-withdraw-request" data-leave-id="${r.id}" style="padding:2px 6px;">Withdraw</button>` : ""}
+          ${r.canCancel || r.status === "APPROVED" ? `<button class="z-btn z-btn-xs z-btn-secondary btn-cancel-leave" data-leave-id="${r.id}" style="padding:2px 6px;">Cancel</button>` : ""}
         </div>
       </td>
     </tr>
@@ -534,7 +534,7 @@ function renderBalancesTab() {
   return `
     <div style="margin-bottom:24px;">
       <!-- Policy Explainer Banner -->
-      <div class="card" style="padding:20px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle); margin-bottom:20px;">
+      <div class="z-card" style="padding:20px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle); margin-bottom:20px;">
         <div style="font-size:15px; font-weight:800; color:var(--text-primary); margin-bottom:12px;">
           ⚖️ Zamorin Employee Leave Policies &amp; Rules
         </div>
@@ -559,7 +559,7 @@ function renderBalancesTab() {
       </div>
 
       <!-- Balance Transaction Ledger Card -->
-      <div class="card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle);">
+      <div class="z-card" style="padding:22px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle);">
         <div style="font-size:15px; font-weight:800; color:var(--text-primary); margin-bottom:14px;">
           📜 Leave Balance Transaction Ledger (2026)
         </div>
@@ -597,7 +597,7 @@ function renderBalancesTab() {
 function renderStatementTab() {
   return `
     <div style="margin-bottom:24px;">
-      <div class="card" style="padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); border:1px solid var(--border-subtle);" id="printable-leave-statement">
+      <div class="z-card" style="padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); border:1px solid var(--border-subtle);" id="printable-leave-statement">
         <div class="flex items-center justify-between" style="margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid var(--border-subtle);">
           <div>
             <div style="font-size:18px; font-weight:800; color:var(--text-primary);">Zamorin Artisan Roasters</div>
@@ -630,10 +630,10 @@ function renderStatementTab() {
         </div>
 
         <div class="flex justify-end gap-sm" style="margin-top:20px;">
-          <button class="btn btn-secondary" id="btn-export-leave-csv">
+          <button class="z-btn z-btn-secondary" id="btn-export-leave-csv">
             Export XLSX
           </button>
-          <button class="btn btn-primary" onclick="window.print()">
+          <button class="z-btn z-btn-primary" onclick="window.print()">
             ${icon("printer", 14)} Print Full Statement
           </button>
         </div>
@@ -733,7 +733,7 @@ export function wireStaffLeave(root) {
         selectedDurationUnit = unit;
 
         container.querySelectorAll("#btn-unit-full, #btn-unit-first, #btn-unit-second").forEach((b) => {
-          b.className = `btn btn-xs ${b.id === btn.id ? "btn-primary" : "btn-ghost"}`;
+          b.className = `z-btn z-btn-xs ${b.id === btn.id ? "z-btn-primary" : "z-btn-ghost"}`;
           const r = b.querySelector("input[type='radio']");
           if (r) r.checked = (b.id === btn.id);
         });
@@ -906,7 +906,7 @@ export function wireStaffLeave(root) {
   function updateNavTabs() {
     root.querySelectorAll("[data-tab-id]").forEach((b) => {
       const isAct = b.dataset.tabId === activeTab;
-      b.className = `btn btn-sm ${isAct ? "btn-primary" : "btn-ghost"}`;
+      b.className = `z-btn z-btn-sm ${isAct ? "z-btn-primary" : "z-btn-ghost"}`;
     });
   }
 
@@ -933,7 +933,7 @@ function openLeaveReceiptModal(leave) {
   modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:1060; padding:16px;";
 
   modal.innerHTML = `
-    <div class="card" style="width:100%; max-width:440px; padding:26px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); text-align:center;">
+    <div class="z-card" style="width:100%; max-width:440px; padding:26px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); text-align:center;">
       <div style="font-size:42px; margin-bottom:12px;">✅</div>
       <div id="receipt-modal-title" style="font-size:18px; font-weight:800; color:var(--text-primary); margin-bottom:4px;">
         Leave Request Submitted
@@ -950,7 +950,7 @@ function openLeaveReceiptModal(leave) {
         <div class="flex justify-between"><span>Status:</span><strong style="color:var(--brand-gold);">Submitted / Under Review</strong></div>
       </div>
 
-      <button class="btn btn-primary btn-block" id="leave-receipt-done-btn" style="padding:10px; font-weight:700;">
+      <button class="z-btn z-btn-primary z-btn-block" id="leave-receipt-done-btn" style="padding:10px; font-weight:700;">
         Done &amp; Return
       </button>
     </div>
@@ -984,12 +984,12 @@ function openLeaveDetailModal(leaveInput) {
   modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:1050; padding:16px;";
 
   modal.innerHTML = `
-    <div class="card" style="width:100%; max-width:480px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
+    <div class="z-card" style="width:100%; max-width:480px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
       <div class="flex items-center justify-between" style="margin-bottom:14px;">
         <div id="ldmodal-title" style="font-size:16px; font-weight:800; color:var(--text-primary);">
           Leave Request Details
         </div>
-        <button class="btn btn-xs btn-ghost" id="ldmodal-close-btn" style="font-size:16px;" aria-label="Close details modal">✕</button>
+        <button class="z-btn z-btn-xs z-btn-ghost" id="ldmodal-close-btn" style="font-size:16px;" aria-label="Close details modal">✕</button>
       </div>
 
       <div style="font-size:13px; font-family:monospace; font-weight:700; color:var(--brand-gold); margin-bottom:14px;">
@@ -1012,7 +1012,7 @@ function openLeaveDetailModal(leaveInput) {
       </div>
 
       <div class="flex justify-end gap-sm" style="padding-top:12px; border-top:1px solid var(--border-subtle);">
-        <button class="btn btn-secondary" id="ldmodal-done-btn">Close</button>
+        <button class="z-btn z-btn-secondary" id="ldmodal-done-btn">Close</button>
       </div>
     </div>
   `;
@@ -1038,12 +1038,12 @@ function openCancelLeaveModal(leaveId, onDone) {
   modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:1050; padding:16px;";
 
   modal.innerHTML = `
-    <div class="card" style="width:100%; max-width:460px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
+    <div class="z-card" style="width:100%; max-width:460px; padding:24px; background:var(--bg-surface-1); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
       <div class="flex items-center justify-between" style="margin-bottom:14px;">
         <div id="lcmodal-title" style="font-size:16px; font-weight:800; color:var(--text-primary);">
           Request Leave Cancellation
         </div>
-        <button class="btn btn-xs btn-ghost" id="lcmodal-close-btn" style="font-size:16px;" aria-label="Close cancellation modal">✕</button>
+        <button class="z-btn z-btn-xs z-btn-ghost" id="lcmodal-close-btn" style="font-size:16px;" aria-label="Close cancellation modal">✕</button>
       </div>
 
       <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:14px;">
@@ -1054,12 +1054,12 @@ function openCancelLeaveModal(leaveId, onDone) {
         <label style="font-size:12px; font-weight:600; color:var(--text-secondary); margin-bottom:4px; display:block;">
           Reason for Cancellation *
         </label>
-        <textarea id="lcmodal-reason" class="input" rows="3" placeholder="Explain why you wish to cancel this leave..." style="width:100%; resize:none;"></textarea>
+        <textarea id="lcmodal-reason" class="z-input" rows="3" placeholder="Explain why you wish to cancel this leave..." style="width:100%; resize:none;"></textarea>
       </div>
 
       <div class="flex justify-end gap-sm">
-        <button class="btn btn-secondary" id="lcmodal-cancel-btn">Back</button>
-        <button class="btn btn-coral" id="lcmodal-submit-btn" style="font-weight:700;">Submit Cancellation</button>
+        <button class="z-btn z-btn-secondary" id="lcmodal-cancel-btn">Back</button>
+        <button class="z-btn z-btn-coral" id="lcmodal-submit-btn" style="font-weight:700;">Submit Cancellation</button>
       </div>
     </div>
   `;

@@ -230,7 +230,7 @@ export function renderRevenueTrendChartHtml(trendData = [], viewMode = "chart") 
   if (viewMode === "data") {
     return `
       <div style="height:100%;overflow-y:auto;">
-        <table class="table" style="width:100%;font-size:12px;">
+        <table class="z-data-table" style="width:100%;font-size:12px;">
           <thead>
             <tr>
               <th style="padding:6px 8px;">Date</th>
@@ -341,7 +341,7 @@ export function renderAttentionQueueHtml(queue = []) {
               <div class="cc-attention-desc">${item.description}</div>
             </div>
           </div>
-          <button class="btn btn-xs btn-secondary cc-attention-btn" data-attention-route="${item.route}" type="button">
+          <button class="z-btn z-btn-xs z-btn-secondary cc-attention-btn" data-attention-route="${item.route}" type="button">
             Resolve →
           </button>
         </div>
@@ -363,9 +363,9 @@ export function renderCafePerformanceCardsHtml(cafes = []) {
   }
 
   const healthBadges = {
-    HEALTHY: `<span class="badge-tag badge-success" style="font-size:11px; font-weight:700;">HEALTHY</span>`,
-    ATTENTION: `<span class="badge-tag badge-warning" style="font-size:11px; font-weight:700;">ATTENTION</span>`,
-    CRITICAL: `<span class="badge-tag badge-danger" style="font-size:11px; font-weight:700;">CRITICAL</span>`,
+    HEALTHY: `<span class="z-badge z-badge-success" style="font-size:11px; font-weight:700;">HEALTHY</span>`,
+    ATTENTION: `<span class="z-badge z-badge-warning" style="font-size:11px; font-weight:700;">ATTENTION</span>`,
+    CRITICAL: `<span class="z-badge z-badge-danger" style="font-size:11px; font-weight:700;">CRITICAL</span>`,
   };
 
   return cafes
@@ -380,7 +380,7 @@ export function renderCafePerformanceCardsHtml(cafes = []) {
       }
 
       return `
-        <div class="card" style="padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card, 12px);box-shadow:var(--shadow-xs);display:flex;flex-direction:column;justify-content:space-between;">
+        <div class="z-card" style="padding:20px;display:flex;flex-direction:column;justify-content:space-between;">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;">
               <div>
@@ -441,7 +441,7 @@ export function renderCafePerformanceCardsHtml(cafes = []) {
           </div>
 
           <div style="margin-top:8px;padding-top:12px;border-top:1px solid var(--line);">
-            <button class="btn btn-ghost filter-cafe-btn" data-filter-cafe="${c.cafeId}" style="width:100%; font-size:12.5px; font-weight:600; justify-content:center;">
+            <button class="z-btn z-btn-ghost filter-cafe-btn" data-filter-cafe="${c.cafeId}" style="width:100%; font-size:12.5px; font-weight:600; justify-content:center;">
               Focus Location View →
             </button>
           </div>
@@ -460,7 +460,7 @@ export function renderOperationalSnapshotHtml(snap = {}) {
       <div style="padding:14px 16px;border-radius:12px;background:var(--surface-sunken);border:1px solid var(--line);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
           <strong style="font-size:13.5px;color:var(--ink);">Workforce &amp; Shifts Today</strong>
-          <button class="btn btn-xs btn-secondary" data-quick-action="attendance" type="button" style="font-weight:600;">Roster →</button>
+          <button class="z-btn z-btn-xs z-btn-secondary" data-quick-action="attendance" type="button" style="font-weight:600;">Roster →</button>
         </div>
         <div style="font-size:12.5px;color:var(--muted);margin-top:3px;">
           <strong style="color:#059669;">${att.staffPresent || 0}</strong> present on floor · <strong>${att.staffAbsent || 0}</strong> absent · <strong>${att.attendanceExceptions || 0}</strong> missed punches
@@ -470,7 +470,7 @@ export function renderOperationalSnapshotHtml(snap = {}) {
       <div style="padding:14px 16px;border-radius:12px;background:var(--surface-sunken);border:1px solid var(--line);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
           <strong style="font-size:13.5px;color:var(--ink);">Stock Posture &amp; Reorder</strong>
-          <button class="btn btn-xs btn-secondary" data-quick-action="inventory" type="button" style="font-weight:600;">Stockroom →</button>
+          <button class="z-btn z-btn-xs z-btn-secondary" data-quick-action="inventory" type="button" style="font-weight:600;">Stockroom →</button>
         </div>
         <div style="font-size:12.5px;color:var(--muted);margin-top:3px;">
           <strong style="color:var(--danger);">${inv.critical || 0}</strong> critical stockouts · <strong>${inv.belowPar || 0}</strong> items below reorder threshold
@@ -480,7 +480,7 @@ export function renderOperationalSnapshotHtml(snap = {}) {
       <div style="padding:14px 16px;border-radius:12px;background:var(--surface-sunken);border:1px solid var(--line);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
           <strong style="font-size:13.5px;color:var(--ink);">Facilities &amp; Compliance</strong>
-          <button class="btn btn-xs btn-secondary" data-quick-action="quality" type="button" style="font-weight:600;">Audit →</button>
+          <button class="z-btn z-btn-xs z-btn-secondary" data-quick-action="quality" type="button" style="font-weight:600;">Audit →</button>
         </div>
         <div style="font-size:12.5px;color:var(--muted);margin-top:3px;">
           <strong>${snap.maintenanceOpen || 0}</strong> open repair jobs · <strong>${snap.complianceOverdue || 0}</strong> overdue checklist audits
@@ -549,13 +549,13 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
             <h1 class="page-title" style="font-size:24px; font-weight:800; margin:0; color:var(--ink); letter-spacing:-0.3px;">
               Zamorin Command Centre
             </h1>
-            <span class="status info" style="font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">SCR-001</span>
+            <span class="z-badge z-badge-info" style="font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">SCR-001</span>
             ${
               isMaster && isPrimary
-                ? `<span class="status success" style="font-size:10px; font-weight:800;">PRIMARY MASTER</span>`
+                ? `<span class="z-badge z-badge-success" style="font-size:10px; font-weight:800;">PRIMARY MASTER</span>`
                 : isMaster && !isPrimary
-                ? `<span class="status info" style="font-size:10px; font-weight:800;">OPERATIONAL MASTER</span>`
-                : `<span class="status success" style="font-size:10px; font-weight:800;">OWNER PORTAL</span>`
+                ? `<span class="z-badge z-badge-info" style="font-size:10px; font-weight:800;">OPERATIONAL MASTER</span>`
+                : `<span class="z-badge z-badge-success" style="font-size:10px; font-weight:800;">OWNER PORTAL</span>`
             }
           </div>
           <p style="font-size:13px; color:var(--muted); margin:0 0 10px;">
@@ -577,48 +577,48 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
         <!-- Controls: Saved Views & Live Refresh -->
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <div class="select-wrap" style="min-width:170px;">
-            <select id="cc-saved-views-select" class="form-control form-control-sm" style="font-size:12px;">
+            <select id="cc-saved-views-select" class="z-input z-select z-input-sm" style="font-size:12px;">
               <option value="">Default Portfolio View</option>
             </select>
           </div>
-          <button class="btn btn-sm btn-ghost" id="cc-save-view-btn" type="button" title="Save current filter preset" style="font-size:12px;">
+          <button class="z-btn z-btn-ghost z-btn-sm" id="cc-save-view-btn" type="button" title="Save current filter preset">
             ${icon("save") || "💾"} Save View
           </button>
-          <button class="btn btn-sm btn-ghost" id="cc-manage-views-btn" type="button" title="Manage saved views" style="font-size:12px;">
+          <button class="z-btn z-btn-ghost z-btn-sm" id="cc-manage-views-btn" type="button" title="Manage saved views">
             ⚙️ Views
           </button>
-          <button class="btn btn-sm btn-secondary" id="cc-refresh-btn" type="button" title="Fetch live metrics" style="font-size:12px; font-weight:600;">
+          <button class="z-btn z-btn-secondary z-btn-sm" id="cc-refresh-btn" type="button" title="Fetch live metrics">
             <span id="cc-refresh-icon">🔄</span> Refresh
           </button>
         </div>
       </div>
 
       <!-- Filter Bar: Date Range & Comparison Selector Toolbar -->
-      <div class="card" style="padding:14px 18px; margin-bottom:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card, 12px); box-shadow:var(--shadow-xs);">
+      <div class="z-card" style="padding:14px 18px;margin-bottom:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
           <!-- Period Pills -->
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             <span style="font-size:11.5px; font-weight:700; text-transform:uppercase; color:var(--muted); letter-spacing:0.06em; margin-right:4px;">Period:</span>
-            <button class="btn btn-xs ${dashboardState.period === "today" ? "btn-primary" : "btn-ghost"}" data-period="today" type="button">Today</button>
-            <button class="btn btn-xs ${dashboardState.period === "yesterday" ? "btn-primary" : "btn-ghost"}" data-period="yesterday" type="button">Yesterday</button>
-            <button class="btn btn-xs ${dashboardState.period === "7d" ? "btn-primary" : "btn-ghost"}" data-period="7d" type="button">Last 7D</button>
-            <button class="btn btn-xs ${dashboardState.period === "30d" ? "btn-primary" : "btn-ghost"}" data-period="30d" type="button">Last 30D</button>
-            <button class="btn btn-xs ${dashboardState.period === "this_month" ? "btn-primary" : "btn-ghost"}" data-period="this_month" type="button">This Month</button>
-            <button class="btn btn-xs ${dashboardState.period === "custom" ? "btn-primary" : "btn-ghost"}" data-period="custom" type="button">Custom</button>
+            <button class="z-btn z-btn-xs ${dashboardState.period === "today" ? "z-btn-primary" : "z-btn-ghost"}" data-period="today" type="button">Today</button>
+            <button class="z-btn z-btn-xs ${dashboardState.period === "yesterday" ? "z-btn-primary" : "z-btn-ghost"}" data-period="yesterday" type="button">Yesterday</button>
+            <button class="z-btn z-btn-xs ${dashboardState.period === "7d" ? "z-btn-primary" : "z-btn-ghost"}" data-period="7d" type="button">Last 7D</button>
+            <button class="z-btn z-btn-xs ${dashboardState.period === "30d" ? "z-btn-primary" : "z-btn-ghost"}" data-period="30d" type="button">Last 30D</button>
+            <button class="z-btn z-btn-xs ${dashboardState.period === "this_month" ? "z-btn-primary" : "z-btn-ghost"}" data-period="this_month" type="button">This Month</button>
+            <button class="z-btn z-btn-xs ${dashboardState.period === "custom" ? "z-btn-primary" : "z-btn-ghost"}" data-period="custom" type="button">Custom</button>
           </div>
 
           <!-- Custom Date Inputs (shown when Custom is active) -->
           <div id="cc-custom-date-wrap" style="display:${dashboardState.period === "custom" ? "flex" : "none"}; align-items:center; gap:8px;">
-            <input type="date" id="cc-custom-from" class="form-control form-control-sm" style="font-size:12px; width:130px;" />
+            <input type="date" id="cc-custom-from" class="z-input z-input-sm" style="font-size:12px; width:130px;" />
             <span style="color:var(--muted); font-size:12px;">to</span>
-            <input type="date" id="cc-custom-to" class="form-control form-control-sm" style="font-size:12px; width:130px;" />
-            <button class="btn btn-xs btn-primary" id="cc-apply-custom-btn" type="button">Apply</button>
+            <input type="date" id="cc-custom-to" class="z-input z-input-sm" style="font-size:12px; width:130px;" />
+            <button class="z-btn z-btn-xs z-btn-primary" id="cc-apply-custom-btn" type="button">Apply</button>
           </div>
 
           <!-- Comparison Toggle -->
           <div style="display:flex; align-items:center; gap:8px;">
             <span style="font-size:11.5px; font-weight:700; text-transform:uppercase; color:var(--muted); letter-spacing:0.06em;">Compare:</span>
-            <select id="cc-comparison-select" class="form-control form-control-sm" style="font-size:12px; width:160px;">
+            <select id="cc-comparison-select" class="z-input z-select z-input-sm" style="font-size:12px; width:160px;">
               <option value="previous_period" ${dashboardState.comparison === "previous_period" ? "selected" : ""}>vs Prev Period</option>
               <option value="previous_month" ${dashboardState.comparison === "previous_month" ? "selected" : ""}>vs Prev Month</option>
               <option value="target" ${dashboardState.comparison === "target" ? "selected" : ""}>vs Budget / Target</option>
@@ -629,7 +629,7 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
       </div>
 
       <!-- Tier 1c: Global Operational Status Strip (Section 28) -->
-      <div id="cc-global-status-strip" class="card" style="padding:10px 18px;margin-bottom:16px;background:var(--surface-sunken);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;">
+      <div id="cc-global-status-strip" class="z-card" style="padding:10px 18px;margin-bottom:16px;background:var(--surface-sunken);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;">
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
           <span style="display:flex;align-items:center;gap:5px;cursor:pointer;" data-strip-drill="cafes">
             <span style="width:7px;height:7px;border-radius:50%;background:#10b981;display:inline-block;"></span>
@@ -662,7 +662,7 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
         ${
           isMaster && isPrimary
             ? `
-          <div class="card" style="padding:10px 18px;background:var(--surface-raised);border-left:4px solid #c99a5c;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div class="z-card z-card-pad" style="padding:10px 18px;background:var(--surface-raised);border-left:4px solid #c99a5c;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
             <div style="display:flex;align-items:center;gap:10px;">
               <span style="font-size:11px;font-weight:800;letter-spacing:0.08em;padding:3px 8px;border-radius:3px;background:rgba(201,154,92,0.2);color:#c99a5c;border:1px solid #c99a5c;">
                 PRIMARY MASTER
@@ -671,14 +671,14 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
                 <strong>Full Authority Active:</strong> Unrestricted access to Personal Ledger, Financial Accounts, Organizational Payroll, and Target Management.
               </span>
             </div>
-            <button class="btn btn-xs btn-ghost" id="cc-open-target-modal-btn" type="button">
+            <button class="z-btn z-btn-xs z-btn-ghost" id="cc-open-target-modal-btn" type="button">
               🎯 Set Location Targets
             </button>
           </div>
         `
             : isMaster && !isPrimary
             ? `
-          <div class="card" style="padding:10px 18px;background:var(--surface-raised);border-left:4px solid var(--muted);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div class="z-card z-card-pad" style="padding:10px 18px;background:var(--surface-raised);border-left:4px solid var(--muted);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
             <div style="display:flex;align-items:center;gap:10px;">
               <span style="font-size:11px;font-weight:800;letter-spacing:0.08em;padding:3px 8px;border-radius:3px;background:var(--surface-sunken);color:var(--muted);border:1px solid var(--line);">
                 MASTER (OPERATIONAL)
@@ -691,7 +691,7 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
         `
             : isOwner
             ? `
-          <div class="card" style="padding:10px 18px;background:var(--surface-raised);border-left:4px solid #10b981;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div class="z-card z-card-pad" style="padding:10px 18px;background:var(--surface-raised);border-left:4px solid #10b981;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
             <div style="display:flex;align-items:center;gap:10px;">
               <span style="font-size:11px;font-weight:800;letter-spacing:0.08em;padding:3px 8px;border-radius:3px;background:rgba(16,185,129,0.2);color:#10b981;border:1px solid #10b981;">
                 OWNER PORTAL
@@ -700,7 +700,7 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
                 <strong>Executive Oversight:</strong> Cross-location strategic KPI tracking, commercial mix, and approvals queue.
               </span>
             </div>
-            <button class="btn btn-xs btn-ghost" id="cc-open-target-modal-btn" type="button">
+            <button class="z-btn z-btn-xs z-btn-ghost" id="cc-open-target-modal-btn" type="button">
               🎯 Set Location Targets
             </button>
           </div>
@@ -710,7 +710,7 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
       </div>
 
       <!-- Tier 3: Executive Quick Action Shortcuts -->
-      <div class="card" style="padding:16px 20px;margin-bottom:24px;border-radius:var(--radius-card, 12px);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-xs);">
+      <div class="z-card" style="padding:16px 20px;margin-bottom:24px;border-radius:var(--radius-card, 12px);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-xs);">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
           <div style="display:flex;align-items:center;gap:8px;">
             <span style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Executive Fast Actions &amp; Workflows</span>
@@ -718,39 +718,39 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
           <span style="font-size:11px;color:var(--muted);">Single-click quick jump</span>
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-          <button class="exec-action-btn" data-quick-action="pos" type="button">
+          <button class="z-btn z-btn-sm exec-action-btn" data-quick-action="pos" type="button">
             <span class="exec-icon-box">${icon('pos', 14)}</span>
             <span>New POS Bill</span>
           </button>
-          <button class="exec-action-btn" data-quick-action="expenses" type="button">
+          <button class="z-btn z-btn-sm exec-action-btn" data-quick-action="expenses" type="button">
             <span class="exec-icon-box">${icon('expenses', 14)}</span>
             <span>Record Expense</span>
           </button>
-          <button class="exec-action-btn" data-quick-action="inventory" type="button">
+          <button class="z-btn z-btn-sm exec-action-btn" data-quick-action="inventory" type="button">
             <span class="exec-icon-box">${icon('inventory', 14)}</span>
             <span>Adjust Stock</span>
           </button>
-          <button class="exec-action-btn" data-quick-action="employees" type="button">
+          <button class="z-btn z-btn-sm exec-action-btn" data-quick-action="employees" type="button">
             <span class="exec-icon-box">${icon('employees', 14)}</span>
             <span>Onboard Employee</span>
           </button>
-          <button class="exec-action-btn" data-quick-action="department-orders" type="button">
+          <button class="z-btn z-btn-sm exec-action-btn" data-quick-action="department-orders" type="button">
             <span class="exec-icon-box">${icon('deptOrders', 14)}</span>
             <span>Dept Order</span>
           </button>
           ${
             isMaster && isPrimary
-              ? `<button class="exec-action-btn" data-quick-action="personal-ledger" type="button">
+              ? `<button class="z-btn z-btn-sm exec-action-btn" data-quick-action="personal-ledger" type="button">
                   <span class="exec-icon-box">${icon('ledger', 14)}</span>
                   <span>Personal Ledger</span>
                 </button>`
               : ""
           }
-          <button class="exec-action-btn" data-quick-action="reports" type="button">
+          <button class="z-btn z-btn-sm exec-action-btn" data-quick-action="reports" type="button">
             <span class="exec-icon-box">${icon('reports', 14)}</span>
             <span>Financial Reports</span>
           </button>
-          <button class="exec-action-btn" data-quick-action="tasks" type="button">
+          <button class="z-btn z-btn-sm exec-action-btn" data-quick-action="tasks" type="button">
             <span class="exec-icon-box">${icon('tasks', 14)}</span>
             <span>Task Centre</span>
           </button>
@@ -758,15 +758,15 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
       </div>
 
       <!-- Tier 4: Portfolio Pulse KPI Grid (8 Cards with Definition tooltips) -->
-      <div id="cc-kpi-grid" class="cc-kpi-grid">
+      <div id="cc-kpi-grid" class="z-grid cc-kpi-grid">
         ${renderKpisHtml(kpis)}
       </div>
 
       <!-- Tier 5 & 6: Revenue Trend Visualizer (Dual Series + Chart/Data Switch) + Attention Queue -->
-      <div class="cc-trend-attention-grid">
+      <div class="z-grid z-grid-2 cc-trend-attention-grid">
 
         <!-- Left: Revenue & Margin Trend Visualizer -->
-        <div class="card" style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;">
+        <div class="z-card" style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:12px;">
               <div style="min-width:0;">
@@ -780,8 +780,8 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
               <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;">
                 <!-- Chart / Data Switch (Section 45) -->
                 <div class="btn-group" style="display:inline-flex;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--line);">
-                  <button class="btn btn-xs ${dashboardState.trendViewMode === "chart" ? "btn-primary" : "btn-ghost"}" id="cc-toggle-trend-chart" type="button">Chart</button>
-                  <button class="btn btn-xs ${dashboardState.trendViewMode === "data" ? "btn-primary" : "btn-ghost"}" id="cc-toggle-trend-data" type="button">Data</button>
+                  <button class="z-btn z-btn-xs ${dashboardState.trendViewMode === "chart" ? "z-btn-primary" : "z-btn-ghost"}" id="cc-toggle-trend-chart" type="button">Chart</button>
+                  <button class="z-btn z-btn-xs ${dashboardState.trendViewMode === "data" ? "z-btn-primary" : "z-btn-ghost"}" id="cc-toggle-trend-data" type="button">Data</button>
                 </div>
 
                 <div id="cc-trend-legend" style="display:flex;align-items:center;gap:10px;font-size:11.5px;flex-wrap:nowrap;">
@@ -805,7 +805,7 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
         </div>
 
         <!-- Right: Needs Your Attention Queue -->
-        <div class="card" style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;">
+        <div class="z-card" style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
               <div>
@@ -816,7 +816,7 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
                   Live exception queue ranked by urgency.
                 </p>
               </div>
-              <span id="cc-attention-total-badge" class="badge" style="font-size:11px;background:var(--surface-sunken);">
+              <span id="cc-attention-total-badge" class="z-badge" style="font-size:11px;background:var(--surface-sunken);">
                 ${attention.length} Items
               </span>
             </div>
@@ -828,7 +828,7 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
           </div>
 
           <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px;">
-            <button class="btn btn-sm btn-ghost cc-card-bottom-btn" data-quick-action="tasks" type="button">
+            <button class="z-btn z-btn-sm z-btn-ghost cc-card-bottom-btn" data-quick-action="tasks" type="button">
               Open Full Operational Task Centre →
             </button>
           </div>
@@ -836,7 +836,7 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
       </div>
 
       <!-- Statutory Compliance & Section 194-O TDS Action Card (A090) -->
-      <div class="card" id="cc-compliance-action-mount" style="padding:18px 22px;margin-bottom:24px;border:1px solid #e2e8f0;background:linear-gradient(135deg, rgba(212,175,55,0.04) 0%, rgba(255,255,255,1) 100%);">
+      <div class="z-card" id="cc-compliance-action-mount" style="padding:18px 22px;margin-bottom:24px;border:1px solid #e2e8f0;background:linear-gradient(135deg, rgba(212,175,55,0.04) 0%, rgba(255,255,255,1) 100%);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
           <div style="display:flex;align-items:center;gap:8px;">
             <span style="font-size:18px;">⚖️</span>
@@ -849,7 +849,7 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
               </p>
             </div>
           </div>
-          <button class="btn btn-sm btn-ghost" id="btn-refresh-compliance-actions" type="button" style="font-size:11px;font-weight:700;">
+          <button class="z-btn z-btn-sm z-btn-ghost" id="btn-refresh-compliance-actions" type="button" style="font-size:11px;font-weight:700;">
             🔄 Audit Compliance
           </button>
         </div>
@@ -873,8 +873,8 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
       </div>
 
       <!-- Tier 7: Multi-Café Performance Breakdown Grid (with Pace to Target) -->
-      <div class="card" style="padding:22px;margin-bottom:24px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:gap;gap:10px;">
+      <div class="z-card" style="padding:22px;margin-bottom:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
           <div>
             <h2 style="font-size:16px;font-weight:700;margin:0 0 4px;color:var(--ink);">
               Multi-Location Performance Breakdown
@@ -885,9 +885,9 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
           </div>
           <div style="display:flex;align-items:center;gap:10px;">
             <span style="font-size:11.5px;color:var(--muted);">Health Matrix:</span>
-            <span class="status success" style="font-size:10px;">HEALTHY</span>
-            <span class="status warning" style="font-size:10px;">ATTENTION</span>
-            <span class="status danger" style="font-size:10px;">CRITICAL</span>
+            <span class="z-badge z-badge-success" style="font-size:10px;">HEALTHY</span>
+            <span class="z-badge z-badge-warning" style="font-size:10px;">ATTENTION</span>
+            <span class="z-badge z-badge-danger" style="font-size:10px;">CRITICAL</span>
           </div>
         </div>
 
@@ -898,10 +898,10 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
       </div>
 
       <!-- Tier 8 & 9: Operational Snapshots + Commercial Mix (Top Menu Items) -->
-      <div class="cc-ops-commercial-grid">
+      <div class="z-grid z-grid-2 cc-ops-commercial-grid">
 
         <!-- Operational Snapshots -->
-        <div class="card" style="padding:22px;min-width:0;">
+        <div class="z-card" style="padding:22px;min-width:0;">
           <h2 style="font-size:16px;font-weight:700;margin:0 0 4px;color:var(--ink);">
             Operational &amp; Workforce Pulse
           </h2>
@@ -915,12 +915,12 @@ export function renderMasterDashboard({ roleLabel = "Master Administrator" } = {
         </div>
 
         <!-- Commercial Mix: Top 5 Menu Items -->
-        <div class="card" style="padding:22px;min-width:0;">
+        <div class="z-card" style="padding:22px;min-width:0;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
             <h2 style="font-size:16px;font-weight:700;margin:0;color:var(--ink);">
               Commercial Velocity (Top 5 Menu Items)
             </h2>
-            <button class="btn btn-xs btn-ghost" data-quick-action="menu" type="button">Full Menu →</button>
+            <button class="z-btn z-btn-xs z-btn-ghost" data-quick-action="menu" type="button">Full Menu →</button>
           </div>
           <p style="font-size:12px;color:var(--muted);margin:0 0 16px;">
             Top revenue contributors for the selected date range.
@@ -999,8 +999,8 @@ export async function hydrateMasterDashboard(root) {
       dashboardState.period = p;
 
       root.querySelectorAll("[data-period]").forEach((b) => {
-        b.classList.toggle("btn-primary", b.dataset.period === p);
-        b.classList.toggle("btn-ghost", b.dataset.period !== p);
+        b.classList.toggle("z-btn-primary", b.dataset.period === p);
+        b.classList.toggle("z-btn-ghost", b.dataset.period !== p);
       });
 
       const customWrap = root.querySelector("#cc-custom-date-wrap");
@@ -1049,19 +1049,19 @@ export async function hydrateMasterDashboard(root) {
   if (toggleChartBtn && toggleDataBtn) {
     toggleChartBtn.addEventListener("click", () => {
       dashboardState.trendViewMode = "chart";
-      toggleChartBtn.classList.add("btn-primary");
-      toggleChartBtn.classList.remove("btn-ghost");
-      toggleDataBtn.classList.remove("btn-primary");
-      toggleDataBtn.classList.add("btn-ghost");
+      toggleChartBtn.classList.add("z-btn-primary");
+      toggleChartBtn.classList.remove("z-btn-ghost");
+      toggleDataBtn.classList.remove("z-btn-primary");
+      toggleDataBtn.classList.add("z-btn-ghost");
       renderRevenueTrendChart(root, dashboardState.data?.revenueTrend || []);
     });
 
     toggleDataBtn.addEventListener("click", () => {
       dashboardState.trendViewMode = "data";
-      toggleDataBtn.classList.add("btn-primary");
-      toggleDataBtn.classList.remove("btn-ghost");
-      toggleChartBtn.classList.remove("btn-primary");
-      toggleChartBtn.classList.add("btn-ghost");
+      toggleDataBtn.classList.add("z-btn-primary");
+      toggleDataBtn.classList.remove("z-btn-ghost");
+      toggleChartBtn.classList.remove("z-btn-primary");
+      toggleChartBtn.classList.add("z-btn-ghost");
       renderRevenueTrendChart(root, dashboardState.data?.revenueTrend || []);
     });
   }
@@ -1367,7 +1367,7 @@ function renderOperationalSnapshot(root, snap) {
       <div style="padding:10px 14px;border-radius:var(--radius-sm);background:var(--surface-sunken);border:1px solid var(--line);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
           <strong style="font-size:13px;color:var(--ink);">Workforce &amp; Shifts Today</strong>
-          <button class="btn btn-xs btn-ghost" data-quick-action="attendance" type="button">Roster →</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" data-quick-action="attendance" type="button">Roster →</button>
         </div>
         <div style="font-size:12px;color:var(--muted);">
           <strong>${att.staffPresent || 0}</strong> present on floor · <strong>${att.staffAbsent || 0}</strong> absent · <strong>${att.attendanceExceptions || 0}</strong> missed punches
@@ -1378,7 +1378,7 @@ function renderOperationalSnapshot(root, snap) {
       <div style="padding:10px 14px;border-radius:var(--radius-sm);background:var(--surface-sunken);border:1px solid var(--line);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
           <strong style="font-size:13px;color:var(--ink);">Stock Posture &amp; Reorder</strong>
-          <button class="btn btn-xs btn-ghost" data-quick-action="inventory" type="button">Stockroom →</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" data-quick-action="inventory" type="button">Stockroom →</button>
         </div>
         <div style="font-size:12px;color:var(--muted);">
           <strong style="color:var(--danger);">${inv.critical || 0}</strong> critical stockouts · <strong>${inv.belowPar || 0}</strong> items below reorder threshold
@@ -1389,7 +1389,7 @@ function renderOperationalSnapshot(root, snap) {
       <div style="padding:10px 14px;border-radius:var(--radius-sm);background:var(--surface-sunken);border:1px solid var(--line);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
           <strong style="font-size:13px;color:var(--ink);">Facilities &amp; Compliance</strong>
-          <button class="btn btn-xs btn-ghost" data-quick-action="quality" type="button">Audit →</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" data-quick-action="quality" type="button">Audit →</button>
         </div>
         <div style="font-size:12px;color:var(--muted);">
           <strong>${snap.maintenanceOpen || 0}</strong> open repair jobs · <strong>${snap.complianceOverdue || 0}</strong> overdue checklist audits
@@ -1482,8 +1482,8 @@ function applySavedView(root, view) {
 
   // Update Period Buttons UI
   root.querySelectorAll("[data-period]").forEach((b) => {
-    b.classList.toggle("btn-primary", b.dataset.period === dashboardState.period);
-    b.classList.toggle("btn-ghost", b.dataset.period !== dashboardState.period);
+    b.classList.toggle("z-btn-primary", b.dataset.period === dashboardState.period);
+    b.classList.toggle("z-btn-ghost", b.dataset.period !== dashboardState.period);
   });
 
   const comparisonSelect = root.querySelector("#cc-comparison-select");
@@ -1499,18 +1499,18 @@ function openSaveViewModal(root) {
 
   modalRoot.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card card" style="width:400px;max-width:95vw;padding:24px;background:var(--surface-raised);">
+      <div class="modal-card z-card" style="width:400px;max-width:95vw;padding:24px;background:var(--surface-raised);">
         <h3 style="margin:0 0 8px;font-size:17px;font-weight:700;color:var(--ink);">Save Current Dashboard View</h3>
         <p style="font-size:12.5px;color:var(--muted);margin:0 0 16px;">
           Preserve period (${dashboardState.period}), comparison mode (${dashboardState.comparison}), and location filters as a named preset.
         </p>
 
-        <div class="form-group" style="margin-bottom:14px;">
-          <label class="form-label" style="font-size:12px;font-weight:700;">View Preset Name</label>
-          <input type="text" id="cc-new-view-name" class="form-control" placeholder="e.g. Monthly Executive Review" maxlength="100" />
+        <div class="z-form-group" style="margin-bottom:14px;">
+          <label class="z-form-label" style="font-size:12px;font-weight:700;">View Preset Name</label>
+          <input type="text" id="cc-new-view-name" class="z-input" placeholder="e.g. Monthly Executive Review" maxlength="100" />
         </div>
 
-        <div class="form-group" style="margin-bottom:20px;">
+        <div class="z-form-group" style="margin-bottom:20px;">
           <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink);cursor:pointer;">
             <input type="checkbox" id="cc-new-view-default" />
             Set as my default dashboard view
@@ -1518,8 +1518,8 @@ function openSaveViewModal(root) {
         </div>
 
         <div style="display:flex;justify-content:flex-end;gap:10px;">
-          <button class="btn btn-sm btn-ghost" id="cc-cancel-save-view-btn" type="button">Cancel</button>
-          <button class="btn btn-sm btn-primary" id="cc-confirm-save-view-btn" type="button">Save Preset</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" id="cc-cancel-save-view-btn" type="button">Cancel</button>
+          <button class="z-btn z-btn-sm z-btn-primary" id="cc-confirm-save-view-btn" type="button">Save Preset</button>
         </div>
       </div>
     </div>
@@ -1567,10 +1567,10 @@ function openManageViewsModal(root) {
 
   modalRoot.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card card" style="width:500px;max-width:95vw;padding:24px;background:var(--surface-raised);">
+      <div class="modal-card z-card" style="width:500px;max-width:95vw;padding:24px;background:var(--surface-raised);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
           <h3 style="margin:0;font-size:17px;font-weight:700;color:var(--ink);">Manage Saved Views</h3>
-          <button class="btn btn-xs btn-ghost" id="cc-close-manage-views-btn" type="button">✕</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" id="cc-close-manage-views-btn" type="button">✕</button>
         </div>
 
         <div id="cc-saved-views-manage-list" style="display:flex;flex-direction:column;gap:10px;max-height:280px;overflow-y:auto;margin-bottom:16px;">
@@ -1586,8 +1586,8 @@ function openManageViewsModal(root) {
                 <div style="font-size:11.5px;color:var(--muted);">${v.filters?.period || "today"} · ${v.filters?.comparison || "previous_period"} ${v.isDefault ? "· ★ Default" : ""}</div>
               </div>
               <div style="display:flex;gap:6px;">
-                <button class="btn btn-xs btn-ghost" data-load-view="${v.savedViewId}" type="button">Load</button>
-                <button class="btn btn-xs btn-ghost" data-delete-view="${v.savedViewId}" type="button" style="color:var(--danger);">Delete</button>
+                <button class="z-btn z-btn-xs z-btn-ghost" data-load-view="${v.savedViewId}" type="button">Load</button>
+                <button class="z-btn z-btn-xs z-btn-ghost" data-delete-view="${v.savedViewId}" type="button" style="color:var(--danger);">Delete</button>
               </div>
             </div>
           `
@@ -1597,7 +1597,7 @@ function openManageViewsModal(root) {
         </div>
 
         <div style="display:flex;justify-content:flex-end;">
-          <button class="btn btn-sm btn-ghost" id="cc-close-manage-views-btn-2" type="button">Close</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" id="cc-close-manage-views-btn-2" type="button">Close</button>
         </div>
       </div>
     </div>
@@ -1664,47 +1664,47 @@ async function openTargetModal(root) {
 
   modalRoot.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card card" style="width:480px;max-width:95vw;padding:24px;background:var(--surface-raised);">
+      <div class="modal-card z-card" style="width:480px;max-width:95vw;padding:24px;background:var(--surface-raised);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
           <h3 style="margin:0;font-size:17px;font-weight:700;color:var(--ink);">Set Location Performance Target</h3>
-          <button class="btn btn-xs btn-ghost" id="cc-close-target-modal-btn" type="button">✕</button>
+          <button class="z-btn z-btn-xs z-btn-ghost" id="cc-close-target-modal-btn" type="button">✕</button>
         </div>
         <p style="font-size:12px;color:var(--muted);margin:0 0 16px;">
           Set monthly gross revenue goals and order targets for KPI pacing calculations.
         </p>
 
-        <div class="form-group" style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px;font-weight:700;">Café Location</label>
-          <select id="cc-target-cafe-id" class="form-control">
+        <div class="z-form-group" style="margin-bottom:12px;">
+          <label class="z-form-label" style="font-size:12px;font-weight:700;">Café Location</label>
+          <select id="cc-target-cafe-id" class="z-input">
             ${cafeOptions}
           </select>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
-          <div class="form-group">
-            <label class="form-label" style="font-size:12px;font-weight:700;">Period (YYYY-MM)</label>
-            <input type="month" id="cc-target-period" class="form-control" value="${monthKey}" />
+          <div class="z-form-group">
+            <label class="z-form-label" style="font-size:12px;font-weight:700;">Period (YYYY-MM)</label>
+            <input type="month" id="cc-target-period" class="z-input" value="${monthKey}" />
           </div>
-          <div class="form-group">
-            <label class="form-label" style="font-size:12px;font-weight:700;">Sales Target (₹ Rupees)</label>
-            <input type="number" id="cc-target-sales" class="form-control" placeholder="e.g. 500000" min="0" step="1000" />
+          <div class="z-form-group">
+            <label class="z-form-label" style="font-size:12px;font-weight:700;">Sales Target (₹ Rupees)</label>
+            <input type="number" id="cc-target-sales" class="z-input" placeholder="e.g. 500000" min="0" step="1000" />
           </div>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
-          <div class="form-group">
-            <label class="form-label" style="font-size:12px;font-weight:700;">Orders Target</label>
-            <input type="number" id="cc-target-orders" class="form-control" placeholder="e.g. 1200" min="0" />
+          <div class="z-form-group">
+            <label class="z-form-label" style="font-size:12px;font-weight:700;">Orders Target</label>
+            <input type="number" id="cc-target-orders" class="z-input" placeholder="e.g. 1200" min="0" />
           </div>
-          <div class="form-group">
-            <label class="form-label" style="font-size:12px;font-weight:700;">Budget Ceiling (₹)</label>
-            <input type="number" id="cc-target-budget" class="form-control" placeholder="e.g. 180000" min="0" step="1000" />
+          <div class="z-form-group">
+            <label class="z-form-label" style="font-size:12px;font-weight:700;">Budget Ceiling (₹)</label>
+            <input type="number" id="cc-target-budget" class="z-input" placeholder="e.g. 180000" min="0" step="1000" />
           </div>
         </div>
 
         <div style="display:flex;justify-content:flex-end;gap:10px;">
-          <button class="btn btn-sm btn-ghost" id="cc-close-target-modal-btn-2" type="button">Cancel</button>
-          <button class="btn btn-sm btn-primary" id="cc-save-target-btn" type="button">Save Target</button>
+          <button class="z-btn z-btn-sm z-btn-ghost" id="cc-close-target-modal-btn-2" type="button">Cancel</button>
+          <button class="z-btn z-btn-sm z-btn-primary" id="cc-save-target-btn" type="button">Save Target</button>
         </div>
       </div>
     </div>

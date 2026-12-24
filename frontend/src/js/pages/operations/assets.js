@@ -78,11 +78,11 @@ export function renderAssets(subroute) {
         <div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <h1 class="page-title" style="font-size:26px; font-weight:700; margin:0; color:var(--ink);">Equipment &amp; Asset Management</h1>
-            <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-003 ASSETS</span>
+            <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-003 ASSETS</span>
             ${
               isPrimary
-                ? `<span class="badge" style="background:rgba(201,154,92,0.2); color:#c99a5c; font-weight:800; font-size:11px; padding:4px 8px; border-radius:12px;">PRIMARY MASTER</span>`
-                : `<span class="badge" style="background:var(--surface-sunken); color:var(--muted); font-weight:700; font-size:11px; padding:4px 8px; border-radius:12px;">OPERATIONAL MASTER</span>`
+                ? `<span class="z-badge" style="background:rgba(201,154,92,0.2); color:#c99a5c; font-weight:800; font-size:11px; padding:4px 8px; border-radius:12px;">PRIMARY MASTER</span>`
+                : `<span class="z-badge" style="background:var(--surface-sunken); color:var(--muted); font-weight:700; font-size:11px; padding:4px 8px; border-radius:12px;">OPERATIONAL MASTER</span>`
             }
           </div>
           <p class="page-subtitle" style="font-size:14px; color:var(--muted); margin:4px 0 0;">
@@ -90,7 +90,7 @@ export function renderAssets(subroute) {
           </p>
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <button class="btn btn-secondary" id="refresh-assets-btn" type="button" style="display:flex; align-items:center; gap:6px; font-weight:600;">
+          <button class="z-btn z-btn-secondary" id="refresh-assets-btn" type="button" style="display:flex; align-items:center; gap:6px; font-weight:600;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             Refresh Assets
           </button>
@@ -118,31 +118,31 @@ function renderActiveSubpanel() {
       title: "Asset & Equipment Register",
       icon: "📋",
       desc: "Multi-café machinery, bar equipment, serial tracking and status.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-reg-asset" type="button">+ Register New Asset</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-reg-asset" type="button">+ Register New Asset</button>`
     },
     maintenance: {
       title: "Preventive Maintenance Schedules",
       icon: "🛠️",
       desc: "Recurring maintenance plans, SOPs and preventive schedules.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-new-maint" type="button">+ New Maintenance Plan</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-new-maint" type="button">+ New Maintenance Plan</button>`
     },
     work_orders: {
       title: "Work Orders & Breakdown Repairs",
       icon: "🔧",
       desc: "Breakdown tickets, technician dispatch, part replacements and costs.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-new-wo" type="button">+ Create Work Order</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-new-wo" type="button">+ Create Work Order</button>`
     },
     inspections: {
       title: "Inspections, Calibration & Warranty",
       icon: "📜",
       desc: "Calibration certificates, warranty tracking and AMC contracts.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-new-insp" type="button">+ Record Inspection</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-new-insp" type="button">+ Record Inspection</button>`
     },
     analytics: {
       title: "Reliability & Maintenance Analytics",
       icon: "📈",
       desc: "Mean Time Between Failures (MTBF), downtime and cost analytics.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-export-rel" type="button">Export Reliability Report</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-export-rel" type="button">Export Reliability Report</button>`
     },
   };
 
@@ -171,11 +171,11 @@ function renderActiveSubpanel() {
 
   return `
     <div style="display:flex; flex-direction:column; gap:16px;">
-      <div class="card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+      <div class="z-card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
           <div>
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; font-size:12.5px; color:var(--muted);">
-              <button id="assets-back-to-hub-btn" data-back-to-hub="true" data-assets-back-to-hub="true" class="btn-link" style="color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:4px; font-weight:600; cursor:pointer; background:none; border:none; padding:0;">
+              <button id="assets-back-to-hub-btn" data-back-to-hub="true" data-assets-back-to-hub="true" class="z-btn-link" style="color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:4px; font-weight:600; cursor:pointer; background:none; border:none; padding:0;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
                 Equipment &amp; Assets
               </button>
@@ -257,13 +257,13 @@ function renderOverviewSubpanel() {
     <!-- 2-Column Split: Needs Attention & Upcoming Forecast -->
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(400px, 1fr)); gap:20px; margin-bottom:24px;">
       <!-- Needs Attention Queue -->
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
           <div>
             <h3 style="font-size:15px; font-weight:700; margin:0 0 2px; color:var(--ink);">Needs Maintenance Attention</h3>
             <p style="font-size:12px; color:var(--muted); margin:0;">Prioritised equipment risks and overdue services</p>
           </div>
-          <span class="status ${(ov.needsAttention || []).length > 0 ? "warning" : "success"}" style="font-size:11px;">
+          <span class="z-badge ${(ov.needsAttention || []).length > 0 ? "warning" : "success"}" style="font-size:11px;">
             ${(ov.needsAttention || []).length} Items
           </span>
         </div>
@@ -282,7 +282,7 @@ function renderOverviewSubpanel() {
                       <div style="font-size:13px; font-weight:700; color:var(--ink);">${item.name} <span style="font-family:var(--font-mono); font-size:11px; color:var(--muted);">(${item.assetId})</span></div>
                       <div style="font-size:12px; color:var(--muted);">${item.message} · <strong style="color:var(--ink);">${item.cafeId}</strong></div>
                     </div>
-                    <button class="btn btn-ghost open-asset-wo-btn" data-asset="${item.assetId}" type="button" style="font-size:11.5px; padding:4px 10px;">
+                    <button class="z-btn z-btn-ghost open-asset-wo-btn" data-asset="${item.assetId}" type="button" style="font-size:11.5px; padding:4px 10px;">
                       Take Action
                     </button>
                   </div>
@@ -294,7 +294,7 @@ function renderOverviewSubpanel() {
       </div>
 
       <!-- Upcoming Maintenance Timeline -->
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
           <div>
             <h3 style="font-size:15px; font-weight:700; margin:0 0 2px; color:var(--ink);">Upcoming Maintenance Forecast</h3>
@@ -307,7 +307,7 @@ function renderOverviewSubpanel() {
             ? ov.forecast.map((f) => `
               <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:var(--bg-subtle, rgba(0,0,0,0.02)); border-radius:6px;">
                 <div style="display:flex; align-items:center; gap:10px;">
-                  <span class="status info" style="font-size:11px; font-weight:700;">${f.window || "UPCOMING"}</span>
+                  <span class="z-badge info" style="font-size:11px; font-weight:700;">${f.window || "UPCOMING"}</span>
                   <span style="font-size:13px; font-weight:600; color:var(--ink);">${f.title}</span>
                 </div>
                 <span style="font-size:12px; color:var(--muted); font-family:var(--font-mono);">${f.cafeId || ""}</span>
@@ -326,18 +326,18 @@ function renderAssetsSubpanel() {
   const assets = cachedAssets || [];
 
   return `
-    <div class="card" style="padding:24px;">
+    <div class="z-card" style="padding:24px;">
       <!-- Search & Filters -->
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
         <div style="display:flex; gap:10px; flex:1; min-width:280px; max-width:460px;">
-          <input type="text" id="asset-search-input" class="input" placeholder="Search by asset name, ID, serial or model..." style="font-size:13px;">
+          <input type="text" id="asset-search-input" class="z-input" placeholder="Search by asset name, ID, serial or model..." style="font-size:13px;">
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <select id="asset-filter-category" class="input" style="font-size:12.5px; width:auto;">
+          <select id="asset-filter-category" class="z-input" style="font-size:12.5px; width:auto;">
             <option value="">All Categories</option>
             ${ASSET_CATEGORIES.map((c) => `<option value="${c.id}">${c.name}</option>`).join("")}
           </select>
-          <select id="asset-filter-status" class="input" style="font-size:12.5px; width:auto;">
+          <select id="asset-filter-status" class="z-input" style="font-size:12.5px; width:auto;">
             <option value="">All Statuses</option>
             <option value="IN_SERVICE">In Service</option>
             <option value="UNDER_MAINTENANCE">Under Maintenance</option>
@@ -345,7 +345,7 @@ function renderAssetsSubpanel() {
             <option value="SETUP">Setup</option>
             <option value="RETIRED">Retired</option>
           </select>
-          <select id="asset-filter-condition" class="input" style="font-size:12.5px; width:auto;">
+          <select id="asset-filter-condition" class="z-input" style="font-size:12.5px; width:auto;">
             <option value="">All Conditions</option>
             <option value="EXCELLENT">Excellent</option>
             <option value="GOOD">Good</option>
@@ -358,7 +358,7 @@ function renderAssetsSubpanel() {
 
       <!-- Asset Register Table -->
       <div class="table-wrap">
-        <table class="table" style="width:100%;">
+        <table class="z-data-table" style="width:100%;">
           <thead>
             <tr>
               <th>Asset</th>
@@ -390,13 +390,13 @@ function renderAssetsSubpanel() {
                     <span style="color:var(--color-accent-amber); font-weight:700;">${a.assetId}</span> · SN: ${a.serialNumber || "—"}
                   </div>
                 </td>
-                <td><span class="status info" style="font-size:11px;">${formatCategory(a.category)}</span></td>
+                <td><span class="z-badge info" style="font-size:11px;">${formatCategory(a.category)}</span></td>
                 <td>
                   <div style="font-size:13px; font-weight:600; color:var(--ink); font-family:var(--font-mono);">${a.cafeId}</div>
                   <div style="font-size:11px; color:var(--muted);">${a.placementArea || "Main Floor"}</div>
                 </td>
-                <td><span class="status ${statusClass}" style="font-size:11px; font-weight:700;">${formatStatus(a.operationalStatus)}</span></td>
-                <td><span class="status ${condClass}" style="font-size:11px;">${a.condition}</span></td>
+                <td><span class="z-badge ${statusClass}" style="font-size:11px; font-weight:700;">${formatStatus(a.operationalStatus)}</span></td>
+                <td><span class="z-badge ${condClass}" style="font-size:11px;">${a.condition}</span></td>
                 <td>
                   <span style="font-size:11.5px; font-weight:700; color:${a.criticality === "CRITICAL" ? "var(--color-danger)" : a.criticality === "HIGH" ? "var(--color-warning)" : "var(--muted)"};">
                     ${a.criticality || "MEDIUM"}
@@ -407,10 +407,10 @@ function renderAssetsSubpanel() {
                 </td>
                 <td style="text-align:right;">
                   <div style="display:inline-flex; gap:6px;">
-                    <button class="btn btn-ghost view-asset-detail-btn" data-id="${a.assetId}" type="button" style="font-size:12px; padding:4px 10px;">
+                    <button class="z-btn z-btn-ghost view-asset-detail-btn" data-id="${a.assetId}" type="button" style="font-size:12px; padding:4px 10px;">
                       View
                     </button>
-                    <button class="btn btn-ghost create-wo-for-asset-btn" data-id="${a.assetId}" type="button" style="font-size:12px; padding:4px 10px;">
+                    <button class="z-btn z-btn-ghost create-wo-for-asset-btn" data-id="${a.assetId}" type="button" style="font-size:12px; padding:4px 10px;">
                       Work Order
                     </button>
                   </div>
@@ -439,38 +439,38 @@ function renderMaintenanceSubpanel() {
   return `
     <!-- Top Stats Row -->
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-bottom:20px;">
-      <div class="card" style="padding:16px;">
+      <div class="z-card" style="padding:16px;">
         <div style="font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:700;">Overdue Maintenance</div>
         <div style="font-size:24px; font-weight:800; color:var(--color-danger); margin-top:4px;">${overdueCount}</div>
       </div>
-      <div class="card" style="padding:16px;">
+      <div class="z-card" style="padding:16px;">
         <div style="font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:700;">Due Today</div>
         <div style="font-size:24px; font-weight:800; color:#b45309; margin-top:4px;">${dueTodayCount}</div>
       </div>
-      <div class="card" style="padding:16px;">
+      <div class="z-card" style="padding:16px;">
         <div style="font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:700;">Due Soon (7 Days)</div>
         <div style="font-size:24px; font-weight:800; color:var(--color-accent-amber); margin-top:4px;">${dueSoonCount}</div>
       </div>
-      <div class="card" style="padding:16px;">
+      <div class="z-card" style="padding:16px;">
         <div style="font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:700;">Active PM Plans</div>
         <div style="font-size:24px; font-weight:800; color:var(--ink); margin-top:4px;">${activePlansCount}</div>
       </div>
     </div>
 
     <!-- Maintenance Backlog & Due Queue -->
-    <div class="card" style="padding:24px; margin-bottom:24px;">
+    <div class="z-card" style="padding:24px; margin-bottom:24px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0 0 2px; color:var(--ink);">Maintenance Backlog &amp; Due Queue (${backlog.length})</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:0;">Preventive services requiring execution, scheduled inspections, and overdue alerts</p>
         </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn btn-secondary btn-sm" id="evaluate-alerts-btn" type="button">Evaluate Alerts</button>
+          <button class="z-btn z-btn-secondary z-btn-sm" id="evaluate-alerts-btn" type="button">Evaluate Alerts</button>
         </div>
       </div>
 
       <div class="table-wrap">
-        <table class="table" style="width:100%;">
+        <table class="z-data-table" style="width:100%;">
           <thead>
             <tr>
               <th>Asset &amp; Location</th>
@@ -488,12 +488,12 @@ function renderMaintenanceSubpanel() {
                     .map((item) => {
                       const badgeClass =
                         item.dueStatus === "OVERDUE"
-                          ? "status danger"
+                          ? "z-badge danger"
                           : item.dueStatus === "DUE_TODAY"
-                          ? "status warning"
+                          ? "z-badge warning"
                           : item.dueStatus === "DUE_SOON"
-                          ? "status warning"
-                          : "status info";
+                          ? "z-badge warning"
+                          : "z-badge info";
 
                       return `
                         <tr>
@@ -512,8 +512,8 @@ function renderMaintenanceSubpanel() {
                           </td>
                           <td style="text-align:right;">
                             <div style="display:flex; justify-content:flex-end; gap:6px;">
-                              <button class="btn btn-sm btn-primary complete-maint-btn" data-asset-id="${item.assetId}" data-plan-id="${item.scheduleId || ""}" type="button">Complete</button>
-                              <button class="btn btn-sm btn-secondary reschedule-maint-btn" data-asset-id="${item.assetId}" data-plan-id="${item.scheduleId || ""}" data-due="${item.dueDate || ""}" type="button">Reschedule</button>
+                              <button class="z-btn z-btn-sm z-btn-primary complete-maint-btn" data-asset-id="${item.assetId}" data-plan-id="${item.scheduleId || ""}" type="button">Complete</button>
+                              <button class="z-btn z-btn-sm z-btn-secondary reschedule-maint-btn" data-asset-id="${item.assetId}" data-plan-id="${item.scheduleId || ""}" data-due="${item.dueDate || ""}" type="button">Reschedule</button>
                             </div>
                           </td>
                         </tr>
@@ -527,17 +527,17 @@ function renderMaintenanceSubpanel() {
     </div>
 
     <!-- Active Preventive Maintenance Plans -->
-    <div class="card" style="padding:24px;">
+    <div class="z-card" style="padding:24px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0 0 2px; color:var(--ink);">Preventive Maintenance Plans (${plans.length})</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:0;">Standard Operating Procedures, service intervals, and recurring schedules</p>
         </div>
-        <button class="btn btn-primary btn-sm" id="create-pm-plan-btn" type="button">+ New Plan</button>
+        <button class="z-btn z-btn-primary z-btn-sm" id="create-pm-plan-btn" type="button">+ New Plan</button>
       </div>
 
       <div class="table-wrap">
-        <table class="table" style="width:100%;">
+        <table class="z-data-table" style="width:100%;">
           <thead>
             <tr>
               <th>Plan ID &amp; Name</th>
@@ -564,19 +564,19 @@ function renderMaintenanceSubpanel() {
                           <div style="font-size:11px; color:var(--muted); font-family:var(--font-mono);">${plan.cafeId || "All Cafés"}</div>
                         </td>
                         <td>
-                          <span class="status info" style="font-size:11px;">${plan.frequencyType}</span>
+                          <span class="z-badge info" style="font-size:11px;">${plan.frequencyType}</span>
                           <span style="font-size:11px; color:var(--muted);">(${plan.intervalDays}d)</span>
                         </td>
                         <td style="font-family:var(--font-mono); font-size:12.5px;">${plan.nextDueDate || "—"}</td>
                         <td>
-                          <span class="status ${plan.isActive !== false ? "success" : "info"}" style="font-size:11px;">
+                          <span class="z-badge ${plan.isActive !== false ? "success" : "info"}" style="font-size:11px;">
                             ${plan.isActive !== false ? "ACTIVE" : "INACTIVE"}
                           </span>
                         </td>
                         <td style="text-align:right;">
                           ${
                             plan.isActive !== false
-                              ? `<button class="btn btn-sm btn-ghost cancel-pm-plan-btn" data-plan-id="${plan.planId}" type="button" style="color:var(--color-danger);">Deactivate</button>`
+                              ? `<button class="z-btn z-btn-sm z-btn-ghost cancel-pm-plan-btn" data-plan-id="${plan.planId}" type="button" style="color:var(--color-danger);">Deactivate</button>`
                               : `<span style="font-size:11px; color:var(--muted);">Deactivated</span>`
                           }
                         </td>
@@ -596,19 +596,19 @@ function renderWorkOrdersSubpanel() {
   const workOrders = cachedWorkOrders || [];
 
   return `
-    <div class="card" style="padding:24px;">
+    <div class="z-card" style="padding:24px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
         <div>
           <h3 style="font-size:16px; font-weight:700; margin:0 0 2px; color:var(--ink);">Maintenance Work Orders (${workOrders.length})</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:0;">Corrective repairs, inspections, and preventative overhaul tickets</p>
         </div>
-        <button class="btn btn-primary" id="open-create-wo-btn" type="button" style="font-size:12.5px; padding:6px 14px;">
+        <button class="z-btn z-btn-primary" id="open-create-wo-btn" type="button" style="font-size:12.5px; padding:6px 14px;">
           + Create Work Order
         </button>
       </div>
 
       <div class="table-wrap">
-        <table class="table" style="width:100%;">
+        <table class="z-data-table" style="width:100%;">
           <thead>
             <tr>
               <th>Work Order</th>
@@ -638,22 +638,22 @@ function renderWorkOrdersSubpanel() {
                   <div style="font-size:13px; font-weight:600; color:var(--ink);">${wo.assetId}</div>
                   <div style="font-size:11px; color:var(--muted); font-family:var(--font-mono);">${wo.cafeId}</div>
                 </td>
-                <td><span class="status info" style="font-size:11px;">${wo.workType}</span></td>
+                <td><span class="z-badge info" style="font-size:11px;">${wo.workType}</span></td>
                 <td>
-                  <span class="status ${wo.priority === "CRITICAL" ? "danger" : wo.priority === "URGENT" ? "warning" : "info"}" style="font-size:11px; font-weight:700;">
+                  <span class="z-badge ${wo.priority === "CRITICAL" ? "danger" : wo.priority === "URGENT" ? "warning" : "info"}" style="font-size:11px; font-weight:700;">
                     ${wo.priority}
                   </span>
                 </td>
-                <td><span class="status ${wo.status === "COMPLETED" ? "success" : "warning"}" style="font-size:11px;">${wo.status}</span></td>
+                <td><span class="z-badge ${wo.status === "COMPLETED" ? "success" : "warning"}" style="font-size:11px;">${wo.status}</span></td>
                 <td>
                   ${
                     wo.blocker && wo.blocker !== "NONE"
-                      ? `<span class="status warning" style="font-size:10px;">${wo.blocker}</span>`
+                      ? `<span class="z-badge warning" style="font-size:10px;">${wo.blocker}</span>`
                       : `<span style="color:var(--muted); font-size:12px;">—</span>`
                   }
                 </td>
                 <td style="text-align:right;">
-                  <button class="btn btn-ghost update-wo-btn" data-id="${wo.workOrderId}" type="button" style="font-size:12px; padding:4px 10px;">
+                  <button class="z-btn z-btn-ghost update-wo-btn" data-id="${wo.workOrderId}" type="button" style="font-size:12px; padding:4px 10px;">
                     Update / Resolve
                   </button>
                 </td>
@@ -672,7 +672,7 @@ function renderInspectionsSubpanel() {
   return `
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(400px, 1fr)); gap:20px;">
       <!-- Daily Inspections Checklist -->
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink);">Daily Equipment Condition Checklists</h3>
         <p style="font-size:12px; color:var(--muted); margin:0 0 14px;">Frontline opening and closing verification checks</p>
 
@@ -682,7 +682,7 @@ function renderInspectionsSubpanel() {
       </div>
 
       <!-- Warranty & AMC Contracts -->
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink);">Warranty &amp; Service Contracts (AMC)</h3>
         <p style="font-size:12px; color:var(--muted); margin:0 0 14px;">Active manufacturer warranties and service SLAs</p>
 
@@ -698,21 +698,21 @@ function renderInspectionsSubpanel() {
 function renderAnalyticsSubpanel() {
   return `
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:20px;">
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink);">Preventative Maintenance Compliance</h3>
         <p style="font-size:12px; color:var(--muted); margin:0 0 16px;">Completed on-schedule vs due (Last 90 Days)</p>
         <div style="font-size:32px; font-weight:800; color:var(--muted); font-family:var(--font-mono);">— %</div>
         <div style="font-size:12px; color:var(--muted); margin-top:6px;">Formula: (Completed On-Time ÷ Items Due)</div>
       </div>
 
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink);">Planned vs Unplanned Maintenance</h3>
         <p style="font-size:12px; color:var(--muted); margin:0 0 16px;">Ratio of proactive PM to breakdown repairs</p>
         <div style="font-size:32px; font-weight:800; color:var(--ink); font-family:var(--font-mono);">0 : 0</div>
         <div style="font-size:12px; color:var(--muted); margin-top:6px;">Target: &gt; 80% Planned proactive maintenance</div>
       </div>
 
-      <div class="card" style="padding:20px;">
+      <div class="z-card" style="padding:20px;">
         <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink);">Recorded Maintenance Spend</h3>
         <p style="font-size:12px; color:var(--muted); margin:0 0 16px;">Parts &amp; external OEM service fees (YTD)</p>
         <div style="font-size:32px; font-weight:800; color:var(--ink); font-family:var(--font-mono);">₹ 0</div>
@@ -725,7 +725,7 @@ function renderAnalyticsSubpanel() {
 // Helper: KPI Card
 function kpiCard(title, value, subtitle, valColor) {
   return `
-    <div class="card" style="padding:14px 16px;">
+    <div class="z-card" style="padding:14px 16px;">
       <div style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.4px; margin-bottom:4px;">${title}</div>
       <div style="font-size:24px; font-weight:800; color:${valColor}; font-family:var(--font-mono); line-height:1.1;">${value}</div>
       <div style="font-size:11px; color:var(--muted); margin-top:4px;">${subtitle}</div>
@@ -1073,7 +1073,7 @@ function openRegisterAssetWizard(root) {
             <h2 style="font-size:18px; font-weight:800; margin:0; color:var(--ink);">Register New Asset</h2>
             <p style="font-size:12.5px; color:var(--muted); margin:0;">Step ${step} of 5 — Multi-Café Asset Lifecycle Registration</p>
           </div>
-          <span class="status info" style="font-size:11px; font-weight:700;">STEP ${step}/5</span>
+          <span class="z-badge info" style="font-size:11px; font-weight:700;">STEP ${step}/5</span>
         </div>
 
         ${
@@ -1081,30 +1081,30 @@ function openRegisterAssetWizard(root) {
             ? `
           <div style="display:flex; flex-direction:column; gap:14px;">
             <h4 style="font-size:14px; font-weight:700; color:var(--ink); margin:0;">1. Equipment Identity</h4>
-            <div class="form-group">
-              <label class="label">Asset Name*</label>
-              <input type="text" id="wiz-asset-name" class="input" value="${formData.name}" placeholder="e.g. La Marzocco Linea PB 2-Group Espresso Machine" required>
+            <div class="z-form-group">
+              <label class="z-form-label">Asset Name*</label>
+              <input type="text" id="wiz-asset-name" class="z-input" value="${formData.name}" placeholder="e.g. La Marzocco Linea PB 2-Group Espresso Machine" required>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-              <div class="form-group">
-                <label class="label">Category*</label>
-                <select id="wiz-asset-category" class="input">
+              <div class="z-form-group">
+                <label class="z-form-label">Category*</label>
+                <select id="wiz-asset-category" class="z-input">
                   ${ASSET_CATEGORIES.map((c) => `<option value="${c.id}" ${formData.category === c.id ? "selected" : ""}>${c.name}</option>`).join("")}
                 </select>
               </div>
-              <div class="form-group">
-                <label class="label">Serial Number</label>
-                <input type="text" id="wiz-asset-serial" class="input" value="${formData.serialNumber}" placeholder="e.g. LM-PB-99412">
+              <div class="z-form-group">
+                <label class="z-form-label">Serial Number</label>
+                <input type="text" id="wiz-asset-serial" class="z-input" value="${formData.serialNumber}" placeholder="e.g. LM-PB-99412">
               </div>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-              <div class="form-group">
-                <label class="label">Manufacturer</label>
-                <input type="text" id="wiz-asset-mfr" class="input" value="${formData.manufacturer}" placeholder="e.g. La Marzocco">
+              <div class="z-form-group">
+                <label class="z-form-label">Manufacturer</label>
+                <input type="text" id="wiz-asset-mfr" class="z-input" value="${formData.manufacturer}" placeholder="e.g. La Marzocco">
               </div>
-              <div class="form-group">
-                <label class="label">Model</label>
-                <input type="text" id="wiz-asset-model" class="input" value="${formData.model}" placeholder="e.g. Linea PB AV">
+              <div class="z-form-group">
+                <label class="z-form-label">Model</label>
+                <input type="text" id="wiz-asset-model" class="z-input" value="${formData.model}" placeholder="e.g. Linea PB AV">
               </div>
             </div>
           </div>
@@ -1113,15 +1113,15 @@ function openRegisterAssetWizard(root) {
             ? `
           <div style="display:flex; flex-direction:column; gap:14px;">
             <h4 style="font-size:14px; font-weight:700; color:var(--ink); margin:0;">2. Deployment Location</h4>
-            <div class="form-group">
-              <label class="label">Assigned Café*</label>
-              <select id="wiz-asset-cafe" class="input">
+            <div class="z-form-group">
+              <label class="z-form-label">Assigned Café*</label>
+              <select id="wiz-asset-cafe" class="z-input">
                 ${renderCafeOptions(formData.cafeId)}
               </select>
             </div>
-            <div class="form-group">
-              <label class="label">Placement Area</label>
-              <input type="text" id="wiz-asset-area" class="input" value="${formData.placementArea}" placeholder="e.g. Main Bar / Filter Station / Kitchen">
+            <div class="z-form-group">
+              <label class="z-form-label">Placement Area</label>
+              <input type="text" id="wiz-asset-area" class="z-input" value="${formData.placementArea}" placeholder="e.g. Main Bar / Filter Station / Kitchen">
             </div>
           </div>
         `
@@ -1130,18 +1130,18 @@ function openRegisterAssetWizard(root) {
           <div style="display:flex; flex-direction:column; gap:14px;">
             <h4 style="font-size:14px; font-weight:700; color:var(--ink); margin:0;">3. Operational State &amp; Criticality</h4>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-              <div class="form-group">
-                <label class="label">Initial Condition</label>
-                <select id="wiz-asset-condition" class="input">
+              <div class="z-form-group">
+                <label class="z-form-label">Initial Condition</label>
+                <select id="wiz-asset-condition" class="z-input">
                   <option value="EXCELLENT" ${formData.condition === "EXCELLENT" ? "selected" : ""}>Excellent (Brand New / Factory Calibrated)</option>
                   <option value="GOOD" ${formData.condition === "GOOD" ? "selected" : ""}>Good (Normal Operating State)</option>
                   <option value="FAIR" ${formData.condition === "FAIR" ? "selected" : ""}>Fair (Operational with Minor Wear)</option>
                   <option value="POOR" ${formData.condition === "POOR" ? "selected" : ""}>Poor (Needs Immediate Service)</option>
                 </select>
               </div>
-              <div class="form-group">
-                <label class="label">Criticality Rating</label>
-                <select id="wiz-asset-criticality" class="input">
+              <div class="z-form-group">
+                <label class="z-form-label">Criticality Rating</label>
+                <select id="wiz-asset-criticality" class="z-input">
                   <option value="CRITICAL" ${formData.criticality === "CRITICAL" ? "selected" : ""}>Critical (Café Cannot Operate Without It)</option>
                   <option value="HIGH" ${formData.criticality === "HIGH" ? "selected" : ""}>High (Major Service Disruption)</option>
                   <option value="MEDIUM" ${formData.criticality === "MEDIUM" ? "selected" : ""}>Medium (Moderate Operational Impact)</option>
@@ -1149,9 +1149,9 @@ function openRegisterAssetWizard(root) {
                 </select>
               </div>
             </div>
-            <div class="form-group">
-              <label class="label">Initial Operational Status</label>
-              <select id="wiz-asset-opstatus" class="input">
+            <div class="z-form-group">
+              <label class="z-form-label">Initial Operational Status</label>
+              <select id="wiz-asset-opstatus" class="z-input">
                 <option value="IN_SERVICE" ${formData.operationalStatus === "IN_SERVICE" ? "selected" : ""}>In Service (Ready for Operations)</option>
                 <option value="SETUP" ${formData.operationalStatus === "SETUP" ? "selected" : ""}>Setup / Awaiting Commissioning</option>
               </select>
@@ -1162,17 +1162,17 @@ function openRegisterAssetWizard(root) {
             ? `
           <div style="display:flex; flex-direction:column; gap:14px;">
             <h4 style="font-size:14px; font-weight:700; color:var(--ink); margin:0;">4. Maintenance Strategy &amp; Warranty</h4>
-            <div class="form-group">
-              <label class="label">Maintenance Strategy</label>
-              <select id="wiz-asset-strategy" class="input">
+            <div class="z-form-group">
+              <label class="z-form-label">Maintenance Strategy</label>
+              <select id="wiz-asset-strategy" class="z-input">
                 <option value="PREVENTIVE_TIME_BASED">Preventative — Time Based (Quarterly / Monthly)</option>
                 <option value="INSPECTION_BASED">Inspection Based (Daily / Weekly Verification)</option>
                 <option value="REACTIVE_ONLY">Reactive Only (Run to Maintenance)</option>
               </select>
             </div>
-            <div class="form-group">
-              <label class="label">Warranty Provider / Contact</label>
-              <input type="text" id="wiz-asset-warranty" class="input" placeholder="e.g. La Marzocco India OEM Support">
+            <div class="z-form-group">
+              <label class="z-form-label">Warranty Provider / Contact</label>
+              <input type="text" id="wiz-asset-warranty" class="z-input" placeholder="e.g. La Marzocco India OEM Support">
             </div>
           </div>
         `
@@ -1192,12 +1192,12 @@ function openRegisterAssetWizard(root) {
         }
 
         <div style="display:flex; justify-content:space-between; margin-top:24px; border-top:1px solid var(--border-subtle); padding-top:14px;">
-          <button class="btn btn-ghost" id="wiz-back-btn" type="button" ${step === 1 ? "disabled" : ""}>Back</button>
+          <button class="z-btn z-btn-ghost" id="wiz-back-btn" type="button" ${step === 1 ? "disabled" : ""}>Back</button>
           <div style="display:flex; gap:10px;">
             ${
               step < 5
-                ? `<button class="btn btn-primary" id="wiz-next-btn" type="button">Continue</button>`
-                : `<button class="btn btn-primary" id="wiz-submit-btn" type="button">Register Asset</button>`
+                ? `<button class="z-btn z-btn-primary" id="wiz-next-btn" type="button">Continue</button>`
+                : `<button class="z-btn z-btn-primary" id="wiz-submit-btn" type="button">Register Asset</button>`
             }
           </div>
         </div>
@@ -1292,7 +1292,7 @@ function openAssetDetailModal(root, assetId) {
             <span style="color:var(--color-accent-amber); font-weight:700;">${asset.assetId}</span> · SN: ${asset.serialNumber || "—"} · Location: <strong>${asset.cafeId}</strong>
           </div>
         </div>
-        <span class="status success" style="font-size:11px; font-weight:700;">${asset.operationalStatus || "IN_SERVICE"}</span>
+        <span class="z-badge success" style="font-size:11px; font-weight:700;">${asset.operationalStatus || "IN_SERVICE"}</span>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:13px; margin-bottom:20px;">
@@ -1316,12 +1316,12 @@ function openAssetDetailModal(root, assetId) {
 
       <div style="border-top:1px solid var(--border-subtle); padding-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div style="display:flex; gap:8px;">
-          <button class="btn btn-ghost" id="transfer-asset-btn" type="button" style="font-size:12px;">Transfer Location</button>
-          <button class="btn btn-ghost" id="safety-hold-btn" type="button" style="font-size:12px; color:var(--color-danger);">Safety Hold</button>
+          <button class="z-btn z-btn-ghost" id="transfer-asset-btn" type="button" style="font-size:12px;">Transfer Location</button>
+          <button class="z-btn z-btn-ghost" id="safety-hold-btn" type="button" style="font-size:12px; color:var(--color-danger);">Safety Hold</button>
         </div>
         ${
           isPrimary
-            ? `<button class="btn btn-ghost" id="retire-asset-btn" type="button" style="font-size:12px; color:var(--color-danger);">Retire Asset</button>`
+            ? `<button class="z-btn z-btn-ghost" id="retire-asset-btn" type="button" style="font-size:12px; color:var(--color-danger);">Retire Asset</button>`
             : `<span style="font-size:11px; color:var(--muted);">Capital write-off: Primary Master only</span>`
         }
       </div>
@@ -1367,21 +1367,21 @@ function openTransferAssetModal(root, assetId) {
       <h3 style="font-size:16px; font-weight:800; margin:0 0 6px; color:var(--ink);">Inter-Café Asset Transfer</h3>
       <p style="font-size:12.5px; color:var(--muted); margin:0 0 16px;">Transfer equipment ${assetId} to another operational café location</p>
 
-      <div class="form-group">
-        <label class="label">Destination Café*</label>
-        <select id="transfer-dest-cafe" class="input">
+      <div class="z-form-group">
+        <label class="z-form-label">Destination Café*</label>
+        <select id="transfer-dest-cafe" class="z-input">
           ${renderCafeOptions()}
         </select>
       </div>
 
-      <div class="form-group">
-        <label class="label">Reason for Transfer</label>
-        <input type="text" id="transfer-reason" class="input" placeholder="e.g. Equipment rebalancing / Seasonal capacity">
+      <div class="z-form-group">
+        <label class="z-form-label">Reason for Transfer</label>
+        <input type="text" id="transfer-reason" class="z-input" placeholder="e.g. Equipment rebalancing / Seasonal capacity">
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
-        <button class="btn btn-ghost" id="transfer-cancel-btn" type="button">Cancel</button>
-        <button class="btn btn-primary" id="transfer-submit-btn" type="button">Confirm Transfer</button>
+        <button class="z-btn z-btn-ghost" id="transfer-cancel-btn" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="transfer-submit-btn" type="button">Confirm Transfer</button>
       </div>
     </div>
   `;
@@ -1410,29 +1410,29 @@ function openCreateWorkOrderModal(root, defaultAssetId = "") {
       <h3 style="font-size:16px; font-weight:800; margin:0 0 4px; color:var(--ink);">Create Maintenance Work Order</h3>
       <p style="font-size:12.5px; color:var(--muted); margin:0 0 16px;">Log corrective repair, emergency service, or preventive overhaul</p>
 
-      <div class="form-group">
-        <label class="label">Target Asset ID*</label>
-        <input type="text" id="wo-asset-id" class="input" value="${defaultAssetId}" placeholder="e.g. AST-001" required>
+      <div class="z-form-group">
+        <label class="z-form-label">Target Asset ID*</label>
+        <input type="text" id="wo-asset-id" class="z-input" value="${defaultAssetId}" placeholder="e.g. AST-001" required>
       </div>
 
-      <div class="form-group">
-        <label class="label">Work Order Title*</label>
-        <input type="text" id="wo-title" class="input" placeholder="e.g. Boiler Pressure Gauge Calibration" required>
+      <div class="z-form-group">
+        <label class="z-form-label">Work Order Title*</label>
+        <input type="text" id="wo-title" class="z-input" placeholder="e.g. Boiler Pressure Gauge Calibration" required>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-        <div class="form-group">
-          <label class="label">Work Type</label>
-          <select id="wo-type" class="input">
+        <div class="z-form-group">
+          <label class="z-form-label">Work Type</label>
+          <select id="wo-type" class="z-input">
             <option value="CORRECTIVE_REPAIR">Corrective Repair</option>
             <option value="PREVENTIVE_MAINTENANCE">Preventive Maintenance</option>
             <option value="INSPECTION">Inspection</option>
             <option value="CALIBRATION">Calibration</option>
           </select>
         </div>
-        <div class="form-group">
-          <label class="label">Priority</label>
-          <select id="wo-priority" class="input">
+        <div class="z-form-group">
+          <label class="z-form-label">Priority</label>
+          <select id="wo-priority" class="z-input">
             <option value="NORMAL">Normal</option>
             <option value="URGENT">Urgent</option>
             <option value="CRITICAL">Critical (Equipment Down)</option>
@@ -1440,14 +1440,14 @@ function openCreateWorkOrderModal(root, defaultAssetId = "") {
         </div>
       </div>
 
-      <div class="form-group">
-        <label class="label">Description / Problem Symptoms*</label>
-        <textarea id="wo-description" class="input" rows="3" placeholder="Describe symptoms, error codes, leaks, or required maintenance..." required></textarea>
+      <div class="z-form-group">
+        <label class="z-form-label">Description / Problem Symptoms*</label>
+        <textarea id="wo-description" class="z-input" rows="3" placeholder="Describe symptoms, error codes, leaks, or required maintenance..." required></textarea>
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
-        <button class="btn btn-ghost" id="wo-cancel-btn" type="button">Cancel</button>
-        <button class="btn btn-primary" id="wo-submit-btn" type="button">Create Work Order</button>
+        <button class="z-btn z-btn-ghost" id="wo-cancel-btn" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="wo-submit-btn" type="button">Create Work Order</button>
       </div>
     </div>
   `;
@@ -1500,22 +1500,22 @@ function openUpdateWorkOrderModal(root, woId) {
             <strong style="font-family:var(--font-mono); color:var(--color-accent-amber);">${wo.workOrderId}</strong> · Asset: <strong>${wo.assetId}</strong> (${wo.cafeId})
           </p>
         </div>
-        <span class="status ${wo.priority === 'CRITICAL' ? 'danger' : 'warning'}" style="font-size:11px; font-weight:700;">${wo.priority}</span>
+        <span class="z-badge ${wo.priority === 'CRITICAL' ? 'danger' : 'warning'}" style="font-size:11px; font-weight:700;">${wo.priority}</span>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
-        <div class="form-group" style="margin:0;">
-          <label class="label">Work Order Status*</label>
-          <select id="uwo-status" class="input" style="font-size:12.5px;">
+        <div class="z-form-group" style="margin:0;">
+          <label class="z-form-label">Work Order Status*</label>
+          <select id="uwo-status" class="z-input" style="font-size:12.5px;">
             <option value="IN_PROGRESS" ${wo.status === 'IN_PROGRESS' ? 'selected' : ''}>In Progress (Under Repair)</option>
             <option value="WAITING_FOR_PART" ${wo.status === 'WAITING_FOR_PART' ? 'selected' : ''}>Waiting for Part Delivery</option>
             <option value="RESOLVED" ${wo.status === 'RESOLVED' ? 'selected' : ''}>Resolved (Testing Passed)</option>
             <option value="COMPLETED" ${wo.status === 'COMPLETED' ? 'selected' : ''}>Completed &amp; Signed Off</option>
           </select>
         </div>
-        <div class="form-group" style="margin:0;">
-          <label class="label">Current Operational Blocker</label>
-          <select id="uwo-blocker" class="input" style="font-size:12.5px;">
+        <div class="z-form-group" style="margin:0;">
+          <label class="z-form-label">Current Operational Blocker</label>
+          <select id="uwo-blocker" class="z-input" style="font-size:12.5px;">
             <option value="NONE" ${(!wo.blocker || wo.blocker === 'NONE') ? 'selected' : ''}>None (No Blocker)</option>
             <option value="WAITING_FOR_PART" ${wo.blocker === 'WAITING_FOR_PART' ? 'selected' : ''}>Waiting for Replacement Part</option>
             <option value="EXTERNAL_TECHNICIAN" ${wo.blocker === 'EXTERNAL_TECHNICIAN' ? 'selected' : ''}>Waiting for OEM Technician</option>
@@ -1525,24 +1525,24 @@ function openUpdateWorkOrderModal(root, woId) {
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
-        <div class="form-group" style="margin:0;">
-          <label class="label">Technician Labor (Hours)</label>
-          <input type="number" id="uwo-hours" class="input" value="2.5" step="0.5" min="0" style="font-size:12.5px;">
+        <div class="z-form-group" style="margin:0;">
+          <label class="z-form-label">Technician Labor (Hours)</label>
+          <input type="number" id="uwo-hours" class="z-input" value="2.5" step="0.5" min="0" style="font-size:12.5px;">
         </div>
-        <div class="form-group" style="margin:0;">
-          <label class="label">Spare Parts Cost (₹)</label>
-          <input type="number" id="uwo-cost" class="input" value="4500" step="100" min="0" style="font-size:12.5px;">
+        <div class="z-form-group" style="margin:0;">
+          <label class="z-form-label">Spare Parts Cost (₹)</label>
+          <input type="number" id="uwo-cost" class="z-input" value="4500" step="100" min="0" style="font-size:12.5px;">
         </div>
       </div>
 
-      <div class="form-group" style="margin-bottom:16px;">
-        <label class="label">Technician Resolution / Sign-off Notes*</label>
-        <textarea id="uwo-notes" class="input" rows="2" placeholder="e.g. Replaced compressor relay capacitor, recalibrated PID temp sensor to 3.2°C, leak test passed." style="font-size:12px;" required></textarea>
+      <div class="z-form-group" style="margin-bottom:16px;">
+        <label class="z-form-label">Technician Resolution / Sign-off Notes*</label>
+        <textarea id="uwo-notes" class="z-input" rows="2" placeholder="e.g. Replaced compressor relay capacitor, recalibrated PID temp sensor to 3.2°C, leak test passed." style="font-size:12px;" required></textarea>
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid var(--border-subtle); padding-top:14px;">
-        <button class="btn btn-ghost" id="uwo-cancel-btn" type="button">Cancel</button>
-        <button class="btn btn-primary" id="uwo-submit-btn" type="button">Authorize &amp; Update</button>
+        <button class="z-btn z-btn-ghost" id="uwo-cancel-btn" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="uwo-submit-btn" type="button">Authorize &amp; Update</button>
       </div>
     </div>
   `;
@@ -1577,9 +1577,9 @@ function openRecordInspectionModal(root) {
       <h3 style="font-size:17px; font-weight:800; margin:0 0 4px; color:var(--ink);">Record Equipment Inspection &amp; Calibration</h3>
       <p style="font-size:12.5px; color:var(--muted); margin:0 0 16px;">Daily frontline verification checklist, boiler pressure telemetry, and calibration certificate log</p>
 
-      <div class="form-group" style="margin-bottom:12px;">
-        <label class="label">Target Asset*</label>
-        <select id="insp-asset-id" class="input" style="font-size:12.5px;">
+      <div class="z-form-group" style="margin-bottom:12px;">
+        <label class="z-form-label">Target Asset*</label>
+        <select id="insp-asset-id" class="z-input" style="font-size:12.5px;">
           ${cachedAssets && cachedAssets.length > 0
             ? cachedAssets.map(a => {
                 const id = a.assetId || a._id;
@@ -1593,18 +1593,18 @@ function openRecordInspectionModal(root) {
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
-        <div class="form-group" style="margin:0;">
-          <label class="label">Inspection Type</label>
-          <select id="insp-type" class="input" style="font-size:12.5px;">
+        <div class="z-form-group" style="margin:0;">
+          <label class="z-form-label">Inspection Type</label>
+          <select id="insp-type" class="z-input" style="font-size:12.5px;">
             <option value="DAILY_OPENING">Morning Opening Verification</option>
             <option value="PRESSURE_CALIBRATION">Boiler &amp; Pressure Calibration</option>
             <option value="HYGIENE_CLEAN">Chemical Backflush &amp; Deep Clean</option>
             <option value="WARRANTY_CHECK">Quarterly OEM Warranty Audit</option>
           </select>
         </div>
-        <div class="form-group" style="margin:0;">
-          <label class="label">Condition Verdict</label>
-          <select id="insp-verdict" class="input" style="font-size:12.5px;">
+        <div class="z-form-group" style="margin:0;">
+          <label class="z-form-label">Condition Verdict</label>
+          <select id="insp-verdict" class="z-input" style="font-size:12.5px;">
             <option value="PASS">✅ 100% Pass (Optimal Calibration)</option>
             <option value="WARNING">⚠️ Warning (Minor Variance / Wear)</option>
             <option value="FAIL">❌ Fail (Immediate Service Needed)</option>
@@ -1613,24 +1613,24 @@ function openRecordInspectionModal(root) {
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
-        <div class="form-group" style="margin:0;">
-          <label class="label">Boiler Pressure Reading (bar)</label>
-          <input type="number" id="insp-pressure" class="input" value="9.1" step="0.1" style="font-size:12.5px;">
+        <div class="z-form-group" style="margin:0;">
+          <label class="z-form-label">Boiler Pressure Reading (bar)</label>
+          <input type="number" id="insp-pressure" class="z-input" value="9.1" step="0.1" style="font-size:12.5px;">
         </div>
-        <div class="form-group" style="margin:0;">
-          <label class="label">Refrigeration Temp (°C)</label>
-          <input type="number" id="insp-temp" class="input" value="3.2" step="0.1" style="font-size:12.5px;">
+        <div class="z-form-group" style="margin:0;">
+          <label class="z-form-label">Refrigeration Temp (°C)</label>
+          <input type="number" id="insp-temp" class="z-input" value="3.2" step="0.1" style="font-size:12.5px;">
         </div>
       </div>
 
-      <div class="form-group" style="margin-bottom:16px;">
-        <label class="label">Inspector Signature &amp; Remarks</label>
-        <textarea id="insp-notes" class="input" rows="2" placeholder="e.g. Pump pressure stable at 9.1 bar, group head gaskets clean, steam wands purged." style="font-size:12px;"></textarea>
+      <div class="z-form-group" style="margin-bottom:16px;">
+        <label class="z-form-label">Inspector Signature &amp; Remarks</label>
+        <textarea id="insp-notes" class="z-input" rows="2" placeholder="e.g. Pump pressure stable at 9.1 bar, group head gaskets clean, steam wands purged." style="font-size:12px;"></textarea>
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid var(--border-subtle); padding-top:14px;">
-        <button class="btn btn-ghost" id="insp-cancel-btn" type="button">Cancel</button>
-        <button class="btn btn-primary" id="insp-submit-btn" type="button">Save Inspection Record</button>
+        <button class="z-btn z-btn-ghost" id="insp-cancel-btn" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="insp-submit-btn" type="button">Save Inspection Record</button>
       </div>
     </div>
   `;
@@ -1660,24 +1660,24 @@ function openNewMaintenancePlanModal(root) {
       <h3 style="font-size:17px; font-weight:800; margin:0 0 4px; color:var(--ink);">New Preventive Maintenance Schedule</h3>
       <p style="font-size:12.5px; color:var(--muted); margin:0 0 16px;">Define recurring servicing intervals, descaling cycles, and replacement part kits</p>
 
-      <div class="form-group" style="margin-bottom:12px;">
-        <label class="label">Schedule Title*</label>
-        <input type="text" id="pm-title" class="input" placeholder="e.g. Quarterly Grouphead Overhaul & Descaling" style="font-size:12.5px;" required>
+      <div class="z-form-group" style="margin-bottom:12px;">
+        <label class="z-form-label">Schedule Title*</label>
+        <input type="text" id="pm-title" class="z-input" placeholder="e.g. Quarterly Grouphead Overhaul & Descaling" style="font-size:12.5px;" required>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
-        <div class="form-group" style="margin:0;">
-          <label class="label">Target Category</label>
-          <select id="pm-cat" class="input" style="font-size:12.5px;">
+        <div class="z-form-group" style="margin:0;">
+          <label class="z-form-label">Target Category</label>
+          <select id="pm-cat" class="z-input" style="font-size:12.5px;">
             <option value="BREWING_EQUIPMENT">Espresso &amp; Brewing Machines</option>
             <option value="GRINDERS_MILLS">Grinders &amp; Portioning</option>
             <option value="REFRIGERATION">Refrigeration &amp; Chilling</option>
             <option value="WATER_TREATMENT">Reverse Osmosis Water Systems</option>
           </select>
         </div>
-        <div class="form-group" style="margin:0;">
-          <label class="label">Recurrence Frequency</label>
-          <select id="pm-freq" class="input" style="font-size:12.5px;">
+        <div class="z-form-group" style="margin:0;">
+          <label class="z-form-label">Recurrence Frequency</label>
+          <select id="pm-freq" class="z-input" style="font-size:12.5px;">
             <option value="MONTHLY">Monthly Service</option>
             <option value="QUARTERLY" selected>Quarterly Overhaul</option>
             <option value="BIANNUAL">Bi-Annual Calibration</option>
@@ -1686,14 +1686,14 @@ function openNewMaintenancePlanModal(root) {
         </div>
       </div>
 
-      <div class="form-group" style="margin-bottom:16px;">
-        <label class="label">Standard Operating Procedure Checklist</label>
-        <textarea id="pm-sop" class="input" rows="3" placeholder="1. Isolate boiler power&#10;2. Replace 8.5mm group head gaskets&#10;3. Ultrasonic soak shower screens&#10;4. Recalibrate flow meters" style="font-size:12px;"></textarea>
+      <div class="z-form-group" style="margin-bottom:16px;">
+        <label class="z-form-label">Standard Operating Procedure Checklist</label>
+        <textarea id="pm-sop" class="z-input" rows="3" placeholder="1. Isolate boiler power&#10;2. Replace 8.5mm group head gaskets&#10;3. Ultrasonic soak shower screens&#10;4. Recalibrate flow meters" style="font-size:12px;"></textarea>
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid var(--border-subtle); padding-top:14px;">
-        <button class="btn btn-ghost" id="pm-cancel-btn" type="button">Cancel</button>
-        <button class="btn btn-primary" id="pm-submit-btn" type="button">Create Maintenance Schedule</button>
+        <button class="z-btn z-btn-ghost" id="pm-cancel-btn" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="pm-submit-btn" type="button">Create Maintenance Schedule</button>
       </div>
     </div>
   `;
@@ -1745,13 +1745,13 @@ function openCompleteMaintenanceModal(root, assetId, planId) {
       </p>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
-        <div class="form-group" style="margin:0;">
-          <label class="label">Completion Date*</label>
-          <input type="date" id="comp-date" class="input" value="${todayStr}" style="font-size:12.5px;" required>
+        <div class="z-form-group" style="margin:0;">
+          <label class="z-form-label">Completion Date*</label>
+          <input type="date" id="comp-date" class="z-input" value="${todayStr}" style="font-size:12.5px;" required>
         </div>
-        <div class="form-group" style="margin:0;">
-          <label class="label">Result Verdict*</label>
-          <select id="comp-result" class="input" style="font-size:12.5px;">
+        <div class="z-form-group" style="margin:0;">
+          <label class="z-form-label">Result Verdict*</label>
+          <select id="comp-result" class="z-input" style="font-size:12.5px;">
             <option value="COMPLETED" selected>COMPLETED (Satisfactory)</option>
             <option value="PASS">PASS (Inspection / Calibration)</option>
             <option value="REQUIRES_FOLLOWUP">REQUIRES FOLLOW-UP</option>
@@ -1761,34 +1761,34 @@ function openCompleteMaintenanceModal(root, assetId, planId) {
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
-        <div class="form-group" style="margin:0;">
-          <label class="label">Technician / Performer*</label>
-          <input type="text" id="comp-performer" class="input" placeholder="e.g. Ramesh Kumar" value="${state.user?.name || ''}" style="font-size:12.5px;" required>
+        <div class="z-form-group" style="margin:0;">
+          <label class="z-form-label">Technician / Performer*</label>
+          <input type="text" id="comp-performer" class="z-input" placeholder="e.g. Ramesh Kumar" value="${state.user?.name || ''}" style="font-size:12.5px;" required>
         </div>
-        <div class="form-group" style="margin:0;">
-          <label class="label">Cost (₹)</label>
-          <input type="number" id="comp-cost" class="input" placeholder="0" min="0" step="0.01" style="font-size:12.5px;">
+        <div class="z-form-group" style="margin:0;">
+          <label class="z-form-label">Cost (₹)</label>
+          <input type="number" id="comp-cost" class="z-input" placeholder="0" min="0" step="0.01" style="font-size:12.5px;">
         </div>
       </div>
 
-      <div class="form-group" style="margin-bottom:12px;">
-        <label class="label">Work Summary*</label>
-        <input type="text" id="comp-summary" class="input" placeholder="e.g. Replaced grouphead gaskets, descaled heat exchanger" style="font-size:12.5px;" required>
+      <div class="z-form-group" style="margin-bottom:12px;">
+        <label class="z-form-label">Work Summary*</label>
+        <input type="text" id="comp-summary" class="z-input" placeholder="e.g. Replaced grouphead gaskets, descaled heat exchanger" style="font-size:12.5px;" required>
       </div>
 
-      <div class="form-group" style="margin-bottom:12px;">
-        <label class="label">Evidence Document ID (REC-06)</label>
-        <input type="text" id="comp-doc-id" class="input" placeholder="e.g. DOC-2026-0001 (optional)" style="font-size:12.5px;">
+      <div class="z-form-group" style="margin-bottom:12px;">
+        <label class="z-form-label">Evidence Document ID (REC-06)</label>
+        <input type="text" id="comp-doc-id" class="z-input" placeholder="e.g. DOC-2026-0001 (optional)" style="font-size:12.5px;">
       </div>
 
-      <div class="form-group" style="margin-bottom:16px;">
-        <label class="label">Resolution / Service Notes</label>
-        <textarea id="comp-notes" class="input" rows="2" placeholder="Notes on equipment tolerances, parts used, etc." style="font-size:12px;"></textarea>
+      <div class="z-form-group" style="margin-bottom:16px;">
+        <label class="z-form-label">Resolution / Service Notes</label>
+        <textarea id="comp-notes" class="z-input" rows="2" placeholder="Notes on equipment tolerances, parts used, etc." style="font-size:12px;"></textarea>
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid var(--border-subtle); padding-top:14px;">
-        <button class="btn btn-ghost" id="comp-cancel-btn" type="button">Cancel</button>
-        <button class="btn btn-primary" id="comp-submit-btn" type="button">Submit Completion</button>
+        <button class="z-btn z-btn-ghost" id="comp-cancel-btn" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="comp-submit-btn" type="button">Submit Completion</button>
       </div>
     </div>
   `;
@@ -1854,24 +1854,24 @@ function openRescheduleMaintenanceModal(root, assetId, planId, currentDue) {
         Adjust service due date for <strong>${asset.name}</strong> (${asset.assetId})
       </p>
 
-      <div class="form-group" style="margin-bottom:12px;">
-        <label class="label">Current Scheduled Date</label>
-        <input type="text" class="input" value="${currentDue || '—'}" disabled style="font-size:12.5px; font-family:var(--font-mono);">
+      <div class="z-form-group" style="margin-bottom:12px;">
+        <label class="z-form-label">Current Scheduled Date</label>
+        <input type="text" class="z-input" value="${currentDue || '—'}" disabled style="font-size:12.5px; font-family:var(--font-mono);">
       </div>
 
-      <div class="form-group" style="margin-bottom:12px;">
-        <label class="label">New Due Date*</label>
-        <input type="date" id="resched-date" class="input" style="font-size:12.5px;" required>
+      <div class="z-form-group" style="margin-bottom:12px;">
+        <label class="z-form-label">New Due Date*</label>
+        <input type="date" id="resched-date" class="z-input" style="font-size:12.5px;" required>
       </div>
 
-      <div class="form-group" style="margin-bottom:16px;">
-        <label class="label">Mandatory Reason for Rescheduling*</label>
-        <textarea id="resched-reason" class="input" rows="3" placeholder="Explain operational, parts or technician constraints" style="font-size:12px;" required></textarea>
+      <div class="z-form-group" style="margin-bottom:16px;">
+        <label class="z-form-label">Mandatory Reason for Rescheduling*</label>
+        <textarea id="resched-reason" class="z-input" rows="3" placeholder="Explain operational, parts or technician constraints" style="font-size:12px;" required></textarea>
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid var(--border-subtle); padding-top:14px;">
-        <button class="btn btn-ghost" id="resched-cancel-btn" type="button">Cancel</button>
-        <button class="btn btn-primary" id="resched-submit-btn" type="button">Confirm Reschedule</button>
+        <button class="z-btn z-btn-ghost" id="resched-cancel-btn" type="button">Cancel</button>
+        <button class="z-btn z-btn-primary" id="resched-submit-btn" type="button">Confirm Reschedule</button>
       </div>
     </div>
   `;

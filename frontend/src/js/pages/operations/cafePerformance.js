@@ -120,7 +120,7 @@ export function renderPerformance() {
         <div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <h1 class="page-title" style="font-size:26px; font-weight:700; color:var(--ink); margin:0;">Café Performance Control Centre</h1>
-            <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">OWN-SCR-006</span>
+            <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">OWN-SCR-006</span>
             <span id="perf-ist-clock" style="font-family:var(--font-mono); font-size:12px; color:var(--muted);">${getIstClockString()}</span>
           </div>
           <p class="page-subtitle" style="font-size:14px; color:var(--muted); margin:4px 0 0 0;">
@@ -131,19 +131,19 @@ export function renderPerformance() {
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <span id="perf-freshness-label" style="font-size:11px; color:var(--muted); font-family:var(--font-mono);"></span>
           ${canCreateCafe ? `
-            <button class="btn btn-primary" id="perf-add-cafe-btn" type="button" style="font-weight:700;">
+            <button class="z-btn z-btn-primary" id="perf-add-cafe-btn" type="button" style="font-weight:700;">
               + Add New Café
             </button>
           ` : ''}
           ${canExport ? `
-            <button class="btn btn-secondary" id="perf-download-csv-btn" style="font-weight:700;" type="button">
+            <button class="z-btn z-btn-secondary" id="perf-download-csv-btn" style="font-weight:700;" type="button">
               📥 Export XLSX
             </button>
-            <button class="btn btn-secondary" id="perf-open-export-btn" style="font-weight:700;" type="button">
+            <button class="z-btn z-btn-secondary" id="perf-open-export-btn" style="font-weight:700;" type="button">
               📑 ZURF Pack
             </button>
           ` : ''}
-          <button class="btn btn-secondary" id="perf-refresh-btn" type="button" style="font-weight:600;">
+          <button class="z-btn z-btn-secondary" id="perf-refresh-btn" type="button" style="font-weight:600;">
             ↻ Refresh
           </button>
         </div>
@@ -155,18 +155,18 @@ export function renderPerformance() {
           <span style="font-size:16px;">🏬</span>
           <span>Viewing deep-dive analytics for <strong id="perf-scoped-cafe-name"></strong> (<span id="perf-scoped-cafe-id" style="font-family:var(--font-mono);"></span>).</span>
         </div>
-        <button class="btn btn-xs btn-outline" id="perf-clear-scope-btn" type="button" style="font-weight:700;">
+        <button class="z-btn z-btn-xs z-btn-outline" id="perf-clear-scope-btn" type="button" style="font-weight:700;">
           ✕ Show All Authorized Cafés
         </button>
       </div>
 
       <!-- Filter Controls Strip (Café Scope, Period, Comparison) -->
-      <div class="card" style="padding:14px 18px;background:var(--surface-sunken);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+      <div class="z-card" style="padding:14px 18px;background:var(--surface-sunken);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
           <!-- Café Scope Dropdown -->
           <div style="display:flex;align-items:center;gap:6px;">
             <label for="perf-cafe-scope" style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Café Scope:</label>
-            <select id="perf-cafe-scope" class="form-input" style="font-size:12px;font-weight:600;padding:4px 10px;height:32px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-sm);">
+            <select id="perf-cafe-scope" class="z-input" style="font-size:12px;font-weight:600;padding:4px 10px;height:32px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-sm);">
               <option value="">All Authorized Cafés (Consolidated)</option>
               ${(state.assignedCafes || []).map(c => `<option value="${c.cafeId}">${c.name || c.cafeId} (${c.cafeId})</option>`).join('')}
             </select>
@@ -186,7 +186,7 @@ export function renderPerformance() {
                 { id: 'this_year', label: 'Year' },
                 { id: 'custom', label: 'Custom' },
               ].map(p => `
-                <button class="btn btn-xs ${perfState.period === p.id ? 'btn-primary' : 'btn-ghost'}" data-perf-period="${p.id}" style="font-size:11px;padding:3px 8px;font-weight:600;" type="button">
+                <button class="z-btn z-btn-xs ${perfState.period === p.id ? 'z-btn-primary' : 'z-btn-ghost'}" data-perf-period="${p.id}" style="font-size:11px;padding:3px 8px;font-weight:600;" type="button">
                   ${p.label}
                 </button>
               `).join('')}
@@ -196,7 +196,7 @@ export function renderPerformance() {
           <!-- Comparison Selector -->
           <div style="display:flex;align-items:center;gap:6px;">
             <label for="perf-comparison" style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Compare:</label>
-            <select id="perf-comparison" class="form-input" style="font-size:12px;font-weight:600;padding:4px 10px;height:32px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-sm);">
+            <select id="perf-comparison" class="z-input" style="font-size:12px;font-weight:600;padding:4px 10px;height:32px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-sm);">
               <option value="previous_period">Previous Comparable Period</option>
               <option value="previous_week">Same Day Last Week</option>
               <option value="previous_month">Previous Month</option>
@@ -210,7 +210,7 @@ export function renderPerformance() {
 
         <!-- Quick Views Dropdown -->
         <div style="display:flex;align-items:center;gap:8px;">
-          <select id="perf-saved-views-select" class="form-input" style="font-size:11px;height:32px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-sm);">
+          <select id="perf-saved-views-select" class="z-input" style="font-size:11px;height:32px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-sm);">
             <option value="">Quick Perspective...</option>
             <option value="sales_matrix">Executive Sales Matrix</option>
             <option value="labor_efficiency">Labor Productivity Focus</option>
@@ -228,23 +228,23 @@ export function renderPerformance() {
 
       <!-- Export Modal (Hidden by default) -->
       <div id="perf-export-modal" class="modal-backdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;align-items:center;justify-content:center;">
-        <div class="card" style="width:90%;max-width:520px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);">
+        <div class="z-card" style="width:90%;max-width:520px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
             <div style="display:flex;align-items:center;gap:8px;">
               <span style="font-size:20px;">📑</span>
               <h3 style="font-size:16px;font-weight:800;color:var(--ink);margin:0;">Generate Performance Export Pack</h3>
             </div>
-            <button class="btn btn-xs btn-ghost" id="perf-close-export-modal" type="button">✕</button>
+            <button class="z-btn z-btn-xs z-btn-ghost" id="perf-close-export-modal" type="button">✕</button>
           </div>
           <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">
             Export certified executive performance packages with multi-location KPI breakdowns, labor productivity, and inventory variance schedules.
           </p>
           <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">
-            <label class="form-label" style="font-size:12px;font-weight:700;color:var(--ink);">Export Format</label>
+            <label class="z-form-label" style="font-size:12px;font-weight:700;color:var(--ink);">Export Format</label>
             <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:8px;" id="perf-export-format-group">
-              <button class="btn btn-sm btn-outline active" data-export-format="XLSX" style="font-weight:700;" type="button">Excel Workbook</button>
-              <button class="btn btn-sm btn-outline" data-export-format="PDF" style="font-weight:700;" type="button">PDF Report</button>
-              <button class="btn btn-sm btn-outline" data-export-format="XLSX" style="font-weight:700;" type="button">Excel Workbook</button>
+              <button class="z-btn z-btn-sm z-btn-outline active" data-export-format="XLSX" style="font-weight:700;" type="button">Excel Workbook</button>
+              <button class="z-btn z-btn-sm z-btn-outline" data-export-format="PDF" style="font-weight:700;" type="button">PDF Report</button>
+              <button class="z-btn z-btn-sm z-btn-outline" data-export-format="XLSX" style="font-weight:700;" type="button">Excel Workbook</button>
             </div>
             <div style="margin-top:8px;">
               <label class="form-check" style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink);cursor:pointer;">
@@ -254,32 +254,32 @@ export function renderPerformance() {
             </div>
           </div>
           <div style="display:flex;justify-content:flex-end;gap:8px;">
-            <button class="btn btn-sm btn-ghost" id="perf-cancel-export-modal" type="button">Cancel</button>
-            <button class="btn btn-sm btn-primary" id="perf-confirm-export-btn" type="button">Download Export</button>
+            <button class="z-btn z-btn-sm z-btn-ghost" id="perf-cancel-export-modal" type="button">Cancel</button>
+            <button class="z-btn z-btn-sm z-btn-primary" id="perf-confirm-export-btn" type="button">Download Export</button>
           </div>
         </div>
       </div>
 
       <!-- Custom Date Range Modal -->
       <div id="perf-custom-date-modal" class="modal-backdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;align-items:center;justify-content:center;">
-        <div class="card" style="width:90%;max-width:400px;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);">
+        <div class="z-card" style="width:90%;max-width:400px;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
             <h3 style="font-size:15px;font-weight:800;color:var(--ink);margin:0;">Select Custom Date Range</h3>
-            <button class="btn btn-xs btn-ghost" id="perf-close-date-modal" type="button">✕</button>
+            <button class="z-btn z-btn-xs z-btn-ghost" id="perf-close-date-modal" type="button">✕</button>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;">
             <div>
-              <label class="form-label" style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">From Date</label>
-              <input type="date" id="perf-custom-from" class="form-input" style="width:100%;font-size:12px;" />
+              <label class="z-form-label" style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">From Date</label>
+              <input type="date" id="perf-custom-from" class="z-input" style="width:100%;font-size:12px;" />
             </div>
             <div>
-              <label class="form-label" style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">To Date</label>
-              <input type="date" id="perf-custom-to" class="form-input" style="width:100%;font-size:12px;" />
+              <label class="z-form-label" style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">To Date</label>
+              <input type="date" id="perf-custom-to" class="z-input" style="width:100%;font-size:12px;" />
             </div>
           </div>
           <div style="display:flex;justify-content:flex-end;gap:8px;">
-            <button class="btn btn-sm btn-ghost" id="perf-cancel-date-modal" type="button">Cancel</button>
-            <button class="btn btn-sm btn-primary" id="perf-apply-date-modal" type="button">Apply Filter</button>
+            <button class="z-btn z-btn-sm z-btn-ghost" id="perf-cancel-date-modal" type="button">Cancel</button>
+            <button class="z-btn z-btn-sm z-btn-primary" id="perf-apply-date-modal" type="button">Apply Filter</button>
           </div>
         </div>
       </div>
@@ -299,7 +299,7 @@ function renderLoadingSkeleton() {
       ${skeleton('80px')}
       ${skeleton('80px')}
     </div>
-    <div class="card" style="padding:24px;background:var(--surface);border:1px solid var(--line);min-height:300px;">
+    <div class="z-card" style="padding:24px;background:var(--surface);border:1px solid var(--line);min-height:300px;">
       ${skeleton('260px')}
     </div>
   `;
@@ -363,8 +363,8 @@ export async function wirePerformance(root) {
       }
       perfState.period = period;
       root.querySelectorAll('[data-perf-period]').forEach((b) => {
-        b.classList.toggle('btn-primary', b.dataset.perfPeriod === period);
-        b.classList.toggle('btn-ghost', b.dataset.perfPeriod !== period);
+        b.classList.toggle('z-btn-primary', b.dataset.perfPeriod === period);
+        b.classList.toggle('z-btn-ghost', b.dataset.perfPeriod !== period);
       });
       loadPerformanceData(root);
     });
@@ -487,8 +487,8 @@ export async function wirePerformance(root) {
   // Export format toggle
   root.querySelectorAll('#perf-export-format-group button').forEach((btn) => {
     btn.addEventListener('click', () => {
-      root.querySelectorAll('#perf-export-format-group button').forEach((b) => b.classList.remove('active', 'btn-primary'));
-      btn.classList.add('active', 'btn-primary');
+      root.querySelectorAll('#perf-export-format-group button').forEach((b) => b.classList.remove('active', 'z-btn-primary'));
+      btn.classList.add('active', 'z-btn-primary');
     });
   });
 
@@ -605,13 +605,13 @@ async function loadPerformanceData(root) {
   } catch (err) {
     console.error('Café Performance Data Load Error:', err);
     container.innerHTML = `
-      <div class="card" style="padding:32px;text-align:center;background:var(--surface);border:1px solid var(--line);">
+      <div class="z-card" style="padding:32px;text-align:center;background:var(--surface);border:1px solid var(--line);">
         <div style="font-size:32px;margin-bottom:12px;">⚠️</div>
         <h3 style="font-size:16px;font-weight:800;color:var(--ink);margin:0 0 6px 0;">Unable to Load Performance Data</h3>
         <p style="font-size:13px;color:var(--muted);max-width:500px;margin:0 auto 18px auto;">
           ${err.message || 'The server returned an invalid response or the session timed out.'}
         </p>
-        <button class="btn btn-sm btn-primary" id="perf-error-retry-btn" style="padding:8px 20px;font-weight:700;" type="button">
+        <button class="z-btn z-btn-sm z-btn-primary" id="perf-error-retry-btn" style="padding:8px 20px;font-weight:700;" type="button">
           Try Again
         </button>
       </div>
@@ -690,7 +690,7 @@ function renderPerformanceBody(root) {
     <!-- Top 6 Primary Headline KPI Cards -->
     <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:12px;margin-bottom:16px;">
       <!-- 1. Net Sales -->
-      <div class="card" style="padding:14px 16px;background:var(--surface);">
+      <div class="z-card" style="padding:14px 16px;background:var(--surface);">
         <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Net Portfolio Sales</div>
         <div style="font-size:22px;font-weight:800;color:var(--ink);margin-top:4px;" class="font-display">${fmtInr(totalSalesPaisa)}</div>
         <div style="font-size:11px;color:${(kpis.salesTotal?.deltaPercent ?? 0) >= 0 ? 'var(--success)' : 'var(--danger)'};margin-top:2px;font-weight:600;">
@@ -699,14 +699,14 @@ function renderPerformanceBody(root) {
       </div>
 
       <!-- 2. Completed Bills -->
-      <div class="card" style="padding:14px 16px;background:var(--surface);">
+      <div class="z-card" style="padding:14px 16px;background:var(--surface);">
         <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Completed Bills</div>
         <div style="font-size:22px;font-weight:800;color:var(--ink);margin-top:4px;" class="font-display">${fmtNum(totalBills)}</div>
         <div style="font-size:11px;color:var(--muted);margin-top:2px;">Across ${cafes.length} location(s)</div>
       </div>
 
       <!-- 3. Average Bill Value (ABV) -->
-      <div class="card" style="padding:14px 16px;background:var(--surface);">
+      <div class="z-card" style="padding:14px 16px;background:var(--surface);">
         <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Weighted ABV</div>
         <div style="font-size:22px;font-weight:800;color:var(--ink);margin-top:4px;" class="font-display">${fmtInr(weightedAbvPaisa)}</div>
         <div style="font-size:11px;color:${(kpis.aov?.deltaPercent ?? 0) >= 0 ? 'var(--success)' : 'var(--danger)'};margin-top:2px;font-weight:600;">
@@ -715,7 +715,7 @@ function renderPerformanceBody(root) {
       </div>
 
       <!-- 4. AvT Variance -->
-      <div class="card" style="padding:14px 16px;background:var(--surface);">
+      <div class="z-card" style="padding:14px 16px;background:var(--surface);">
         <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Actual vs Target (AvT)</div>
         <div style="font-size:22px;font-weight:800;color:${portfolioAvt.isAhead ? 'var(--success)' : 'var(--ink)'};margin-top:4px;" class="font-display">${portfolioAvt.pctText}</div>
         <div style="font-size:11px;color:var(--muted);margin-top:2px;">
@@ -724,14 +724,14 @@ function renderPerformanceBody(root) {
       </div>
 
       <!-- 5. Labor Ratio % -->
-      <div class="card" style="padding:14px 16px;background:var(--surface);">
+      <div class="z-card" style="padding:14px 16px;background:var(--surface);">
         <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Labor Ratio %</div>
         <div style="font-size:22px;font-weight:800;color:${Number(weightedLaborPct) > 22 ? 'var(--danger)' : 'var(--ink)'};margin-top:4px;" class="font-display">${weightedLaborPct}%</div>
         <div style="font-size:11px;color:var(--muted);margin-top:2px;">Target: &le; 22.0%</div>
       </div>
 
       <!-- 6. Operational Exceptions -->
-      <div class="card" style="padding:14px 16px;background:var(--surface);">
+      <div class="z-card" style="padding:14px 16px;background:var(--surface);">
         <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Exceptions Queue</div>
         <div style="font-size:22px;font-weight:800;color:${attentionQueue.length > 0 ? 'var(--danger)' : 'var(--success)'};margin-top:4px;" class="font-display">${attentionQueue.length}</div>
         <div style="font-size:11px;color:var(--muted);margin-top:2px;">Active operational flags</div>
@@ -741,7 +741,7 @@ function renderPerformanceBody(root) {
     <!-- What Changed & Requires Attention Strip (Sections 115-124) -->
     <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:14px;margin-bottom:18px;">
       <!-- What Changed Digest -->
-      <div class="card" style="padding:16px 20px;background:var(--surface);border:1px solid var(--line);">
+      <div class="z-card" style="padding:16px 20px;background:var(--surface);border:1px solid var(--line);">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
           <span style="font-size:16px;">💡</span>
           <h3 style="font-size:14px;font-weight:800;color:var(--ink);margin:0;">What Changed vs Comparable Period</h3>
@@ -761,13 +761,13 @@ function renderPerformanceBody(root) {
       </div>
 
       <!-- Requires Attention Queue -->
-      <div class="card" style="padding:16px 20px;background:var(--surface);border:1px solid var(--line);">
+      <div class="z-card" style="padding:16px 20px;background:var(--surface);border:1px solid var(--line);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <div style="display:flex;align-items:center;gap:8px;">
             <span style="font-size:16px;">⚠️</span>
             <h3 style="font-size:14px;font-weight:800;color:var(--ink);margin:0;">Requires Attention (${attentionQueue.length})</h3>
           </div>
-          <span class="pill ${attentionQueue.length > 0 ? 'pill-coral' : 'pill-mint'}" style="font-size:10px;font-weight:700;">
+          <span class="z-pill ${attentionQueue.length > 0 ? 'z-pill-coral' : 'z-pill-mint'}" style="font-size:10px;font-weight:700;">
             ${attentionQueue.length > 0 ? 'ACTION REQUIRED' : 'ALL CLEAR'}
           </span>
         </div>
@@ -781,7 +781,7 @@ function renderPerformanceBody(root) {
                 ${ex.value ? `<div style="font-size:11px;color:var(--danger);font-weight:600;">Current: ${ex.value} ${ex.target ? `(Goal: ${ex.target})` : ''}</div>` : ''}
               </div>
               ${ex.route ? `
-                <a href="#${ex.route}" class="btn btn-xs btn-outline" style="font-size:10px;font-weight:700;text-decoration:none;">Inspect →</a>
+                <a href="#${ex.route}" class="z-btn z-btn-xs z-btn-outline" style="font-size:10px;font-weight:700;text-decoration:none;">Inspect →</a>
               ` : `<span style="font-size:11px;color:var(--muted);">${ex.age || 'Today'}</span>`}
             </div>
           `).join('')}
@@ -799,7 +799,7 @@ function renderPerformanceBody(root) {
         { id: 'menu', label: '☕ Product & Commercial Mix' },
         { id: 'targets', label: '🎯 Targets & Scorecards' },
       ].map(tab => `
-        <button class="btn btn-sm ${perfState.activeTab === tab.id ? 'btn-primary' : 'btn-ghost'}" data-perf-subtab="${tab.id}" style="font-size:12px;font-weight:700;white-space:nowrap;padding:6px 14px;" type="button">
+        <button class="z-btn z-btn-sm ${perfState.activeTab === tab.id ? 'z-btn-primary' : 'z-btn-ghost'}" data-perf-subtab="${tab.id}" style="font-size:12px;font-weight:700;white-space:nowrap;padding:6px 14px;" type="button">
           ${tab.label}
         </button>
       `).join('')}
@@ -877,19 +877,19 @@ function renderCafeMatrixTab(cafes, totalSalesPaisa, totalBills) {
   };
 
   return `
-    <div class="card" style="padding:0;background:var(--surface);border:1px solid var(--line);overflow:hidden;">
+    <div class="z-card" style="padding:0;background:var(--surface);border:1px solid var(--line);overflow:hidden;">
       <div style="padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div>
           <h3 style="font-size:14px;font-weight:800;color:var(--ink);margin:0;">Multi-Location Performance Benchmark Matrix</h3>
           <p style="font-size:11px;color:var(--muted);margin:2px 0 0 0;">Normalized operational, labor, wastage, and target attainment comparison across authorized locations.</p>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span class="pill pill-sky" style="font-size:11px;font-weight:700;">${cafes.length} Location${cafes.length === 1 ? '' : 's'}</span>
+          <span class="z-pill z-pill-sky" style="font-size:11px;font-weight:700;">${cafes.length} Location${cafes.length === 1 ? '' : 's'}</span>
         </div>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%;border-collapse:collapse;font-size:12px;">
+        <table class="z-data-table" style="width:100%;border-collapse:collapse;font-size:12px;">
           <thead>
             <tr style="background:var(--surface-sunken);border-bottom:1px solid var(--line);text-align:left;">
               <th style="padding:10px 14px;font-weight:700;color:var(--muted);cursor:pointer;" data-sort-col="name">Café Location${sortArrow('name')}</th>
@@ -918,7 +918,7 @@ function renderCafeMatrixTab(cafes, totalSalesPaisa, totalBills) {
               const abv = bills > 0 ? Math.round(sales / bills) : Number(c.aovPaisa ?? c.abvPaisa ?? 0);
               const avt = computeAvt(sales, c.targetSalesPaisa);
               const health = c.health || (c.labourPct > 22 || c.inventoryCritical > 0 ? 'ATTENTION' : 'HEALTHY');
-              const healthClass = health === 'HEALTHY' ? 'pill-mint' : health === 'ATTENTION' ? 'pill-amber' : 'pill-coral';
+              const healthClass = health === 'HEALTHY' ? 'z-pill-mint' : health === 'ATTENTION' ? 'z-pill-amber' : 'z-pill-coral';
               const laborPct = Number(c.labourPct ?? 20);
 
               return `
@@ -946,15 +946,15 @@ function renderCafeMatrixTab(cafes, totalSalesPaisa, totalBills) {
                     ${laborPct.toFixed(1)}%
                   </td>
                   <td style="padding:12px 14px;text-align:center;">
-                    <span class="pill ${healthClass}" style="font-size:10px;font-weight:700;">${health}</span>
+                    <span class="z-pill ${healthClass}" style="font-size:10px;font-weight:700;">${health}</span>
                   </td>
                   <td style="padding:12px 14px;text-align:right;">
                     <div style="display:flex;justify-content:flex-end;gap:4px;">
-                      <button class="btn btn-xs btn-outline" data-drilldown-cafe="${c.cafeId}" style="font-size:11px;font-weight:700;" type="button" title="Scope deep-dive to this cafe">
+                      <button class="z-btn z-btn-xs z-btn-outline" data-drilldown-cafe="${c.cafeId}" style="font-size:11px;font-weight:700;" type="button" title="Scope deep-dive to this cafe">
                         Drill Down →
                       </button>
-                      <a href="#bills?cafeId=${c.cafeId}" class="btn btn-xs btn-ghost" style="padding:2px 6px;text-decoration:none;" title="Open Sales Bills">🧾</a>
-                      <a href="#finance?cafeId=${c.cafeId}" class="btn btn-xs btn-ghost" style="padding:2px 6px;text-decoration:none;" title="Open Finance Summary">📊</a>
+                      <a href="#bills?cafeId=${c.cafeId}" class="z-btn z-btn-xs z-btn-ghost" style="padding:2px 6px;text-decoration:none;" title="Open Sales Bills">🧾</a>
+                      <a href="#finance?cafeId=${c.cafeId}" class="z-btn z-btn-xs z-btn-ghost" style="padding:2px 6px;text-decoration:none;" title="Open Finance Summary">📊</a>
                     </div>
                   </td>
                 </tr>
@@ -975,7 +975,7 @@ function renderCafeMatrixTab(cafes, totalSalesPaisa, totalBills) {
                   ${totalSalesPaisa > 0 ? ((cafes.reduce((sum, c) => sum + Math.round((c.totalSalesPaisa ?? c.salesTodayPaisa ?? 0) * ((c.labourPct ?? 20) / 100)), 0) / totalSalesPaisa) * 100).toFixed(1) : '0.0'}%
                 </td>
                 <td style="padding:12px 14px;text-align:center;">
-                  <span class="pill pill-sky" style="font-size:10px;font-weight:700;">CONSOLIDATED</span>
+                  <span class="z-pill z-pill-sky" style="font-size:10px;font-weight:700;">CONSOLIDATED</span>
                 </td>
                 <td></td>
               </tr>
@@ -994,7 +994,7 @@ function renderSalesTrendsTab(data) {
 
   if (trend.length === 0) {
     return `
-      <div class="card" style="padding:32px;text-align:center;background:var(--surface);border:1px solid var(--line);">
+      <div class="z-card" style="padding:32px;text-align:center;background:var(--surface);border:1px solid var(--line);">
         <div style="font-size:28px;margin-bottom:8px;">📊</div>
         <h3 style="font-size:15px;font-weight:700;color:var(--ink);margin:0 0 4px 0;">No Revenue Trend Data</h3>
         <p style="font-size:12px;color:var(--muted);margin:0;">No completed sales bills recorded for the selected period.</p>
@@ -1005,7 +1005,7 @@ function renderSalesTrendsTab(data) {
   const maxRevenue = Math.max(...trend.map(x => x.revenuePaisa || 0), 100000);
 
   return `
-    <div class="card" style="padding:20px;background:var(--surface);border:1px solid var(--line);">
+    <div class="z-card" style="padding:20px;background:var(--surface);border:1px solid var(--line);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
         <div>
           <h3 style="font-size:15px;font-weight:800;color:var(--ink);margin:0;">Sales Velocity &amp; Revenue Trend</h3>
@@ -1029,7 +1029,7 @@ function renderSalesTrendsTab(data) {
       </div>
 
       <!-- Detailed Breakdown Table -->
-      <table class="glass-table" style="width:100%;border-collapse:collapse;font-size:12px;">
+      <table class="z-data-table" style="width:100%;border-collapse:collapse;font-size:12px;">
         <thead>
           <tr style="background:var(--surface-sunken);border-bottom:1px solid var(--line);text-align:left;">
             <th style="padding:8px 12px;color:var(--muted);">Business Date</th>
@@ -1063,7 +1063,7 @@ function renderLaborEfficiencyTab(cafes, totalSalesPaisa, data) {
 
   return `
     <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:14px;">
-      <div class="card" style="padding:18px;background:var(--surface);border:1px solid var(--line);">
+      <div class="z-card" style="padding:18px;background:var(--surface);border:1px solid var(--line);">
         <h3 style="font-size:14px;font-weight:800;color:var(--ink);margin:0 0 12px 0;">Labor Efficiency by Location</h3>
         <div style="display:flex;flex-direction:column;gap:10px;">
           ${cafes.map(c => {
@@ -1084,7 +1084,7 @@ function renderLaborEfficiencyTab(cafes, totalSalesPaisa, data) {
         </div>
       </div>
 
-      <div class="card" style="padding:18px;background:var(--surface);border:1px solid var(--line);">
+      <div class="z-card" style="padding:18px;background:var(--surface);border:1px solid var(--line);">
         <h3 style="font-size:14px;font-weight:800;color:var(--ink);margin:0 0 12px 0;">Workforce &amp; Shift Alignment</h3>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
           <div style="padding:10px;background:var(--surface-sunken);border-radius:var(--radius-sm);text-align:center;">
@@ -1112,7 +1112,7 @@ function renderInventoryWastageTab(cafes, data) {
 
   return `
     <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:14px;">
-      <div class="card" style="padding:18px;background:var(--surface);border:1px solid var(--line);">
+      <div class="z-card" style="padding:18px;background:var(--surface);border:1px solid var(--line);">
         <h3 style="font-size:14px;font-weight:800;color:var(--ink);margin:0 0 12px 0;">Inventory Economics &amp; Stock Continuity</h3>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
           <div style="padding:10px;background:var(--surface-sunken);border-radius:var(--radius-sm);text-align:center;">
@@ -1129,7 +1129,7 @@ function renderInventoryWastageTab(cafes, data) {
         </p>
       </div>
 
-      <div class="card" style="padding:18px;background:var(--surface);border:1px solid var(--line);">
+      <div class="z-card" style="padding:18px;background:var(--surface);border:1px solid var(--line);">
         <h3 style="font-size:14px;font-weight:800;color:var(--ink);margin:0 0 12px 0;">Wastage Valuation &amp; Control</h3>
         <div style="display:flex;flex-direction:column;gap:10px;">
           ${cafes.map(c => `
@@ -1138,7 +1138,7 @@ function renderInventoryWastageTab(cafes, data) {
                 <strong style="color:var(--ink);font-size:12px;">${c.cafeName || c.name || c.cafeId}</strong>
                 <div style="font-size:11px;color:var(--muted);">Wastage Ratio: &le; 1.5% Target</div>
               </div>
-              <span class="pill ${(c.inventoryCritical || 0) > 0 ? 'pill-coral' : 'pill-mint'}" style="font-size:10px;font-weight:700;">
+              <span class="z-pill ${(c.inventoryCritical || 0) > 0 ? 'z-pill-coral' : 'z-pill-mint'}" style="font-size:10px;font-weight:700;">
                 ${(c.inventoryCritical || 0) > 0 ? `${c.inventoryCritical} Alerts` : 'Optimal'}
               </span>
             </div>
@@ -1156,7 +1156,7 @@ function renderProductMixTab(data) {
 
   if (topItems.length === 0) {
     return `
-      <div class="card" style="padding:32px;text-align:center;background:var(--surface);border:1px solid var(--line);">
+      <div class="z-card" style="padding:32px;text-align:center;background:var(--surface);border:1px solid var(--line);">
         <div style="font-size:28px;margin-bottom:8px;">☕</div>
         <h3 style="font-size:15px;font-weight:700;color:var(--ink);margin:0 0 4px 0;">No Commercial Mix Data</h3>
         <p style="font-size:12px;color:var(--muted);margin:0;">No qualifying line item sales recorded for the selected period.</p>
@@ -1167,16 +1167,16 @@ function renderProductMixTab(data) {
   const totalMixRevenue = topItems.reduce((s, i) => s + (i.totalRevenuePaisa || 0), 0);
 
   return `
-    <div class="card" style="padding:20px;background:var(--surface);border:1px solid var(--line);">
+    <div class="z-card" style="padding:20px;background:var(--surface);border:1px solid var(--line);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
         <div>
           <h3 style="font-size:15px;font-weight:800;color:var(--ink);margin:0;">Top Menu Items by Commercial Velocity</h3>
           <p style="font-size:12px;color:var(--muted);margin:2px 0 0 0;">Derived directly from canonical Bill line-item sales across open shifts.</p>
         </div>
-        <span class="pill pill-sky" style="font-size:11px;font-weight:700;">${topItems.length} Key Products</span>
+        <span class="z-pill z-pill-sky" style="font-size:11px;font-weight:700;">${topItems.length} Key Products</span>
       </div>
 
-      <table class="glass-table" style="width:100%;border-collapse:collapse;font-size:12px;">
+      <table class="z-data-table" style="width:100%;border-collapse:collapse;font-size:12px;">
         <thead>
           <tr style="background:var(--surface-sunken);border-bottom:1px solid var(--line);text-align:left;">
             <th style="padding:8px 12px;color:var(--muted);">Rank</th>
@@ -1209,13 +1209,13 @@ function renderProductMixTab(data) {
 
 function renderTargetsTab(cafes, data) {
   return `
-    <div class="card" style="padding:20px;background:var(--surface);border:1px solid var(--line);">
+    <div class="z-card" style="padding:20px;background:var(--surface);border:1px solid var(--line);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
         <div>
           <h3 style="font-size:15px;font-weight:800;color:var(--ink);margin:0;">Location Target Attainment &amp; Pacing</h3>
           <p style="font-size:12px;color:var(--muted);margin:2px 0 0 0;">Actual net sales evaluated against configured executive targets.</p>
         </div>
-        <span class="pill pill-mint" style="font-size:11px;font-weight:700;">Operational Pacing</span>
+        <span class="z-pill z-pill-mint" style="font-size:11px;font-weight:700;">Operational Pacing</span>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:12px;">
@@ -1226,7 +1226,7 @@ function renderTargetsTab(cafes, data) {
             <div style="padding:14px;background:var(--surface-sunken);border-radius:var(--radius-sm);border:1px solid var(--line);">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                 <span style="font-weight:700;color:var(--ink);font-size:13px;">${c.cafeName || c.name || c.cafeId}</span>
-                <span class="pill ${avt.isAhead ? 'pill-mint' : avt.hasTarget ? 'pill-amber' : 'pill-sky'}" style="font-size:9px;font-weight:700;">
+                <span class="z-pill ${avt.isAhead ? 'z-pill-mint' : avt.hasTarget ? 'z-pill-amber' : 'z-pill-sky'}" style="font-size:9px;font-weight:700;">
                   ${avt.hasTarget ? (avt.isAhead ? 'AHEAD OF PACE' : 'BEHIND PACE') : 'UNBENCHMARKED'}
                 </span>
               </div>

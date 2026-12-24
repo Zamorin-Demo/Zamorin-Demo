@@ -125,7 +125,7 @@ export function renderCafeTerminalWelcome({ mode = 'welcome' } = {}) {
         <button
           type="button"
           id="ctw-operator-signin-btn"
-          class="btn btn-primary btn-block"
+          class="z-btn z-btn-primary z-btn-block"
           style="height:50px; font-size:15px; font-weight:700; margin-bottom:12px;"
           aria-label="Operator Sign-In — enter your 6-digit PIN"
         >
@@ -160,7 +160,7 @@ export function renderCafeTerminalWelcome({ mode = 'welcome' } = {}) {
         </div>
 
         <!-- Connection status -->
-        <div id="ctw-connection" class="cafeops-connection${conn.cls}" aria-live="polite" style="margin-top:20px;">
+        <div id="ctw-connection" class="cafeops-connection ${conn.cls}" aria-live="polite" style="margin-top:20px;">
           <span class="cafeops-connection-dot"${conn.online ? '' : ' style="background:var(--danger);"'}></span>
           <span${conn.online ? '' : ' style="color:var(--danger);"'}>${escHtml(conn.label)}</span>
         </div>

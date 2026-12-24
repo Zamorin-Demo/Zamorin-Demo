@@ -56,18 +56,18 @@ export function renderPortfolioGovernance() {
 
         <!-- Controls -->
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <select id="p18-cafe-selector" class="form-select" style="min-width:180px;background:var(--bg-surface,var(--surface,#ffffff));border:1px solid var(--border-color,var(--line,#e2e8f0));color:var(--text-primary,var(--ink,#0f172a));border-radius:8px;padding:8px 12px;font-size:13px;">
+          <select id="p18-cafe-selector" class="z-input z-select" style="min-width:180px;background:var(--bg-surface,var(--surface,#ffffff));border:1px solid var(--border-color,var(--line,#e2e8f0));color:var(--text-primary,var(--ink,#0f172a));border-radius:8px;padding:8px 12px;font-size:13px;">
             <option value="ALL" ${selectedCafe === 'ALL' ? 'selected' : ''} style="color:var(--text-primary,var(--ink,#0f172a));background:var(--bg-surface,var(--surface,#ffffff));">All Estate Outlets</option>
             ${(state.currentUser?.assignedCafeIds || state.user?.assignedCafeIds || []).map((c) => `<option value="${c}" ${selectedCafe === c ? 'selected' : ''} style="color:var(--text-primary,var(--ink,#0f172a));background:var(--bg-surface,var(--surface,#ffffff));">${c}</option>`).join('')}
           </select>
 
-          <button id="p18-refresh-btn" class="btn btn-secondary" style="display:inline-flex;align-items:center;gap:6px;background:var(--bg-surface,var(--surface,#ffffff));border:1px solid var(--border-color,var(--line,#e2e8f0));color:var(--text-primary,var(--ink,#0f172a));border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;">
+          <button id="p18-refresh-btn" class="z-btn z-btn-secondary" style="display:inline-flex;align-items:center;gap:6px;background:var(--bg-surface,var(--surface,#ffffff));border:1px solid var(--border-color,var(--line,#e2e8f0));color:var(--text-primary,var(--ink,#0f172a));border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;">
             ${icon('refresh', 14)}
             <span>Refresh Overview</span>
           </button>
 
           ${!isOwner ? `
-            <button id="p18-propose-decision-btn" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:6px;background:#3b82f6;border:none;color:#fff;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;">
+            <button id="p18-propose-decision-btn" class="z-btn z-btn-primary" style="display:inline-flex;align-items:center;gap:6px;background:#3b82f6;border:none;color:#fff;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;">
               ${icon('plus', 14)}
               <span>Propose Decision</span>
             </button>
@@ -237,16 +237,16 @@ function renderDecisionsTab() {
                 <td style="padding:12px 16px;text-align:right;">
                   <div style="display:inline-flex;gap:6px;">
                     ${d.status === 'PROPOSED' ? `
-                      <button class="btn btn-sm p18-action-btn" data-action="submit" data-id="${d.decisionId}" style="padding:4px 8px;font-size:11px;background:#3b82f6;color:#fff;border:none;border-radius:4px;cursor:pointer;">Submit</button>
+                      <button class="z-btn z-btn-sm p18-action-btn" data-action="submit" data-id="${d.decisionId}" style="padding:4px 8px;font-size:11px;background:#3b82f6;color:#fff;border:none;border-radius:4px;cursor:pointer;">Submit</button>
                     ` : ''}
                     ${d.status === 'SUBMITTED' ? `
-                      <button class="btn btn-sm p18-action-btn" data-action="approve" data-id="${d.decisionId}" style="padding:4px 8px;font-size:11px;background:#10b981;color:#fff;border:none;border-radius:4px;cursor:pointer;">Approve</button>
+                      <button class="z-btn z-btn-sm p18-action-btn" data-action="approve" data-id="${d.decisionId}" style="padding:4px 8px;font-size:11px;background:#10b981;color:#fff;border:none;border-radius:4px;cursor:pointer;">Approve</button>
                     ` : ''}
                     ${d.status === 'APPROVED' ? `
-                      <button class="btn btn-sm p18-action-btn" data-action="progress" data-id="${d.decisionId}" style="padding:4px 8px;font-size:11px;background:#f59e0b;color:#fff;border:none;border-radius:4px;cursor:pointer;">Progress</button>
+                      <button class="z-btn z-btn-sm p18-action-btn" data-action="progress" data-id="${d.decisionId}" style="padding:4px 8px;font-size:11px;background:#f59e0b;color:#fff;border:none;border-radius:4px;cursor:pointer;">Progress</button>
                     ` : ''}
                     ${d.status === 'ACTION_IN_PROGRESS' || d.status === 'IMPLEMENTING' ? `
-                      <button class="btn btn-sm p18-action-btn" data-action="verify" data-id="${d.decisionId}" style="padding:4px 8px;font-size:11px;background:#8b5cf6;color:#fff;border:none;border-radius:4px;cursor:pointer;">Verify & Close</button>
+                      <button class="z-btn z-btn-sm p18-action-btn" data-action="verify" data-id="${d.decisionId}" style="padding:4px 8px;font-size:11px;background:#8b5cf6;color:#fff;border:none;border-radius:4px;cursor:pointer;">Verify & Close</button>
                     ` : ''}
                     ${d.status === 'VERIFIED_COMPLETED' ? `
                       <span style="font-size:11px;color:#10b981;font-weight:700;">✓ Closed</span>
@@ -390,32 +390,32 @@ function renderScenariosTab() {
 
           <div>
             <label style="font-size:12px;color:var(--text-muted,var(--mute,#64748b));display:block;margin-bottom:4px;">Scenario Title</label>
-            <input id="p18-scn-name" type="text" class="form-control" value="Q4 Festive Expansion +15%" style="width:100%;padding:8px 10px;background:var(--surface-2,#f8fafc);border:1px solid var(--border-color,var(--line,#e2e8f0));color:var(--text-primary,var(--ink,#0f172a));border-radius:6px;font-size:13px;" />
+            <input id="p18-scn-name" type="text" class="z-input" value="Q4 Festive Expansion +15%" style="width:100%;padding:8px 10px;background:var(--surface-2,#f8fafc);border:1px solid var(--border-color,var(--line,#e2e8f0));color:var(--text-primary,var(--ink,#0f172a));border-radius:6px;font-size:13px;" />
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
             <div>
               <label style="font-size:12px;color:var(--text-muted,var(--mute,#64748b));display:block;margin-bottom:4px;">Revenue Growth (%)</label>
-              <input id="p18-scn-rev" type="number" class="form-control" value="15" style="width:100%;padding:8px 10px;background:var(--surface-2,#f8fafc);border:1px solid var(--border-color,var(--line,#e2e8f0));color:var(--text-primary,var(--ink,#0f172a));border-radius:6px;font-size:13px;" />
+              <input id="p18-scn-rev" type="number" class="z-input" value="15" style="width:100%;padding:8px 10px;background:var(--surface-2,#f8fafc);border:1px solid var(--border-color,var(--line,#e2e8f0));color:var(--text-primary,var(--ink,#0f172a));border-radius:6px;font-size:13px;" />
             </div>
             <div>
               <label style="font-size:12px;color:var(--text-muted,var(--mute,#64748b));display:block;margin-bottom:4px;">Supplier Cost Change (%)</label>
-              <input id="p18-scn-cost" type="number" class="form-control" value="5" style="width:100%;padding:8px 10px;background:var(--surface-2,#f8fafc);border:1px solid var(--border-color,var(--line,#e2e8f0));color:var(--text-primary,var(--ink,#0f172a));border-radius:6px;font-size:13px;" />
+              <input id="p18-scn-cost" type="number" class="z-input" value="5" style="width:100%;padding:8px 10px;background:var(--surface-2,#f8fafc);border:1px solid var(--border-color,var(--line,#e2e8f0));color:var(--text-primary,var(--ink,#0f172a));border-radius:6px;font-size:13px;" />
             </div>
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
             <div>
               <label style="font-size:12px;color:var(--text-muted,var(--mute,#64748b));display:block;margin-bottom:4px;">Wage Adjustment (%)</label>
-              <input id="p18-scn-wage" type="number" class="form-control" value="8" style="width:100%;padding:8px 10px;background:var(--surface-2,#f8fafc);border:1px solid var(--border-color,var(--line,#e2e8f0));color:var(--text-primary,var(--ink,#0f172a));border-radius:6px;font-size:13px;" />
+              <input id="p18-scn-wage" type="number" class="z-input" value="8" style="width:100%;padding:8px 10px;background:var(--surface-2,#f8fafc);border:1px solid var(--border-color,var(--line,#e2e8f0));color:var(--text-primary,var(--ink,#0f172a));border-radius:6px;font-size:13px;" />
             </div>
             <div>
               <label style="font-size:12px;color:var(--text-muted,var(--mute,#64748b));display:block;margin-bottom:4px;">Utility Fluctuation (%)</label>
-              <input id="p18-scn-util" type="number" class="form-control" value="4" style="width:100%;padding:8px 10px;background:var(--surface-2,#f8fafc);border:1px solid var(--border-color,var(--line,#e2e8f0));color:var(--text-primary,var(--ink,#0f172a));border-radius:6px;font-size:13px;" />
+              <input id="p18-scn-util" type="number" class="z-input" value="4" style="width:100%;padding:8px 10px;background:var(--surface-2,#f8fafc);border:1px solid var(--border-color,var(--line,#e2e8f0));color:var(--text-primary,var(--ink,#0f172a));border-radius:6px;font-size:13px;" />
             </div>
           </div>
 
-          <button id="p18-run-scenario-btn" class="btn btn-primary" style="margin-top:6px;padding:10px;background:#3b82f6;border:none;color:#fff;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;">
+          <button id="p18-run-scenario-btn" class="z-btn z-btn-primary" style="margin-top:6px;padding:10px;background:#3b82f6;border:none;color:#fff;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;">
             Run Strategic Simulation
           </button>
         </div>

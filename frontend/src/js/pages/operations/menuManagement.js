@@ -64,7 +64,7 @@ export function renderMenuManagement(subroute) {
         <div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <h1 class="page-title" style="font-size:26px; font-weight:700; color:var(--ink); margin:0;">Menu &amp; Recipe Management</h1>
-            <span class="badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-013 MENU</span>
+            <span class="z-badge" style="background:rgba(180,83,9,0.12); color:#b45309; font-weight:600; font-size:12px; padding:4px 10px; border-radius:12px;">SCR-013 MENU</span>
           </div>
           <p class="page-subtitle" style="font-size:14px; color:var(--muted); margin:4px 0 0;">
             Multi-Outlet Menu Master &bull; Recipe Formulation &bull; Pricing Precedence &bull; Layered Availability &bull; POS Sync
@@ -74,16 +74,16 @@ export function renderMenuManagement(subroute) {
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
           <!-- Concept Filter Switcher -->
           <div style="display:flex; background:rgba(255,255,255,0.06); padding:3px; border-radius:8px; border:1px solid var(--line);">
-            <button class="btn btn-sm btn-concept ${activeConcept === 'ALL' ? 'btn-primary' : 'btn-ghost'}" data-concept="ALL" style="font-size:12px; padding:4px 10px;">All Concepts</button>
-            <button class="btn btn-sm btn-concept ${activeConcept === 'CAFE' ? 'btn-primary' : 'btn-ghost'}" data-concept="CAFE" style="font-size:12px; padding:4px 10px;">Zamorin Café</button>
-            <button class="btn btn-sm btn-concept ${activeConcept === 'RESTAURANT' ? 'btn-primary' : 'btn-ghost'}" data-concept="RESTAURANT" style="font-size:12px; padding:4px 10px;">Zamorin Restaurant</button>
+            <button class="z-btn z-btn-sm btn-concept ${activeConcept === 'ALL' ? 'z-btn-primary' : 'z-btn-ghost'}" data-concept="ALL" style="font-size:12px; padding:4px 10px;">All Concepts</button>
+            <button class="z-btn z-btn-sm btn-concept ${activeConcept === 'CAFE' ? 'z-btn-primary' : 'z-btn-ghost'}" data-concept="CAFE" style="font-size:12px; padding:4px 10px;">Zamorin Café</button>
+            <button class="z-btn z-btn-sm btn-concept ${activeConcept === 'RESTAURANT' ? 'z-btn-primary' : 'z-btn-ghost'}" data-concept="RESTAURANT" style="font-size:12px; padding:4px 10px;">Zamorin Restaurant</button>
           </div>
 
-          <button id="btn-launch-menu-board" class="btn btn-secondary" style="display:flex; align-items:center; gap:6px; font-weight:700; background:#16223F; color:#D4AF37; border:none;" title="Launch Dynamic Digital Menu Board (F320)">
+          <button id="btn-launch-menu-board" class="z-btn z-btn-secondary" style="display:flex; align-items:center; gap:6px; font-weight:700; background:#16223F; color:#D4AF37; border:none;" title="Launch Dynamic Digital Menu Board (F320)">
             <span>🖥️</span> Menu Board
           </button>
 
-          <button id="btn-refresh-catalog" class="btn btn-secondary" style="display:flex; align-items:center; gap:6px; font-weight:600;">
+          <button id="btn-refresh-catalog" class="z-btn z-btn-secondary" style="display:flex; align-items:center; gap:6px; font-weight:600;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             Refresh Catalog
           </button>
@@ -116,11 +116,11 @@ export async function wireMenuManagement(root, subroute) {
   conceptBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       conceptBtns.forEach((b) => {
-        b.classList.remove("btn-primary");
-        b.classList.add("btn-ghost");
+        b.classList.remove("z-btn-primary");
+        b.classList.add("z-btn-ghost");
       });
-      btn.classList.remove("btn-ghost");
-      btn.classList.add("btn-primary");
+      btn.classList.remove("z-btn-ghost");
+      btn.classList.add("z-btn-primary");
       activeConcept = btn.dataset.concept;
       renderCurrentWorkspace(workspaceWrap);
     });
@@ -163,13 +163,13 @@ function renderCurrentWorkspace(wrap) {
       title: "Global Item Master",
       icon: "📋",
       desc: "Catalog items, culinary descriptions, food types, allergen tags and concept eligibility.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-add-menu-item" type="button">+ Add Menu Item</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-add-menu-item" type="button">+ Add Menu Item</button>`
     },
     menus: {
       title: "Menus & Schedules",
       icon: "📅",
       desc: "Daypart schedules (Breakfast, High Tea, Dinner), seasonal menus and channel assignments.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-new-menu" type="button">+ Create Menu</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-new-menu" type="button">+ Create Menu</button>`
     },
     recipes: {
       title: "Recipe Formulation",
@@ -177,9 +177,9 @@ function renderCurrentWorkspace(wrap) {
       desc: "Raw ingredient Bill of Materials, preparation methods, portion weights and theoretical COGS.",
       actionsHtml: `
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn btn-sm btn-primary" id="btn-child-new-recipe" type="button">+ Formulate Recipe</button>
-          <button class="btn btn-sm btn-secondary" id="btn-child-recipe-workbook" type="button">📊 Recipe Workbook (A101)</button>
-          <button class="btn btn-sm btn-secondary" id="btn-child-addon-excel" type="button">📥 Bulk Add-on Mapper (A040)</button>
+          <button class="z-btn z-btn-sm z-btn-primary" id="btn-child-new-recipe" type="button">+ Formulate Recipe</button>
+          <button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-recipe-workbook" type="button">📊 Recipe Workbook (A101)</button>
+          <button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-addon-excel" type="button">📥 Bulk Add-on Mapper (A040)</button>
         </div>
       `
     },
@@ -187,55 +187,55 @@ function renderCurrentWorkspace(wrap) {
       title: "Modifiers & Variants",
       icon: "🔀",
       desc: "Milk choices, espresso shot sizes, syrups, spice levels and customisation option groups.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-new-modifier" type="button">+ Add Modifier Group</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-new-modifier" type="button">+ Add Modifier Group</button>`
     },
     combos: {
       title: "Combos & Sets",
       icon: "🍱",
       desc: "Combo meal pairings, bundle discounts, upgrade options and default selections.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-new-combo" type="button">+ Build Combo Set</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-new-combo" type="button">+ Build Combo Set</button>`
     },
     packaging: {
       title: "Packaging BOM",
       icon: "📦",
       desc: "Takeaway packaging allocations, biodegradable containers, cup lids and carry bags.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-assign-pkg" type="button">Assign Packaging</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-assign-pkg" type="button">Assign Packaging</button>`
     },
     pricing: {
       title: "Multi-Tier Pricing",
       icon: "💰",
       desc: "Outlet pricing overrides, Swiggy/Zomato channel markups and dine-in price rules.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-save-pricing" type="button">Save Price Overrides</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-save-pricing" type="button">Save Price Overrides</button>`
     },
     availability: {
       title: "86 Stockout Control",
       icon: "🟢",
       desc: "Real-time 86 stockout toggling, outlet-specific suppressions and time locks.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-reset-86" type="button">Reset All 86</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-reset-86" type="button">Reset All 86</button>`
     },
     publishing: {
       title: "Menu Publishing",
       icon: "🚀",
       desc: "Version control, change diff review, Master sign-off and instant POS terminal synchronization.",
-      actionsHtml: `<button class="btn btn-sm btn-primary" id="btn-child-publish-pos" type="button">Publish to POS</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-primary" id="btn-child-publish-pos" type="button">Publish to POS</button>`
     },
     simulator: {
       title: "POS Cart Simulator",
       icon: "🧮",
       desc: "Interactive order building, modifier rule dry-runs and dynamic price calculations.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-clear-cart" type="button">Clear Cart</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-clear-cart" type="button">Clear Cart</button>`
     },
     integrity: {
       title: "Menu Integrity",
       icon: "🛡️",
       desc: "Orphaned modifier checks, uncosted recipe alerts, missing tax classifications and sanity audits.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-run-menu-audit" type="button">Run Menu Audit</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-run-menu-audit" type="button">Run Menu Audit</button>`
     },
     analytics: {
       title: "Menu Engineering",
       icon: "📈",
       desc: "Stars, Plowhorses, Puzzles and Dogs profitability matrix and volume analytics.",
-      actionsHtml: `<button class="btn btn-sm btn-secondary" id="btn-child-export-matrix" type="button">Export Matrix (XLSX)</button>`
+      actionsHtml: `<button class="z-btn z-btn-sm z-btn-secondary" id="btn-child-export-matrix" type="button">Export Matrix (XLSX)</button>`
     },
   };
 
@@ -243,7 +243,7 @@ function renderCurrentWorkspace(wrap) {
 
   wrap.innerHTML = `
     <div style="display:flex; flex-direction:column; gap:16px;">
-      <div class="card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
+      <div class="z-card" style="padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md, 10px);">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
           <div>
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; font-size:12.5px; color:var(--muted);">
@@ -375,7 +375,7 @@ function renderOverviewTab(wrap) {
 
       <!-- KPI Row -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px;">
-        <article class="card" style="padding:18px 20px; border-radius:var(--radius-lg, 12px); background:var(--surface); border:1px solid var(--line); border-left:4px solid #0284c7; box-shadow:var(--shadow-xs);">
+        <article class="z-card" style="padding:18px 20px; border-radius:var(--radius-lg, 12px); background:var(--surface); border:1px solid var(--line); border-left:4px solid #0284c7; box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:0.5px; display:flex; justify-content:space-between; align-items:center;">
             <span>Active Menu Items</span>
             <span>📋</span>
@@ -384,7 +384,7 @@ function renderOverviewTab(wrap) {
           <div style="font-size:12px; color:var(--muted); font-weight:600;">${kpis.cafeOfferings || 4} Café &bull; ${kpis.restaurantOfferings || 3} Restaurant</div>
         </article>
 
-        <article class="card" style="padding:18px 20px; border-radius:var(--radius-lg, 12px); background:var(--surface); border:1px solid var(--line); border-left:4px solid #f59e0b; box-shadow:var(--shadow-xs);">
+        <article class="z-card" style="padding:18px 20px; border-radius:var(--radius-lg, 12px); background:var(--surface); border:1px solid var(--line); border-left:4px solid #f59e0b; box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:0.5px; display:flex; justify-content:space-between; align-items:center;">
             <span>Active Recipes</span>
             <span>🍳</span>
@@ -393,7 +393,7 @@ function renderOverviewTab(wrap) {
           <div style="font-size:12px; color:var(--muted); font-weight:600;">${kpis.missingRecipeCount || 0} items missing formulation</div>
         </article>
 
-        <article class="card" style="padding:18px 20px; border-radius:var(--radius-lg, 12px); background:var(--surface); border:1px solid var(--line); border-left:4px solid #10b981; box-shadow:var(--shadow-xs);">
+        <article class="z-card" style="padding:18px 20px; border-radius:var(--radius-lg, 12px); background:var(--surface); border:1px solid var(--line); border-left:4px solid #10b981; box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:0.5px; display:flex; justify-content:space-between; align-items:center;">
             <span>Layered Availability</span>
             <span>🟢</span>
@@ -406,7 +406,7 @@ function renderOverviewTab(wrap) {
           </div>
         </article>
 
-        <article class="card" style="padding:18px 20px; border-radius:var(--radius-lg, 12px); background:var(--surface); border:1px solid var(--line); border-left:4px solid #8b5cf6; box-shadow:var(--shadow-xs);">
+        <article class="z-card" style="padding:18px 20px; border-radius:var(--radius-lg, 12px); background:var(--surface); border:1px solid var(--line); border-left:4px solid #8b5cf6; box-shadow:var(--shadow-xs);">
           <div style="font-size:11.5px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:0.5px; display:flex; justify-content:space-between; align-items:center;">
             <span>Menu Integrity</span>
             <span>🛡️</span>
@@ -421,17 +421,17 @@ function renderOverviewTab(wrap) {
       </div>
 
       <!-- Needs Attention Strip -->
-      <div class="glass-card" style="padding:16px 20px; border-left:4px solid #10b981; border-radius:var(--radius-md, 10px);">
+      <div class="z-card" style="padding:16px 20px; border-left:4px solid #10b981; border-radius:var(--radius-md, 10px);">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
           <div>
             <strong style="font-size:14px; color:var(--ink);">Menu Operational Status</strong>
             <p style="font-size:12.5px; color:var(--muted); margin:3px 0 0;">
-              POS Synchronisation: <span class="badge badge-success" style="font-size:11px; padding:2px 8px;">CURRENT</span> &bull; Pending Change Sets: <strong style="color:var(--ink); font-family:var(--font-mono, monospace);">${kpis.pendingChangeSets || 0}</strong> &bull; Recipe Costing: <span class="badge badge-success" style="font-size:11px; padding:2px 8px;">SYNCHRONISED</span>
+              POS Synchronisation: <span class="z-badge z-badge-success" style="font-size:11px; padding:2px 8px;">CURRENT</span> &bull; Pending Change Sets: <strong style="color:var(--ink); font-family:var(--font-mono, monospace);">${kpis.pendingChangeSets || 0}</strong> &bull; Recipe Costing: <span class="z-badge z-badge-success" style="font-size:11px; padding:2px 8px;">SYNCHRONISED</span>
             </p>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-sm btn-secondary" onclick="document.querySelector('[data-menu-hub-tile=integrity]').click()">Review Integrity</button>
-            <button class="btn btn-sm btn-primary" onclick="document.querySelector('[data-menu-hub-tile=publishing]').click()">Inspect Change Sets</button>
+            <button class="z-btn z-btn-sm z-btn-secondary" onclick="document.querySelector('[data-menu-hub-tile=integrity]').click()">Review Integrity</button>
+            <button class="z-btn z-btn-sm z-btn-primary" onclick="document.querySelector('[data-menu-hub-tile=publishing]').click()">Inspect Change Sets</button>
           </div>
         </div>
       </div>
@@ -474,23 +474,23 @@ async function renderItemsTab(wrap) {
   ];
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:18px;">
+    <div class="z-card" style="padding:18px;">
       <!-- Category Chips & Search -->
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           ${CATEGORY_TABS.map((c) => `
-            <button class="btn btn-sm btn-cat-filter ${activeCategory === c.key ? 'btn-primary' : 'btn-ghost'}" data-cat="${c.key}" style="font-size:12px;">
+            <button class="z-btn z-btn-sm btn-cat-filter ${activeCategory === c.key ? 'z-btn-primary' : 'z-btn-ghost'}" data-cat="${c.key}" style="font-size:12px;">
               ${c.label}
             </button>
           `).join("")}
         </div>
 
-        <input type="text" id="inp-menu-search" class="form-input" placeholder="Search items / PLU..." value="${searchQuery}" style="width:200px; padding:5px 8px; font-size:12.5px;">
+        <input type="text" id="inp-menu-search" class="z-input" placeholder="Search items / PLU..." value="${searchQuery}" style="width:200px; padding:5px 8px; font-size:12.5px;">
       </div>
 
       <!-- Menu Items Table -->
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:8px 10px;">Code / PLU</th>
@@ -513,12 +513,12 @@ async function renderItemsTab(wrap) {
                   <span style="font-size:11.5px; color:var(--muted);">${item.description || ''}</span>
                 </td>
                 <td style="padding:8px 10px;">
-                  <span class="badge ${item.conceptEligibility === 'RESTAURANT' ? 'badge-danger' : item.conceptEligibility === 'SHARED' ? 'badge-accent' : 'badge-neutral'}" style="font-size:11px;">
+                  <span class="z-badge ${item.conceptEligibility === 'RESTAURANT' ? 'z-badge-danger' : item.conceptEligibility === 'SHARED' ? 'z-badge-accent' : 'z-badge-neutral'}" style="font-size:11px;">
                     ${item.conceptEligibility || 'CAFE'}
                   </span>
                 </td>
                 <td style="padding:8px 10px;">
-                  <span class="badge ${item.foodType === 'Non-Veg' ? 'badge-danger' : 'badge-success'}" style="font-size:11px;">
+                  <span class="z-badge ${item.foodType === 'Non-Veg' ? 'z-badge-danger' : 'z-badge-success'}" style="font-size:11px;">
                     ${item.foodType || 'Veg'}
                   </span>
                 </td>
@@ -526,13 +526,13 @@ async function renderItemsTab(wrap) {
                   ₹${Number(item.price || 0).toLocaleString("en-IN")}
                 </td>
                 <td style="padding:8px 10px;">
-                  <button class="badge ${item.isAvailable ? 'badge-success' : 'badge-danger'} btn-toggle-avail" data-id="${item.menuItemId || item.id}" style="cursor:pointer; border:none; padding:3px 8px; font-size:11.5px;" title="Click to toggle Available / 86 Stockout">
+                  <button class="z-badge ${item.isAvailable ? 'z-badge-success' : 'z-badge-danger'} btn-toggle-avail" data-id="${item.menuItemId || item.id}" style="cursor:pointer; border:none; padding:3px 8px; font-size:11.5px;" title="Click to toggle Available / 86 Stockout">
                     ${item.isAvailable ? '✓ Available' : '✕ 86 Stockout'}
                   </button>
                 </td>
                 <td style="padding:8px 10px; text-align:right;">
-                  <button class="btn btn-sm btn-secondary btn-edit-item" data-id="${item.menuItemId || item.id}">Edit</button>
-                  <button class="btn btn-sm btn-outline btn-retire-item" data-id="${item.menuItemId || item.id}" style="color:var(--danger);">Retire</button>
+                  <button class="z-btn z-btn-sm z-btn-secondary btn-edit-item" data-id="${item.menuItemId || item.id}">Edit</button>
+                  <button class="z-btn z-btn-sm z-btn-outline btn-retire-item" data-id="${item.menuItemId || item.id}" style="color:var(--danger);">Retire</button>
                 </td>
               </tr>
             `).join("")}
@@ -624,17 +624,17 @@ async function renderMenusTab(wrap) {
   }
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:18px;">
+    <div class="z-card" style="padding:18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
         <div>
           <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Commercial Menus &amp; Operating Schedules</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Daypart menus (Breakfast, Lunch, Dinner) with time-of-day availability windows.</p>
         </div>
-        <button id="btn-create-menu" class="btn btn-sm btn-primary">+ Add Menu</button>
+        <button id="btn-create-menu" class="z-btn z-btn-sm z-btn-primary">+ Add Menu</button>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:8px 10px;">Menu ID &amp; Name</th>
@@ -652,9 +652,9 @@ async function renderMenusTab(wrap) {
                   <strong style="color:var(--ink);">${m.name}</strong><br>
                   <span style="font-size:11.5px; font-family:monospace; color:var(--color-accent-gold-bright);">${m.menuId}</span>
                 </td>
-                <td style="padding:8px 10px;"><span class="badge badge-accent">${m.concept}</span></td>
+                <td style="padding:8px 10px;"><span class="z-badge z-badge-accent">${m.concept}</span></td>
                 <td style="padding:8px 10px; font-size:12px; color:var(--muted);">${m.schedule?.startTime || '00:00'} - ${m.schedule?.endTime || '23:59'}</td>
-                <td style="padding:8px 10px;"><span class="badge badge-success">${m.status}</span></td>
+                <td style="padding:8px 10px;"><span class="z-badge z-badge-success">${m.status}</span></td>
               </tr>
             `).join("")}
           </tbody>
@@ -677,23 +677,23 @@ async function renderRecipesTab(wrap) {
   }
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:18px;">
+    <div class="z-card" style="padding:18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
         <div>
           <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Recipe Master &amp; Sub-Recipe Formulations</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Ingredients BOM linking to SCR-011 Inventory Items, yield scaling, and IP confidentiality.</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button id="btn-export-recipe-workbook" class="btn btn-sm btn-secondary" title="Export BOM Master Workbook (A101–A104)">📥 Export Workbook</button>
-          <button id="btn-import-recipe-workbook" class="btn btn-sm btn-secondary" title="Import BOM Master Spreadsheet (A101–A104)">📤 Import Workbook</button>
-          <button id="btn-substitute-ingredient" class="btn btn-sm btn-secondary" title="Bulk Recipe Ingredient Substitution (A104)">🔄 Substitute Ingredient</button>
-          <button id="btn-ai-recipe-helper" class="btn btn-sm btn-warning" style="background:#F59E0B; color:#0B0F19; font-weight:700;" title="AI Culinary Recipe Suggestion (A099)">✨ AI Suggest</button>
-          <button id="btn-create-recipe" class="btn btn-sm btn-primary">+ Add Recipe</button>
+          <button id="btn-export-recipe-workbook" class="z-btn z-btn-sm z-btn-secondary" title="Export BOM Master Workbook (A101–A104)">📥 Export Workbook</button>
+          <button id="btn-import-recipe-workbook" class="z-btn z-btn-sm z-btn-secondary" title="Import BOM Master Spreadsheet (A101–A104)">📤 Import Workbook</button>
+          <button id="btn-substitute-ingredient" class="z-btn z-btn-sm z-btn-secondary" title="Bulk Recipe Ingredient Substitution (A104)">🔄 Substitute Ingredient</button>
+          <button id="btn-ai-recipe-helper" class="z-btn z-btn-sm z-btn-warning" style="background:#F59E0B; color:#0B0F19; font-weight:700;" title="AI Culinary Recipe Suggestion (A099)">✨ AI Suggest</button>
+          <button id="btn-create-recipe" class="z-btn z-btn-sm z-btn-primary">+ Add Recipe</button>
         </div>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:8px 10px;">Recipe ID &amp; Name</th>
@@ -712,11 +712,11 @@ async function renderRecipesTab(wrap) {
                   <strong style="color:var(--ink);">${r.name}</strong><br>
                   <span style="font-size:11.5px; font-family:monospace; color:var(--color-accent-gold-bright);">${r.recipeId}</span>
                 </td>
-                <td style="padding:8px 10px;"><span class="badge ${r.isSubRecipe ? 'badge-accent' : 'badge-neutral'}">${r.isSubRecipe ? 'Sub-Recipe' : 'Main Recipe'}</span></td>
+                <td style="padding:8px 10px;"><span class="z-badge ${r.isSubRecipe ? 'z-badge-accent' : 'z-badge-neutral'}">${r.isSubRecipe ? 'Sub-Recipe' : 'Main Recipe'}</span></td>
                 <td style="padding:8px 10px; font-weight:600;">${r.batchYield} ${r.yieldUom}</td>
                 <td style="padding:8px 10px; text-align:center;">${r.ingredients?.length || 0}</td>
-                <td style="padding:8px 10px;"><span class="badge ${r.confidentiality === 'CONFIDENTIAL' ? 'badge-danger' : 'badge-neutral'}">${r.confidentiality}</span></td>
-                <td style="padding:8px 10px;"><span class="badge badge-success">${r.status}</span></td>
+                <td style="padding:8px 10px;"><span class="z-badge ${r.confidentiality === 'CONFIDENTIAL' ? 'z-badge-danger' : 'z-badge-neutral'}">${r.confidentiality}</span></td>
+                <td style="padding:8px 10px;"><span class="z-badge z-badge-success">${r.status}</span></td>
               </tr>
             `).join("")}
           </tbody>
@@ -762,7 +762,7 @@ async function renderRecipesTab(wrap) {
               <div style="font-size:11px; color:var(--muted);">Theoretical Cost / Recommended Price:</div>
               <div style="font-size:15px; font-weight:800; color:var(--ink);">₹${(sug.totalCostPaisa/100).toFixed(2)} / ₹${(sug.recommendedPricePaisa/100).toFixed(0)}</div>
             </div>
-            <button class="btn btn-sm btn-primary" onclick="closeModal()">Accept Formulation</button>
+            <button class="z-btn z-btn-sm z-btn-primary" onclick="closeModal()">Accept Formulation</button>
           </div>
         </div>
       `;
@@ -785,17 +785,17 @@ async function renderModifiersTab(wrap) {
   }
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:18px;">
+    <div class="z-card" style="padding:18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
         <div>
           <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Modifier Groups &amp; Inventory Deltas</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Milk choices, extra shots, and add-ons with automatic raw material depletion deltas.</p>
         </div>
-        <button id="btn-create-mod-group" class="btn btn-sm btn-primary">+ Add Modifier Group</button>
+        <button id="btn-create-mod-group" class="z-btn z-btn-sm z-btn-primary">+ Add Modifier Group</button>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:8px 10px;">Group Name &amp; ID</th>
@@ -814,7 +814,7 @@ async function renderModifiersTab(wrap) {
                 </td>
                 <td style="padding:8px 10px; font-size:12px; color:var(--muted);">Min: ${g.minSelections} &bull; Max: ${g.maxSelections} ${g.isRequired ? '(Required)' : ''}</td>
                 <td style="padding:8px 10px; font-size:12px;">${g.modifiers?.map((m) => `${m.name} (+₹${(m.pricePaisaDelta/100).toFixed(0)})`).join(", ") || 'None'}</td>
-                <td style="padding:8px 10px;"><span class="badge badge-success">${g.status}</span></td>
+                <td style="padding:8px 10px;"><span class="z-badge z-badge-success">${g.status}</span></td>
               </tr>
             `).join("")}
           </tbody>
@@ -839,17 +839,17 @@ async function renderCombosTab(wrap) {
   }
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:18px;">
+    <div class="z-card" style="padding:18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
         <div>
           <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Combos &amp; Restaurant Set Menus</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Multi-component meals with selectable options and premium choice surcharges.</p>
         </div>
-        <button id="btn-create-combo" class="btn btn-sm btn-primary">+ Add Combo</button>
+        <button id="btn-create-combo" class="z-btn z-btn-sm z-btn-primary">+ Add Combo</button>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:8px 10px;">Combo ID &amp; Name</th>
@@ -866,9 +866,9 @@ async function renderCombosTab(wrap) {
                   <strong style="color:var(--ink);">${c.name}</strong><br>
                   <span style="font-size:11.5px; font-family:monospace; color:var(--color-accent-gold-bright);">${c.comboId}</span>
                 </td>
-                <td style="padding:8px 10px;"><span class="badge badge-accent">${c.pricingType}</span></td>
+                <td style="padding:8px 10px;"><span class="z-badge z-badge-accent">${c.pricingType}</span></td>
                 <td style="padding:8px 10px; font-size:12px; color:var(--muted);">${c.groups?.map((g) => g.groupName).join(" + ") || 'None'}</td>
-                <td style="padding:8px 10px;"><span class="badge badge-success">${c.status}</span></td>
+                <td style="padding:8px 10px;"><span class="z-badge z-badge-success">${c.status}</span></td>
               </tr>
             `).join("")}
           </tbody>
@@ -884,31 +884,31 @@ async function renderCombosTab(wrap) {
 // ── 7. Packaging & Service Mode BOM Workspace ────────────────────────────────
 function renderPackagingTab(wrap) {
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:18px;">
+    <div class="z-card" style="padding:18px;">
       <div style="margin-bottom:14px;">
         <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Packaging &amp; Service Mode BOMs</h3>
         <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Dine-in vs Takeaway vs Delivery packaging specifications linked to SCR-011 Inventory stock.</p>
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px;">
-        <div class="glass" style="padding:16px; border-radius:8px;">
+        <div class="z-card" style="padding:16px; border-radius:8px;">
           <h4 style="font-size:14px; font-weight:700; color:var(--ink); margin:0 0 10px;">Hot Coffee Takeaway BOM</h4>
           <ul style="font-size:12.5px; color:var(--muted); padding-left:18px; margin:0 0 10px;">
             <li>8oz Disposable Paper Cup (1 Unit)</li>
             <li>Sip Lid - Black (1 Unit)</li>
             <li>Heat Sleeve (1 Unit)</li>
           </ul>
-          <span class="badge badge-accent">Service Mode: TAKEAWAY</span>
+          <span class="z-badge z-badge-accent">Service Mode: TAKEAWAY</span>
         </div>
 
-        <div class="glass" style="padding:16px; border-radius:8px;">
+        <div class="z-card" style="padding:16px; border-radius:8px;">
           <h4 style="font-size:14px; font-weight:700; color:var(--ink); margin:0 0 10px;">Cold Brew Delivery BOM</h4>
           <ul style="font-size:12.5px; color:var(--muted); padding-left:18px; margin:0 0 10px;">
             <li>Glass Cold Brew Bottle 250ml (1 Unit)</li>
             <li>Tamper Evident Seal (1 Unit)</li>
             <li>Paper Delivery Bag (0.5 Unit)</li>
           </ul>
-          <span class="badge badge-accent">Service Mode: DELIVERY</span>
+          <span class="z-badge z-badge-accent">Service Mode: DELIVERY</span>
         </div>
       </div>
     </div>
@@ -918,19 +918,19 @@ function renderPackagingTab(wrap) {
 // ── 8. Pricing & Inheritance Engine Workspace ────────────────────────────────
 function renderPricingTab(wrap) {
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:18px;">
+    <div class="z-card" style="padding:18px;">
       <div style="margin-bottom:14px;">
         <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Pricing Precedence &amp; Inheritance Engine</h3>
         <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Deterministic price hierarchy with clear provenance for every outlet and channel.</p>
       </div>
 
-      <div class="glass" style="padding:16px; border-radius:8px; margin-bottom:16px;">
+      <div class="z-card" style="padding:16px; border-radius:8px; margin-bottom:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
             <strong style="color:var(--ink); font-size:13.5px;">Hierarchy Precedence Flow</strong>
             <p style="font-size:12px; color:var(--muted); margin:2px 0 0;">Global Base &rarr; Concept Default &rarr; Outlet Override &rarr; Menu Context &rarr; Service Mode</p>
           </div>
-          <span class="badge badge-success">DETERMINISTIC</span>
+          <span class="z-badge z-badge-success">DETERMINISTIC</span>
         </div>
       </div>
     </div>
@@ -940,19 +940,19 @@ function renderPricingTab(wrap) {
 // ── 9. Layered Availability Engine Workspace ─────────────────────────────────
 function renderAvailabilityTab(wrap) {
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:18px;">
+    <div class="z-card" style="padding:18px;">
       <div style="margin-bottom:14px;">
         <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Layered Availability Engine</h3>
         <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Real-time sellability breakdown factoring in schedules, inventory shortages, quality holds, and local sold-out states.</p>
       </div>
 
-      <div class="glass" style="padding:16px; border-radius:8px;">
+      <div class="z-card" style="padding:16px; border-radius:8px;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <div>
             <strong style="color:var(--ink); font-size:13.5px;">Instant Outlet Availability Control</strong>
             <p style="font-size:12px; color:var(--muted); margin:2px 0 0;">Click on any item in the Global Item Master to instantly toggle local sold-out status.</p>
           </div>
-          <button class="btn btn-sm btn-primary" onclick="document.querySelector('[data-menu-hub-tile=items]').click()">Open Item Master</button>
+          <button class="z-btn z-btn-sm z-btn-primary" onclick="document.querySelector('[data-menu-hub-tile=items]').click()">Open Item Master</button>
         </div>
       </div>
     </div>
@@ -971,17 +971,17 @@ async function renderPublishingTab(wrap) {
   }
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:18px;">
+    <div class="z-card" style="padding:18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
         <div>
           <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Staged Change Sets &amp; POS Publishing</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Atomic multi-outlet deployment with pre-publish integrity validation and snapshot rollback.</p>
         </div>
-        <button id="btn-create-change-set" class="btn btn-sm btn-primary">+ Create Change Set</button>
+        <button id="btn-create-change-set" class="z-btn z-btn-sm z-btn-primary">+ Create Change Set</button>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:8px 10px;">Change Set ID &amp; Name</th>
@@ -999,13 +999,13 @@ async function renderPublishingTab(wrap) {
                   <strong style="color:var(--ink);">${s.name}</strong><br>
                   <span style="font-size:11.5px; font-family:monospace; color:var(--color-accent-gold-bright);">${s.changeSetId}</span>
                 </td>
-                <td style="padding:8px 10px;"><span class="badge badge-neutral">${s.scope}</span></td>
+                <td style="padding:8px 10px;"><span class="z-badge z-badge-neutral">${s.scope}</span></td>
                 <td style="padding:8px 10px; font-size:12px; color:var(--muted);">${s.targetOutletIds?.join(", ") || 'All Outlets'}</td>
                 <td style="padding:8px 10px;">
-                  <span class="badge ${s.status === 'PUBLISHED' ? 'badge-success' : 'badge-accent'}">${s.status}</span>
+                  <span class="z-badge ${s.status === 'PUBLISHED' ? 'z-badge-success' : 'z-badge-accent'}">${s.status}</span>
                 </td>
                 <td style="padding:8px 10px; text-align:right;">
-                  ${s.status !== 'PUBLISHED' ? `<button class="btn btn-sm btn-primary btn-publish-set" data-id="${s.changeSetId}">Publish to POS</button>` : ''}
+                  ${s.status !== 'PUBLISHED' ? `<button class="z-btn z-btn-sm z-btn-primary btn-publish-set" data-id="${s.changeSetId}">Publish to POS</button>` : ''}
                 </td>
               </tr>
             `).join("")}
@@ -1045,14 +1045,14 @@ async function renderSimulatorTab(wrap) {
   }
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:18px;">
+    <div class="z-card" style="padding:18px;">
       <div style="margin-bottom:14px;">
         <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Effective Menu &amp; Pricing Simulator</h3>
         <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Preview exactly what is sellable and priced for any outlet, channel, and date/time.</p>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:8px 10px;">Item Name</th>
@@ -1066,11 +1066,11 @@ async function renderSimulatorTab(wrap) {
             ${simItems.map((item) => `
               <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
                 <td style="padding:8px 10px;"><strong>${item.name || item.plu || item.menuItemId || item.id || "Untitled"}</strong></td>
-                <td style="padding:8px 10px;"><span class="badge badge-neutral">${item.category}</span></td>
+                <td style="padding:8px 10px;"><span class="z-badge z-badge-neutral">${item.category}</span></td>
                 <td style="padding:8px 10px; font-family:monospace; font-weight:700; color:var(--ink);">₹${item.effectivePriceRupees}</td>
                 <td style="padding:8px 10px; font-size:12px; color:var(--muted);">${item.sourceExplanation}</td>
                 <td style="padding:8px 10px;">
-                  <span class="badge ${item.isAvailable ? 'badge-success' : 'badge-danger'}">
+                  <span class="z-badge ${item.isAvailable ? 'z-badge-success' : 'z-badge-danger'}">
                     ${item.isAvailable ? 'AVAILABLE' : 'BLOCKED'}
                   </span>
                 </td>
@@ -1096,26 +1096,26 @@ async function renderIntegrityTab(wrap) {
   const issues = res.issues || [];
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:18px;">
+    <div class="z-card" style="padding:18px;">
       <div style="margin-bottom:14px;">
         <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Menu &amp; Recipe Integrity Engine</h3>
         <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">32-point automated verification for PLU uniqueness, recipe cycles, missing UOMs, and allergen review.</p>
       </div>
 
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-        <span class="badge ${res.status === 'PASS' ? 'badge-success' : 'badge-danger'}" style="font-size:13px; padding:4px 12px;">
+        <span class="z-badge ${res.status === 'PASS' ? 'z-badge-success' : 'z-badge-danger'}" style="font-size:13px; padding:4px 12px;">
           INTEGRITY STATUS: ${res.status}
         </span>
         <span style="font-size:12.5px; color:var(--muted);">${res.checksEvaluated} checks evaluated &bull; ${res.issuesFound} issues detected</span>
       </div>
 
       <div style="display:flex; flex-direction:column; gap:8px;">
-        ${issues.length === 0 ? `<div class="glass" style="padding:14px; color:var(--color-accent-mint-bright); font-weight:600;">All 32 Menu &amp; Recipe integrity checks passed with zero exceptions.</div>` : ''}
+        ${issues.length === 0 ? `<div class="z-card" style="padding:14px; color:var(--color-accent-mint-bright); font-weight:600;">All 32 Menu &amp; Recipe integrity checks passed with zero exceptions.</div>` : ''}
         ${issues.map((i) => `
-          <div class="glass" style="padding:10px 14px; border-left:4px solid ${i.severity === 'PUBLISH_BLOCKER' ? 'var(--danger)' : 'var(--color-accent-gold-bright)'};">
+          <div class="z-card" style="padding:10px 14px; border-left:4px solid ${i.severity === 'PUBLISH_BLOCKER' ? 'var(--danger)' : 'var(--color-accent-gold-bright)'};">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
               <strong style="font-size:13px; color:var(--ink); font-family:monospace;">${i.check}</strong>
-              <span class="badge ${i.severity === 'PUBLISH_BLOCKER' ? 'badge-danger' : 'badge-warning'}">${i.severity}</span>
+              <span class="z-badge ${i.severity === 'PUBLISH_BLOCKER' ? 'z-badge-danger' : 'z-badge-warning'}">${i.severity}</span>
             </div>
             <div style="font-size:12.5px; color:var(--muted);">${i.description}</div>
           </div>
@@ -1133,24 +1133,24 @@ async function renderAnalyticsTab(wrap) {
     const apiRes = await apiGet("/menu/analytics", { bypassCache: true });
     res = apiRes?.data || apiRes || res;
   } catch (err) {
-    wrap.innerHTML = `<div class="glass-card" style="padding:18px;" role="alert"><strong>Menu analytics could not be loaded.</strong><p style="margin:6px 0 0;color:var(--muted);">${String(err?.message || "Request failed.").replace(/[<>&]/g, "")}</p></div>`;
+    wrap.innerHTML = `<div class="z-card" style="padding:18px;" role="alert"><strong>Menu analytics could not be loaded.</strong><p style="margin:6px 0 0;color:var(--muted);">${String(err?.message || "Request failed.").replace(/[<>&]/g, "")}</p></div>`;
     return;
   }
   menuMixRows = res.salesMix || [];
   const mix = menuMixRows;
 
   wrap.innerHTML = `
-    <div class="glass-card" style="padding:18px;">
+    <div class="z-card" style="padding:18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
         <div>
           <h3 style="font-size:15.5px; font-weight:700; margin:0; color:var(--ink);">Menu Engineering &amp; Sales Mix</h3>
           <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Real-time popularity vs standard recipe contribution margin matrix.</p>
         </div>
-        <button id="btn-export-matrix" class="btn btn-sm btn-secondary">Export Matrix (XLSX)</button>
+        <button id="btn-export-matrix" class="z-btn z-btn-sm z-btn-secondary">Export Matrix (XLSX)</button>
       </div>
 
       <div style="overflow-x:auto;">
-        <table class="glass-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+        <table class="z-data-table" style="width:100%; border-collapse:collapse; font-size:13px;">
           <thead>
             <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
               <th style="padding:8px 10px;">Item Name</th>
@@ -1166,17 +1166,17 @@ async function renderAnalyticsTab(wrap) {
               const isStar = m.unitsSold >= 600 && m.contributionMarginPercent >= 70;
               const isPlowhorse = m.unitsSold >= 600 && m.contributionMarginPercent < 70;
               const isPuzzle = m.unitsSold < 600 && m.contributionMarginPercent >= 70;
-              const badgeClass = isStar ? 'badge-success' : isPlowhorse ? 'badge-accent' : isPuzzle ? 'badge-warning' : 'badge-danger';
+              const badgeClass = isStar ? 'z-badge-success' : isPlowhorse ? 'z-badge-accent' : isPuzzle ? 'z-badge-warning' : 'z-badge-danger';
               const label = isStar ? '⭐ STAR (High Vol / High Margin)' : isPlowhorse ? '🐎 PLOWHORSE (High Vol / Low Margin)' : isPuzzle ? '🧩 PUZZLE (Low Vol / High Margin)' : '🐕 DOG (Low Vol / Low Margin)';
 
               return `
                 <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
                   <td style="padding:8px 10px;"><strong>${m.name}</strong></td>
-                  <td style="padding:8px 10px;"><span class="badge badge-neutral">${m.category}</span></td>
+                  <td style="padding:8px 10px;"><span class="z-badge z-badge-neutral">${m.category}</span></td>
                   <td style="padding:8px 10px; text-align:center; font-weight:700;">${m.unitsSold}</td>
                   <td style="padding:8px 10px; font-family:monospace; font-weight:700; color:var(--ink);">₹${(m.netSalesPaisa/100).toLocaleString('en-IN')}</td>
-                  <td style="padding:8px 10px;"><span class="badge badge-success">${m.contributionMarginPercent}%</span></td>
-                  <td style="padding:8px 10px;"><span class="badge ${badgeClass}" style="font-size:11.5px;">${label}</span></td>
+                  <td style="padding:8px 10px;"><span class="z-badge z-badge-success">${m.contributionMarginPercent}%</span></td>
+                  <td style="padding:8px 10px;"><span class="z-badge ${badgeClass}" style="font-size:11.5px;">${label}</span></td>
                 </tr>
               `;
             }).join("")}
@@ -1199,12 +1199,12 @@ function openAddItemModal(wrap) {
       <form id="form-add-menu-item">
         <div style="display:grid; grid-template-columns:2fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Item Name</label>
-            <input type="text" name="name" class="form-input" placeholder="e.g. Single Origin Espresso Tonic" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Item Name</label>
+            <input type="text" name="name" class="z-input" placeholder="e.g. Single Origin Espresso Tonic" required>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Concept Eligibility</label>
-            <select name="conceptEligibility" class="form-input">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Concept Eligibility</label>
+            <select name="conceptEligibility" class="z-input">
               <option value="CAFE">Zamorin Café</option>
               <option value="RESTAURANT">Zamorin Restaurant</option>
               <option value="SHARED">Shared (Both)</option>
@@ -1214,8 +1214,8 @@ function openAddItemModal(wrap) {
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Category</label>
-            <select name="category" class="form-input" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Category</label>
+            <select name="category" class="z-input" required>
               <option value="COFFEE">Coffee / Hot Beverages</option>
               <option value="TEA">Tea / Cold Brews</option>
               <option value="BAKERY">Bakery &amp; Viennoiserie</option>
@@ -1225,14 +1225,14 @@ function openAddItemModal(wrap) {
             </select>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Retail Price (₹)</label>
-            <input type="number" name="price" class="form-input" placeholder="240" min="1" step="1" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Retail Price (₹)</label>
+            <input type="number" name="price" class="z-input" placeholder="240" min="1" step="1" required>
           </div>
         </div>
 
         <div style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Dietary Tag</label>
-          <select name="foodType" class="form-input">
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Dietary Tag</label>
+          <select name="foodType" class="z-input">
             <option value="Veg">Vegetarian (Veg)</option>
             <option value="Non-Veg">Non-Vegetarian</option>
             <option value="Vegan">Vegan (100% Plant-based)</option>
@@ -1240,13 +1240,13 @@ function openAddItemModal(wrap) {
         </div>
 
         <div style="margin-bottom:16px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Description</label>
-          <textarea name="description" class="form-input" rows="3" placeholder="Single-estate Arabica steeped with precision extraction..."></textarea>
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Description</label>
+          <textarea name="description" class="z-input" rows="3" placeholder="Single-estate Arabica steeped with precision extraction..."></textarea>
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary">Create Item</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Create Item</button>
         </div>
       </form>
     </div>
@@ -1306,17 +1306,17 @@ async function openEditItemModal(menuItemId, wrap) {
   const modalHtml = `
     <div style="padding:6px;">
       <h3 style="font-size:18px; font-weight:800; margin:0 0 16px; color:var(--ink);">Edit Menu Item — ${item.name || item.plu || item.menuItemId || item.id || "Untitled Item"}</h3>
-      ${(item.variants || []).length ? `<div style="margin-bottom:14px;"><div style="font-size:12px;font-weight:600;margin-bottom:6px;">Variants</div>${item.variants.map((v) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;"><span>${v.name} · ₹${((v.pricePaisa || 0) / 100).toFixed(2)}</span>${(state.auth?.user || state.user || {}).role === "MASTER" ? `<button type="button" class="btn btn-sm btn-ghost btn-rm-variant" data-vid="${v.variantId || v.name}" data-vname="${v.name}">Remove</button>` : ""}</div>`).join("")}</div>` : ""}
+      ${(item.variants || []).length ? `<div style="margin-bottom:14px;"><div style="font-size:12px;font-weight:600;margin-bottom:6px;">Variants</div>${item.variants.map((v) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;"><span>${v.name} · ₹${((v.pricePaisa || 0) / 100).toFixed(2)}</span>${(state.auth?.user || state.user || {}).role === "MASTER" ? `<button type="button" class="z-btn z-btn-sm z-btn-ghost btn-rm-variant" data-vid="${v.variantId || v.name}" data-vname="${v.name}">Remove</button>` : ""}</div>`).join("")}</div>` : ""}
       <form id="form-edit-menu-item">
         <div style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Item Name</label>
-          <input type="text" name="name" class="form-input" value="${item.name || item.plu || item.menuItemId || item.id || ""}" required>
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Item Name</label>
+          <input type="text" name="name" class="z-input" value="${item.name || item.plu || item.menuItemId || item.id || ""}" required>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Category</label>
-            <select name="category" class="form-input" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Category</label>
+            <select name="category" class="z-input" required>
               <option value="COFFEE" ${item.category === 'COFFEE' ? 'selected' : ''}>Coffee / Hot Beverages</option>
               <option value="TEA" ${item.category === 'TEA' ? 'selected' : ''}>Tea / Cold Brews</option>
               <option value="BAKERY" ${item.category === 'BAKERY' ? 'selected' : ''}>Bakery</option>
@@ -1325,19 +1325,19 @@ async function openEditItemModal(menuItemId, wrap) {
             </select>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Retail Price (₹)</label>
-            <input type="number" name="price" class="form-input" value="${item.price}" min="1" step="1" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Retail Price (₹)</label>
+            <input type="number" name="price" class="z-input" value="${item.price}" min="1" step="1" required>
           </div>
         </div>
 
         <div style="margin-bottom:16px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Price Change Reason (Audit)</label>
-          <input type="text" name="reason" class="form-input" placeholder="e.g. Raw material cost adjustment">
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Price Change Reason (Audit)</label>
+          <input type="text" name="reason" class="z-input" placeholder="e.g. Raw material cost adjustment">
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Save Changes</button>
         </div>
       </form>
     </div>
@@ -1415,17 +1415,17 @@ async function openItem360Modal(menuItemId) {
         <div>
           <div style="display:flex; align-items:center; gap:8px;">
             <h2 style="font-size:18px; font-weight:800; color:var(--ink); margin:0;">${item.name || item.plu || item.menuItemId || item.id || "Untitled Item"}</h2>
-            <span class="badge badge-accent" style="font-size:11px;">${item.plu || item.menuItemId || item.id}</span>
+            <span class="z-badge z-badge-accent" style="font-size:11px;">${item.plu || item.menuItemId || item.id}</span>
           </div>
           <p style="font-size:12.5px; color:var(--muted); margin:4px 0 0;">
             Category: <strong>${item.category}</strong> &bull; Concept: <strong>${item.conceptEligibility || 'CAFE'}</strong> &bull; Dietary: <strong>${item.foodType || 'Veg'}</strong>
           </p>
         </div>
-        <button class="btn btn-sm btn-secondary" onclick="closeModal()" type="button">✕ Close</button>
+        <button class="z-btn z-btn-sm z-btn-secondary" onclick="closeModal()" type="button">✕ Close</button>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
-        <div class="glass" style="padding:14px; border-radius:8px;">
+        <div class="z-card" style="padding:14px; border-radius:8px;">
           <h4 style="font-size:13.5px; font-weight:700; color:var(--ink); margin:0 0 8px;">Pricing &amp; Economics</h4>
           <div style="font-size:12.5px; line-height:1.7; color:var(--muted);">
             Selling Price: <strong style="color:var(--ink); font-family:var(--font-mono, monospace);">₹${Number(item.price || 0).toFixed(2)}</strong><br>
@@ -1434,23 +1434,23 @@ async function openItem360Modal(menuItemId) {
           </div>
         </div>
 
-        <div class="glass" style="padding:14px; border-radius:8px;">
+        <div class="z-card" style="padding:14px; border-radius:8px;">
           <h4 style="font-size:13.5px; font-weight:700; color:var(--ink); margin:0 0 8px;">Dietary &amp; Allergens</h4>
           <div style="font-size:12.5px; line-height:1.7; color:var(--muted);">
-            Dietary Tags: <span class="badge ${item.foodType === 'Non-Veg' ? 'badge-danger' : 'badge-success'}">${item.foodType || 'Veg'}</span><br>
-            Allergens: <span class="badge badge-neutral">${item.allergenTags?.join(", ") || 'Dairy (Trace)'}</span><br>
-            Availability: <span class="badge ${item.isAvailable !== false ? 'badge-success' : 'badge-danger'}">${item.isAvailable !== false ? 'Available (Active)' : '86 Stockout'}</span>
+            Dietary Tags: <span class="z-badge ${item.foodType === 'Non-Veg' ? 'z-badge-danger' : 'z-badge-success'}">${item.foodType || 'Veg'}</span><br>
+            Allergens: <span class="z-badge z-badge-neutral">${item.allergenTags?.join(", ") || 'Dairy (Trace)'}</span><br>
+            Availability: <span class="z-badge ${item.isAvailable !== false ? 'z-badge-success' : 'z-badge-danger'}">${item.isAvailable !== false ? 'Available (Active)' : '86 Stockout'}</span>
           </div>
         </div>
       </div>
 
-      <div class="glass" style="padding:14px; border-radius:8px; margin-bottom:16px;">
+      <div class="z-card" style="padding:14px; border-radius:8px; margin-bottom:16px;">
         <h4 style="font-size:13.5px; font-weight:700; color:var(--ink); margin:0 0 4px;">Culinary Notes &amp; Preparation</h4>
         <p style="font-size:12.5px; color:var(--muted); margin:0;">${item.description || 'Artisanal single-estate beverage prepared fresh to order with precision timing and temperature control.'}</p>
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button class="btn btn-sm btn-secondary" onclick="closeModal()" type="button">Done</button>
+        <button class="z-btn z-btn-sm z-btn-secondary" onclick="closeModal()" type="button">Done</button>
       </div>
     </div>
   `;
@@ -1469,19 +1469,19 @@ function openBulkIngredientSubstitutionModal(wrap) {
         </p>
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;">Source Ingredient ID to Replace *</label>
-          <input type="text" id="sub-from-id" class="input" placeholder="e.g. ING-0001 (Cow Milk 3% Fat)" required style="width:100%;" />
+          <input type="text" id="sub-from-id" class="z-input" placeholder="e.g. ING-0001 (Cow Milk 3% Fat)" required style="width:100%;" />
         </div>
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;">Replacement Ingredient ID *</label>
-          <input type="text" id="sub-to-id" class="input" placeholder="e.g. ING-0024 (Oat Milk Barista Edition)" required style="width:100%;" />
+          <input type="text" id="sub-to-id" class="z-input" placeholder="e.g. ING-0024 (Oat Milk Barista Edition)" required style="width:100%;" />
         </div>
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;">Replacement Ingredient Name *</label>
-          <input type="text" id="sub-to-name" class="input" placeholder="e.g. Oat Milk Barista Edition" required style="width:100%;" />
+          <input type="text" id="sub-to-name" class="z-input" placeholder="e.g. Oat Milk Barista Edition" required style="width:100%;" />
         </div>
         <div>
           <label style="font-weight:700;display:block;margin-bottom:3px;">Ratio / Multiplier (Default 1.0 = 1:1 replacement) *</label>
-          <input type="number" step="0.05" id="sub-ratio" class="input" value="1.0" min="0.1" style="width:100%;" />
+          <input type="number" step="0.05" id="sub-ratio" class="z-input" value="1.0" min="0.1" style="width:100%;" />
         </div>
       </div>
     `,
@@ -1521,23 +1521,23 @@ function openCreateRecipeModal(wrap) {
       <form id="form-create-recipe">
         <div style="display:grid; grid-template-columns:2fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Recipe Name</label>
-            <input type="text" name="name" class="form-input" placeholder="e.g. Espresso Base V60" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Recipe Name</label>
+            <input type="text" name="name" class="z-input" placeholder="e.g. Espresso Base V60" required>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Yield (Portions)</label>
-            <input type="number" name="batchYield" class="form-input" value="1" min="1" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Yield (Portions)</label>
+            <input type="number" name="batchYield" class="z-input" value="1" min="1" required>
           </div>
         </div>
 
         <div style="margin-bottom:16px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Preparation Instructions</label>
-          <textarea name="instructionsText" class="form-input" rows="4" placeholder="Grind 18g Arabica beans at setting 4..."></textarea>
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Preparation Instructions</label>
+          <textarea name="instructionsText" class="z-input" rows="4" placeholder="Grind 18g Arabica beans at setting 4..."></textarea>
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary">Create Recipe</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Create Recipe</button>
         </div>
       </form>
     </div>
@@ -1595,18 +1595,18 @@ function openRecipe360Modal(recipeId) {
         <div>
           <div style="display:flex; align-items:center; gap:8px;">
             <h2 style="font-size:18px; font-weight:800; color:var(--ink); margin:0;">${r.name}</h2>
-            <span class="badge badge-accent" style="font-size:11px;">${r.recipeId}</span>
-            <span class="badge ${r.isSubRecipe ? 'badge-accent' : 'badge-neutral'}">${r.isSubRecipe ? 'Sub-Recipe' : 'Main Formulation'}</span>
+            <span class="z-badge z-badge-accent" style="font-size:11px;">${r.recipeId}</span>
+            <span class="z-badge ${r.isSubRecipe ? 'z-badge-accent' : 'z-badge-neutral'}">${r.isSubRecipe ? 'Sub-Recipe' : 'Main Formulation'}</span>
           </div>
           <p style="font-size:12.5px; color:var(--muted); margin:4px 0 0;">
-            Yield: <strong>${r.batchYield} ${r.yieldUom}</strong> &bull; Confidentiality: <span class="badge ${r.confidentiality === 'CONFIDENTIAL' ? 'badge-danger' : 'badge-neutral'}">${r.confidentiality}</span>
+            Yield: <strong>${r.batchYield} ${r.yieldUom}</strong> &bull; Confidentiality: <span class="z-badge ${r.confidentiality === 'CONFIDENTIAL' ? 'z-badge-danger' : 'z-badge-neutral'}">${r.confidentiality}</span>
           </p>
         </div>
-        <button class="btn btn-sm btn-secondary" onclick="closeModal()" type="button">✕ Close</button>
+        <button class="z-btn z-btn-sm z-btn-secondary" onclick="closeModal()" type="button">✕ Close</button>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
-        <div class="glass" style="padding:14px; border-radius:8px;">
+        <div class="z-card" style="padding:14px; border-radius:8px;">
           <h4 style="font-size:13.5px; font-weight:700; color:var(--ink); margin:0 0 8px;">Ingredients Bill of Materials (BOM)</h4>
           <ul style="font-size:12.5px; color:var(--muted); padding-left:18px; margin:0; line-height:1.8;">
             <li>Single-Estate Arabica Beans (Coorg Medium Roast) &bull; <strong>18.0 g</strong></li>
@@ -1615,7 +1615,7 @@ function openRecipe360Modal(recipeId) {
           </ul>
         </div>
 
-        <div class="glass" style="padding:14px; border-radius:8px;">
+        <div class="z-card" style="padding:14px; border-radius:8px;">
           <h4 style="font-size:13.5px; font-weight:700; color:var(--ink); margin:0 0 8px;">COGS &amp; Extraction Standards</h4>
           <div style="font-size:12.5px; line-height:1.8; color:var(--muted);">
             Theoretical Portion Cost: <strong style="color:var(--ink); font-family:var(--font-mono, monospace);">₹42.80</strong><br>
@@ -1625,7 +1625,7 @@ function openRecipe360Modal(recipeId) {
         </div>
       </div>
 
-      <div class="glass" style="padding:14px; border-radius:8px; margin-bottom:16px;">
+      <div class="z-card" style="padding:14px; border-radius:8px; margin-bottom:16px;">
         <h4 style="font-size:13.5px; font-weight:700; color:var(--ink); margin:0 0 6px;">Barista Preparation Workflow</h4>
         <ol style="font-size:12.5px; color:var(--muted); padding-left:18px; margin:0; line-height:1.7;">
           <li>Pre-rinse paper filter with 93°C water and discard rinse water.</li>
@@ -1636,7 +1636,7 @@ function openRecipe360Modal(recipeId) {
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button class="btn btn-sm btn-secondary" onclick="closeModal()" type="button">Done</button>
+        <button class="z-btn z-btn-sm z-btn-secondary" onclick="closeModal()" type="button">Done</button>
       </div>
     </div>
   `;
@@ -1650,24 +1650,24 @@ function openCreateModifierModal(wrap) {
       <h3 style="font-size:18px; font-weight:800; margin:0 0 16px; color:var(--ink);">Add Modifier Group</h3>
       <form id="form-create-mod">
         <div style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Group Name</label>
-          <input type="text" name="name" class="form-input" placeholder="e.g. Milk Selection" required>
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Group Name</label>
+          <input type="text" name="name" class="z-input" placeholder="e.g. Milk Selection" required>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Min Selections</label>
-            <input type="number" name="minSelections" class="form-input" value="0" min="0">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Min Selections</label>
+            <input type="number" name="minSelections" class="z-input" value="0" min="0">
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Max Selections</label>
-            <input type="number" name="maxSelections" class="form-input" value="1" min="1">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Max Selections</label>
+            <input type="number" name="maxSelections" class="z-input" value="1" min="1">
           </div>
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary">Create Modifier Group</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Create Modifier Group</button>
         </div>
       </form>
     </div>
@@ -1715,36 +1715,36 @@ function openCreateComboModal(wrap) {
       <form id="form-create-combo">
         <div style="display:grid; grid-template-columns:2fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Combo Bundle Name</label>
-            <input type="text" name="name" class="form-input" placeholder="e.g. Zamorin Express Trio (Main + Side + Brew)" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Combo Bundle Name</label>
+            <input type="text" name="name" class="z-input" placeholder="e.g. Zamorin Express Trio (Main + Side + Brew)" required>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Bundle Base Price (₹)</label>
-            <input type="number" name="basePrice" class="form-input" placeholder="450" min="1" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Bundle Base Price (₹)</label>
+            <input type="number" name="basePrice" class="z-input" placeholder="450" min="1" required>
           </div>
         </div>
 
         <div style="margin-bottom:14px; background:var(--surface-sunken); padding:12px; border-radius:8px; border:1px solid var(--border-color);">
           <div style="font-size:13px; font-weight:700; color:var(--ink); margin-bottom:6px;">Slot 1: Main Course Selection</div>
-          <input type="text" name="slot1_name" class="form-input" value="Main Dish (Choose 1)" style="margin-bottom:6px;" required>
-          <input type="text" name="slot1_options" class="form-input" placeholder="Options: Gourmet Burger, Club Sandwich, Pepper Paneer Wrap" value="Pepper Paneer Wrap, Roast Chicken Slider">
+          <input type="text" name="slot1_name" class="z-input" value="Main Dish (Choose 1)" style="margin-bottom:6px;" required>
+          <input type="text" name="slot1_options" class="z-input" placeholder="Options: Gourmet Burger, Club Sandwich, Pepper Paneer Wrap" value="Pepper Paneer Wrap, Roast Chicken Slider">
         </div>
 
         <div style="margin-bottom:14px; background:var(--surface-sunken); padding:12px; border-radius:8px; border:1px solid var(--border-color);">
           <div style="font-size:13px; font-weight:700; color:var(--ink); margin-bottom:6px;">Slot 2: Accompaniment / Side</div>
-          <input type="text" name="slot2_name" class="form-input" value="Sides & Fries (Choose 1)" style="margin-bottom:6px;" required>
-          <input type="text" name="slot2_options" class="form-input" placeholder="Options: Peri Peri French Fries, Onion Rings, House Slaw" value="Peri Peri French Fries, Crispy Onion Rings">
+          <input type="text" name="slot2_name" class="z-input" value="Sides & Fries (Choose 1)" style="margin-bottom:6px;" required>
+          <input type="text" name="slot2_options" class="z-input" placeholder="Options: Peri Peri French Fries, Onion Rings, House Slaw" value="Peri Peri French Fries, Crispy Onion Rings">
         </div>
 
         <div style="margin-bottom:16px; background:var(--surface-sunken); padding:12px; border-radius:8px; border:1px solid var(--border-color);">
           <div style="font-size:13px; font-weight:700; color:var(--ink); margin-bottom:6px;">Slot 3: Beverage / Coffee</div>
-          <input type="text" name="slot3_name" class="form-input" value="Beverage (Choose 1)" style="margin-bottom:6px;" required>
-          <input type="text" name="slot3_options" class="form-input" placeholder="Options: Cold Brew, Classic Lemonade, Hot Latte (+₹30)" value="Malabar Cold Brew, Cardamom Rose Latte (+₹30)">
+          <input type="text" name="slot3_name" class="z-input" value="Beverage (Choose 1)" style="margin-bottom:6px;" required>
+          <input type="text" name="slot3_options" class="z-input" placeholder="Options: Cold Brew, Classic Lemonade, Hot Latte (+₹30)" value="Malabar Cold Brew, Cardamom Rose Latte (+₹30)">
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Combo Bundle</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Save Combo Bundle</button>
         </div>
       </form>
     </div>
@@ -1813,12 +1813,12 @@ function openCreateMenuModal(wrap) {
       <form id="form-create-menu">
         <div style="display:grid; grid-template-columns:2fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Menu Name</label>
-            <input type="text" name="name" class="form-input" placeholder="e.g. Restaurant Dinner Menu" required>
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Menu Name</label>
+            <input type="text" name="name" class="z-input" placeholder="e.g. Restaurant Dinner Menu" required>
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Concept</label>
-            <select name="concept" class="form-input">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Concept</label>
+            <select name="concept" class="z-input">
               <option value="CAFE">Zamorin Café</option>
               <option value="RESTAURANT">Zamorin Restaurant</option>
             </select>
@@ -1827,18 +1827,18 @@ function openCreateMenuModal(wrap) {
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">Start Time (24h)</label>
-            <input type="text" name="startTime" class="form-input" placeholder="18:00">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">Start Time (24h)</label>
+            <input type="text" name="startTime" class="z-input" placeholder="18:00">
           </div>
           <div>
-            <label class="form-label" style="font-size:12px; font-weight:600;">End Time (24h)</label>
-            <input type="text" name="endTime" class="form-input" placeholder="23:00">
+            <label class="z-form-label" style="font-size:12px; font-weight:600;">End Time (24h)</label>
+            <input type="text" name="endTime" class="z-input" placeholder="23:00">
           </div>
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary">Create Menu</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Create Menu</button>
         </div>
       </form>
     </div>
@@ -1890,18 +1890,18 @@ function openCreateChangeSetModal(wrap) {
       <h3 style="font-size:18px; font-weight:800; margin:0 0 16px; color:var(--ink);">Create Publishing Change Set</h3>
       <form id="form-create-change-set">
         <div style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Change Set Title</label>
-          <input type="text" name="name" class="form-input" placeholder="e.g. September Seasonal Refresh" required>
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Change Set Title</label>
+          <input type="text" name="name" class="z-input" placeholder="e.g. September Seasonal Refresh" required>
         </div>
 
         <div style="margin-bottom:16px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Description</label>
-          <textarea name="description" class="form-input" rows="3" placeholder="Updates 4 seasonal coffee prices and publishes Dinner Menu V2."></textarea>
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Description</label>
+          <textarea name="description" class="z-input" rows="3" placeholder="Updates 4 seasonal coffee prices and publishes Dinner Menu V2."></textarea>
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary">Create Staged Change Set</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Create Staged Change Set</button>
         </div>
       </form>
     </div>
@@ -1945,8 +1945,8 @@ function openAssignPackagingModal(wrap) {
       <h3 style="font-size:18px; font-weight:800; margin:0 0 16px; color:var(--ink);">Assign Packaging Materials</h3>
       <form id="form-assign-pkg">
         <div style="margin-bottom:12px;">
-          <label class="form-label" style="font-size:12px; font-weight:600;">Packaging Type</label>
-          <select class="form-input">
+          <label class="z-form-label" style="font-size:12px; font-weight:600;">Packaging Type</label>
+          <select class="z-input">
             <option>Hot Beverage Paper Cup 250ml + Bio Lid</option>
             <option>Cold Beverage PET Cup 350ml + Dome Lid</option>
             <option>Bakery Kraft Box 2-Piece</option>
@@ -1954,8 +1954,8 @@ function openAssignPackagingModal(wrap) {
           </select>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary">Assign to Category</button>
+          <button type="button" class="z-btn z-btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="z-btn z-btn-primary">Assign to Category</button>
         </div>
       </form>
     </div>
@@ -2021,7 +2021,7 @@ function openRecipeWorkbookModal(wrap) {
       <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px;">
         <div>
           <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Filter Scope (A102 / A103)</label>
-          <select id="wb-filter-type" class="form-input" style="width:100%;">
+          <select id="wb-filter-type" class="z-input" style="width:100%;">
             <option value="ALL">All Menu Items &amp; Add-ons</option>
             <option value="VARIANTS">Variants Only</option>
             <option value="EXTRAS">Extras / Modifiers Only</option>
@@ -2032,19 +2032,19 @@ function openRecipeWorkbookModal(wrap) {
         <div style="padding:12px;background:var(--surface-sunken);border:1px solid var(--line);border-radius:6px;">
           <div style="font-weight:700;font-size:12px;color:var(--ink);margin-bottom:4px;">1. Export Current Workbook</div>
           <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Includes separate worksheet for area-level item availability (A044).</div>
-          <button id="btn-download-recipe-wb" class="btn btn-sm btn-primary" type="button">📥 Download Excel Workbook</button>
+          <button id="btn-download-recipe-wb" class="z-btn z-btn-sm z-btn-primary" type="button">📥 Download Excel Workbook</button>
         </div>
 
         <div style="padding:12px;background:var(--surface-sunken);border:1px solid var(--line);border-radius:6px;">
           <div style="font-weight:700;font-size:12px;color:var(--ink);margin-bottom:4px;">2. Upload Edited Workbook</div>
           <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Validated against ingredient masters with batch atomic commits.</div>
           <input type="file" id="file-recipe-wb" accept=".xlsx" style="font-size:12px;margin-bottom:8px;display:block;" />
-          <button id="btn-upload-recipe-wb" class="btn btn-sm btn-secondary" type="button">📤 Import Workbook Changes</button>
+          <button id="btn-upload-recipe-wb" class="z-btn z-btn-sm z-btn-secondary" type="button">📤 Import Workbook Changes</button>
         </div>
       </div>
 
       <div style="display:flex;justify-content:flex-end;">
-        <button type="button" class="btn btn-ghost" onclick="closeModal()">Close</button>
+        <button type="button" class="z-btn z-btn-ghost" onclick="closeModal()">Close</button>
       </div>
     </div>
   `;
@@ -2070,18 +2070,18 @@ function openAddonMappingModal(wrap) {
       <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px;">
         <div style="padding:12px;background:var(--surface-sunken);border:1px solid var(--line);border-radius:6px;">
           <div style="font-weight:700;font-size:12px;margin-bottom:4px;">Step 1: Download Current Mapping Sheet</div>
-          <button id="btn-dl-addon-map" class="btn btn-sm btn-secondary" type="button">📥 Download Mappings Template</button>
+          <button id="btn-dl-addon-map" class="z-btn z-btn-sm z-btn-secondary" type="button">📥 Download Mappings Template</button>
         </div>
 
         <div style="padding:12px;background:var(--surface-sunken);border:1px solid var(--line);border-radius:6px;">
           <div style="font-weight:700;font-size:12px;margin-bottom:4px;">Step 2: Upload Updated Mappings</div>
           <input type="file" id="file-addon-map" accept=".xlsx" style="font-size:12px;margin-bottom:8px;display:block;" />
-          <button id="btn-up-addon-map" class="btn btn-sm btn-primary" type="button">⚡ Upload &amp; Apply Mappings</button>
+          <button id="btn-up-addon-map" class="z-btn z-btn-sm z-btn-primary" type="button">⚡ Upload &amp; Apply Mappings</button>
         </div>
       </div>
 
       <div style="display:flex;justify-content:flex-end;">
-        <button type="button" class="btn btn-ghost" onclick="closeModal()">Close</button>
+        <button type="button" class="z-btn z-btn-ghost" onclick="closeModal()">Close</button>
       </div>
     </div>
   `;

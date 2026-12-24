@@ -787,6 +787,11 @@ async function syncRosterWeek(root) {
 }
 
 function renderRosterSubpanel() {
+  // Declared here like every sibling subpanel — line 841's template branch
+  // references isCafeAdmin, and without this the whole page mount threw
+  // "ReferenceError: isCafeAdmin is not defined" → Workspace Load Interrupted.
+  const role = state.role || state.user?.role || ROLES.MASTER;
+  const isCafeAdmin = role === ROLES.CAFE_ADMIN;
   const activeCafeId = activeRosterCafeId();
   const cafeName = CAFE_NAMES[activeCafeId] || state.currentCafeName || (activeCafeId ? `Outlet ${activeCafeId}` : "Assigned Outlet");
   const isPublished = rosterPublishedMap[activeCafeId] ?? false;

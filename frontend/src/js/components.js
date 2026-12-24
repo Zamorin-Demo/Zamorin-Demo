@@ -12,6 +12,11 @@ import { apiGet, apiPost, clearAllAuthTokens, clearApiCacheAndInFlight } from ".
 import { setSettingsActiveSection } from "./pages/admin/settingsShared.js";
 import { debounce } from "./utils/debounce.js";
 
+// Guards the one-shot topbar self-heal in wireBell(): only one in-flight
+// repopulation of #global-cafe-selector at a time, even if wireBell runs again
+// while the fetch is still pending.
+let cafeSelectorHealInFlight = false;
+
 /**
  * Load the organisation's cafes from the backend and store them in app state
  * so the global café selector dropdown can show individual outlets instead of
@@ -613,6 +618,30 @@ export function wireBell(root) {
         navigate(state.route);
       }
     });
+
+    // Self-heal: several boot paths mount the shell BEFORE GET /cafes resolves
+    // (fresh login, dev-persona preview), so this selector renders with only
+    // the "ALL" option and stays unusable until a hard reload. Populate it
+    // once per shell mount, replacing only the <option> list — never the
+    // <select> itself — so the change listener attached above survives.
+    if (!(state.cafes || []).length && !cafeSelectorHealInFlight) {
+      cafeSelectorHealInFlight = true;
+      loadCafesForSelector()
+        .then(() => {
+          const selected = state.selectedCafeId || "ALL";
+          globalCafeSel.innerHTML =
+            `<option value="ALL">All cafés (portfolio)</option>` +
+            (state.cafes || []).map((c) => {
+              const id = c.cafeId || c.id || c.code;
+              return `<option value="${escNav(id)}"${state.selectedCafeId === id ? " selected" : ""}>${escNav(id)} · ${escNav(c.name || "Outlet")}</option>`;
+            }).join("");
+          const stillAvailable = Array.from(globalCafeSel.options).some((o) => o.value === selected);
+          globalCafeSel.value = stillAvailable ? selected : "ALL";
+        })
+        .finally(() => {
+          cafeSelectorHealInFlight = false;
+        });
+    }
   }
 
   // Theme switcher

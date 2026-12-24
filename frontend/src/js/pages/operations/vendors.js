@@ -3,7 +3,7 @@
 // =============================================================================
 
 import { apiGet, apiPost, apiPatch, apiDelete } from "../../apiClient.js";
-import { showToast, openModal, confirmAction, renderFileUploadZone, wireFileUploadZone, openUniversalDocumentModal } from "../../components.js";
+import { showToast, openModal, confirmAction, renderFileUploadZone, wireFileUploadZone, openUniversalDocumentModal, skeleton } from "../../components.js";
 import { state } from "../../state.js";
 import { ROLES } from "../../navigation.js";
 import { navigate } from "../../router.js";
@@ -74,6 +74,12 @@ async function loadVendorsAndOrders() {
     markAttempted("directory");
     activeLoads.delete("directory");
   }
+  // Nothing arrived → the first paint may still be showing LOADING skeletons;
+  // repaint once so they flip to the FAILED state (attempted + !dataReady).
+  // ensureActiveTabData() won't repaint for us on failure (changed === false),
+  // and its loader guard prevents any loop: the next ensure call pushes this
+  // loader, it short-circuits on attemptedLoads, changed stays false.
+  if (!changed) updateContainer();
   return changed;
 }
 
@@ -318,18 +324,51 @@ export function setVendorsActiveTab(tab) {
 const SAMPLE_VENDORS = [];
 const SAMPLE_ORDERS = [];
 
-export function renderVendors(subroute) {
-  if (subroute !== undefined) {
-    setVendorsActiveTab(subroute);
-  }
+// ── Executive KPI strip — explicit state machine ────────────────────────────
+// LOADING: first visit or fetch in flight → shimmer where the numbers land.
+// READY:   both directory payloads present → figures derived strictly from them.
+// FAILED:  fetch attempted, payload unusable → explicit error + retry.
+// "Not loaded yet" is NEVER rendered as NO_DATA — conflating the two is what
+// made the first visit to this page show NO_DATA until a full page re-entry.
+// Repainted by updateContainer() alongside #vnd-tab-content after the loaders
+// resolve (this strip lives outside the tab body, so tab-only repaints left
+// these cards stuck on their first-paint state).
+function renderVendorsKpiStrip() {
   const vendors = liveVendors || SAMPLE_VENDORS;
   const orders = liveOrders || SAMPLE_ORDERS;
-  const isMaster = state.user?.role === "MASTER";
-  // Until the supplier & order lists have actually been fetched, executive
-  // metrics render as NO_DATA instead of being derived from empty arrays.
   const dataReady = isLoaded(liveVendors) && isLoaded(liveOrders);
+  const attempted = attemptedLoads.has("directory");
 
-  // Executive Metric Calculations
+  const kpiCard = ({ label, value, sub, border = "var(--line)", valueColor = "var(--ink)", subColor = "var(--muted)" }) => `
+        <div class="card" style="padding:18px;border-left:4px solid ${border};">
+          <div style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;">${label}</div>
+          <div style="font-size:26px;font-weight:800;color:${valueColor};margin:4px 0;">${value}</div>
+          <div style="font-size:11px;color:${subColor};font-weight:600;">${sub}</div>
+        </div>`;
+
+  const LABELS = [
+    "Active Suppliers",
+    "Open Order Obligations",
+    "Awaiting MASTER Posting",
+    "3-Way Match Status",
+    "Overall Supplier OTIF",
+  ];
+
+  // LOADING — never NO_DATA: the fetch simply hasn't resolved yet.
+  if (!attempted) {
+    return LABELS.map((label) =>
+      kpiCard({ label, value: skeleton("26px"), sub: skeleton("11px") })
+    ).join("");
+  }
+
+  // FAILED — attempted but no usable payload; surface it, don't fake emptiness.
+  if (!dataReady) {
+    const err = `<span style="font-size:17px;">⚠ Couldn't load</span>`;
+    const retry = `<button type="button" class="vnd-kpi-retry-btn btn btn-ghost" style="font-size:11.5px;font-weight:700;padding:2px 8px;">↻ Retry</button>`;
+    return LABELS.map((label) => kpiCard({ label, value: err, sub: retry })).join("");
+  }
+
+  // READY — original executive figures (moved verbatim from renderVendors()).
   const activeCount = vendors.filter((v) => v.status === "ACTIVE").length;
   const openObligationsPaise = orders
     .filter((o) => !["CLOSED", "CANCELLED"].includes(o.status))
@@ -340,6 +379,56 @@ export function renderVendors(subroute) {
   const avgOtif = (
     vendors.reduce((sum, v) => sum + (v.performanceMetrics?.otifPercent || 95), 0) / (vendors.length || 1)
   ).toFixed(1);
+
+  return [
+    kpiCard({
+      label: LABELS[0],
+      value: `${activeCount} <span style="font-size:13px;font-weight:400;color:var(--muted);">/ ${vendors.length}</span>`,
+      sub: "● Verified &amp; Onboarded",
+      border: "var(--primary, #b45309)",
+      subColor: "var(--success, #15803d)",
+    }),
+    kpiCard({
+      label: LABELS[1],
+      value: `₹${(openObligationsPaise / 100).toLocaleString("en-IN", { maximumFractionDigits: 0 })}`,
+      sub: `${openOrderCount} Active Purchase Orders`,
+      border: "#2563eb",
+      subColor: "#2563eb",
+    }),
+    kpiCard({
+      label: LABELS[2],
+      value: `${pendingPostingCount}`,
+      sub: "Physical GRN recorded, pending post",
+      border: "#f59e0b",
+      valueColor: "#b45309",
+    }),
+    kpiCard({
+      label: LABELS[3],
+      value: matchExceptionsCount > 0 ? `${matchExceptionsCount} Exceptions` : "All Clean",
+      sub: matchExceptionsCount > 0 ? "⚠ Price / Qty Variance Blocked" : "✓ 100% Tolerance Passed",
+      border: matchExceptionsCount > 0 ? "#dc2626" : "#16a34a",
+      valueColor: matchExceptionsCount > 0 ? "#dc2626" : "var(--ink)",
+      subColor: matchExceptionsCount > 0 ? "#dc2626" : "var(--success)",
+    }),
+    kpiCard({
+      label: LABELS[4],
+      value: `${avgOtif}%`,
+      sub: "On-Time In-Full Delivery Index",
+      border: "#10b981",
+      subColor: "var(--success)",
+    }),
+  ].join("");
+}
+
+export function renderVendors(subroute) {
+  if (subroute !== undefined) {
+    setVendorsActiveTab(subroute);
+  }
+  const vendors = liveVendors || SAMPLE_VENDORS;
+  const orders = liveOrders || SAMPLE_ORDERS;
+  const isMaster = state.user?.role === "MASTER";
+  // Executive KPI figures live in renderVendorsKpiStrip() with their own
+  // LOADING / READY / FAILED state machine.
 
   return `
     <div class="page-enter" style="padding-bottom: 60px;">
@@ -370,41 +459,9 @@ export function renderVendors(subroute) {
         </div>
       </div>
 
-      <!-- Top Executive Metrics Bar -->
-      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:16px;margin-bottom:24px;">
-        <div class="card" style="padding:18px;border-left:4px solid var(--primary, #b45309);">
-          <div style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;">Active Suppliers</div>
-          <div style="font-size:26px;font-weight:800;color:var(--ink);margin:4px 0;">${dataReady ? `${activeCount} <span style="font-size:13px;font-weight:400;color:var(--muted);">/ ${vendors.length}</span>` : "NO_DATA"}</div>
-          <div style="font-size:11px;color:var(--success, #15803d);font-weight:600;">${dataReady ? "● Verified &amp; Onboarded" : "Awaiting supplier directory load"}</div>
-        </div>
-
-        <div class="card" style="padding:18px;border-left:4px solid #2563eb;">
-          <div style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;">Open Order Obligations</div>
-          <div style="font-size:26px;font-weight:800;color:var(--ink);margin:4px 0;">${dataReady ? `₹${(openObligationsPaise / 100).toLocaleString("en-IN", { maximumFractionDigits: 0 })}` : "NO_DATA"}</div>
-          <div style="font-size:11px;color:#2563eb;font-weight:600;">${dataReady ? `${openOrderCount} Active Purchase Orders` : "Awaiting purchase order load"}</div>
-        </div>
-
-        <div class="card" style="padding:18px;border-left:4px solid #f59e0b;">
-          <div style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;">Awaiting MASTER Posting</div>
-          <div style="font-size:26px;font-weight:800;color:#b45309;margin:4px 0;">${dataReady ? pendingPostingCount : "NO_DATA"}</div>
-          <div style="font-size:11px;color:var(--muted);">Physical GRN recorded, pending post</div>
-        </div>
-
-        <div class="card" style="padding:18px;border-left:4px solid ${!dataReady ? "var(--line)" : matchExceptionsCount > 0 ? "#dc2626" : "#16a34a"};">
-          <div style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;">3-Way Match Status</div>
-          <div style="font-size:26px;font-weight:800;color:${!dataReady ? "var(--muted)" : matchExceptionsCount > 0 ? "#dc2626" : "var(--ink)"};margin:4px 0;">
-            ${!dataReady ? "NO_DATA" : matchExceptionsCount > 0 ? `${matchExceptionsCount} Exceptions` : "All Clean"}
-          </div>
-          <div style="font-size:11px;color:${!dataReady ? "var(--muted)" : matchExceptionsCount > 0 ? "#dc2626" : "var(--success)"};font-weight:600;">
-            ${!dataReady ? "Awaiting order data" : matchExceptionsCount > 0 ? "⚠ Price / Qty Variance Blocked" : "✓ 100% Tolerance Passed"}
-          </div>
-        </div>
-
-        <div class="card" style="padding:18px;border-left:4px solid #10b981;">
-          <div style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;">Overall Supplier OTIF</div>
-          <div style="font-size:26px;font-weight:800;color:var(--ink);margin:4px 0;">${dataReady ? `${avgOtif}%` : "NO_DATA"}</div>
-          <div style="font-size:11px;color:var(--success);font-weight:600;">On-Time In-Full Delivery Index</div>
-        </div>
+      <!-- Top Executive Metrics Bar — repainted by updateContainer() once the loaders resolve -->
+      <div id="vnd-kpi-strip" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:16px;margin-bottom:24px;">
+        ${renderVendorsKpiStrip()}
       </div>
 
       <!-- Tab Content Area -->
@@ -1780,6 +1837,12 @@ function renderApAgingTab(vendors, isMaster) {
 function updateContainer() {
   const content = document.getElementById("vnd-tab-content");
   if (content) {
+    // The KPI strip sits OUTSIDE the tab body — repaint it too, or the
+    // executive metrics stay stuck on their first-paint state (NO_DATA /
+    // skeleton) after the directory loaders resolve.
+    const kpiStrip = document.getElementById("vnd-kpi-strip");
+    if (kpiStrip) kpiStrip.innerHTML = renderVendorsKpiStrip();
+
     // Remember caret position so a re-render mid-typing doesn't drop input.
     const activeEl = document.activeElement;
     const restoreSearch = activeEl && activeEl.id === "vnd-search-input"
@@ -1802,6 +1865,10 @@ function updateContainer() {
       }
     }
   } else {
+    // A loader resolving after the user navigated away must not clobber the
+    // route they are now on (#app is the shell root — repainting it would
+    // paint vendors over an unrelated page).
+    if (!String(state.route || "").startsWith("vendors")) return;
     const container = document.getElementById("main-content") || document.querySelector("#app");
     if (container) {
       container.innerHTML = renderVendors();
@@ -1900,6 +1967,21 @@ export function wireVendors(container, subroute) {
       }
     });
   }
+
+  // KPI strip FAILED-state retry — the strip is repainted wholesale on every
+  // state change, so these buttons are always fresh elements (no duplicate-
+  // listener guard needed). Clearing the attempt flag lets the loader run
+  // again; skeletons show immediately, then numbers (or the error once more).
+  document.querySelectorAll(".vnd-kpi-retry-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      clearAttempted("directory");
+      liveVendors = null;
+      liveOrders = null;
+      updateContainer(); // back to skeletons while the retry is in flight
+      await ensureActiveTabData();
+      updateContainer(); // numbers if it succeeded, error state if it didn't
+    });
+  });
 
   // Export ZURF v1 Report (header-level → wired once)
   const zurfBtn = document.getElementById("vnd-export-zurf-btn");

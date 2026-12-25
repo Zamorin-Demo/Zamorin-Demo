@@ -2698,18 +2698,11 @@ function openAddUserWizard(root) {
   const cafeGroup = mount.querySelector("#user-wiz-cafe-group");
   const vendorGroup = mount.querySelector("#user-wiz-vendor-group");
   const vendorSelect = mount.querySelector("#user-wiz-vendor");
+  let vendorsLoaded = false;
 
-  function toggleRoleFields() {
-    const isVendor = roleSelect.value === "VENDOR";
-    if (cafeGroup) cafeGroup.style.display = isVendor ? "none" : "grid";
-    if (vendorGroup) vendorGroup.style.display = isVendor ? "grid" : "none";
-  }
-  roleSelect?.addEventListener("change", toggleRoleFields);
-  toggleRoleFields();
-
-  // Populate vendor dropdown for VENDOR role linking
-  (async () => {
-    if (!vendorSelect) return;
+  async function loadVendorDropdown() {
+    if (vendorsLoaded || !vendorSelect) return;
+    vendorsLoaded = true;
     try {
       const res = await apiGet("/vendors?limit=100");
       const vendors = res?.success && Array.isArray(res.data?.vendors) ? res.data.vendors : [];
@@ -2718,7 +2711,18 @@ function openAddUserWizard(root) {
     } catch (_err) {
       vendorSelect.innerHTML = '<option value="">-- Select supplier (load failed) --</option>';
     }
-  })();
+  }
+
+  function toggleRoleFields() {
+    const isVendor = roleSelect.value === "VENDOR";
+    if (cafeGroup) cafeGroup.style.display = isVendor ? "none" : "grid";
+    if (vendorGroup) vendorGroup.style.display = isVendor ? "grid" : "none";
+    if (isVendor) {
+      loadVendorDropdown();
+    }
+  }
+  roleSelect?.addEventListener("change", toggleRoleFields);
+  toggleRoleFields();
 
   mount.querySelector("#admin-add-user-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();

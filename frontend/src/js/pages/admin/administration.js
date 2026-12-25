@@ -35,6 +35,11 @@ function escHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+// Defensive wrapper: if showToast import failed, fall back to console
+const _showToast = typeof showToast !== 'undefined' ? showToast : (msg, type) => {
+  console.log(`[TOAST:${type || 'info'}] ${msg}`);
+};
+
 const MAIN_TABS = [
   { id: "overview", label: "Overview", icon: "📊" },
   { id: "cafes", label: "Cafés", icon: "🏛️" },
@@ -2612,7 +2617,7 @@ function openAddCafeWizard(root) {
 function openAddUserWizard(root) {
   try {
     // Diagnostic: confirm the click handler is firing
-    showToast("Opening user wizard...", "info");
+    _showToast("Opening user wizard...", "info");
 
     let mount = root.querySelector("#admin-modals-mount");
     if (!mount) {
@@ -2620,7 +2625,7 @@ function openAddUserWizard(root) {
       mount.id = "admin-modals-mount";
       root.appendChild(mount);
     }
-    showToast("Found mount element", "info");
+    _showToast("Found mount element", "info");
 
     const isPrimary = Boolean(state.user?.isPrimaryMaster);
 
@@ -2693,7 +2698,7 @@ function openAddUserWizard(root) {
       </div>
     </div>
   `;
-    showToast("Modal HTML set", "info");
+    _showToast("Modal HTML set", "info");
 
   mount.querySelectorAll("#admin-close-user-wizard-btn, #admin-cancel-user-wiz-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -2732,7 +2737,7 @@ function openAddUserWizard(root) {
   roleSelect?.addEventListener("change", toggleRoleFields);
   // Do NOT call toggleRoleFields() on init — only on explicit user change.
   // The default role (OWNER) shows the café field and hides the vendor field by default.
-  showToast("Role fields wired", "info");
+  _showToast("Role fields wired", "info");
 
   mount.querySelector("#admin-add-user-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -2758,11 +2763,11 @@ function openAddUserWizard(root) {
 
     try {
       await apiPost("/users", { body });
-      showToast(`User "${fullName}" created successfully.`, "success");
+      _showToast(`User "${fullName}" created successfully.`, "success");
       mount.innerHTML = "";
       await loadAdminData(root);
     } catch (err) {
-      showToast(err.message || "Failed to create user.", "danger");
+      _showToast(err.message || "Failed to create user.", "danger");
     }
   });
 
@@ -2778,10 +2783,10 @@ function openAddUserWizard(root) {
     });
   }
 
-    showToast("Form submit wired", "info");
+    _showToast("Form submit wired", "info");
   } catch (err) {
     console.error("openAddUserWizard error:", err);
-    showToast("Failed to open user creation wizard.", "danger");
+    _showToast("Failed to open user creation wizard.", "danger");
   }
 }
 

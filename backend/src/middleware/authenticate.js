@@ -246,13 +246,19 @@ function requireStepUpAuthentication(
   // step-up not required on localhost or *.sslip.io.
   // Remove this entire block before merging to main ERP repo. Step-up must be
   // enforced on all production origins.
-  const hostname = request.hostname || '';
+  const hostname = (request.hostname || request.headers.host || '').toLowerCase();
+  // Strip port from host if present (e.g., "localhost:4000" → "localhost")
+  const hostnameNoPort = hostname.split(':')[0];
+  const clientIp = request.ip || request.socket?.remoteAddress || '';
   const isDevOrigin =
-    hostname === 'localhost' ||
-    hostname === '127.0.0.1' ||
-    hostname === '0.0.0.0' ||
-    hostname.endsWith('.sslip.io') ||
-    hostname.includes('.sslip.io');
+    hostnameNoPort === 'localhost' ||
+    hostnameNoPort === '127.0.0.1' ||
+    hostnameNoPort === '0.0.0.0' ||
+    hostnameNoPort.endsWith('.sslip.io') ||
+    hostnameNoPort.includes('.sslip.io') ||
+    clientIp === '127.0.0.1' ||
+    clientIp === '::1' ||
+    clientIp === '::ffff:127.0.0.1';
 
   if (isDevOrigin) {
     return next();

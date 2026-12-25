@@ -2620,6 +2620,7 @@ function openAddUserWizard(root) {
       mount.id = "admin-modals-mount";
       root.appendChild(mount);
     }
+    showToast("Found mount element", "info");
 
     const isPrimary = Boolean(state.user?.isPrimaryMaster);
 
@@ -2689,6 +2690,7 @@ function openAddUserWizard(root) {
       </div>
     </div>
   `;
+    showToast("Modal HTML set", "info");
 
   mount.querySelectorAll("#admin-close-user-wizard-btn, #admin-cancel-user-wiz-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -2727,6 +2729,7 @@ function openAddUserWizard(root) {
   roleSelect?.addEventListener("change", toggleRoleFields);
   // Do NOT call toggleRoleFields() on init — only on explicit user change.
   // The default role (OWNER) shows the café field and hides the vendor field by default.
+  showToast("Role fields wired", "info");
 
   mount.querySelector("#admin-add-user-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -2759,6 +2762,7 @@ function openAddUserWizard(root) {
       showToast(err.message || "Failed to create user.", "danger");
     }
   });
+    showToast("Form submit wired", "info");
   } catch (err) {
     console.error("openAddUserWizard error:", err);
     showToast("Failed to open user creation wizard.", "danger");

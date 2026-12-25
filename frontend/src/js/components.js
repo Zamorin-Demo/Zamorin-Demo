@@ -1098,7 +1098,36 @@ export function openModal(options = {}) {
   modalEl.dataset.modalDepth = String(depth);
   modalEl.style.zIndex = String(700 + depth * 20);
 
-  if (typeof options === "string") {
+  // Support: openModal('Title', '<body html>')   AND:  openModal({ title: 'Title', body: '<html>' })
+  if (typeof options === "string" && arguments.length > 1) {
+    // Two-argument form: title string + body HTML
+    const title = options;
+    const body = arguments[1];
+    const titleId = "zamorin-modal-title-" + Math.random().toString(36).slice(2, 8);
+    modalEl.setAttribute("aria-labelledby", titleId);
+
+    modalEl.innerHTML = `
+      <div class="modal-window modal" role="document" style="max-width:760px; max-height:85vh; overflow-y:auto; padding:24px; position:relative;">
+        <button class="modal-close-btn" data-modal-cancel type="button" aria-label="Close"
+          style="position:absolute; top:16px; right:16px; background:none; border:none; color:var(--muted); cursor:pointer; font-size:18px;">
+          ${icon("x")}
+        </button>
+        <div class="modal-header">
+          <h3 class="modal-title" id="${titleId}">${title}</h3>
+          <button class="modal-close-btn" data-modal-cancel type="button" aria-label="Close">
+            ${icon("x")}
+          </button>
+        </div>
+        <div class="modal-content">
+          ${body}
+        </div>
+        <div class="modal-footer">
+          <button class="z-btn z-btn-ghost" data-modal-cancel type="button">Cancel</button>
+          <button class="z-btn z-btn-primary" data-modal-save type="button">Save Changes</button>
+        </div>
+      </div>
+    `;
+  } else if (typeof options === "string") {
     modalEl.innerHTML = `
       <div class="modal-window modal" role="document" style="max-width:760px; max-height:85vh; overflow-y:auto; padding:24px; position:relative;">
         <button class="modal-close-btn" data-modal-cancel type="button" aria-label="Close"

@@ -1095,21 +1095,32 @@ async function loadData() {
       limit: "25",
     });
 
-    const [summaryRes, listRes] = await Promise.all([
+    const [summaryRes, listRes, sessionRes] = await Promise.allSettled([
       apiGet(`/cash-transactions/summary?${params.toString()}`).catch(() => null),
       apiGet(`/cash-transactions?${params.toString()}`).catch(() => null),
+      apiGet(`/bills/register/session/current?cafeId=${encodeURIComponent(_selectedCafe || getDefaultCafe())}`).catch(() => null),
     ]);
 
-    if (summaryRes?.success && summaryRes.data) {
-      _summary = summaryRes.data;
+    if (summaryRes.status === "fulfilled" && summaryRes.value?.success && summaryRes.value.data) {
+      _summary = summaryRes.value.data;
     }
 
-    if (listRes?.success && listRes.data) {
-      _transactions = listRes.data.cashTransactions || [];
-      if (listRes.data.pagination) {
-        _page = listRes.data.pagination.page || 1;
-        _totalPages = listRes.data.pagination.totalPages || 1;
+    if (listRes.status === "fulfilled" && listRes.value?.success && listRes.value.data) {
+      _transactions = listRes.value.data.cashTransactions || [];
+      if (listRes.value.data.pagination) {
+        _page = listRes.value.data.pagination.page || 1;
+        _totalPages = listRes.value.data.pagination.totalPages || 1;
       }
+    }
+
+    // Populate current register session for drawer reconciliation persistence
+    if (sessionRes.status === "fulfilled" && sessionRes.value?.success && sessionRes.value.data) {
+      const s = sessionRes.value.data;
+      _sessionInfo.sessionId = s.registerSessionId || s.sessionId || _sessionInfo.sessionId;
+      _sessionInfo.status = s.status || _sessionInfo.status;
+      _sessionInfo.openingFloat = Number(s.openingFloatPaisa || 0) / 100;
+      _sessionInfo.expectedCash = Number(s.expectedCashPaisa || 0) / 100;
+      _sessionInfo.cashierName = s.cashierUserId || state.user?.name || "";
     }
   } catch (err) {
     console.warn("Could not load cash transactions:", err);
@@ -1313,19 +1324,65 @@ function attachTabEvents(root) {
   // Drawer Reconciliation Actions
   const btnSaveCount = root.querySelector("#btn-save-count");
   if (btnSaveCount) {
-    btnSaveCount.onclick = () => {
-      showToast(`Count draft of ${fmtInr(countTotal())} saved locally.`, "mint");
+    btnSaveCount.onclick = async () => {
+      const total = countTotal();
+      if (total <= 0) {
+        showToast("Please enter denomination counts before saving.", "coral");
+        return;
+      }
+      try {
+        await apiPost("/cash-transactions", {
+          cafeId: _selectedCafe || getDefaultCafe(),
+          transactionType: "DRAWER_COUNT",
+          category: "DRAWER_DISCREPANCY",
+          amount: total,
+          paymentMethod: "CASH",
+          description: `Drawer count draft – ₹${fmtInr(total)} physical count`,
+          referenceType: "REGISTER_SESSION",
+          referenceId: _sessionInfo.sessionId || "",
+        });
+        showToast(`Count draft of ${fmtInr(total)} saved.`, "mint");
+        await loadData();
+      } catch (err) {
+        showToast("Failed to save count draft: " + (err?.message || "unknown error"), "coral");
+      }
     };
   }
 
   const btnReconcile = root.querySelector("#btn-reconcile-confirm");
   if (btnReconcile) {
-    btnReconcile.onclick = () => {
+    btnReconcile.onclick = async () => {
       const variance = calculateVariance();
-      if (variance === 0) {
-        showToast("Drawer verified & balanced with ₹0.00 variance.", "mint");
-      } else {
-        showToast(`Reconciliation sign-off recorded with variance: ${fmtInr(variance)}.`, "mint");
+      const total = countTotal();
+      const noteEl = root.querySelector("#reconcile-variance-note");
+      const note = noteEl ? noteEl.value.trim() : "";
+
+      if (variance !== 0 && !note) {
+        showToast("Variance explanation is mandatory for closure.", "coral");
+        return;
+      }
+      if (!_sessionInfo.sessionId) {
+        showToast("No active register session found for this café.", "coral");
+        return;
+      }
+
+      try {
+        const res = await apiPost("/bills/register/session/close", {
+          registerSessionId: _sessionInfo.sessionId,
+          countedCashPaisa: Math.round(total * 100),
+          closingDeclarationNote: note || `Drawer reconciled. Variance: ₹${fmtInr(variance)}.`,
+          varianceReason: note || (variance !== 0 ? `Cash variance of ₹${fmtInr(variance)}` : ""),
+        });
+        if (res?.success) {
+          showToast(`Session closed. Variance: ${fmtInr(variance)}.`, "mint");
+          _sessionInfo.status = "CLOSED";
+          await loadData();
+          switchTab("history");
+        } else {
+          showToast(res?.error?.message || "Failed to close session.", "coral");
+        }
+      } catch (err) {
+        showToast("Failed to close session: " + (err?.message || "unknown error"), "coral");
       }
     };
   }

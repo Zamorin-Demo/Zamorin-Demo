@@ -1325,13 +1325,34 @@ function openRecordExpenseModal(root) {
         <div>
           <label style="font-weight:600;display:block;margin-bottom:4px;">Expense Category *</label>
           <select id="modal-exp-cat" class="z-input" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
+            <option value="RENT_OCCUPANCY">Rent &amp; Occupancy</option>
+            <option value="ELECTRICITY">Electricity</option>
+            <option value="WATER">Water</option>
+            <option value="UTILITIES">Utilities &amp; Power</option>
             <option value="COFFEE_RAW_MATERIALS">Coffee &amp; Raw Ingredients</option>
             <option value="DAIRY_FRESH_MILK">Dairy &amp; Fresh Milk</option>
             <option value="EQUIPMENT_MAINTENANCE">Equipment &amp; Maintenance</option>
             <option value="PACKAGING_DISPOSABLES">Packaging &amp; Disposables</option>
-            <option value="UTILITIES">Utilities &amp; Power</option>
             <option value="STAFF_WELFARE">Staff Welfare &amp; Refreshments</option>
           </select>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label style="font-weight:600;display:block;margin-bottom:4px;">Recurrence *</label>
+            <select id="modal-exp-recurrence" class="z-input" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
+              <option value="NONE">One-time</option>
+              <option value="DAILY">Daily</option>
+              <option value="WEEKLY">Weekly</option>
+              <option value="MONTHLY">Monthly</option>
+              <option value="QUARTERLY">Quarterly</option>
+              <option value="YEARLY">Yearly</option>
+            </select>
+          </div>
+          <div id="modal-exp-nextdue-wrap" style="display:none;">
+            <label style="font-weight:600;display:block;margin-bottom:4px;">Next Due Date</label>
+            <input type="date" id="modal-exp-nextdue" class="z-input" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;">
+          </div>
         </div>
 
         <div>
@@ -1376,6 +1397,9 @@ function openRecordExpenseModal(root) {
         return;
       }
 
+      const recurrence = modalEl?.querySelector("#modal-exp-recurrence")?.value || "NONE";
+      const nextDue = modalEl?.querySelector("#modal-exp-nextdue")?.value || null;
+
       const payload = {
         cafeId: cafeId || cachedCafes[0]?.cafeId || state.activeCafeId || "",
         category: cat,
@@ -1385,6 +1409,10 @@ function openRecordExpenseModal(root) {
         paymentMethod: source === "PETTY_CASH" ? "CASH" : source === "COMPANY_BANK_UPI" ? "UPI" : source === "CORPORATE_CARD" ? "CARD" : "CASH",
         description: desc || "Operational expense voucher",
         invoiceNumber: `INV-${Date.now().toString().slice(-6)}`,
+        recurrence: {
+          frequency: recurrence,
+          nextDueDate: recurrence !== "NONE" ? nextDue : null,
+        },
       };
 
       try {
@@ -1404,6 +1432,13 @@ function openRecordExpenseModal(root) {
   const modalEl = document.querySelector("#zamorin-global-modal");
   if (modalEl) {
     wireFileUploadZone(modalEl, { id: "modal-exp-receipt-file" });
+    const recSel = modalEl.querySelector("#modal-exp-recurrence");
+    const nextDueWrap = modalEl.querySelector("#modal-exp-nextdue-wrap");
+    if (recSel && nextDueWrap) {
+      recSel.addEventListener("change", () => {
+        nextDueWrap.style.display = recSel.value !== "NONE" ? "block" : "none";
+      });
+    }
   }
 }
 

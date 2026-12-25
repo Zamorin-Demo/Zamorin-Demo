@@ -322,6 +322,21 @@ const expenseSchema = new mongoose.Schema(
       default: '',
     },
 
+    // Recurring expense support (e.g. monthly rent, electricity, water bills)
+    recurrence: {
+      frequency: {
+        type: String,
+        enum: ['NONE', 'DAILY', 'WEEKLY', 'MONTHLY', 'QUARTERLY', 'YEARLY'],
+        default: 'NONE',
+        index: true,
+      },
+      nextDueDate: { type: String, trim: true, default: null, match: /^\d{4}-\d{2}-\d{2}$/ },
+      endDate: { type: String, trim: true, default: null, match: /^\d{4}-\d{2}-\d{2}$/ },
+      instanceCount: { type: Number, default: 0, min: 0 },
+      maxInstances: { type: Number, default: null, min: 1 },
+      parentExpenseId: { type: String, trim: true, default: null, uppercase: true, index: true },
+    },
+
     receiptUrl: {
       type: String,
       trim: true,

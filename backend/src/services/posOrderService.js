@@ -29,6 +29,7 @@ const { User } = require('../models/User');
 const { OutletOffering } = require('../models/OutletOffering');
 const { ModifierGroup } = require('../models/ModifierGroup');
 const { ComboDefinition } = require('../models/ComboDefinition');
+const { CafeInventoryConfig } = require('../models/CafeInventoryConfig');
 const { PaymentProviderService } = require('./paymentProviderService');
 const { BomDepletionService } = require('./bomDepletionService');
 const {
@@ -913,6 +914,7 @@ class PosOrderService {
     let offeringMap = {};
     let modifierGroupMap = {};
     let comboDefMap = {};
+    let stockConfigMap = {};
 
     if (itemIds.length > 0) {
       try {
@@ -967,6 +969,23 @@ class PosOrderService {
           if (Array.isArray(cbList)) {
             for (const cb of cbList) comboDefMap[cb.comboDefinitionId] = cb;
           }
+        }
+
+        // Stock config lookup for POS stock cap / auto-out-of-stock
+        stockConfigMap = {};
+        try {
+          const stockConfigs = await CafeInventoryConfig.find({
+            organisationId: orgId,
+            cafeId,
+            itemId: { $in: itemIds },
+          }).lean();
+          if (Array.isArray(stockConfigs)) {
+            for (const sc of stockConfigs) {
+              stockConfigMap[sc.itemId] = sc;
+            }
+          }
+        } catch (stockErr) {
+          console.warn('[POS] Stock config lookup error:', stockErr.message);
         }
       } catch (err) {
         console.warn('[POS] Master lookup error:', err.message);
@@ -1052,6 +1071,27 @@ class PosOrderService {
             if (effectiveServiceMode === 'TAKEAWAY' && offering.channels.takeaway === false) {
               throw new ApiError(400, 'ITEM_CHANNEL_UNAVAILABLE', `Item ${catalogItem.name} is not available for takeaway.`);
             }
+          }
+        }
+
+        // Stock cap: POS must not sell more than the received (available) quantity
+        const stockConfig = stockConfigMap[normItemId];
+        if (stockConfig) {
+          const availableQty = Number(stockConfig.availableQuantityBase || 0);
+          const requestedQty = Number(li.quantity || 1);
+          if (availableQty <= 0) {
+            throw new ApiError(
+              400,
+              'ITEM_OUT_OF_STOCK',
+              `Menu item ${catalogItem.name} is out of stock at café ${cafeId}.`
+            );
+          }
+          if (requestedQty > availableQty) {
+            throw new ApiError(
+              400,
+              'INSUFFICIENT_STOCK',
+              `Only ${availableQty} unit(s) of ${catalogItem.name} available at café ${cafeId}. Requested: ${requestedQty}.`
+            );
           }
         }
       }
@@ -1533,6 +1573,54 @@ class PosOrderService {
           const deplStatus = bomResult?.alreadyDepleted ? 'ALREADY_DEPLETED' : 'DEPLETED';
           billDoc.bomDepletionStatus = deplStatus;
           await billDoc.save(session ? { session } : {});
+
+          // Auto-86: after depletion, mark items as unavailable if stock hit zero
+          try {
+            const soldItemIds = [...new Set(
+              (totals.lineItems || [])
+                .filter((li) => !li.isOpenItem)
+                .map((li) => normalizeId(li.menuItemId))
+                .filter(Boolean)
+            )];
+            if (soldItemIds.length > 0) {
+              const updatedConfigs = await CafeInventoryConfig.find({
+                organisationId: orgId,
+                cafeId,
+                itemId: { $in: soldItemIds },
+              }).lean();
+              for (const sc of updatedConfigs || []) {
+                const availableQty = Number(sc.availableQuantityBase || 0);
+                if (availableQty <= 0) {
+                  const catalogItem = itemMap[sc.itemId];
+                  if (catalogItem) {
+                    await MenuItem.findOneAndUpdate(
+                      { organisationId: orgId, menuItemId: sc.itemId },
+                      {
+                        $set: {
+                          isAvailable: false,
+                          auto86Locked: true,
+                          auto86Reason: `Raw material ${sc.itemId} is out of stock`,
+                        },
+                      }
+                    );
+                  }
+                  await OutletOffering.findOneAndUpdate(
+                    { organisationId: orgId, outletId: cafeId, menuItemId: sc.itemId },
+                    {
+                      $set: {
+                        isAvailable: false,
+                        soldOutReason: 'Out of stock',
+                        lastModifiedByUserId: authContext.userId || 'SYSTEM',
+                      },
+                    }
+                  );
+                }
+              }
+            }
+          } catch (auto86Err) {
+            // Auto-86 failure must not roll back a committed sale
+            console.warn('[POS] Auto-86 post-depletion check failed:', auto86Err.message);
+          }
         } catch (invErr) {
           // CRITICAL: If the error is a TransientTransactionError (MongoDB has already aborted
           // the session), re-throw immediately. Do NOT attempt any further session operations —

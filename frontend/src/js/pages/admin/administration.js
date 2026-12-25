@@ -2648,15 +2648,24 @@ function openAddUserWizard(root) {
                 <option value="OWNER">OWNER (Executive Portal)</option>
                 <option value="CAFE_ADMIN">CAFE_ADMIN (Café Operations)</option>
                 <option value="STAFF">STAFF (Self-Service)</option>
+                <option value="VENDOR">VENDOR (Supplier Portal)</option>
               </select>
             </div>
-            <div class="z-form-group">
+            <div class="z-form-group" id="user-wiz-cafe-group">
               <label class="z-form-label" style="font-size:12px;font-weight:700;">Assigned Café</label>
               <select id="user-wiz-cafe" class="z-input">
                 ${adminState.cafes.length === 0
                   ? `<option value="" disabled selected>No registered cafés found</option>`
                   : adminState.cafes.map((c) => `<option value="${c.cafeId}">${c.cafeId} · ${c.name}</option>`).join("")}
               </select>
+              <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">Required for Owner, Café Admin and Staff.</div>
+            </div>
+            <div class="z-form-group" id="user-wiz-vendor-group" style="display:none;">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">Linked Supplier (vendorId)*</label>
+              <select id="user-wiz-vendor" class="z-input">
+                <option value="">-- Select supplier --</option>
+              </select>
+              <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">Required for Vendor role. Links this user to a supplier record for portal access.</div>
             </div>
           </div>
 
@@ -2681,25 +2690,57 @@ function openAddUserWizard(root) {
     });
   });
 
+  // Role-dependent field visibility
+  const roleSelect = mount.querySelector("#user-wiz-role");
+  const cafeGroup = mount.querySelector("#user-wiz-cafe-group");
+  const vendorGroup = mount.querySelector("#user-wiz-vendor-group");
+  const vendorSelect = mount.querySelector("#user-wiz-vendor");
+
+  function toggleRoleFields() {
+    const isVendor = roleSelect.value === "VENDOR";
+    if (cafeGroup) cafeGroup.style.display = isVendor ? "none" : "grid";
+    if (vendorGroup) vendorGroup.style.display = isVendor ? "grid" : "none";
+  }
+  roleSelect?.addEventListener("change", toggleRoleFields);
+  toggleRoleFields();
+
+  // Populate vendor dropdown for VENDOR role linking
+  (async () => {
+    if (!vendorSelect) return;
+    try {
+      const res = await apiGet("/vendors?limit=100");
+      const vendors = res?.success && Array.isArray(res.data?.vendors) ? res.data.vendors : [];
+      vendorSelect.innerHTML = '<option value="">-- Select supplier --</option>' +
+        vendors.map((v) => `<option value="${v.vendorId}">${v.vendorId} · ${v.name || 'Unknown Vendor'}</option>`).join('');
+    } catch (_err) {
+      vendorSelect.innerHTML = '<option value="">-- Select supplier (load failed) --</option>';
+    }
+  })();
+
   mount.querySelector("#admin-add-user-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const fullName = mount.querySelector("#user-wiz-name")?.value?.trim();
     const email = mount.querySelector("#user-wiz-email")?.value?.trim();
     const role = mount.querySelector("#user-wiz-role")?.value;
     const cafeId = mount.querySelector("#user-wiz-cafe")?.value;
+    const vendorId = mount.querySelector("#user-wiz-vendor")?.value;
     const password = mount.querySelector("#user-wiz-password")?.value;
 
+    const body = {
+      name: fullName,
+      email,
+      role,
+      password,
+      reason: "User created via Administration Governance",
+    };
+    if (role === "VENDOR") {
+      body.vendorId = vendorId || undefined;
+    } else {
+      body.assignedCafeIds = cafeId ? [cafeId] : [];
+    }
+
     try {
-      await apiPost("/users", {
-        body: {
-          name: fullName,
-          email,
-          role,
-          assignedCafeIds: cafeId ? [cafeId] : [],
-          password,
-          reason: "User created via Administration Governance",
-        },
-      });
+      await apiPost("/users", { body });
       showToast(`User "${fullName}" created successfully.`, "success");
       mount.innerHTML = "";
       await loadAdminData(root);

@@ -2866,11 +2866,42 @@ export function wireVendors(container, subroute) {
               <input type="email" id="new-vnd-email" class="form-control" placeholder="orders@supplier.com" />
             </div>
           </div>
+
+          <!-- Vendor Portal User Creation (optional) -->
+          <div style="border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--surface-sunken);">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+              <input type="checkbox" id="new-vnd-create-portal-user" class="form-control" style="width:auto;" />
+              <label class="form-label" style="margin:0;font-weight:700;">Create vendor portal login account</label>
+            </div>
+            <div id="new-vnd-portal-user-fields" style="display:none;margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div>
+                <label class="form-label">Portal Login Email *</label>
+                <input type="email" id="new-vnd-portal-email" class="form-control" placeholder="orders@supplier.com" />
+              </div>
+              <div>
+                <label class="form-label">Portal Password *</label>
+                <input type="password" id="new-vnd-portal-password" class="form-control" placeholder="Min 15 characters" />
+              </div>
+            </div>
+            <div style="font-size:11px;color:var(--muted);margin-top:6px;">
+              When enabled, a <strong>VENDOR</strong> role user is created and linked to this supplier so they can log into the read-only Vendor Portal (fifth window).
+            </div>
+          </div>
+
           <div style="text-align:right;margin-top:10px;">
             <button type="submit" class="btn btn-primary">Complete Supplier Registration</button>
           </div>
         </form>
       `);
+
+      // Toggle portal user fields
+      const createPortalUserCb = document.getElementById("new-vnd-create-portal-user");
+      const portalUserFields = document.getElementById("new-vnd-portal-user-fields");
+      if (createPortalUserCb && portalUserFields) {
+        createPortalUserCb.addEventListener("change", () => {
+          portalUserFields.style.display = createPortalUserCb.checked ? "grid" : "none";
+        });
+      }
 
       document.getElementById("vnd-onboard-form")?.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -2884,6 +2915,10 @@ export function wireVendors(container, subroute) {
           email: document.getElementById("new-vnd-email")?.value,
         };
 
+        const createPortalUser = createPortalUserCb?.checked || false;
+        const portalEmail = document.getElementById("new-vnd-portal-email")?.value?.trim();
+        const portalPassword = document.getElementById("new-vnd-portal-password")?.value;
+
         try {
           showToast("Checking duplicate detection rules...", "info");
           const res = await apiPost("/api/v1/vendors", payload);
@@ -2895,6 +2930,32 @@ export function wireVendors(container, subroute) {
               if (!Array.isArray(liveVendors)) liveVendors = [];
               liveVendors.unshift(createdVendor);
               updateContainer();
+
+              // Optionally create a linked VENDOR portal user account
+              if (createPortalUser) {
+                if (!portalEmail || !portalPassword) {
+                  showToast("Portal email and password are required to create the vendor login account.", "error");
+                  return;
+                }
+                try {
+                  showToast("Creating vendor portal login account...", "info");
+                  const userRes = await apiPost("/api/v1/users", {
+                    name: createdVendor.name,
+                    email: portalEmail,
+                    password: portalPassword,
+                    role: "VENDOR",
+                    vendorId: createdVendor.vendorId,
+                    reason: `Vendor portal access for ${createdVendor.name} (${createdVendor.vendorId})`,
+                  });
+                  if (userRes?.success) {
+                    showToast(`Vendor portal user created: ${userRes.data?.user?.userId}. Supplier can now log into the Vendor Portal.`, "success");
+                  } else {
+                    showToast(`Supplier onboarded, but portal user creation failed: ${userRes?.message || "unknown error"}.`, "error");
+                  }
+                } catch (userErr) {
+                  showToast(`Supplier onboarded, but portal user creation failed: ${userErr.message || "unknown error"}.`, "error");
+                }
+              }
             } else {
               // No canonical document in the payload → refetch rather than
               // inventing a vendorId for the directory.

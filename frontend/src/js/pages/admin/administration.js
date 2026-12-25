@@ -2725,7 +2725,8 @@ function openAddUserWizard(root) {
     }
   }
   roleSelect?.addEventListener("change", toggleRoleFields);
-  if (roleSelect) toggleRoleFields();
+  // Do NOT call toggleRoleFields() on init — only on explicit user change.
+  // The default role (OWNER) shows the café field and hides the vendor field by default.
 
   mount.querySelector("#admin-add-user-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();

@@ -1632,9 +1632,7 @@ function wireActiveTab(root) {
   });
 
   // Wire Add User Modal Button
-  root.querySelector("#admin-add-user-btn")?.addEventListener("click", () => {
-    openAddUserWizard(root);
-  });
+  try { root.querySelector("#admin-add-user-btn")?.addEventListener("click", () => { openAddUserWizard(root); }); } catch (_e) {}
 
   // Wire Create Custom Field Modal Button
   root.querySelector('#admin-create-custom-field-btn')?.addEventListener('click', () => {
@@ -2612,12 +2610,17 @@ function openAddCafeWizard(root) {
 }
 
 function openAddUserWizard(root) {
-  const mount = root.querySelector("#admin-modals-mount");
-  if (!mount) return;
+  try {
+    let mount = root.querySelector("#admin-modals-mount");
+    if (!mount) {
+      mount = document.createElement("div");
+      mount.id = "admin-modals-mount";
+      root.appendChild(mount);
+    }
 
-  const isPrimary = Boolean(state.user?.isPrimaryMaster);
+    const isPrimary = Boolean(state.user?.isPrimaryMaster);
 
-  mount.innerHTML = `
+    mount.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
       <div class="modal-card z-card" style="width:800px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:28px;background:var(--surface-raised);border:1px solid var(--line-strong);">
 
@@ -2748,6 +2751,10 @@ function openAddUserWizard(root) {
       showToast(err.message || "Failed to create user.", "danger");
     }
   });
+  } catch (err) {
+    console.error("openAddUserWizard error:", err);
+    showToast("Failed to open user creation wizard.", "danger");
+  }
 }
 
 function openCreateCustomFieldModal(root) {

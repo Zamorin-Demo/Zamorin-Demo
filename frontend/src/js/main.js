@@ -672,10 +672,17 @@ async function handleCompleteLoginFlow({ organisationId, email, password, rememb
     }
     const user = res?.data?.user;
     const mustChangePassword = Boolean(res?.data?.mustChangePassword || user?.mustChangePassword);
+
+    // DEV BYPASS: Skip forced password change for designated dev account
+    // during active development. Does not apply on production/staging origins.
+    const isDevBypass =
+      isLocalDevelopmentOrigin() &&
+      String(email || "").toLowerCase() === "pradeeshk331@gmail.com";
+
     if (user) {
-      // If the user must change their password (e.g. first login with temp password),
-      // force the password change screen before allowing access to the dashboard.
-      if (mustChangePassword) {
+      if (mustChangePassword && !isDevBypass) {
+        // If the user must change their password (e.g. first login with temp password),
+        // force the password change screen before allowing access to the dashboard.
         setAccessToken(accessToken);
         mountAuthScreen("password_change", {
           organisationId,

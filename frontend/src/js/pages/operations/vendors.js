@@ -426,7 +426,7 @@ export function renderVendors(subroute) {
   }
   const vendors = liveVendors || SAMPLE_VENDORS;
   const orders = liveOrders || SAMPLE_ORDERS;
-  const isMaster = state.user?.role === "MASTER";
+  const isMaster = state.role === ROLES.MASTER;
   // Executive KPI figures live in renderVendorsKpiStrip() with their own
   // LOADING / READY / FAILED state machine.
 

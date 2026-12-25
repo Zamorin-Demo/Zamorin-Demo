@@ -1736,11 +1736,15 @@ function openPlaceOrderRequestModal(root, preselectedSku = null) {
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <div>
           <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Supplying Vendor *</label>
-          <input type="text" id="modal-order-vendor" class="input" style="font-size:12px;width:100%;" value="VEN-0001" placeholder="e.g. VEN-0001 / Malabar Fresh">
+          <select id="modal-order-vendor" class="select" style="font-size:12px;width:100%;">
+            <option value="">-- Select vendor --</option>
+          </select>
         </div>
         <div>
           <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Requesting Café *</label>
-          <input type="text" id="modal-order-cafe" class="input" style="font-size:12px;width:100%;" value="${state.currentCafeId || state.selectedCafeId || ''}" placeholder="e.g. CAFE-PATIO-01">
+          <select id="modal-order-cafe" class="select" style="font-size:12px;width:100%;">
+            <option value="">-- Select café --</option>
+          </select>
         </div>
       </div>
 
@@ -1792,6 +1796,34 @@ function openPlaceOrderRequestModal(root, preselectedSku = null) {
 
   openModal(modalHtml);
   renderItemsTable();
+
+  // Populate vendor and café dropdowns
+  (async () => {
+    const vendorSelect = document.getElementById('modal-order-vendor');
+    const cafeSelect = document.getElementById('modal-order-cafe');
+
+    try {
+      const res = await apiGet('/api/v1/vendors?limit=100');
+      const vendors = res?.success && Array.isArray(res.data?.vendors) ? res.data.vendors : [];
+      vendorSelect.innerHTML = '<option value="">-- Select vendor --</option>' +
+        vendors.map((v) => `<option value="${v.vendorId}">${v.vendorId} · ${v.name || 'Unknown Vendor'}</option>`).join('');
+    } catch (_err) {
+      vendorSelect.innerHTML = '<option value="">-- Select vendor (load failed) --</option>';
+    }
+
+    const cafes = Array.isArray(state.cafes) ? state.cafes : [];
+    cafeSelect.innerHTML = '<option value="">-- Select café --</option>' +
+      cafes.map((c) => {
+        const id = c.cafeId || c.id || c.code;
+        return `<option value="${id}">${id} · ${c.name || 'Outlet'}</option>`;
+      }).join('');
+
+    // Pre-select the user's assigned café if only one exists
+    if (cafes.length === 1 && cafeSelect) {
+      const id = cafes[0].cafeId || cafes[0].id || cafes[0].code;
+      cafeSelect.value = id;
+    }
+  })();
 
   const radioToday = document.getElementById('timing-opt-today');
   const radioTomorrow = document.getElementById('timing-opt-tomorrow');

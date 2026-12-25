@@ -48,6 +48,8 @@ import {
   wirePasswordResetVerify2,
   renderPasswordResetFinal2,
   wirePasswordResetFinal2,
+  renderForcedPasswordChange2,
+  wireForcedPasswordChange2,
   renderMfaChallenge2,
   wireMfaChallenge2,
   renderRegisterPage2,
@@ -335,6 +337,20 @@ export async function handlePasswordResetFinal({
   return result;
 }
 
+export async function handlePasswordChange({
+  organisationId,
+  currentPassword,
+  newPassword,
+}) {
+  const result = await apiPost("/auth/password/change", {
+    organisationId,
+    currentPassword,
+    newPassword,
+  });
+
+  return result;
+}
+
 export function getSafeInternalRedirect(target) {
   if (!target || typeof target !== "string") return null;
   const trimmed = target.trim();
@@ -569,6 +585,33 @@ export function mountAuthScreen(screen = "login", params = {}) {
     wireRegisterPage2(appEl, {
       onLogin: () => mountAuthScreen("login")
     });
+  } else if (screen === "password_change") {
+    appEl.innerHTML = renderForcedPasswordChange2({
+      notice: params.notice || "You must change your password before you can access the system.",
+      email: params.email || "",
+    });
+    wireForcedPasswordChange2(appEl, {
+      onSubmit: async ({ currentPassword, newPassword }) => {
+        await handlePasswordChange({
+          organisationId: params.organisationId || "ZAMORIN",
+          currentPassword,
+          newPassword,
+        });
+        // After successful password change, reload /auth/me to refresh the session
+        // with mustChangePassword cleared, then proceed to dashboard.
+        const payload = await apiGet("/auth/me");
+        if (payload?.data?.user) {
+          applyAuthenticatedUser(payload.data.user);
+          mountAuthScreen("login", { notice: "Password changed successfully. Please sign in again with your new password." });
+        } else {
+          throw new Error("Failed to refresh session after password change.");
+        }
+      },
+      onCancel: () => {
+        clearAllAuthTokens();
+        mountAuthScreen("login", { notice: "Password change was cancelled. You must change your password to access the system." });
+      }
+    });
   }
 }
 
@@ -628,7 +671,20 @@ async function handleCompleteLoginFlow({ organisationId, email, password, rememb
       setAccessToken(accessToken);
     }
     const user = res?.data?.user;
+    const mustChangePassword = Boolean(res?.data?.mustChangePassword || user?.mustChangePassword);
     if (user) {
+      // If the user must change their password (e.g. first login with temp password),
+      // force the password change screen before allowing access to the dashboard.
+      if (mustChangePassword) {
+        setAccessToken(accessToken);
+        mountAuthScreen("password_change", {
+          organisationId,
+          email,
+          user,
+          notice: "You must change your password before you can access the system.",
+        });
+        return { passwordChangeRequired: true, user };
+      }
       handleAuthenticatedUserSession(user);
       return { success: true, user };
     }

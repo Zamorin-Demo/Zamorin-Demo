@@ -2611,6 +2611,9 @@ function openAddCafeWizard(root) {
 
 function openAddUserWizard(root) {
   try {
+    // Diagnostic: confirm the click handler is firing
+    showToast("Opening user wizard...", "info");
+
     let mount = root.querySelector("#admin-modals-mount");
     if (!mount) {
       mount = document.createElement("div");
@@ -2722,7 +2725,7 @@ function openAddUserWizard(root) {
     }
   }
   roleSelect?.addEventListener("change", toggleRoleFields);
-  toggleRoleFields();
+  if (roleSelect) toggleRoleFields();
 
   mount.querySelector("#admin-add-user-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();

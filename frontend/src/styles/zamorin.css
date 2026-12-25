@@ -1444,7 +1444,7 @@ tr:last-child td { border-bottom: 0; }
 .search-empty { padding: 16px; text-align: center; font-size: 13px; color: var(--muted); }
 
 /* Toast */
-.toast-stack { position:fixed; right:16px; bottom:16px; z-index:var(--layer-toast, 900); display:grid; gap:10px; width:min(360px,calc(100vw - 32px)); }
+.toast-stack { position:fixed; right:16px; bottom:16px; z-index:var(--layer-toast, 10000); display:grid; gap:10px; width:min(360px,calc(100vw - 32px)); }
 .toast {
   display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:start;
   gap:12px; padding:14px 16px; border:1px solid var(--line);

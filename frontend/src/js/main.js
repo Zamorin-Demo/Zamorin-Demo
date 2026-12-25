@@ -204,7 +204,9 @@ export function isLocalDevelopmentOrigin() {
   return (
     hostname === "localhost" ||
     hostname === "127.0.0.1" ||
-    hostname === "0.0.0.0"
+    hostname === "0.0.0.0" ||
+    hostname.endsWith(".sslip.io") ||
+    hostname.includes(".sslip.io")
   );
 }
 

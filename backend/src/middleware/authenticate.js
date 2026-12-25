@@ -242,7 +242,10 @@ function requireStepUpAuthentication(
     );
   }
 
-  // Development origin bypass — step-up not required on localhost or *.sslip.io
+  // ⚠️ TODO [REMOVE BEFORE MAIN REPO MIGRATION]: Development origin bypass —
+  // step-up not required on localhost or *.sslip.io.
+  // Remove this entire block before merging to main ERP repo. Step-up must be
+  // enforced on all production origins.
   const hostname = request.hostname || '';
   const isDevOrigin =
     hostname === 'localhost' ||

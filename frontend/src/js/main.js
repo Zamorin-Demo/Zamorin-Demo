@@ -678,8 +678,11 @@ async function handleCompleteLoginFlow({ organisationId, email, password, rememb
     const user = res?.data?.user;
     const mustChangePassword = Boolean(res?.data?.mustChangePassword || user?.mustChangePassword);
 
-    // DEV BYPASS: Skip forced password change for designated dev account
-    // during active development. Does not apply on production/staging origins.
+    // ⚠️ TODO [REMOVE BEFORE MAIN REPO MIGRATION]: Dev bypass — skip forced
+    // password change for pradeeshk331@gmail.com during active development.
+    // Remove this entire block before merging to main ERP repo. All users,
+    // including this account, must go through the forced password change flow
+    // when mustChangePassword is true.
     const isDevBypass =
       isLocalDevelopmentOrigin() &&
       String(email || "").toLowerCase() === "pradeeshk331@gmail.com";

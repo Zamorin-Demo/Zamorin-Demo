@@ -187,11 +187,22 @@ export function renderStaffBottomBar() {
 let outsideClickCollapseWired = false;
 
 export function wireSidebar(root) {
+  // Clearing the sidebar search restores the full module list so a search
+  // result doesn't stay stuck on screen after navigation / clicking content.
+  const clearSidebarSearch = () => {
+    const s = root.querySelector("#sidebar-menu-search");
+    if (s && s.value.trim()) {
+      s.value = "";
+      s.dispatchEvent(new Event("input"));
+    }
+  };
+
   root.querySelectorAll(".nav-link").forEach((el) => {
     el.addEventListener("click", (e) => {
       e.preventDefault();
       navigate(el.dataset.route);
       closeMobileDrawer();
+      clearSidebarSearch();
     });
   });
 
@@ -234,6 +245,7 @@ export function wireSidebar(root) {
       if (target.closest("#sidebar-toggle-btn, #sidebar-collapse-btn")) return;
       if (!target.closest(".main-shell, #page-content")) return;
       setSidebarCollapsed(true);
+      clearSidebarSearch();
     });
   }
 

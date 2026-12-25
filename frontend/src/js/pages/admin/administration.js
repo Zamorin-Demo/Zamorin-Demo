@@ -651,7 +651,7 @@ async function openCafePaymentEditModal(root, cafeId) {
   } catch (_e) {}
 
   if (!cafe) {
-    showToast("Café not found.", "warning");
+    _showToast("Café not found.", "warning");
     return;
   }
 
@@ -710,14 +710,14 @@ async function openCafePaymentEditModal(root, cafeId) {
       });
 
       if (res?.success) {
-        showToast("Payment settings saved.", "success");
+        _showToast("Payment settings saved.", "success");
         mount.innerHTML = "";
         await loadAdminData(root);
       } else {
-        showToast(res?.message || "Failed to save payment settings.", "danger");
+        _showToast(res?.message || "Failed to save payment settings.", "danger");
       }
     } catch (err) {
-      showToast(err?.message || "Failed to save payment settings.", "danger");
+      _showToast(err?.message || "Failed to save payment settings.", "danger");
     }
   });
 }
@@ -1537,7 +1537,7 @@ export async function hydrateAdmin(root, subroute) {
   // Wire Refresh button
   root.querySelector("#admin-live-refresh-btn")?.addEventListener("click", () => {
     loadAdminData(root);
-    showToast("Refreshed Administration data.", "info");
+    _showToast("Refreshed Administration data.", "info");
   });
 
   // Wire Request Primary Action Button
@@ -1614,7 +1614,7 @@ function wireActiveTab(root) {
   root.querySelector("#btn-child-export-audit")?.addEventListener("click", () => exportAdminAuditLogCsv());
   root.querySelector("#btn-child-refresh-trash")?.addEventListener("click", () => {
     wireTrashBin(root);
-    showToast("Trash bin refreshed.", "info");
+    _showToast("Trash bin refreshed.", "info");
   });
 
   // Wire Add Café Modal Button
@@ -1625,7 +1625,7 @@ function wireActiveTab(root) {
   // Wire Café Payment Settings Refresh
   root.querySelector("#btn-refresh-cafe-payment")?.addEventListener("click", () => {
     loadAdminData(root);
-    showToast("Café payment settings refreshed.", "info");
+    _showToast("Café payment settings refreshed.", "info");
   });
 
   // Wire Café Payment Edit Buttons
@@ -1658,10 +1658,10 @@ function wireActiveTab(root) {
         onConfirm: async () => {
           try {
             await apiDelete(`/custom-fields/${encodeURIComponent(key)}`);
-            showToast(`Custom field "${label}" archived.`, "success");
+            _showToast(`Custom field "${label}" archived.`, "success");
             await loadAdminData(root);
           } catch (err) {
-            showToast(err.message || "Failed to archive custom field.", "danger");
+            _showToast(err.message || "Failed to archive custom field.", "danger");
           }
         },
       });
@@ -1676,17 +1676,17 @@ function wireActiveTab(root) {
   // Wire Table Actions & Refresh Buttons
   root.querySelector("#admin-refresh-cafes-btn")?.addEventListener("click", async () => {
     await loadAdminData(root);
-    showToast("Café portfolio refreshed.", "info");
+    _showToast("Café portfolio refreshed.", "info");
   });
 
   root.querySelector("#admin-refresh-users-btn")?.addEventListener("click", async () => {
     await loadAdminData(root);
-    showToast("User identities refreshed.", "info");
+    _showToast("User identities refreshed.", "info");
   });
 
   root.querySelector("#admin-refresh-audit-btn")?.addEventListener("click", async () => {
     await loadAdminData(root);
-    showToast("Audit ledger refreshed.", "info");
+    _showToast("Audit ledger refreshed.", "info");
   });
 
   root.querySelector("#admin-export-audit-btn")?.addEventListener("click", () => exportAdminAuditLogCsv());
@@ -1702,10 +1702,10 @@ function wireActiveTab(root) {
           await apiPatch(`/admin/requests/${requestId}/decision`, {
             body: { decision, comment: `Decided via Governance Panel by ${state.user?.name || "Master"}` },
           });
-          showToast(`Request ${requestId} ${decision.toLowerCase()}.`, "success");
+          _showToast(`Request ${requestId} ${decision.toLowerCase()}.`, "success");
           await loadAdminData(root);
         } catch (err) {
-          showToast(err.message || "Failed to record decision.", "danger");
+          _showToast(err.message || "Failed to record decision.", "danger");
         }
       });
     });
@@ -1778,7 +1778,7 @@ async function openCafeViewModal(root, cafeId) {
   } catch (_e) {}
 
   if (!cafe) {
-    showToast("Café details not found.", "warning");
+    _showToast("Café details not found.", "warning");
     return;
   }
 
@@ -1830,7 +1830,7 @@ async function openCafeEditModal(root, cafeId) {
   } catch (_e) {}
 
   if (!cafe) {
-    showToast("Café not found.", "warning");
+    _showToast("Café not found.", "warning");
     return;
   }
 
@@ -1907,11 +1907,11 @@ async function openCafeEditModal(root, cafeId) {
       await apiPatch(`/cafes/${cafeId}`, {
         body: { name, displayName, status, city, managerName, phone, address, reason: "Updated via Administration" },
       });
-      showToast(`Café "${name}" updated successfully.`, "success");
+      _showToast(`Café "${name}" updated successfully.`, "success");
       mount.innerHTML = "";
       await loadAdminData(root);
     } catch (err) {
-      showToast(err.message || "Failed to update café.", "danger");
+      _showToast(err.message || "Failed to update café.", "danger");
     }
   });
 }
@@ -1978,7 +1978,7 @@ async function openUserViewModal(root, userId) {
   } catch (_e) {}
 
   if (!user) {
-    showToast("User details not found.", "warning");
+    _showToast("User details not found.", "warning");
     return;
   }
 
@@ -2155,10 +2155,10 @@ function openUserMoreActionsModal(root, userId) {
         await apiPatch(`/users/${userId}/status`, {
           body: { accountStatus: newStatus, reason: `Status toggled to ${newStatus} via Administration` },
         });
-        showToast(`User ${userId} status set to ${newStatus}.`, "success");
+        _showToast(`User ${userId} status set to ${newStatus}.`, "success");
         await loadAdminData(root);
       } catch (err) {
-        showToast(err.message || "Failed to update user status.", "danger");
+        _showToast(err.message || "Failed to update user status.", "danger");
       }
     });
   });
@@ -2169,10 +2169,10 @@ function openUserMoreActionsModal(root, userId) {
         await apiPost(`/users/${userId}/archive`, {
           body: { reason: "User archived via Administration UI" },
         });
-        showToast(`User ${userId} archived successfully.`, "success");
+        _showToast(`User ${userId} archived successfully.`, "success");
         await loadAdminData(root);
       } catch (err) {
-        showToast(err.message || "Failed to archive user.", "danger");
+        _showToast(err.message || "Failed to archive user.", "danger");
       }
     });
   });
@@ -2327,7 +2327,7 @@ async function openUserCustomFieldsModal(root, userId) {
   mount.querySelector("#ucf-save-btn")?.addEventListener("click", async () => {
     const reason = String(mount.querySelector("#ucf-reason")?.value || "").trim();
     if (!reason) {
-      showToast("A reason is required to change user metadata.", "warning");
+      _showToast("A reason is required to change user metadata.", "warning");
       return;
     }
 
@@ -2351,12 +2351,12 @@ async function openUserCustomFieldsModal(root, userId) {
         if (changed) payload[definition.key] = next;
       }
     } catch (err) {
-      showToast(err.message || "Please review the custom field values.", "warning");
+      _showToast(err.message || "Please review the custom field values.", "warning");
       return;
     }
 
     if (Object.keys(payload).length === 0) {
-      showToast("No custom field changes to save.", "info");
+      _showToast("No custom field changes to save.", "info");
       return;
     }
 
@@ -2371,11 +2371,11 @@ async function openUserCustomFieldsModal(root, userId) {
         customFields: payload,
         reason,
       });
-      showToast(`Custom metadata updated for ${name}.`, "success");
+      _showToast(`Custom metadata updated for ${name}.`, "success");
       mount.innerHTML = "";
       await loadAdminData(root);
     } catch (err) {
-      showToast(err.message || "Failed to update custom metadata.", "danger");
+      _showToast(err.message || "Failed to update custom metadata.", "danger");
       if (btn) {
         btn.disabled = false;
         btn.textContent = "Save Custom Fields";
@@ -2448,7 +2448,7 @@ function exportAdminAuditLogCsv() {
     e.ipAddress || "—"
   ]);
   exportGrid({ headers, rows, title: "immutable_audit_log", filename: `immutable_audit_log_${new Date().toISOString().split("T")[0]}` });
-  showToast("Audit log exported (XLSX).", "info");
+  _showToast("Audit log exported (XLSX).", "info");
 }
 
 // ─── Data Loaders ─────────────────────────────────────────────────────────────
@@ -2605,11 +2605,11 @@ function openAddCafeWizard(root) {
           phone,
         },
       });
-      showToast(`Café "${name}" created successfully.`, "success");
+      _showToast(`Café "${name}" created successfully.`, "success");
       mount.innerHTML = "";
       await loadAdminData(root);
     } catch (err) {
-      showToast(err.message || "Failed to create café.", "danger");
+      _showToast(err.message || "Failed to create café.", "danger");
     }
   });
 }
@@ -2911,17 +2911,17 @@ function openCreateCustomFieldModal(root) {
     const displayOrder = Number.isFinite(displayOrderRaw) && displayOrderRaw >= 0 ? Math.floor(displayOrderRaw) : 0;
 
     if (!label) {
-      showToast("Please provide a field label.", "warning");
+      _showToast("Please provide a field label.", "warning");
       labelEl?.focus();
       return;
     }
     if (!/^[a-z0-9_]{1,64}$/.test(key)) {
-      showToast("Key must be 1-64 characters: lowercase letters, digits and underscores.", "warning");
+      _showToast("Key must be 1-64 characters: lowercase letters, digits and underscores.", "warning");
       keyEl?.focus();
       return;
     }
     if (fieldType === "SELECT" && allowedValues.length === 0) {
-      showToast("Single Select fields need at least one allowed value.", "warning");
+      _showToast("Single Select fields need at least one allowed value.", "warning");
       valuesEl?.focus();
       return;
     }
@@ -2942,11 +2942,11 @@ function openCreateCustomFieldModal(root) {
         isRequired,
         displayOrder,
       });
-      showToast(`Custom field "${label}" created.`, "success");
+      _showToast(`Custom field "${label}" created.`, "success");
       close();
       await loadAdminData(root);
     } catch (err) {
-      showToast(err.message || "Failed to create custom field.", "danger");
+      _showToast(err.message || "Failed to create custom field.", "danger");
       if (btn) {
         btn.disabled = false;
         btn.textContent = "Create Field";
@@ -3010,7 +3010,7 @@ function openAdminRequestModal(root) {
     const reason = mount.querySelector("#req-modal-reason")?.value?.trim();
 
     if (!title || !reason) {
-      showToast("Please provide a title and business justification.", "warning");
+      _showToast("Please provide a title and business justification.", "warning");
       return;
     }
 
@@ -3018,11 +3018,11 @@ function openAdminRequestModal(root) {
       await apiPost("/admin/requests", {
         body: { requestType, title, reason },
       });
-      showToast("Request submitted to Primary Master.", "success");
+      _showToast("Request submitted to Primary Master.", "success");
       mount.innerHTML = "";
       await loadAdminData(root);
     } catch (err) {
-      showToast(err.message || "Failed to submit request.", "danger");
+      _showToast(err.message || "Failed to submit request.", "danger");
     }
   });
 }

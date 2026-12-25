@@ -2678,7 +2678,10 @@ function openAddUserWizard(root) {
 
           <div class="z-form-group" style="margin-bottom:20px;">
             <label class="z-form-label" style="font-size:12px;font-weight:700;">Temporary Initial Password*</label>
-            <input type="password" id="user-wiz-password" class="z-input" placeholder="Min 8 characters" required />
+            <div style="position:relative;">
+              <input type="password" id="user-wiz-password" class="z-input" placeholder="Min 8 characters" required style="padding-right:34px;" />
+              <button type="button" id="user-wiz-password-toggle" class="z-btn z-btn-xs z-btn-ghost" style="position:absolute;right:8px;top:8px;padding:4px 8px;font-size:11px;">👁️</button>
+            </div>
           </div>
 
           <div style="display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);padding-top:14px;">
@@ -2762,6 +2765,19 @@ function openAddUserWizard(root) {
       showToast(err.message || "Failed to create user.", "danger");
     }
   });
+
+  // Show/hide password toggle
+  const pwdToggle = mount.querySelector("#user-wiz-password-toggle");
+  const pwdInput = mount.querySelector("#user-wiz-password");
+  if (pwdToggle && pwdInput) {
+    let showing = false;
+    pwdToggle.addEventListener("click", () => {
+      showing = !showing;
+      pwdInput.type = showing ? "text" : "password";
+      pwdToggle.textContent = showing ? "🙈" : "👁️";
+    });
+  }
+
     showToast("Form submit wired", "info");
   } catch (err) {
     console.error("openAddUserWizard error:", err);

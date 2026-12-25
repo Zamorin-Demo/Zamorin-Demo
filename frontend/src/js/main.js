@@ -54,6 +54,9 @@ import {
   wireMfaChallenge2,
   renderRegisterPage2,
   wireRegisterPage2,
+  renderStepUpModal,
+  wireStepUpModal,
+  showStepUpModal,
   showGlassAlert,
   abortActivePasskeyRequests,
 } from "./pages/login2.js?v=3.5.0";
@@ -858,9 +861,19 @@ function renderLoadingScreen() {
 // =============================================================================
 
 if (isDirectDashboardAllowed()) {
+  // Dev origins (localhost + *.sslip.io) bypass step-up at the backend level,
+  // so this handler is a safety net only.
   setStepUpAuthenticationHandler(
-    async () => Promise.resolve()
+    async () => {
+      showToast("Step-up authentication bypassed on development origin.", "info");
+    }
   );
+} else {
+  // Production: require real step-up (MFA code) before retrying the blocked request.
+  setStepUpAuthenticationHandler(async () => {
+    const { code } = await showStepUpModal();
+    await apiPost("/auth/step-up", { code });
+  });
 }
 
 // =============================================================================

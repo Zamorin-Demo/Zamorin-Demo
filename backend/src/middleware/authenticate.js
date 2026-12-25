@@ -242,6 +242,19 @@ function requireStepUpAuthentication(
     );
   }
 
+  // Development origin bypass — step-up not required on localhost or *.sslip.io
+  const hostname = request.hostname || '';
+  const isDevOrigin =
+    hostname === 'localhost' ||
+    hostname === '127.0.0.1' ||
+    hostname === '0.0.0.0' ||
+    hostname.endsWith('.sslip.io') ||
+    hostname.includes('.sslip.io');
+
+  if (isDevOrigin) {
+    return next();
+  }
+
   const maximumAgeMinutes =
     Number.parseInt(
       process.env

@@ -1916,6 +1916,186 @@ export function wireForcedPasswordChange2(container, { onSubmit, onCancel } = {}
 }
 
 // -----------------------------------------------------------------------------
+// 4c. STEP-UP AUTHENTICATION — MFA CODE VERIFICATION FOR SENSITIVE ACTIONS
+// -----------------------------------------------------------------------------
+export function renderStepUpModal({ notice = "" } = {}) {
+  return `
+    ${renderBackgroundAndModalsHtml()}
+    <div class="l2-glass-wrapper">
+      <div class="light-glass-container auth-shell-container" id="step-up-view">
+        <div class="login-header">
+          <h2>Step-Up Authentication</h2>
+          <p class="login-subtitle">${notice || "Recent authentication is required for this action. Please enter your MFA verification code."}</p>
+        </div>
+
+        <div id="l2-step-up-error" class="l2-error-banner" style="display:none;"></div>
+
+        <form id="l2-step-up-form">
+          <div class="light-input-group" style="margin-top: 16px; margin-bottom: 22px;">
+            <div class="light-input-icon left">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+              </svg>
+            </div>
+            <input type="text" id="l2-step-up-code" placeholder="6-digit MFA code" maxlength="6" required inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" />
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button type="button" id="l2-step-up-cancel" class="btn-pill-white">Cancel</button>
+            <button type="submit" id="l2-step-up-submit" class="light-btn btn-pill-lime">Verify</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+}
+
+export function wireStepUpModal(container, { onSubmit, onCancel } = {}) {
+  const errorEl = container.querySelector("#l2-step-up-error");
+  const form = container.querySelector("#l2-step-up-form");
+  const cancelBtn = container.querySelector("#l2-step-up-cancel");
+
+  if (cancelBtn) {
+    cancelBtn.addEventListener("click", () => {
+      if (typeof onCancel === "function") onCancel();
+    });
+  }
+
+  if (form && typeof onSubmit === "function") {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (errorEl) errorEl.style.display = "none";
+
+      const code = container.querySelector("#l2-step-up-code")?.value?.trim() || "";
+
+      if (!code || code.length !== 6) {
+        if (errorEl) {
+          errorEl.textContent = "Please enter a valid 6-digit MFA code.";
+          errorEl.style.display = "block";
+        }
+        return;
+      }
+
+      const submitBtn = container.querySelector("#l2-step-up-submit");
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Verifying...";
+      }
+
+      try {
+        await onSubmit({ code });
+      } catch (err) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Verify";
+        }
+        if (errorEl) {
+          errorEl.textContent = err.message || "Step-up verification failed.";
+          errorEl.style.display = "block";
+        }
+      }
+    });
+  }
+}
+
+export function showStepUpModal({ notice = "" } = {}) {
+  return new Promise((resolve, reject) => {
+    // Remove any existing step-up modal
+    const existing = document.getElementById("l2-step-up-modal-overlay");
+    if (existing) existing.remove();
+
+    const overlay = document.createElement("div");
+    overlay.id = "l2-step-up-modal-overlay";
+    overlay.style = `
+      position: fixed; inset: 0; background: rgba(11,20,36,.6);
+      backdrop-filter: blur(6px); z-index: 10000;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    `;
+    overlay.innerHTML = `
+      <div class="light-glass-container auth-shell-container" style="width: min(440px, 92vw); max-height: 90vh; overflow-y: auto;">
+        <div class="login-header">
+          <h2>Step-Up Authentication</h2>
+          <p class="login-subtitle">${notice || "Recent authentication is required for this action. Please enter your MFA verification code."}</p>
+        </div>
+
+        <div id="l2-step-up-error" class="l2-error-banner" style="display:none;"></div>
+
+        <form id="l2-step-up-form">
+          <div class="light-input-group" style="margin-top: 16px; margin-bottom: 22px;">
+            <div class="light-input-icon left">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+              </svg>
+            </div>
+            <input type="text" id="l2-step-up-code" placeholder="6-digit MFA code" maxlength="6" required inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" />
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button type="button" id="l2-step-up-cancel" class="btn-pill-white">Cancel</button>
+            <button type="submit" id="l2-step-up-submit" class="light-btn btn-pill-lime">Verify</button>
+          </div>
+        </form>
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    const errorEl = overlay.querySelector("#l2-step-up-error");
+    const form = overlay.querySelector("#l2-step-up-form");
+    const cancelBtn = overlay.querySelector("#l2-step-up-cancel");
+    const codeInput = overlay.querySelector("#l2-step-up-code");
+
+    const cleanup = () => {
+      overlay.remove();
+    };
+
+    if (cancelBtn) {
+      cancelBtn.addEventListener("click", () => {
+        cleanup();
+        reject(new Error("Step-up authentication cancelled."));
+      });
+    }
+
+    if (form) {
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (errorEl) errorEl.style.display = "none";
+
+        const code = codeInput?.value?.trim() || "";
+
+        if (!code || code.length !== 6) {
+          if (errorEl) {
+            errorEl.textContent = "Please enter a valid 6-digit MFA code.";
+            errorEl.style.display = "block";
+          }
+          return;
+        }
+
+        const submitBtn = overlay.querySelector("#l2-step-up-submit");
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Verifying...";
+        }
+
+        try {
+          resolve({ code });
+        } catch (err) {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Verify";
+          }
+          if (errorEl) {
+            errorEl.textContent = err.message || "Step-up verification failed.";
+            errorEl.style.display = "block";
+          }
+        }
+      });
+    }
+  });
+}
+
+// -----------------------------------------------------------------------------
 // 5. REGISTRATION SCREEN (IMAGE 1 IN SET 1)
 // -----------------------------------------------------------------------------
 export function renderRegisterPage2({ organisationId = "ZAMORIN" } = {}) {

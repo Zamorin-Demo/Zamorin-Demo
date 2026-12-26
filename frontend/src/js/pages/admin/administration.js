@@ -802,7 +802,11 @@ function renderUsersTab() {
                     ? `<span class="z-badge success" style="font-size:10px;">ACTIVE</span>`
                     : u.accountStatus === "SUSPENDED"
                     ? `<span class="z-badge warning" style="font-size:10px;">SUSPENDED</span>`
-                    : `<span class="z-badge danger" style="font-size:10px;">DEACTIVATED</span>`;
+                    : u.accountStatus === "PENDING_ACTIVATION"
+                    ? `<span class="z-badge amber" style="font-size:10px;">PENDING ACTIVATION</span>`
+                    : u.accountStatus === "DEACTIVATED"
+                    ? `<span class="z-badge danger" style="font-size:10px;">DEACTIVATED</span>`
+                    : `<span class="z-badge danger" style="font-size:10px;">${u.accountStatus}</span>`;
 
                 return `
                 <tr>
@@ -1742,21 +1746,36 @@ function wireActiveTab(root) {
   root.querySelectorAll("[data-view-user]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const userId = btn.dataset.viewUser;
-      if (userId) openUserViewModal(root, userId);
+      if (userId) {
+        try { openUserViewModal(root, userId); } catch (err) {
+          console.error("openUserViewModal error:", err);
+          _showToast("Failed to open user profile.", "danger");
+        }
+      }
     });
   });
 
   root.querySelectorAll("[data-user-impact]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const userId = btn.dataset.userImpact;
-      if (userId) openUserRoleImpactModal(root, userId);
+      if (userId) {
+        try { openUserRoleImpactModal(root, userId); } catch (err) {
+          console.error("openUserRoleImpactModal error:", err);
+          _showToast("Failed to open role impact modal.", "danger");
+        }
+      }
     });
   });
 
   root.querySelectorAll("[data-user-more]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const userId = btn.dataset.userMore;
-      if (userId) openUserMoreActionsModal(root, userId);
+      if (userId) {
+        try { openUserMoreActionsModal(root, userId); } catch (err) {
+          console.error("openUserMoreActionsModal error:", err);
+          _showToast("Failed to open user actions.", "danger");
+        }
+      }
     });
   });
 

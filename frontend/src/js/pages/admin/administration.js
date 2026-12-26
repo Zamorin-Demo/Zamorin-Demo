@@ -2013,8 +2013,8 @@ async function openUserViewModal(root, userId) {
   }
 
   mount.innerHTML = `
-    <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card z-card" style="width:680px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
+    <div class="modal-backdrop open" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
+      <div class="modal-window z-card" style="width:680px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px;">
           <div>
             <span class="z-badge" style="font-family:var(--font-mono);font-size:11px;">${escHtml(user.userId)}</span>
@@ -2056,7 +2056,7 @@ async function openUserRoleImpactModal(root, userId) {
   const user = (adminState.users || []).find((u) => u.userId === userId) || { userId, role: "STAFF" };
 
   mount.innerHTML = `
-    <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
+    <div class="modal-backdrop open" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
       <div class="modal-window z-card" style="width:720px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px;">
           <div>
@@ -2133,7 +2133,7 @@ function openUserMoreActionsModal(root, userId) {
   const isPrimaryMaster = state.isPrimaryMaster === true || state.user?.isPrimaryMaster === true;
 
   mount.innerHTML = `
-    <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
+    <div class="modal-backdrop open" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
       <div class="modal-window z-card" style="width:480px;max-width:95vw;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px;">
           <h3 style="margin:0;font-size:16px;font-weight:700;color:var(--ink);">Manage User: ${escHtml(name)}</h3>

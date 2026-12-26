@@ -1743,9 +1743,17 @@ function wireActiveTab(root) {
     });
   });
 
-  root.querySelectorAll("[data-view-user]").forEach((btn) => {
+  // Diagnostics: log how many user action buttons were found
+  const viewBtns = root.querySelectorAll("[data-view-user]");
+  const impactBtns = root.querySelectorAll("[data-user-impact]");
+  const moreBtns = root.querySelectorAll("[data-user-more]");
+  console.log("[ADMIN-USER-ACTIONS] Found buttons:",
+    { view: viewBtns.length, impact: impactBtns.length, more: moreBtns.length });
+
+  viewBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const userId = btn.dataset.viewUser;
+      console.log("[ADMIN-USER-ACTIONS] View click:", userId);
       if (userId) {
         try { openUserViewModal(root, userId); } catch (err) {
           console.error("openUserViewModal error:", err);
@@ -1755,9 +1763,10 @@ function wireActiveTab(root) {
     });
   });
 
-  root.querySelectorAll("[data-user-impact]").forEach((btn) => {
+  impactBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const userId = btn.dataset.userImpact;
+      console.log("[ADMIN-USER-ACTIONS] Access/Impact click:", userId);
       if (userId) {
         try { openUserRoleImpactModal(root, userId); } catch (err) {
           console.error("openUserRoleImpactModal error:", err);
@@ -1767,9 +1776,10 @@ function wireActiveTab(root) {
     });
   });
 
-  root.querySelectorAll("[data-user-more]").forEach((btn) => {
+  moreBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const userId = btn.dataset.userMore;
+      console.log("[ADMIN-USER-ACTIONS] Manage click:", userId);
       if (userId) {
         try { openUserMoreActionsModal(root, userId); } catch (err) {
           console.error("openUserMoreActionsModal error:", err);
@@ -1988,6 +1998,7 @@ function openCafeActionsMenu(root, cafeId) {
 }
 
 async function openUserViewModal(root, userId) {
+  console.log("[ADMIN-USER-ACTIONS] openUserViewModal called:", userId);
   const mount = root.querySelector("#admin-modals-mount");
   if (!mount) return;
   let user = (adminState.users || []).find((u) => u.userId === userId);
@@ -2039,13 +2050,14 @@ async function openUserViewModal(root, userId) {
 }
 
 async function openUserRoleImpactModal(root, userId) {
+  console.log("[ADMIN-USER-ACTIONS] openUserRoleImpactModal called:", userId);
   const mount = root.querySelector("#admin-modals-mount");
   if (!mount) return;
   const user = (adminState.users || []).find((u) => u.userId === userId) || { userId, role: "STAFF" };
 
   mount.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card z-card" style="width:720px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
+      <div class="modal-window z-card" style="width:720px;max-width:95vw;max-height:85vh;overflow-y:auto;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px;">
           <div>
             <h3 style="margin:0;font-size:18px;font-weight:700;color:var(--ink);">Role Impact Analysis: ${escHtml(user.fullName || user.userId)}</h3>
@@ -2113,6 +2125,7 @@ async function openUserRoleImpactModal(root, userId) {
 }
 
 function openUserMoreActionsModal(root, userId) {
+  console.log("[ADMIN-USER-ACTIONS] openUserMoreActionsModal called:", userId);
   const mount = root.querySelector("#admin-modals-mount");
   if (!mount) return;
   const user = (adminState.users || []).find((u) => u.userId === userId) || { userId, name: userId };
@@ -2121,7 +2134,7 @@ function openUserMoreActionsModal(root, userId) {
 
   mount.innerHTML = `
     <div class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;">
-      <div class="modal-card z-card" style="width:480px;max-width:95vw;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
+      <div class="modal-window z-card" style="width:480px;max-width:95vw;padding:24px;background:var(--surface-raised);border:1px solid var(--line-strong);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px;">
           <h3 style="margin:0;font-size:16px;font-weight:700;color:var(--ink);">Manage User: ${escHtml(name)}</h3>
           <button class="z-btn z-btn-xs z-btn-ghost" data-close-modal type="button">✕</button>

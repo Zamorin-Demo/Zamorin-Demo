@@ -2719,58 +2719,6 @@ function openUpiQrAssistantModal(grandTotal, root, posAction = "SAVE_AND_PRINT")
   const cafe = cafeId ? (state.cafes || []).find((c) => (c.cafeId || c.id) === cafeId) : null;
   const upiId = cafe?.upiId || "";
   const upiConfigured = Boolean(upiId && upiId.trim());
-  const upiDisplayId = upiConfigured ? upiId : "Not configured";
-
-  // UPI payment URL for the QR code (BHIM UPI standard)
-  const upiUrl = upiConfigured
-    ? `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent("Zamorin Cafe")}&am=${Math.round(grandTotal)}&cu=INR&tn=${encodeURIComponent(txnRef)}`
-    : "";
-
-  let qrGenerated = false;
-  let qrSvg = "";
-
-  function generateQr() {
-    if (qrGenerated) return qrSvg;
-    qrSvg = generateQrSvg(upiUrl, {
-      size: 280,
-      margin: 4,
-      darkColor: '#18181b',
-      lightColor: '#ffffff',
-      includeLogo: false,
-    });
-    qrGenerated = true;
-    return qrSvg;
-  }
-
-  // Build QR section HTML based on configuration state
-  let qrSectionHtml;
-  if (upiConfigured) {
-    // Blurred QR with click-to-generate overlay
-    qrSectionHtml = `
-      <div style="display:inline-block;padding:16px;background:#ffffff;border-radius:14px;border:2px solid var(--bronze-500, #b17d38);box-shadow:0 4px 14px rgba(0,0,0,0.08);margin-bottom:14px;position:relative;">
-        <div id="upi-qr-container" style="position:relative;display:inline-block;cursor:pointer;">
-          <div id="upi-qr-blur" style="filter:blur(14px);-webkit-filter:blur(14px);width:280px;height:280px;background:#f3f4f6;border-radius:8px;display:block;"></div>
-          <div id="upi-qr-click" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;background:rgba(255,255,255,0.9);border-radius:8px;">
-            <div style="font-size:12px;font-weight:700;color:#b17d38;margin-bottom:6px;">🔒 Click to generate payment QR</div>
-            <div style="font-size:10px;color:#666;">Blurred until you generate it</div>
-          </div>
-          <div id="upi-qr-real" style="position:absolute;inset:0;display:none;"></div>
-        </div>
-        <div id="upi-channel-status" style="margin-top:8px;font-size:11px;text-align:center;color:var(--ink);font-weight:700;">✓ Payment channel connected</div>
-      </div>
-    `;
-  } else {
-    // Not configured - clean error state, no blur/click UI
-    qrSectionHtml = `
-      <div style="display:inline-block;padding:20px;background:#fef2f2;border-radius:14px;border:2px solid var(--danger);box-shadow:0 4px 14px rgba(0,0,0,0.04);margin-bottom:14px;text-align:center;">
-        <div style="font-size:48px;margin-bottom:10px;">🔌</div>
-        <div style="font-size:13px;font-weight:700;color:#b91c1c;margin-bottom:6px;">Payment Channel Not Connected</div>
-        <div style="font-size:11px;color:#7f1d1d;max-width:260px;line-height:1.4;">
-          No UPI merchant ID is configured for this café. Ask the administrator to set it in <strong>Administration → Café Payment Settings</strong>, then retry.
-        </div>
-      </div>
-    `;
-  }
 
   openModal({
     title: `Dynamic UPI Payment · ₹${grandTotal.toLocaleString("en-IN")}`,
@@ -2779,56 +2727,32 @@ function openUpiQrAssistantModal(grandTotal, root, posAction = "SAVE_AND_PRINT")
       <div style="text-align:center;padding:12px 4px 8px;">
         <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">Scan with Google Pay, PhonePe, Paytm or BHIM UPI</div>
 
-        ${qrSectionHtml}
+        <div style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:14px;">Amount to pay: ₹${grandTotal.toLocaleString("en-IN")}</div>
 
         <div style="background:var(--surface-sunken);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:0 auto 12px;max-width:340px;">
+          ${upiConfigured ? `
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:2px;">
             <span style="color:var(--muted);">UPI ID:</span>
-            <strong style="font-family:var(--font-mono);color:${upiConfigured ? 'var(--ink)' : 'var(--danger)'};">${upiDisplayId}</strong>
+            <strong style="font-family:var(--font-mono);color:var(--ink);">${upiId}</strong>
           </div>
+          ` : ""}
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;">
             <span style="color:var(--muted);">Ref:</span>
             <strong style="font-family:var(--font-mono);color:var(--bronze-600);">${txnRef}</strong>
           </div>
         </div>
 
-        <div id="upi-payment-status" style="font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;color:#059669;">
-          <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#059669;animation:pulse 1.5s infinite;"></span>
-          Awaiting customer confirmation on terminal...
+        <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">
+          Scan the Paytm/UPI box QR at the counter, then confirm below.
         </div>
       </div>
     `,
-    saveLabel: upiConfigured ? "Confirm Payment Received" : "Close",
+    saveLabel: "Confirm Payment Received",
     cancelLabel: "Cancel Payment",
     onSave: async () => {
-      if (!upiConfigured) return;
       await executeFinalSale(grandTotal, "UPI", root, txnRef, null, posAction);
     },
   });
-
-  // Wire up the click-to-generate QR after modal is mounted (only when configured)
-  if (!upiConfigured) return;
-
-  setTimeout(() => {
-    const qrBlur = document.getElementById("upi-qr-blur");
-    const qrReal = document.getElementById("upi-qr-real");
-    const qrClick = document.getElementById("upi-qr-click");
-    const channelStatus = document.getElementById("upi-channel-status");
-
-    if (!qrBlur || !qrReal || !qrClick || !channelStatus) return;
-
-    const triggerGenerate = () => {
-      if (qrGenerated) return;
-      const realSvg = generateQr();
-      qrReal.innerHTML = realSvg;
-      qrReal.style.display = "block";
-      qrBlur.style.display = "none";
-      qrClick.style.display = "none";
-      channelStatus.innerHTML = `<span style="color:var(--ink);font-weight:700;">✓ QR generated — ready to scan.</span>`;
-    };
-
-    qrClick.addEventListener("click", triggerGenerate);
-  }, 100);
 }
 
 function openCardReaderModal(grandTotal, root, posAction = "SAVE_AND_PRINT") {

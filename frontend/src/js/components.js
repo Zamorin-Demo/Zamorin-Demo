@@ -138,13 +138,6 @@ export function renderSidebar() {
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input type="search" id="sidebar-menu-search" placeholder="Search menu" autocomplete="off" />
     </label>
-
-    <!-- Cafe scope selector in sidebar -->
-    <div class="sidebar-scope-section">
-      <label class="zs-chip zs-select-chip" title="Outlet scope">${CAFE_PIN_SVG}<span class="sr-only">Selected café scope</span>
-        <select id="sidebar-cafe-selector" class="select-scope" aria-label="Selected Cafe Scope"><option value="ALL">All cafés (portfolio)</option>${cafeOptionsHtml()}</select>${CAFE_CHEV_SVG}</label>
-    </div>
-
     <nav class="sidebar-nav sb-scroll" aria-label="Main">
       ${groupsHtml}
       <p class="zs-menu-empty" id="sidebar-menu-empty" hidden>No menu item matches.</p>
@@ -706,54 +699,6 @@ export function wireBell(root) {
             }).join("");
           const stillAvailable = Array.from(globalCafeSel.options).some((o) => o.value === selected);
           globalCafeSel.value = stillAvailable ? selected : "ALL";
-        })
-        .finally(() => {
-          cafeSelectorHealInFlight = false;
-        });
-    }
-  }
-
-  // Sidebar Café Scope Selector — mirrors the topbar selector so the cafe
-  // can be changed from the drawer on mobile as well as from the header.
-  const sidebarCafeSel = root.querySelector("#sidebar-cafe-selector");
-  if (sidebarCafeSel) {
-    if (state.selectedCafeId) {
-      sidebarCafeSel.value = state.selectedCafeId;
-    }
-    sidebarCafeSel.addEventListener("change", (e) => {
-      const newCafeId = e.target.value;
-      state.selectedCafeId = newCafeId;
-      state.currentCafeId = (newCafeId && newCafeId !== "ALL") ? newCafeId : "";
-      if (state.user) {
-        state.user.primaryCafeId = (newCafeId && newCafeId !== "ALL") ? newCafeId : "";
-        const selOpt = sidebarCafeSel.options[sidebarCafeSel.selectedIndex];
-        const optText = selOpt ? selOpt.textContent.trim() : "";
-        const cleanName = optText.includes("·") ? optText.split("·").slice(1).join("·").trim() : optText;
-        state.user.primaryCafeName = cleanName || state.cafes?.find((c) => c.cafeId === newCafeId)?.name || newCafeId;
-      }
-      // Keep topbar selector in sync
-      const topbarSel = document.getElementById("global-cafe-selector");
-      if (topbarSel) topbarSel.value = newCafeId;
-      showToast(`Café scope switched to ${newCafeId === "ALL" ? "All Cafés (Portfolio)" : newCafeId}`, "info");
-      if (state.route) {
-        navigate(state.route);
-      }
-      closeMobileDrawer();
-    });
-
-    if (!(state.cafes || []).length && !cafeSelectorHealInFlight) {
-      cafeSelectorHealInFlight = true;
-      loadCafesForSelector()
-        .then(() => {
-          const selected = state.selectedCafeId || "ALL";
-          sidebarCafeSel.innerHTML =
-            `<option value="ALL">All cafés (portfolio)</option>` +
-            (state.cafes || []).map((c) => {
-              const id = c.cafeId || c.id || c.code;
-              return `<option value="${escNav(id)}"${state.selectedCafeId === id ? " selected" : ""}>${escNav(id)} · ${escNav(c.name || "Outlet")}</option>`;
-            }).join("");
-          const stillAvailable = Array.from(sidebarCafeSel.options).some((o) => o.value === selected);
-          sidebarCafeSel.value = stillAvailable ? selected : "ALL";
         })
         .finally(() => {
           cafeSelectorHealInFlight = false;

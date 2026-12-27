@@ -135,7 +135,7 @@ export function renderAttendanceQrScannerPage() {
           </div>
 
           <!-- Central Rendered QR Box with Neutral Plate and Real Logo -->
-          <div id="attendance-qr-box" style="margin:12px auto; padding:20px; background:#ffffff; border-radius:12px; border:1px solid rgba(0,0,0,0.12); box-shadow:0 4px 16px rgba(0,0,0,0.08); display:inline-block;">
+          <div id="attendance-qr-box" style="margin:12px auto; padding:20px; background:#ffffff; border-radius:12px; border:1px solid rgba(0,0,0,0.12); box-shadow:0 4px 16px rgba(0,0,0,0.08); display:inline-block; max-width:100%; box-sizing:border-box;">
             <div style="width:460px; height:460px; display:flex; align-items:center; justify-content:center; color:#888;">
               Loading authoritative QR challenge...
             </div>

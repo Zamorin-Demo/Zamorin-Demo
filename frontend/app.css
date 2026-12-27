@@ -3670,7 +3670,8 @@ textarea:focus-visible {
   border-radius: var(--radius-xs);
 }
 img { max-width: 100%; display: block; }
-svg { width: 1.25rem; height: 1.25rem; stroke-width: 1.7; }
+svg:not([data-scannable="true"]):not([data-scannable="true"] svg) { width: 1.25rem; height: 1.25rem; stroke-width: 1.7; }
+svg[data-scannable="true"] { max-width: 100%; height: auto; display: block; }
 h1, h2, h3, .font-display { font-family: var(--font-display); }
 
 /* ============================================================

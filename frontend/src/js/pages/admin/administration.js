@@ -22,6 +22,7 @@ import { apiGet, apiPost, apiPatch, apiPut, apiDelete, ApiClientError } from "..
 import { navigate } from "../../router.js";
 import { state } from "../../state.js";
 import { icon } from "../../icons.js";
+import { getCurrentPosition } from "../../utils/cameraGeo.js";
 import { renderTrashBin, wireTrashBin } from "./trashBin.js";
 import { openCafeCreateModal } from "../terminal/cafeCreateModal.js";
 import { openCafeAccessManagementModal } from "../terminal/cafeAccessManagementModal.js";
@@ -1929,6 +1930,14 @@ async function openCafeEditModal(root, cafeId) {
               <input type="number" id="edit-cafe-geofence" class="z-input" step="10" min="10" max="10000" value="${cafe.address?.geofenceRadiusMetres ?? 100}" />
             </div>
           </div>
+          <div style="display:flex;gap:10px;margin-bottom:14px;">
+            <button type="button" id="btn-use-mylocation" class="z-btn z-btn-sm z-btn-secondary" style="padding:8px 14px;font-size:12px;display:flex;align-items:center;gap:6px;">
+              📍 Use My Device Location
+            </button>
+            <button type="button" id="btn-clear-location" class="z-btn z-btn-sm z-btn-ghost" style="padding:8px 14px;font-size:12px;color:var(--danger);">
+              Clear Location
+            </button>
+          </div>
           <div style="display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);padding-top:14px;">
             <button class="z-btn z-btn-sm z-btn-ghost" data-close-modal type="button">Cancel</button>
             <button class="z-btn z-btn-sm z-btn-primary" type="submit">Save Changes</button>
@@ -1976,6 +1985,26 @@ async function openCafeEditModal(root, cafeId) {
     } catch (err) {
       _showToast(err.message || "Failed to update café.", "danger");
     }
+  });
+
+  // Use My Device Location — geolocate and autofill lat/lon
+  mount.querySelector("#btn-use-mylocation")?.addEventListener("click", async () => {
+    try {
+      _showToast("Requesting location permission…", "info");
+      const pos = await getCurrentPosition({ highAccuracy: true, timeoutMs: 15000 });
+      mount.querySelector("#edit-cafe-lat").value = pos.latitude.toFixed(6);
+      mount.querySelector("#edit-cafe-lon").value = pos.longitude.toFixed(6);
+      _showToast(`Location captured: ${pos.latitude.toFixed(6)}, ${pos.longitude.toFixed(6)}`, "success");
+    } catch (err) {
+      _showToast(err.message || "Unable to access device location.", "danger");
+    }
+  });
+
+  // Clear Location — reset lat/lon fields
+  mount.querySelector("#btn-clear-location")?.addEventListener("click", () => {
+    mount.querySelector("#edit-cafe-lat").value = "";
+    mount.querySelector("#edit-cafe-lon").value = "";
+    _showToast("Location cleared.", "info");
   });
 }
 

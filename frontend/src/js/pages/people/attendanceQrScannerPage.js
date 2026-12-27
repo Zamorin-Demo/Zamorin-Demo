@@ -498,11 +498,30 @@ async function _fetchAndRenderActiveQr(container) {
   const cafeIdEl = container.querySelector('#qr-cafe-id-display');
   const countdownEl = container.querySelector('#qr-countdown-display');
 
+  // Guard: no café selected — show a prompt instead of calling the backend
+  const cafeId = pageState.selectedCafeId || '';
+  if (!cafeId) {
+    pageState.qrStatus = 'UNAVAILABLE';
+    if (statusBadge) statusBadge.innerHTML = _renderStatusBadge('UNAVAILABLE');
+    if (qrBox) {
+      qrBox.innerHTML = `
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:260px;color:var(--muted);font-size:13px;text-align:center;padding:20px;">
+          <div style="font-size:40px;margin-bottom:8px;">📍</div>
+          <div style="font-weight:700;color:var(--ink);margin-bottom:4px;">Select a café</div>
+          <div style="font-size:11px;">Use the café selector above to view the live attendance QR.</div>
+        </div>
+      `;
+    }
+    if (cafeNameEl) cafeNameEl.textContent = '—';
+    if (cafeIdEl) cafeIdEl.textContent = 'Reference: — · 45s Rotation';
+    if (countdownEl) countdownEl.textContent = 'Refreshes in — sec';
+    return;
+  }
+
   try {
     pageState.qrStatus = 'REFRESHING';
     if (statusBadge) statusBadge.innerHTML = _renderStatusBadge('REFRESHING');
 
-    const cafeId = pageState.selectedCafeId || '';
     const res = await apiGet(`/api/v1/attendance/qr/active?cafeId=${cafeId}`);
 
     if (res?.success && res.data) {
@@ -523,8 +542,8 @@ async function _fetchAndRenderActiveQr(container) {
     }
   } catch (err) {
     pageState.qrStatus = 'UNAVAILABLE';
-    if (qrBox) qrBox.innerHTML = `<div style="color:var(--color-danger); padding:20px;">Failed to load QR challenge: ${err?.message || 'Offline'}</div>`;
     if (statusBadge) statusBadge.innerHTML = _renderStatusBadge('UNAVAILABLE');
+    if (qrBox) qrBox.innerHTML = `<div style="color:var(--color-danger); padding:20px;">Failed to load QR challenge: ${err?.message || 'Offline'}</div>`;
   }
 }
 

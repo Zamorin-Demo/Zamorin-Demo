@@ -791,13 +791,29 @@ export function wireBell(root) {
   const profileBtn = root.querySelector("#profile-avatar-btn");
   const profilePop = root.querySelector("#profilePopover");
   if (profileBtn && profilePop) {
+    const positionProfilePop = () => {
+      const rect = profileBtn.getBoundingClientRect();
+      // Place popover directly below the profile button, aligned to its right edge
+      profilePop.style.top = `${Math.floor(rect.bottom)}px`;
+      profilePop.style.right = `${Math.floor(window.innerWidth - rect.right)}px`;
+      profilePop.style.left = "auto";
+    };
+
     profileBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       const isVisible = profilePop.classList.contains("open") || profilePop.style.display === "block";
       closeAllPopovers();
       if (!isVisible) {
+        positionProfilePop();
         profilePop.style.display = "block";
         profilePop.classList.add("open");
+      }
+    });
+
+    // Reposition on resize so it stays aligned if the viewport changes
+    window.addEventListener("resize", () => {
+      if (profilePop.classList.contains("open") || profilePop.style.display === "block") {
+        positionProfilePop();
       }
     });
 

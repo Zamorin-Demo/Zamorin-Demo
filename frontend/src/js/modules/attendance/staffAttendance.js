@@ -1183,7 +1183,7 @@ export function openVerificationModal(flowType, onDoneCallback) {
         </div>
 
         <!-- Live Video / Capture Preview Viewport -->
-        <div style="position:relative; width:100%; height:260px; background:#000000; border-radius:var(--radius-md, 8px); overflow:hidden; margin-bottom:14px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line-strong, #cbd5e6);">
+        <div id="vmodal-camera-viewport" style="position:relative; width:100%; height:260px; background:#000000; border-radius:var(--radius-md, 8px); overflow:hidden; margin-bottom:14px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line-strong, #cbd5e6);">
           <video id="vmodal-video" playsinline muted autoplay style="width:100%; height:100%; object-fit:cover; display:block;"></video>
           <img id="vmodal-preview" style="width:100%; height:100%; object-fit:cover; display:none;" alt="Captured Selfie" />
 
@@ -1257,6 +1257,7 @@ export function openVerificationModal(flowType, onDoneCallback) {
 
   const videoEl = modal.querySelector("#vmodal-video");
   const previewEl = modal.querySelector("#vmodal-preview");
+  const cameraViewportEl = modal.querySelector("#vmodal-camera-viewport");
   const scannerReticle = modal.querySelector("#vmodal-scanner-reticle");
   const faceGuide = modal.querySelector("#vmodal-face-guide");
   const loadingOverlay = modal.querySelector("#vmodal-loading-overlay");
@@ -1417,6 +1418,12 @@ export function openVerificationModal(flowType, onDoneCallback) {
         `;
       }
 
+      // Hide camera viewport after QR is verified — no longer needed until selfie step
+      cameraViewportEl.style.display = "none";
+      scannerReticle.style.display = "none";
+      btnStartScanner.style.display = "none";
+      scannerHint.style.display = "none";
+
       // Transition to Step 2
       await runGeofenceVerification();
     } catch (err) {
@@ -1484,6 +1491,7 @@ export function openVerificationModal(flowType, onDoneCallback) {
       activeStream = null;
     }
 
+    cameraViewportEl.style.display = "flex";
     scannerReticle.style.display = "none";
     if (manualWrap) manualWrap.style.display = "none";
     faceGuide.style.display = "block";

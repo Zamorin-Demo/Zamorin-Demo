@@ -323,22 +323,22 @@ html, body {
 .user-info .user-name { color: #fff; font-size: 13px; font-weight: 600; line-height: 1.2; }
 .user-info .user-role { color: var(--sb-mute); font-size: 11.5px; }
 
-/* Collapsed Sidebar Rail Behavior */
-.app-shell.sidebar-collapsed .brand-text,
-.app-shell.sidebar-collapsed .nav-label,
-.app-shell.sidebar-collapsed .nav-group-heading,
-.app-shell.sidebar-collapsed .sidebar-scope,
-.app-shell.sidebar-collapsed .user-info,
-.shell.rail .brand-text,
-.shell.rail .sb-brand div:not(.sb-logo),
-.shell.rail .nav-label,
-.shell.rail .sb-item span,
-.shell.rail .sb-item .pill,
-.shell.rail .nav-group-heading,
-.shell.rail .sb-group,
-.shell.rail .sidebar-scope,
-.shell.rail .user-info,
-.shell.rail .sb-user div:not(.avatar) { display: none !important; }
+/* Collapsed Sidebar Rail Behavior (scoped to .sidebar so page sub-navs like Settings keep their labels) */
+.app-shell.sidebar-collapsed .sidebar .brand-text,
+.app-shell.sidebar-collapsed .sidebar .nav-label,
+.app-shell.sidebar-collapsed .sidebar .nav-group-heading,
+.app-shell.sidebar-collapsed .sidebar .sidebar-scope,
+.app-shell.sidebar-collapsed .sidebar .user-info,
+.shell.rail .sidebar .brand-text,
+.shell.rail .sidebar .sb-brand div:not(.sb-logo),
+.shell.rail .sidebar .nav-label,
+.shell.rail .sidebar .sb-item span,
+.shell.rail .sidebar .sb-item .pill,
+.shell.rail .sidebar .nav-group-heading,
+.shell.rail .sidebar .sb-group,
+.shell.rail .sidebar .sidebar-scope,
+.shell.rail .sidebar .user-info,
+.shell.rail .sidebar .sb-user div:not(.avatar) { display: none !important; }
 
 .app-shell.sidebar-collapsed .nav-link,
 .shell.rail .sb-item,
@@ -2236,7 +2236,7 @@ div[style*="overflow-x:auto"], div[style*="overflow-x: auto"] {
 .settings-nav-link:hover { background: var(--surface-sunken); }
 .settings-nav-link.active { background: rgba(177,125,56,0.11); color: var(--bronze-600); border-color: rgba(177,125,56,0.28); font-weight: 700; }
 .settings-nav-link .nav-icon { font-size: 14px; min-width: 18px; text-align: center; }
-.settings-nav-link .nav-label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.settings-nav-link .nav-label { display: block !important; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .settings-main-container { flex: 1; min-width: 0; max-width: 1180px; display: flex; flex-direction: column; gap: 18px; }
 .settings-main-container.wide-layout { max-width: 1440px; }

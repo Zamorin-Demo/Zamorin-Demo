@@ -1130,7 +1130,7 @@ export function openVerificationModal(flowType, onDoneCallback) {
   const modal = document.createElement("div");
   modal.id = "attendance-verification-modal";
   modal.className = "modal-backdrop flex items-center justify-center";
-  modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:1050; padding:16px; backdrop-filter:blur(4px);";
+  modal.style.cssText = "position:fixed; inset:0; display:flex; background:rgba(0,0,0,0.82); z-index:1050; padding:16px; backdrop-filter:blur(4px); align-items:center; justify-content:center;";
 
   let cleanupA11y = () => {};
   const cleanup = () => {
@@ -1242,6 +1242,8 @@ export function openVerificationModal(flowType, onDoneCallback) {
 
   document.body.appendChild(modal);
   showToast("Check-in: modal added to DOM", "info");
+  const computed = getComputedStyle(modal);
+  showToast("Check-in: display=" + computed.display + " offsetParent=" + !!(modal.offsetParent) + " zIndex=" + computed.zIndex, "info");
   cleanupA11y = setupModalA11y(modal, { onClose: close, titleId: "verif-modal-title" });
   showToast("Check-in: A11y setup complete", "info");
 

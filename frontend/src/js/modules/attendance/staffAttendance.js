@@ -1145,7 +1145,8 @@ export function openVerificationModal(flowType, onDoneCallback) {
     modal.remove();
   };
 
-  modal.innerHTML = `
+  try {
+    modal.innerHTML = `
     <div class="z-card" style="width:100%; max-width:500px; padding:22px; background:var(--bg-surface-1, #18181b); border-radius:var(--radius-lg, 12px); box-shadow:var(--shadow-lg); border:1px solid var(--border-subtle, #27272a); color:var(--text-primary, #f4f4f5);">
       <div class="flex items-center justify-between" style="margin-bottom:14px;">
         <div id="verif-modal-title" style="font-size:16px; font-weight:800; color:var(--text-primary, #f4f4f5); display:flex; align-items:center; gap:8px;">
@@ -1567,6 +1568,13 @@ export function openVerificationModal(flowType, onDoneCallback) {
   scannerHint.style.display = "none";
   btnAction.disabled = true;
   btnAction.textContent = "Scan QR to begin";
+} catch (setupErr) {
+  // Surface any modal setup failure as a toast so mobile users aren't left
+  // staring at a blank screen after camera permission.
+  console.error("[Attendance] Verification modal setup failed:", setupErr);
+  showToast("Check-in failed to load: " + (setupErr?.message || "unknown error"), "coral");
+  try { modal.remove(); } catch {}
+}
 }
 
 export { openVerificationModal as openPunchVerificationModal };

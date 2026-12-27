@@ -36,6 +36,30 @@ function escHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+// Safely extract a city string from a cafe record. The backend may return
+// city as a plain string OR as the address subdocument (object). Handle both.
+function getCityString(cafe) {
+  if (!cafe) return '';
+  const c = cafe.city;
+  if (typeof c === 'string' && c.trim()) return c.trim();
+  if (c && typeof c === 'object' && c.city) return String(c.city).trim();
+  if (cafe.address && typeof cafe.address === 'object' && cafe.address.city) return String(cafe.address.city).trim();
+  return '';
+}
+
+// Safely extract an address string for display as a subtitle.
+function getAddressString(cafe) {
+  if (!cafe) return '';
+  const a = cafe.address;
+  if (typeof a === 'string' && a.trim()) return a.trim();
+  if (a && typeof a === 'object') {
+    const parts = [a.building, a.unit, a.floor, a.street, a.area, a.city, a.state, a.pinCode].filter(Boolean);
+    if (parts.length) return parts.join(', ');
+    if (a.city) return String(a.city).trim();
+  }
+  return '';
+}
+
 // Defensive wrapper: if showToast import failed, fall back to console
 const _showToast = typeof showToast !== 'undefined' ? showToast : (msg, type) => {
   console.log(`[TOAST:${type || 'info'}] ${msg}`);
@@ -500,9 +524,9 @@ function renderCafesTab() {
                   <td style="font-family:var(--font-mono);font-weight:700;color:var(--bronze-600);">${escHtml(c.cafeId)}</td>
                   <td>
                     <strong style="color:var(--ink);">${escHtml(c.name)}</strong>
-                    <div style="font-size:11px;color:var(--muted);">${escHtml(c.address || "")}</div>
+                    <div style="font-size:11px;color:var(--muted);">${escHtml(getAddressString(c))}</div>
                   </td>
-                  <td style="color:var(--ink);">${escHtml(c.city || "")}</td>
+                  <td style="color:var(--ink);">${escHtml(getCityString(c))}</td>
                   <td>
                     <strong style="color:var(--ink);">${escHtml(c.managerName || "Unassigned")}</strong>
                     <div style="font-size:11px;color:var(--muted);">${escHtml(c.phone || "")}</div>
@@ -1825,7 +1849,7 @@ async function openCafeViewModal(root, cafeId) {
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:13px;margin-bottom:16px;">
           <div><strong style="color:var(--muted);font-size:11px;display:block;">DISPLAY NAME</strong>${escHtml(cafe.displayName || cafe.name)}</div>
           <div><strong style="color:var(--muted);font-size:11px;display:block;">STATUS</strong><span class="z-badge ${cafe.status === 'ACTIVE' ? 'success' : 'warning'}">${escHtml(cafe.status)}</span></div>
-          <div><strong style="color:var(--muted);font-size:11px;display:block;">CITY</strong>${escHtml(cafe.city || '—')}</div>
+          <div><strong style="color:var(--muted);font-size:11px;display:block;">CITY</strong>${escHtml(getCityString(cafe) || '—')}</div>
           <div><strong style="color:var(--muted);font-size:11px;display:block;">CAFE TYPE</strong>${escHtml(cafe.cafeType || 'STANDARD_CAFE')}</div>
           <div><strong style="color:var(--muted);font-size:11px;display:block;">MANAGER</strong>${escHtml(cafe.managerName || 'Unassigned')}</div>
           <div><strong style="color:var(--muted);font-size:11px;display:block;">PHONE</strong>${escHtml(cafe.phone || '—')}</div>
@@ -1897,7 +1921,7 @@ async function openCafeEditModal(root, cafeId) {
             </div>
             <div class="z-form-group">
               <label class="z-form-label" style="font-size:12px;font-weight:700;">City</label>
-              <input type="text" id="edit-cafe-city" class="z-input" value="${escHtml(cafe.city || '')}" />
+              <input type="text" id="edit-cafe-city" class="z-input" value="${escHtml(getCityString(cafe) || '')}" />
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">

@@ -1200,15 +1200,25 @@ export function openVerificationModal(flowType, onDoneCallback) {
       <!-- Error / Notice Banner -->
       <div id="vmodal-status-banner" style="display:none; padding:10px 14px; border-radius:var(--radius-sm, 6px); font-size:12px; margin-bottom:14px;"></div>
 
-      <!-- Step 1 Fallback: Manual QR Token Input (Dev / Camera Disabled fallback) -->
-      <div id="vmodal-manual-qr-wrap" style="margin-bottom:14px; font-size:11.5px;">
-        <details style="cursor:pointer; color:var(--text-muted, #a1a1aa);">
-          <summary style="font-weight:600;">Manual Token Entry (Dev / Fallback)</summary>
-          <div style="display:flex; gap:8px; margin-top:8px;">
-            <input type="text" id="vmodal-manual-token-input" class="z-input" placeholder="Paste Attendance QR challenge token..." style="flex:1; font-size:12px; padding:6px 10px;" />
-            <button class="z-btn z-btn-sm z-btn-secondary" id="btn-submit-manual-qr" type="button" style="font-size:11px;">Verify Token</button>
-          </div>
-        </details>
+      <!-- Step 1 Camera Controls (Start / Restart Scanning) -->
+      <div id="vmodal-camera-controls" style="margin-bottom:14px; display:flex; flex-direction:column; gap:8px;">
+        <button class="z-btn z-btn-primary z-btn-block" id="btn-start-scanner" type="button" style="padding:12px; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; gap:8px;">
+          ${icon("camera", 16)} Start Camera &amp; Scan QR
+        </button>
+        <div id="vmodal-scanner-hint" style="font-size:11px; color:var(--text-muted); text-align:center; display:none;">
+          Point the rear camera at the café's rotating Attendance QR code. Auto-detects when in frame.
+        </div>
+      </div>
+
+      <!-- Step 1 Fallback: Manual QR Token Input -->
+      <div id="vmodal-manual-qr-wrap" style="margin-bottom:14px; border:1px dashed var(--border-subtle, #3f3f46); border-radius:var(--radius-sm, 6px); padding:12px; background:rgba(255,255,255,0.03);">
+        <div style="font-size:11.5px; font-weight:700; color:var(--text-primary); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+          <span>⌨️</span> Manual Token Entry
+        </div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="vmodal-manual-token-input" class="z-input" placeholder="Paste Attendance QR challenge token..." style="flex:1; font-size:12px; padding:6px 10px;" />
+          <button class="z-btn z-btn-sm z-btn-secondary" id="btn-submit-manual-qr" type="button" style="font-size:11px;">Verify Token</button>
+        </div>
       </div>
 
       <!-- Action Controls -->
@@ -1238,6 +1248,8 @@ export function openVerificationModal(flowType, onDoneCallback) {
   const btnManualVerify = modal.querySelector("#btn-submit-manual-qr");
   const btnCancel = modal.querySelector("#btn-vmodal-cancel");
   const btnAction = modal.querySelector("#btn-vmodal-action");
+  const btnStartScanner = modal.querySelector("#btn-start-scanner");
+  const scannerHint = modal.querySelector("#vmodal-scanner-hint");
 
   const step1Ind = modal.querySelector("#vstep-1-indicator");
   const step1Badge = modal.querySelector("#vstep-1-badge");
@@ -1260,7 +1272,17 @@ export function openVerificationModal(flowType, onDoneCallback) {
       statusBanner.style.display = "none";
       return;
     }
+    // If scanning was active, restart scanner instead of closing
+    if (qrScannerCancel) {
+      close();
+      return;
+    }
     close();
+  });
+
+  // Start / restart QR scanner
+  btnStartScanner.addEventListener("click", () => {
+    startQrScanner();
   });
 
   const showLoading = (text) => {
@@ -1292,13 +1314,23 @@ export function openVerificationModal(flowType, onDoneCallback) {
     faceGuide.style.display = "none";
     videoEl.style.display = "block";
     previewEl.style.display = "none";
+    btnStartScanner.style.display = "none";
+    scannerHint.style.display = "block";
     btnAction.disabled = true;
     btnAction.textContent = "Scanning QR...";
 
     try {
       activeStream = await openCamera(videoEl, "environment");
     } catch (err) {
-      showError(err?.message || "Could not open camera. Please use manual token entry below.");
+      // On mobile, play() can be blocked. Show the start button again so the
+      // user can retry after granting/interacting.
+      btnStartScanner.style.display = "flex";
+      scannerHint.style.display = "none";
+      if (err.code === 'CAMERA_PLAY_BLOCKED') {
+        showError(err.message);
+      } else {
+        showError(err?.message || "Could not open camera. Please use manual token entry below.");
+      }
       btnAction.textContent = "Camera Unavailable";
       return;
     }
@@ -1313,6 +1345,9 @@ export function openVerificationModal(flowType, onDoneCallback) {
       if (scanErr && scanErr.code !== "QR_LIB_MISSING") {
         showError(scanErr.message || "QR scanning failed. Try manual entry.");
       }
+      // Allow restart
+      btnStartScanner.style.display = "flex";
+      scannerHint.style.display = "none";
     }
   }
 
@@ -1526,8 +1561,12 @@ export function openVerificationModal(flowType, onDoneCallback) {
     }
   }
 
-  // Start sequence at Step 1
-  startQrScanner();
+  // Start sequence at Step 1 — wait for user to tap "Start Camera & Scan QR"
+  // (mobile browsers require a user gesture before camera access).
+  btnStartScanner.style.display = "flex";
+  scannerHint.style.display = "none";
+  btnAction.disabled = true;
+  btnAction.textContent = "Scan QR to begin";
 }
 
 export { openVerificationModal as openPunchVerificationModal };

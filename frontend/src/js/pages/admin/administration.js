@@ -1913,6 +1913,22 @@ async function openCafeEditModal(root, cafeId) {
             <label class="z-form-label" style="font-size:12px;font-weight:700;">Address</label>
             <input type="text" id="edit-cafe-address" class="z-input" value="${escHtml(cafe.address || '')}" />
           </div>
+
+          <!-- Geofence & Location for Attendance -->
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;">
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">Latitude</label>
+              <input type="number" id="edit-cafe-lat" class="z-input" step="any" value="${cafe.address?.latitude ?? ''}" placeholder="e.g. 12.8288" />
+            </div>
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">Longitude</label>
+              <input type="number" id="edit-cafe-lon" class="z-input" step="any" value="${cafe.address?.longitude ?? ''}" placeholder="e.g. 80.0447" />
+            </div>
+            <div class="z-form-group">
+              <label class="z-form-label" style="font-size:12px;font-weight:700;">Geofence Radius (m)</label>
+              <input type="number" id="edit-cafe-geofence" class="z-input" step="10" min="10" max="10000" value="${cafe.address?.geofenceRadiusMetres ?? 100}" />
+            </div>
+          </div>
           <div style="display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);padding-top:14px;">
             <button class="z-btn z-btn-sm z-btn-ghost" data-close-modal type="button">Cancel</button>
             <button class="z-btn z-btn-sm z-btn-primary" type="submit">Save Changes</button>
@@ -1931,10 +1947,28 @@ async function openCafeEditModal(root, cafeId) {
     const managerName = mount.querySelector("#edit-cafe-manager")?.value?.trim();
     const phone = mount.querySelector("#edit-cafe-phone")?.value?.trim();
     const address = mount.querySelector("#edit-cafe-address")?.value?.trim();
+    const latitude = mount.querySelector("#edit-cafe-lat")?.value?.trim();
+    const longitude = mount.querySelector("#edit-cafe-lon")?.value?.trim();
+    const geofenceRadius = mount.querySelector("#edit-cafe-geofence")?.value?.trim();
 
     try {
       await apiPatch(`/cafes/${cafeId}`, {
-        body: { name, displayName, status, city, managerName, phone, address, reason: "Updated via Administration" },
+        body: {
+          name,
+          displayName,
+          status,
+          city,
+          managerName,
+          phone,
+          address,
+          reason: "Updated via Administration",
+          address: {
+            ...(cafe.address || {}),
+            ...(latitude !== "" ? { latitude: parseFloat(latitude) } : {}),
+            ...(longitude !== "" ? { longitude: parseFloat(longitude) } : {}),
+            ...(geofenceRadius !== "" ? { geofenceRadiusMetres: parseFloat(geofenceRadius) } : {}),
+          },
+        },
       });
       _showToast(`Café "${name}" updated successfully.`, "success");
       mount.innerHTML = "";

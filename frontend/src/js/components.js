@@ -138,6 +138,13 @@ export function renderSidebar() {
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input type="search" id="sidebar-menu-search" placeholder="Search menu" autocomplete="off" />
     </label>
+
+    <!-- Cafe scope selector in sidebar -->
+    <div class="sidebar-scope-section">
+      <label class="zs-chip zs-select-chip" title="Outlet scope">${CAFE_PIN_SVG}<span class="sr-only">Selected café scope</span>
+        <select id="sidebar-cafe-selector" class="select-scope" aria-label="Selected Cafe Scope"><option value="ALL">All cafés (portfolio)</option>${cafeOptionsHtml()}</select>${CAFE_CHEV_SVG}</label>
+    </div>
+
     <nav class="sidebar-nav sb-scroll" aria-label="Main">
       ${groupsHtml}
       <p class="zs-menu-empty" id="sidebar-menu-empty" hidden>No menu item matches.</p>
@@ -209,10 +216,15 @@ export function wireSidebar(root) {
   // In the 68 px icon rail a group icon expands the sidebar instead of opening an unreadable list.
   root.querySelectorAll("summary.gs").forEach((sum) => {
     sum.addEventListener("click", (e) => {
-      if (isSidebarCollapsed() && window.innerWidth > 1024) {
+      const group = sum.parentElement;
+      if (group && group.tagName === 'DETAILS') {
+        // Explicitly toggle the accordion group on every screen size so the
+        // module list under each group header always opens/closes reliably.
         e.preventDefault();
+        group.open = !group.open;
+      }
+      if (isSidebarCollapsed() && window.innerWidth > 1024) {
         setSidebarCollapsed(false);
-        sum.parentElement?.setAttribute("open", "");
       }
     });
   });
@@ -290,6 +302,21 @@ export function wireSidebar(root) {
 /* -------------------------------------------------------------------------
    Topbar — Design System v2 Header with Persistent Cafe Context Bar
    ------------------------------------------------------------------------- */
+
+// Shared cafe option builder — used by both the topbar scope chip and the
+// sidebar cafe selector so both stay in sync with state.selectedCafeId.
+export function cafeOptionsHtml() {
+  const e = escNav;
+  return (state.cafes || []).map((c) => {
+    const id = c.cafeId || c.id || c.code;
+    return `<option value="${e(id)}" ${state.selectedCafeId === id ? "selected" : ""}>${e(id)} · ${e(c.name || "Outlet")}</option>`;
+  }).join("");
+}
+
+// Shared SVG icons used by cafe selector chips in both topbar and sidebar.
+export const CAFE_PIN_SVG = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+export const CAFE_CHEV_SVG = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+
 export function renderTopbar({ scopeChip } = {}) {
   const currentTheme = document.documentElement.dataset.theme || "azure";
   const user = state.auth?.user || state.user || {};
@@ -303,21 +330,18 @@ export function renderTopbar({ scopeChip } = {}) {
   const isCafeOps = role === ROLES.CAFE_ADMIN;
   const isVendor = role === ROLES.VENDOR;
   const e = escNav;
-  const PIN = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
-  const CHEV = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+  const PIN = CAFE_PIN_SVG;
+  const CHEV = CAFE_CHEV_SVG;
 
   const isPrimaryMasterUser = Boolean(
     (state.auth?.user?.role === "master" || state.user?.role === "master" || state.role === "master" || state.originalRole === "master") &&
     (state.auth?.user?.isPrimaryMaster !== false && state.user?.isPrimaryMaster !== false && state.isPrimaryMaster !== false)
   );
 
-  const cafeOptionsHtml = () => (state.cafes || []).map((c) => {
-    const id = c.cafeId || c.id || c.code;
-    return `<option value="${e(id)}" ${state.selectedCafeId === id ? "selected" : ""}>${e(id)} · ${e(c.name || "Outlet")}</option>`;
-  }).join("");
+  const cafeOptions = cafeOptionsHtml();
 
   const cafeSelect = `<label class="zs-chip zs-select-chip" title="Outlet scope">${PIN}<span class="sr-only">Selected café scope</span>
-      <select id="global-cafe-selector" class="select-scope" aria-label="Selected Cafe Scope"><option value="ALL">All cafés (portfolio)</option>${cafeOptionsHtml()}</select>${CHEV}</label>`;
+      <select id="global-cafe-selector" class="select-scope" aria-label="Selected Cafe Scope"><option value="ALL">All cafés (portfolio)</option>${cafeOptions}</select>${CHEV}</label>`;
 
   let scopeHtml = "";
   let workspaceHtml = "";
@@ -682,6 +706,54 @@ export function wireBell(root) {
             }).join("");
           const stillAvailable = Array.from(globalCafeSel.options).some((o) => o.value === selected);
           globalCafeSel.value = stillAvailable ? selected : "ALL";
+        })
+        .finally(() => {
+          cafeSelectorHealInFlight = false;
+        });
+    }
+  }
+
+  // Sidebar Café Scope Selector — mirrors the topbar selector so the cafe
+  // can be changed from the drawer on mobile as well as from the header.
+  const sidebarCafeSel = root.querySelector("#sidebar-cafe-selector");
+  if (sidebarCafeSel) {
+    if (state.selectedCafeId) {
+      sidebarCafeSel.value = state.selectedCafeId;
+    }
+    sidebarCafeSel.addEventListener("change", (e) => {
+      const newCafeId = e.target.value;
+      state.selectedCafeId = newCafeId;
+      state.currentCafeId = (newCafeId && newCafeId !== "ALL") ? newCafeId : "";
+      if (state.user) {
+        state.user.primaryCafeId = (newCafeId && newCafeId !== "ALL") ? newCafeId : "";
+        const selOpt = sidebarCafeSel.options[sidebarCafeSel.selectedIndex];
+        const optText = selOpt ? selOpt.textContent.trim() : "";
+        const cleanName = optText.includes("·") ? optText.split("·").slice(1).join("·").trim() : optText;
+        state.user.primaryCafeName = cleanName || state.cafes?.find((c) => c.cafeId === newCafeId)?.name || newCafeId;
+      }
+      // Keep topbar selector in sync
+      const topbarSel = document.getElementById("global-cafe-selector");
+      if (topbarSel) topbarSel.value = newCafeId;
+      showToast(`Café scope switched to ${newCafeId === "ALL" ? "All Cafés (Portfolio)" : newCafeId}`, "info");
+      if (state.route) {
+        navigate(state.route);
+      }
+      closeMobileDrawer();
+    });
+
+    if (!(state.cafes || []).length && !cafeSelectorHealInFlight) {
+      cafeSelectorHealInFlight = true;
+      loadCafesForSelector()
+        .then(() => {
+          const selected = state.selectedCafeId || "ALL";
+          sidebarCafeSel.innerHTML =
+            `<option value="ALL">All cafés (portfolio)</option>` +
+            (state.cafes || []).map((c) => {
+              const id = c.cafeId || c.id || c.code;
+              return `<option value="${escNav(id)}"${state.selectedCafeId === id ? " selected" : ""}>${escNav(id)} · ${escNav(c.name || "Outlet")}</option>`;
+            }).join("");
+          const stillAvailable = Array.from(sidebarCafeSel.options).some((o) => o.value === selected);
+          sidebarCafeSel.value = stillAvailable ? selected : "ALL";
         })
         .finally(() => {
           cafeSelectorHealInFlight = false;

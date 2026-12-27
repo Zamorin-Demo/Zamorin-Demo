@@ -1129,8 +1129,8 @@ export function openVerificationModal(flowType, onDoneCallback) {
   const isCheckIn = flowType === "CHECK_IN";
   const modal = document.createElement("div");
   modal.id = "attendance-verification-modal";
-  modal.className = "modal-backdrop flex items-center justify-center";
-  modal.style.cssText = "position:fixed; inset:0; display:flex; background:rgba(0,0,0,0.82); z-index:1050; padding:16px; backdrop-filter:blur(4px); align-items:center; justify-content:center;";
+  modal.className = "modal-backdrop flex items-center justify-center open";
+  modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:1050; padding:16px; backdrop-filter:blur(4px); align-items:center; justify-content:center;";
 
   let cleanupA11y = () => {};
   const cleanup = () => {

@@ -79,9 +79,11 @@
     scrollbar-width: thin;
   }
 
-  /* Topbar paints above the sidebar */
-  .sidebar { z-index: 20 !important; }
-  .topbar { z-index: 30 !important; }
+  /* Topbar paints above the sidebar on desktop; mobile drawer layers above overlay */
+  @media (min-width: 1025px) {
+    .sidebar { z-index: 20; }
+    .topbar { z-index: 30; }
+  }
 
   /* Form elements: consistent kit styling for bare inputs/selects/textareas */
   @layer base {

@@ -1799,6 +1799,90 @@ tr:last-child td { border-bottom: 0; }
   kbd.search-kbd {
     display: none !important;
   }
+
+  /* Page containers: remove max-width centering so content uses full mobile width */
+  .page-enter,
+  div[style*="max-width:1400px"],
+  div[style*="max-width: 1400px"] {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  /* Stack 1fr 340px / 1fr 390px two-column layouts (cash book ledger + quick entry, POS cart) */
+  div[style*="grid-template-columns:1fr 340px"],
+  div[style*="grid-template-columns: 1fr 340px"],
+  div[style*="grid-template-columns:1fr 390px"],
+  div[style*="grid-template-columns: 1fr 390px"],
+  .pos-grid-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* POS numpad: 4 columns → 2 columns on mobile */
+  div[style*="grid-template-columns:repeat(4, 1fr)"],
+  div[style*="grid-template-columns: repeat(4, 1fr)"],
+  .pos-numpad-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  /* POS payment buttons: 6 columns → 2 columns on mobile */
+  div[style*="grid-template-columns:repeat(6, 1fr)"],
+  div[style*="grid-template-columns: repeat(6, 1fr)"],
+  .pos-payment-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  /* Inventory detail grids: repeat(2, 1fr) → 1 column already covered above, but ensure minmax(360px) reduces */
+  div[style*="grid-template-columns:repeat(auto-fit, minmax(360px, 1fr))"],
+  div[style*="grid-template-columns: repeat(auto-fit, minmax(360px, 1fr))"],
+  div[style*="grid-template-columns:repeat(auto-fit, minmax(300px, 1fr))"],
+  div[style*="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))"] {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)) !important;
+  }
+
+  /* Fixed-width inputs/selects shrink to full width on mobile */
+  input[style*="width:180px"],
+  input[style*="width: 180px"],
+  input[style*="width:160px"],
+  input[style*="width: 160px"],
+  input[style*="width:200px"],
+  input[style*="width: 200px"],
+  input[style*="width:240px"],
+  input[style*="width: 240px"],
+  select[style*="min-width:200px"],
+  select[style*="min-width: 200px"],
+  select[style*="min-width:180px"],
+  select[style*="min-width: 180px"],
+  select[style*="min-width:160px"],
+  select[style*="min-width: 160px"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Fixed-width qty/input fields shrink */
+  input[style*="width:75px"],
+  input[style*="width: 75px"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Live attendance QR box: cap at container width on narrow screens */
+  #attendance-qr-box {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+  }
+  #attendance-qr-box > div {
+    width: min(460px, 100%) !important;
+    height: min(460px, 100%) !important;
+  }
 }
 
 /* ============================================================

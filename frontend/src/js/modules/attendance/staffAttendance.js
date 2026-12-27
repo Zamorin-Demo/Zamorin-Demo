@@ -910,10 +910,14 @@ export function wireStaffAttendance(root) {
 
     // Check In trigger -> Verification flow modal
     container.querySelector("#btn-trigger-checkin")?.addEventListener("click", () => {
-      openVerificationModal("CHECK_IN", () => {
-        refreshTabContent();
-        loadInitialData();
-      });
+      try {
+        openVerificationModal("CHECK_IN", () => {
+          refreshTabContent();
+          loadInitialData();
+        });
+      } catch (err) {
+        showToast("Check-in failed: " + (err?.message || "unknown error"), "coral");
+      }
     });
 
     // Break Start trigger
@@ -1106,7 +1110,9 @@ export function wireStaffAttendance(root) {
 
 // ── VERIFICATION FLOW MODAL (ROTATING QR + GPS + LIVE SELFIE) ────────────────
 export function openVerificationModal(flowType, onDoneCallback) {
-  let existing = document.getElementById("attendance-verification-modal");
+  try {
+    showToast("Check-in: opening verification modal...", "info");
+    let existing = document.getElementById("attendance-verification-modal");
   if (existing) {
     if (typeof existing._cleanup === "function") existing._cleanup();
     existing.remove();
@@ -1235,7 +1241,9 @@ export function openVerificationModal(flowType, onDoneCallback) {
   `;
 
   document.body.appendChild(modal);
+  showToast("Check-in: modal added to DOM", "info");
   cleanupA11y = setupModalA11y(modal, { onClose: close, titleId: "verif-modal-title" });
+  showToast("Check-in: A11y setup complete", "info");
 
   const videoEl = modal.querySelector("#vmodal-video");
   const previewEl = modal.querySelector("#vmodal-preview");
@@ -1575,6 +1583,11 @@ export function openVerificationModal(flowType, onDoneCallback) {
   showToast("Check-in failed to load: " + (setupErr?.message || "unknown error"), "coral");
   try { modal.remove(); } catch {}
 }
+} catch (err) {
+  console.error("[Attendance] openVerificationModal failed:", err);
+  showToast("Check-in failed to start: " + (err?.message || "unknown error"), "coral");
+}
+
 }
 
 export { openVerificationModal as openPunchVerificationModal };

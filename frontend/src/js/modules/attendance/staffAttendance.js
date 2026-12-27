@@ -1383,7 +1383,7 @@ export function openVerificationModal(flowType, onDoneCallback) {
       const res = await apiPost("/attendance/qr/verify", { qrToken: token });
       hideLoading();
 
-      if (!res?.data?.verified) {
+      if (!res?.data?.valid) {
         throw new Error(res?.data?.message || "Invalid Attendance QR token.");
       }
 

@@ -1130,7 +1130,7 @@ export function openVerificationModal(flowType, onDoneCallback) {
   const modal = document.createElement("div");
   modal.id = "attendance-verification-modal";
   modal.className = "modal-backdrop flex items-center justify-center open";
-  modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:1050; padding:16px; backdrop-filter:blur(4px); align-items:center; justify-content:center;";
+  modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:1050; padding:16px; backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; overflow-y:auto;";
 
   let cleanupA11y = () => {};
   const cleanup = () => {
@@ -1153,89 +1153,97 @@ export function openVerificationModal(flowType, onDoneCallback) {
 
   try {
     modal.innerHTML = `
-    <div class="z-card" style="width:100%; max-width:500px; padding:22px; background:var(--bg-surface-1, #18181b); border-radius:var(--radius-lg, 12px); box-shadow:var(--shadow-lg); border:1px solid var(--border-subtle, #27272a); color:var(--text-primary, #f4f4f5);">
-      <div class="flex items-center justify-between" style="margin-bottom:14px;">
-        <div id="verif-modal-title" style="font-size:16px; font-weight:800; color:var(--text-primary, #f4f4f5); display:flex; align-items:center; gap:8px;">
-          <span>${isCheckIn ? "⏱️ Secure Shift Check-In" : "⏱️ Secure Shift Check-Out"}</span>
-        </div>
-        <button class="z-btn z-btn-xs z-btn-ghost" id="vmodal-close-btn" style="font-size:16px; cursor:pointer;" type="button" aria-label="Close verification dialog">✕</button>
-      </div>
-
-      <!-- Verification Steps Track -->
-      <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
-        <div class="flex items-center justify-between" style="padding:8px 12px; background:var(--bg-surface-2, #27272a); border-radius:var(--radius-sm, 6px);" id="vstep-1-indicator">
-          <span style="font-size:12px; font-weight:600;">1. Rotating Café QR Code</span>
-          <span class="z-badge z-badge-gold" id="vstep-1-badge" style="font-size:10px;">SCANNING</span>
-        </div>
-        <div class="flex items-center justify-between" style="padding:8px 12px; background:var(--bg-surface-2, #27272a); border-radius:var(--radius-sm, 6px); opacity:0.6;" id="vstep-2-indicator">
-          <span style="font-size:12px; font-weight:600;">2. GPS Geofence Check</span>
-          <span class="z-badge z-badge-subtle" id="vstep-2-badge" style="font-size:10px;">PENDING</span>
-        </div>
-        <div class="flex items-center justify-between" style="padding:8px 12px; background:var(--bg-surface-2, #27272a); border-radius:var(--radius-sm, 6px); opacity:0.6;" id="vstep-3-indicator">
-          <span style="font-size:12px; font-weight:600;">3. Live Front-Camera Selfie</span>
-          <span class="z-badge z-badge-subtle" id="vstep-3-badge" style="font-size:10px;">PENDING</span>
-        </div>
-      </div>
-
-      <!-- Live Video / Capture Preview Viewport -->
-      <div style="position:relative; width:100%; height:260px; background:#000000; border-radius:var(--radius-md, 8px); overflow:hidden; margin-bottom:14px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border-subtle, #3f3f46);">
-        <video id="vmodal-video" playsinline muted autoplay style="width:100%; height:100%; object-fit:cover; display:block;"></video>
-        <img id="vmodal-preview" style="width:100%; height:100%; object-fit:cover; display:none;" alt="Captured Selfie" />
-
-        <!-- Scanner Reticle (Step 1) -->
-        <div id="vmodal-scanner-reticle" style="position:absolute; inset:20px; border:2px dashed rgba(200,157,92,0.85); border-radius:12px; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:12px;">
-          <div style="background:rgba(0,0,0,0.7); color:#ffffff; font-size:11px; padding:3px 10px; border-radius:20px; font-weight:600;">
-            Point camera at Café Attendance QR
+    <div class="z-card" style="width:100%; max-width:500px; max-height:92vh; display:flex; flex-direction:column; background:var(--surface, #ffffff); border-radius:var(--radius-lg, 12px); box-shadow:var(--shadow-pop, var(--shadow-lg)); border:1px solid var(--line, #d6e0f0); color:var(--ink, #0f1e3d); overflow:hidden;">
+      <!-- Header (fixed top) -->
+      <div style="flex:0 0 auto; padding:14px 18px; background:var(--surface, #ffffff); border-bottom:1px solid var(--line, #d6e0f0); z-index:5;">
+        <div class="flex items-center justify-between">
+          <div id="verif-modal-title" style="font-size:16px; font-weight:800; color:var(--ink, #0f1e3d); display:flex; align-items:center; gap:8px;">
+            <span>${isCheckIn ? "⏱️ Secure Shift Check-In" : "⏱️ Secure Shift Check-Out"}</span>
           </div>
-          <div style="width:75%; height:2px; background:var(--brand-gold, #c89d5c); box-shadow:0 0 10px var(--brand-gold, #c89d5c);"></div>
-          <div style="font-size:10.5px; color:rgba(255,255,255,0.75);">Auto-detecting challenge...</div>
-        </div>
-
-        <!-- Face Guide Oval (Step 3) -->
-        <div id="vmodal-face-guide" style="position:absolute; width:150px; height:190px; border:2px dashed rgba(52,211,153,0.85); border-radius:50%; pointer-events:none; display:none; box-shadow:0 0 12px rgba(52,211,153,0.3);"></div>
-
-        <!-- Spinner / Notice Overlay -->
-        <div id="vmodal-loading-overlay" style="position:absolute; inset:0; background:rgba(0,0,0,0.75); display:none; flex-direction:column; align-items:center; justify-content:center; gap:8px;">
-          <div class="za-spinner" style="width:30px; height:30px; border:3px solid rgba(255,255,255,0.2); border-top-color:var(--brand-gold, #c89d5c); border-radius:50%; animation:spin 0.8s linear infinite;"></div>
-          <span id="vmodal-loading-text" style="font-size:12.5px; color:#ffffff; font-weight:600;">Validating challenge...</span>
+          <button class="z-btn z-btn-xs z-btn-ghost" id="vmodal-close-btn" style="font-size:16px; cursor:pointer; color:var(--ink, #0f1e3d);" type="button" aria-label="Close verification dialog">✕</button>
         </div>
       </div>
 
-      <!-- Verified Café Banner with Company Logo (Step 1 Success) -->
-      <div id="vmodal-verified-cafe-banner" style="display:none; align-items:center; gap:12px; padding:10px 14px; background:var(--bg-surface-2, #18181b); border:1px solid var(--border-subtle, #27272a); border-radius:var(--radius-sm, 6px); margin-bottom:14px;"></div>
+      <!-- Scrollable content -->
+      <div style="flex:1 1 auto; overflow-y:auto; padding:14px 18px;">
+        <!-- Verification Steps Track -->
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
+          <div class="flex items-center justify-between" style="padding:8px 12px; background:var(--surface-2, #f1f5fb); border:1px solid var(--line, #d6e0f0); border-radius:var(--radius-sm, 6px); color:var(--ink, #0f1e3d);" id="vstep-1-indicator">
+            <span style="font-size:12px; font-weight:600;">1. Rotating Café QR Code</span>
+            <span class="z-badge z-badge-gold" id="vstep-1-badge" style="font-size:10px;">SCANNING</span>
+          </div>
+          <div class="flex items-center justify-between" style="padding:8px 12px; background:var(--surface-2, #f1f5fb); border:1px solid var(--line, #d6e0f0); border-radius:var(--radius-sm, 6px); color:var(--ink, #0f1e3d); opacity:0.65;" id="vstep-2-indicator">
+            <span style="font-size:12px; font-weight:600;">2. GPS Geofence Check</span>
+            <span class="z-badge z-badge-subtle" id="vstep-2-badge" style="font-size:10px;">PENDING</span>
+          </div>
+          <div class="flex items-center justify-between" style="padding:8px 12px; background:var(--surface-2, #f1f5fb); border:1px solid var(--line, #d6e0f0); border-radius:var(--radius-sm, 6px); color:var(--ink, #0f1e3d); opacity:0.65;" id="vstep-3-indicator">
+            <span style="font-size:12px; font-weight:600;">3. Live Front-Camera Selfie</span>
+            <span class="z-badge z-badge-subtle" id="vstep-3-badge" style="font-size:10px;">PENDING</span>
+          </div>
+        </div>
 
-      <!-- Error / Notice Banner -->
-      <div id="vmodal-status-banner" style="display:none; padding:10px 14px; border-radius:var(--radius-sm, 6px); font-size:12px; margin-bottom:14px;"></div>
+        <!-- Live Video / Capture Preview Viewport -->
+        <div style="position:relative; width:100%; height:260px; background:#000000; border-radius:var(--radius-md, 8px); overflow:hidden; margin-bottom:14px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line-strong, #cbd5e6);">
+          <video id="vmodal-video" playsinline muted autoplay style="width:100%; height:100%; object-fit:cover; display:block;"></video>
+          <img id="vmodal-preview" style="width:100%; height:100%; object-fit:cover; display:none;" alt="Captured Selfie" />
 
-      <!-- Step 1 Camera Controls (Start / Restart Scanning) -->
-      <div id="vmodal-camera-controls" style="margin-bottom:14px; display:flex; flex-direction:column; gap:8px;">
-        <button class="z-btn z-btn-primary z-btn-block" id="btn-start-scanner" type="button" style="padding:12px; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; gap:8px;">
-          ${icon("camera", 16)} Start Camera &amp; Scan QR
-        </button>
-        <div id="vmodal-scanner-hint" style="font-size:11px; color:var(--text-muted); text-align:center; display:none;">
-          Point the rear camera at the café's rotating Attendance QR code. Auto-detects when in frame.
+          <!-- Scanner Reticle (Step 1) -->
+          <div id="vmodal-scanner-reticle" style="position:absolute; inset:20px; border:2px dashed rgba(200,157,92,0.85); border-radius:12px; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:12px;">
+            <div style="background:rgba(0,0,0,0.7); color:#ffffff; font-size:11px; padding:3px 10px; border-radius:20px; font-weight:600;">
+              Point camera at Café Attendance QR
+            </div>
+            <div style="width:75%; height:2px; background:var(--brand-gold, #c89d5c); box-shadow:0 0 10px var(--brand-gold, #c89d5c);"></div>
+            <div style="font-size:10.5px; color:rgba(255,255,255,0.75);">Auto-detecting challenge...</div>
+          </div>
+
+          <!-- Face Guide Oval (Step 3) -->
+          <div id="vmodal-face-guide" style="position:absolute; width:150px; height:190px; border:2px dashed rgba(52,211,153,0.85); border-radius:50%; pointer-events:none; display:none; box-shadow:0 0 12px rgba(52,211,153,0.3);"></div>
+
+          <!-- Spinner / Notice Overlay -->
+          <div id="vmodal-loading-overlay" style="position:absolute; inset:0; background:rgba(0,0,0,0.75); display:none; flex-direction:column; align-items:center; justify-content:center; gap:8px;">
+            <div class="za-spinner" style="width:30px; height:30px; border:3px solid rgba(255,255,255,0.2); border-top-color:var(--brand-gold, #c89d5c); border-radius:50%; animation:spin 0.8s linear infinite;"></div>
+            <span id="vmodal-loading-text" style="font-size:12.5px; color:#ffffff; font-weight:600;">Validating challenge...</span>
+          </div>
+        </div>
+
+        <!-- Verified Café Banner with Company Logo (Step 1 Success) -->
+        <div id="vmodal-verified-cafe-banner" style="display:none; align-items:center; gap:12px; padding:10px 14px; background:var(--surface-2, #f1f5fb); border:1px solid var(--line, #d6e0f0); border-radius:var(--radius-sm, 6px); margin-bottom:14px;"></div>
+
+        <!-- Error / Notice Banner -->
+        <div id="vmodal-status-banner" style="display:none; padding:10px 14px; border-radius:var(--radius-sm, 6px); font-size:12px; margin-bottom:14px;"></div>
+
+        <!-- Step 1 Camera Controls (Start / Restart Scanning) -->
+        <div id="vmodal-camera-controls" style="margin-bottom:14px; display:flex; flex-direction:column; gap:8px;">
+          <button class="z-btn z-btn-primary z-btn-block" id="btn-start-scanner" type="button" style="padding:12px; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; gap:8px;">
+            ${icon("camera", 16)} Start Camera &amp; Scan QR
+          </button>
+          <div id="vmodal-scanner-hint" style="font-size:11px; color:var(--mute, #54637f); text-align:center; display:none;">
+            Point the rear camera at the café's rotating Attendance QR code. Auto-detects when in frame.
+          </div>
+        </div>
+
+        <!-- Step 1 Fallback: Manual QR Token Input -->
+        <div id="vmodal-manual-qr-wrap" style="margin-bottom:14px; border:1px dashed var(--line-strong, #cbd5e6); border-radius:var(--radius-sm, 6px); padding:12px; background:var(--surface-2, #f1f5fb);">
+          <div style="font-size:11.5px; font-weight:700; color:var(--ink, #0f1e3d); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+            <span>⌨️</span> Manual Token Entry
+          </div>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="vmodal-manual-token-input" class="z-input" placeholder="Paste Attendance QR challenge token..." style="flex:1; font-size:12px; padding:6px 10px;" />
+            <button class="z-btn z-btn-sm z-btn-secondary" id="btn-submit-manual-qr" type="button" style="font-size:11px;">Verify Token</button>
+          </div>
         </div>
       </div>
 
-      <!-- Step 1 Fallback: Manual QR Token Input -->
-      <div id="vmodal-manual-qr-wrap" style="margin-bottom:14px; border:1px dashed var(--border-subtle, #3f3f46); border-radius:var(--radius-sm, 6px); padding:12px; background:rgba(255,255,255,0.03);">
-        <div style="font-size:11.5px; font-weight:700; color:var(--text-primary); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
-          <span>⌨️</span> Manual Token Entry
+      <!-- Footer (fixed bottom) -->
+      <div style="flex:0 0 auto; padding:14px 18px; background:var(--surface, #ffffff); border-top:1px solid var(--line, #d6e0f0); z-index:5;">
+        <div id="vmodal-actions" style="display:flex; gap:10px;">
+          <button class="z-btn z-btn-secondary" id="btn-vmodal-cancel" type="button" style="flex:1; padding:10px; font-weight:600;">
+            Cancel
+          </button>
+          <button class="z-btn z-btn-primary" id="btn-vmodal-action" type="button" style="flex:2; padding:10px; font-weight:800; font-size:13.5px;" disabled>
+            Scanning QR...
+          </button>
         </div>
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="vmodal-manual-token-input" class="z-input" placeholder="Paste Attendance QR challenge token..." style="flex:1; font-size:12px; padding:6px 10px;" />
-          <button class="z-btn z-btn-sm z-btn-secondary" id="btn-submit-manual-qr" type="button" style="font-size:11px;">Verify Token</button>
-        </div>
-      </div>
-
-      <!-- Action Controls -->
-      <div id="vmodal-actions" style="display:flex; gap:10px;">
-        <button class="z-btn z-btn-secondary" id="btn-vmodal-cancel" type="button" style="flex:1; padding:10px; font-weight:600;">
-          Cancel
-        </button>
-        <button class="z-btn z-btn-primary" id="btn-vmodal-action" type="button" style="flex:2; padding:10px; font-weight:800; font-size:13.5px;" disabled>
-          Scanning QR...
-        </button>
       </div>
     </div>
   `;
@@ -1404,7 +1412,7 @@ export function openVerificationModal(flowType, onDoneCallback) {
           </div>
           <div>
             <div style="font-size:11px; font-weight:800; color:var(--color-accent-mint, #2E7D32); text-transform:uppercase; letter-spacing:0.5px;">✓ Café Verified</div>
-            <div style="font-size:13.5px; font-weight:700; color:var(--text-primary);">${res.data.cafeName || res.data.cafeId}</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink, #0f1e3d);">${res.data.cafeName || res.data.cafeId}</div>
           </div>
         `;
       }
